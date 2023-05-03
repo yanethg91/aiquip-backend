@@ -1,0 +1,48 @@
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloDriverConfig } from '@nestjs/apollo';
+import { TagModule } from './ai-quip/tag/tag.module';
+import { apollo } from './config/graphql/apollo';
+import { AutomapperModule } from '@automapper/nestjs';
+import { classes } from '@automapper/classes';
+import { DateScalar } from './config/graphql/date.scalars';
+import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
+import { LoggerMiddleware } from './config/middleware/logger.middleware';
+import { APP_FILTER } from '@nestjs/core';
+import { AllExceptionsFilter } from './common/error-handler/global-error.handler';
+
+@Module({
+  imports: [
+    // Accept dotenv file for environment control
+    ConfigModule.forRoot({
+      isGlobal: true, // Global configuration YESs
+    }),
+    TypeOrmModule.forRootAsync({
+      useFactory: () => {
+        return TypeOrmConfig.database();
+      },
+    }), // The config Module has the typeorm config
+    // GraphQL configuration
+    GraphQLModule.forRoot<ApolloDriverConfig>(apollo),
+    // Automapper module initialization
+    AutomapperModule.forRoot({
+      strategyInitializer: classes(),
+    }),
+    TagModule,
+  ],
+  controllers: [],
+  providers: [
+    DateScalar,
+    {
+      provide: APP_FILTER,
+      useClass: AllExceptionsFilter,
+    },
+  ],
+})
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(LoggerMiddleware).forRoutes('*');
+  }
+}

@@ -1,0 +1,133 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type TagDto {
+  """Tag id database column. Type: string"""
+  id: String!
+
+  """Tag name database column. Type: string"""
+  name: String!
+}
+
+type TagPaginationDtoOut {
+  count: Float!
+  items: [TagDto!]!
+}
+
+"""Date custom scalar type"""
+scalar Date
+
+type Query {
+  getTag(paginationDto: PaginateDTO!): TagPaginationDtoOut!
+}
+
+input PaginateDTO {
+  """Cantidad de páginas a saltar (0 por defecto)."""
+  skip: Int = 0
+
+  """
+  Cantidad de elementos a obtener de la página seleccionada (10 por defecto).
+  """
+  take: Int = 10
+
+  """Campos válidos para filtrar por AND"""
+  searchFields: [SearchFilter!]
+
+  """Campos válidos para filtrar por OR"""
+  orSearchFields: [SearchFilter!]
+
+  """Campo para ordenar"""
+  sortField: Sorting
+  select: [ISelect!]
+  distinctOn: [String!]
+  parent: ParentFilter
+  reports: Boolean
+
+  """Id del juego de datos seleccionado"""
+  datasetId: Int
+  withDelete: Boolean
+
+  """Campos para ordenar"""
+  sortFields: [Sorting!]
+
+  """Campos para Filtar"""
+  filterOperation: FilterOperation
+}
+
+input SearchFilter {
+  field: String!
+  operation: AllowedOperation!
+  values: [String!]!
+}
+
+enum AllowedOperation {
+  contains
+  notcontains
+  startswith
+  endswith
+  equalsignorecase
+  equals
+  distint
+  moreThan
+  moreThanOrEqual
+  lessThan
+  lessThanOrEqual
+  in
+  notin
+  is
+}
+
+input Sorting {
+  """Select a valid field to sort."""
+  selector: String!
+
+  """There is just two options: false for ASCENDENT | true for DESCENDENT"""
+  desc: Boolean!
+}
+
+input ISelect {
+  key: String!
+  alias: String!
+}
+
+input ParentFilter {
+  parent: String!
+  talbe: Table!
+}
+
+input Table {
+  from: String!
+  alias: String!
+  parentField: String!
+  joinTableField: String!
+  mainTableField: String!
+}
+
+input FilterOperation {
+  leftOperation: FilterOperation
+  rightOperation: FilterOperation
+  operationUnion: String
+  field: String
+  operation: AllowedOperation
+  values: [String!]
+}
+
+type Mutation {
+  createTag(createTag: CreateTagDto!): TagDto!
+  updateTag(updateTag: UpdateTagDto!): TagDto!
+  remove(ids: [String!]!): Boolean!
+}
+
+input CreateTagDto {
+  """Tag name database column. Type: string"""
+  name: String!
+}
+
+input UpdateTagDto {
+  """Tag id database column. Type: string"""
+  id: String!
+
+  """Tag name database column. Type: string"""
+  name: String!
+}
