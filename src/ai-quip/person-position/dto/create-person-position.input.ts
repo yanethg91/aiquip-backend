@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { InputType, Int, Field } from '@nestjs/graphql';
+import { InputType, Field } from '@nestjs/graphql';
 
 @InputType()
 export class CreatePersonPositionInput {
@@ -9,8 +9,7 @@ export class CreatePersonPositionInput {
 
   @Field({
     description: 'Cargo que ocupa la persona.',
-    nullable: true,
   })
   @AutoMap()
-  position?: string;
+  position: string;
 }

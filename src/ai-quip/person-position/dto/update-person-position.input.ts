@@ -1,6 +1,6 @@
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreatePersonPositionInput } from './create-person-position.input';
-import { InputType, Field, Int, PartialType } from '@nestjs/graphql';
+import { InputType, Field, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty } from 'class-validator';
 

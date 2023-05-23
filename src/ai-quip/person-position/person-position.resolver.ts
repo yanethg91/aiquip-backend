@@ -30,8 +30,8 @@ export class PersonPositionResolver {
   //}
 
   @Mutation(() => PersonPositionDto)
-  async createProvince(
-    @Args('createProvince')
+  async createPersonPosition(
+    @Args('createPersonPosition')
     personpositionInput: CreatePersonPositionInput,
   ): Promise<PersonPositionDto> {
     return this.mapper.map(

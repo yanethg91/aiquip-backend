@@ -13,6 +13,7 @@ import { LoggerMiddleware } from './config/middleware/logger.middleware';
 import { APP_FILTER } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/error-handler/global-error.handler';
 import { PersonPositionModule } from './person-position/person-position.module';
+import { EngineTypeModule } from './engine-type/engine-type.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { PersonPositionModule } from './person-position/person-position.module';
     }),
     TagModule,
     PersonPositionModule,
+    EngineTypeModule,
   ],
   controllers: [],
   providers: [

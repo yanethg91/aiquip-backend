@@ -16,7 +16,6 @@ export class PersonPositionDto {
 
   @Field({
     description: 'Cargo que ocupa la persona.',
-    nullable: true,
   })
   @AutoMap()
   position?: string;
