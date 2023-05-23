@@ -28,15 +28,17 @@ export class AllExceptionsFilter implements GqlExceptionFilter {
   ): CatchableException {
     const ctx = GqlArgumentsHost.create(host);
     const info = ctx.getInfo<GraphQLResolveInfo>();
-
     const responseBody: IGraphError = {
       name: exception.name,
-      description: exception.message,
+      description:
+        exception['response'] && !(exception instanceof QueryFailedError)
+          ? exception['response']['message']
+          : exception.message,
       statusCode: HttpStatus.CONFLICT,
       action: info.path.typename,
       path: info.path.key,
       params: ctx.getArgs(),
-      query: '',
+      query: info.fieldName || 'Global Error',
       timestamp: new Date().toISOString(),
     };
 
@@ -49,10 +51,15 @@ export class AllExceptionsFilter implements GqlExceptionFilter {
   ): CatchableException {
     let newException = exception;
     if (exception instanceof QueryFailedError) {
-      console.log(exception);
-      bodyError['description'] = exception.driverError.detail;
+      const error: string = exception['detail']
+        ? exception['detail']
+        : exception['message'];
+      bodyError['description'] = `${error}`;
       bodyError['statusCode'] = HttpStatus.UNPROCESSABLE_ENTITY;
-      bodyError['query'] = exception.query.replaceAll('"', ' ');
+      // console.log(exception.query)
+      bodyError['query'] = exception.query
+        ? exception.query.replaceAll('"', ' ')
+        : '';
       newException = new UnprocessableEntityException(bodyError);
     } else if (exception instanceof EntityNotFoundError) {
       newException = new NotFoundException(bodyError);

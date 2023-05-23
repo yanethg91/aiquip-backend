@@ -1,0 +1,1348 @@
+{
+  "municipalities": [
+    {
+      "name": "SANDINO",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2101"
+    },
+    {
+      "name": "MANTUA",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2102"
+    },
+    {
+      "name": "MINAS DE MATAHAMBRE",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2103"
+    },
+    {
+      "name": "VINALES",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2104"
+    },
+    {
+      "name": "LA PALMA",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2105"
+    },
+    {
+      "name": "LOS PALACIOS",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2106"
+    },
+    {
+      "name": "CONSOLACION DEL SUR",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2107"
+    },
+    {
+      "name": "PINAR DEL RIO",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2108"
+    },
+    {
+      "name": "SAN LUIS",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2109"
+    },
+    {
+      "name": "SAN JUAN Y MARTINEZ",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2110"
+    },
+    {
+      "name": "GUANE",
+      "initials": "CUBA",
+      "province": {
+        "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc"
+      },
+      "code": "2111"
+    },
+    {
+      "name": "BAHIA HONDA",
+      "initials": "CUBA",
+      "province": {
+        "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2201"
+    },
+    {
+      "name": "MARIEL",
+      "initials": "CUBA",
+      "province": {
+        "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2202"
+    },
+    {
+      "name": "GUANAJAY",
+      "initials": "CUBA",
+      "province": {
+        "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2203"
+    },
+    {
+      "code": "2204",
+      "name": "CAIMITO",
+      "initials": "CUBA",
+      "province": {
+        "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      }
+    },
+    {
+      "name": "BAUTA",
+      "initials": "CUBA",
+      "province": {
+        "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2205"
+    },
+    {
+      "name": "SAN ANTONIO DE LOS BANOS",
+      "initials": "CUBA",
+      "province": {
+         "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2206"
+    },
+    {
+      "name": "GUIRA DE MELENA",
+      "initials": "CUBA",
+      "province": {
+         "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2207"
+    },
+    {
+      "name": "ALQUIZAR",
+      "initials": "CUBA",
+      "province": {
+         "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2208"
+    },
+    {
+      "name": "ARTEMISA",
+      "initials": "CUBA",
+      "province": {
+         "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2209"
+    },
+    {
+      "name": "CANDELARIA",
+      "initials": "CUBA",
+      "province": {
+         "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2210"
+    },
+    {
+      "name": "SAN CRISTOBAL",
+      "initials": "CUBA",
+      "province": {
+         "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b"
+      },
+      "code": "2211"
+    },
+    {
+      "name": "PLAYA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2301"
+    },
+    {
+      "name": "PLAZA DE LA REVOLUCION",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2302"
+    },
+    {
+      "name": "CENTRO HABANA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2303"
+    },
+    {
+      "name": "LA HABANA VIEJA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2304"
+    },
+    {
+      "name": "REGLA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2305"
+    },
+    {
+      "name": "LA HABANA DEL ESTE",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2306"
+    },
+    {
+      "name": "GUANABACOA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2307"
+    },
+    {
+      "name": "SAN MIGUEL DEL PADRON",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2308"
+    },
+    {
+      "name": "DIEZ DE OCTUBRE",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2309"
+    },
+    {
+      "name": "CERRO",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2310"
+    },
+    {
+      "name": "MARIANAO",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2311"
+    },
+    {
+      "name": "LA LISA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2312"
+    },
+    {
+      "name": "BOYEROS",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2313"
+    },
+    {
+      "name": "ARROYO NARANJO",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2314"
+    },
+    {
+      "name": "COTORRO",
+      "initials": "CUBA",
+      "province": {
+         "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e"
+      },
+      "code": "2315"
+    },
+    {
+      "name": "BEJUCAL",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2401"
+    },
+    {
+      "name": "SAN JOSE DE LAS LAJAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2402"
+    },
+    {
+      "name": "JARUCO",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2403"
+    },
+    {
+      "name": "SANTA CRUZ DEL NORTE",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2404"
+    },
+    {
+      "name": "MADRUGA",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2405"
+    },
+    {
+      "name": "NUEVA PAZ",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2406"
+    },
+    {
+      "name": "SAN NICOLAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2407"
+    },
+    {
+      "name": "GUINES",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2408"
+    },
+    {
+      "name": "MELENA DEL SUR",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2409"
+    },
+    {
+      "name": "BATABANO",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2410"
+    },
+    {
+      "name": "QUIVICAN",
+      "initials": "CUBA",
+      "province": {
+         "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30"
+      },
+      "code": "2411"
+    },
+    {
+      "name": "MATANZAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2501"
+    },
+    {
+      "name": "CARDENAS ",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2502"
+    },
+    {
+      "name": "MARTI",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2503"
+    },
+    {
+      "name": "COLON",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2504"
+    },
+    {
+      "name": "PERICO",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2505"
+    },
+    {
+      "name": "JOVELLANOS",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2506"
+    },
+    {
+      "name": "PEDRO BETANCOURT",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2507"
+    },
+    {
+      "name": "LIMONAR",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2508"
+    },
+    {
+      "name": "UNION DE REYES",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2509"
+    },
+    {
+      "name": "CIENAGA DE ZAPATA",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2510"
+    },
+    {
+      "name": "JAGUEY GRANDE",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2511"
+    },
+    {
+      "name": "CALIMETE",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2512"
+    },
+    {
+      "name": "LOS ARABOS",
+      "initials": "CUBA",
+      "province": {
+         "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd"
+      },
+      "code": "2513"
+    },
+    {
+      "name": "CORRALILLO",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2601"
+    },
+    {
+      "name": "QUEMADO DE GUINES",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2602"
+    },
+    {
+      "name": "SAGUA LA GRANDE",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2603"
+    },
+    {
+      "name": "ENCRUCIJADA",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2604"
+    },
+    {
+      "name": "CAMAJUANI",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2605"
+    },
+    {
+      "name": "CAIBARIEN",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2606"
+    },
+    {
+      "name": "REMEDIOS",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2607"
+    },
+    {
+      "name": "PLACETAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2608"
+    },
+    {
+      "name": "SANTA CLARA",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2609"
+    },
+    {
+      "name": "CIFUENTES",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2610"
+    },
+    {
+      "name": "SANTO DOMINGO",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2611"
+    },
+    {
+      "name": "RANCHUELO",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2612"
+    },
+    {
+      "name": "MANICARAGUA",
+      "initials": "CUBA",
+      "province": {
+         "id": "acf4ccde-7580-45af-a82c-566c8aedde92"
+      },
+      "code": "2613"
+    },
+    {
+      "name": "AGUADA DE PASAJEROS",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2701"
+    },
+    {
+      "name": "RODAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2702"
+    },
+    {
+      "name": "PALMIRA",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2703"
+    },
+    {
+      "name": "LAJAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2704"
+    },
+    {
+      "name": "CRUCES",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2705"
+    },
+    {
+      "name": "CUMANAYAGUA",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2706"
+    },
+    {
+      "name": "CIENFUEGOS",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2707"
+    },
+    {
+      "name": "ABREUS",
+      "initials": "CUBA",
+      "province": {
+         "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc"
+      },
+      "code": "2708"
+    },
+    {
+      "name": "YAGUAJAY",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2801"
+    },
+    {
+      "name": "JATIBONICO",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2802"
+    },
+    {
+      "name": "TAGUASCO",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2803"
+    },
+    {
+      "name": "CABAIGUAN",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2804"
+    },
+    {
+      "name": "FOMENTO",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2805"
+    },
+    {
+      "name": "TRINIDAD",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2806"
+    },
+    {
+      "name": "SANCTI SPIRITUS",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2807"
+    },
+    {
+      "name": "LA SIERPE",
+      "initials": "CUBA",
+      "province": {
+         "id": "3b15e625-9986-4643-b7bc-14036126735a"
+      },
+      "code": "2808"
+    },
+    {
+      "name": "CHAMBAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2901"
+    },
+    {
+      "name": "MORON",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2902"
+    },
+    {
+      "name": "BOLIVIA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2903"
+    },
+    {
+      "name": "PRIMERO DE ENERO",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2904"
+    },
+    {
+      "name": "CIRO REDONDO",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2905"
+    },
+    {
+      "name": "FLORENCIA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2906"
+    },
+    {
+      "name": "MAJAGUA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2907"
+    },
+    {
+      "name": "CIEGO DE AVILA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2908"
+    },
+    {
+      "name": "VENEZUELA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2909"
+    },
+    {
+      "name": "BARAGUA",
+      "initials": "CUBA",
+      "province": {
+         "id": "e52f1315-4414-4049-a874-016389582883"
+      },
+      "code": "2910"
+    },
+    {
+      "name": "CARLOS MANUEL DE CESPEDES",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3001"
+    },
+    {
+      "name": "ESMERALDA",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3002"
+    },
+    {
+      "name": "SIERRA DE CUBITAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3003"
+    },
+    {
+      "name": "MINAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3004"
+    },
+    {
+      "name": "NUEVITAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3005"
+    },
+    {
+      "name": "GUAIMARO",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3006"
+    },
+    {
+      "name": "SIBANICU",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3007"
+    },
+    {
+      "name": "CAMAGUEY",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3008"
+    },
+    {
+      "name": "FLORIDA",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3009"
+    },
+    {
+      "name": "VERTIENTES",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3010"
+    },
+    {
+      "name": "JIMAGUAYU",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3011"
+    },
+    {
+      "name": "NAJASA",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3012"
+    },
+    {
+      "name": "SANTA CRUZ DEL SUR",
+      "initials": "CUBA",
+      "province": {
+         "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4"
+      },
+      "code": "3013"
+    },
+    {
+      "name": "MANATI",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3101"
+    },
+    {
+      "name": "PUERTO PADRE",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3102"
+    },
+    {
+      "name": "JESUS MENENDEZ",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3103"
+    },
+    {
+      "name": "MAJIBACOA",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3104"
+    },
+    {
+      "name": "LAS TUNAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3105"
+    },
+    {
+      "name": "JOBABO",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3106"
+    },
+    {
+      "name": "COLOMBIA",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3107"
+    },
+    {
+      "name": "AMANCIO",
+      "initials": "CUBA",
+      "province": {
+         "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f"
+      },
+      "code": "3108"
+    },
+    {
+      "name": "GIBARA",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3201"
+    },
+    {
+      "name": "RAFAEL FREYRE",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3202"
+    },
+    {
+      "name": "BANES",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3203"
+    },
+    {
+      "name": "ANTILLA",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3204"
+    },
+    {
+      "name": "BAGUANOS",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3205"
+    },
+    {
+      "name": "HOLGUIN",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3206"
+    },
+    {
+      "name": "CALIXTO GARCIA",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3207"
+    },
+    {
+      "name": "CACOCUM",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3208"
+    },
+    {
+      "name": "URBANO NORIS",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3209"
+    },
+    {
+      "name": "CUETO",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3210"
+    },
+    {
+      "name": "MAYARI",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3211"
+    },
+    {
+      "name": "FRANK PAIS",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3212"
+    },
+    {
+      "name": "SAGUA DE TANAMO",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3213"
+    },
+    {
+      "name": "MOA",
+      "initials": "CUBA",
+      "province": {
+         "id": "75e07169-3f03-422b-af9f-63933aee1e08"
+      },
+      "code": "3214"
+    },
+    {
+      "name": "RIO CAUTO",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3301"
+    },
+    {
+      "name": "CAUTO CRISTO",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3302"
+    },
+    {
+      "name": "JIGUANI",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3303"
+    },
+    {
+      "name": "BAYAMO",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3304"
+    },
+    {
+      "name": "YARA",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3305"
+    },
+    {
+      "name": "MANZANILLO",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3306"
+    },
+    {
+      "name": "CAMPECHUELA",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3307"
+    },
+    {
+      "name": "MEDIA LUNA",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3308"
+    },
+    {
+      "name": "NIQUERO",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3309"
+    },
+    {
+      "name": "PILON",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3310"
+    },
+    {
+      "name": "BARTOLOME MASO",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3311"
+    },
+    {
+      "name": "BUEY ARRIBA",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3312"
+    },
+    {
+      "name": "GUISA",
+      "initials": "CUBA",
+      "province": {
+         "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f"
+      },
+      "code": "3313"
+    },
+    {
+      "name": "CONTRAMAESTRE",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3401"
+    },
+    {
+      "name": "MELLA",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3402"
+    },
+    {
+      "name": "SAN LUIS 2",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3403"
+    },
+    {
+      "name": "SEGUNDO FRENTE",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3404"
+    },
+    {
+      "name": "SONGO - LA MAYA",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3405"
+    },
+    {
+      "name": "SANTIAGO DE CUBA",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3406"
+    },
+    {
+      "name": "PALMA SORIANO",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3407"
+    },
+    {
+      "name": "TERCER FRENTE",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3408"
+    },
+    {
+      "name": "GUAMA",
+      "initials": "CUBA",
+      "province": {
+         "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a"
+      },
+      "code": "3409"
+    },
+    {
+      "name": "EL SALVADOR",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3501"
+    },
+    {
+      "name": "MANUEL TAMES",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3502"
+    },
+    {
+      "name": "YATERAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3503"
+    },
+    {
+      "name": "BARACOA",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3504"
+    },
+    {
+      "name": "MAISI",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3505"
+    },
+    {
+      "name": "IMIAS",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3506"
+    },
+    {
+      "name": "SAN ANTONIO DEL SUR",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3507"
+    },
+    {
+      "name": "CAIMANERA",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3508"
+    },
+    {
+      "name": "GUANTANAMO",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3509"
+    },
+    {
+      "name": "NICETO PEREZ",
+      "initials": "CUBA",
+      "province": {
+         "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9"
+      },
+      "code": "3510"
+    },
+    {
+      "name": "ISLA DE LA JUVENTUD",
+      "initials": "CUBA",
+      "province": {
+        "id": "df0b75c0-dc4f-42da-88b0-f32ca7641e60"
+      },
+      "code": "4001"
+    }
+  ]
+}
