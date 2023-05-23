@@ -12,6 +12,7 @@ import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
 import { LoggerMiddleware } from './config/middleware/logger.middleware';
 import { APP_FILTER } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/error-handler/global-error.handler';
+import { PersonPositionModule } from './person-position/person-position.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { AllExceptionsFilter } from './common/error-handler/global-error.handler
       strategyInitializer: classes(),
     }),
     TagModule,
+    PersonPositionModule,
   ],
   controllers: [],
   providers: [
