@@ -1,0 +1,1249 @@
+{
+    "countries": [
+        {
+            "codeIsoAlpha3": "DZA",
+            "codeM49": "012",
+            "name": "Argelia"
+        },
+        {
+            "codeIsoAlpha3": "EGY",
+            "codeM49": "818",
+            "name": "Egipto"
+        },
+        {
+            "codeIsoAlpha3": "LBY",
+            "codeM49": "434",
+            "name": "Libia"
+        },
+        {
+            "codeIsoAlpha3": "MAR",
+            "codeM49": "504",
+            "name": "Marruecos"
+        },
+        {
+            "codeIsoAlpha3": "SDN",
+            "codeM49": "729",
+            "name": "Sudán"
+        },
+        {
+            "codeIsoAlpha3": "TUN",
+            "codeM49": "788",
+            "name": "Túnez"
+        },
+        {
+            "codeIsoAlpha3": "ESH",
+            "codeM49": "732",
+            "name": "Sáhara Occidental"
+        },
+        {
+            "codeIsoAlpha3": "IOT",
+            "codeM49": "086",
+            "name": "Territorio Británico del Océano Índico"
+        },
+        {
+            "codeIsoAlpha3": "BDI",
+            "codeM49": "108",
+            "name": "Burundi"
+        },
+        {
+            "codeIsoAlpha3": "COM",
+            "codeM49": "174",
+            "name": "Comoras"
+        },
+        {
+            "codeIsoAlpha3": "DJI",
+            "codeM49": "262",
+            "name": "Djibouti"
+        },
+        {
+            "codeIsoAlpha3": "ERI",
+            "codeM49": "232",
+            "name": "Eritrea"
+        },
+        {
+            "codeIsoAlpha3": "ETH",
+            "codeM49": "231",
+            "name": "Etiopía"
+        },
+        {
+            "codeIsoAlpha3": "ATF",
+            "codeM49": "260",
+            "name": "Territorio de las Tierras Australes Francesas"
+        },
+        {
+            "codeIsoAlpha3": "KEN",
+            "codeM49": "404",
+            "name": "Kenya"
+        },
+        {
+            "codeIsoAlpha3": "MDG",
+            "codeM49": "450",
+            "name": "Madagascar"
+        },
+        {
+            "codeIsoAlpha3": "MWI",
+            "codeM49": "454",
+            "name": "Malawi"
+        },
+        {
+            "codeIsoAlpha3": "MUS",
+            "codeM49": "480",
+            "name": "Mauricio"
+        },
+        {
+            "codeIsoAlpha3": "MYT",
+            "codeM49": "175",
+            "name": "Mayotte"
+        },
+        {
+            "codeIsoAlpha3": "MOZ",
+            "codeM49": "508",
+            "name": "Mozambique"
+        },
+        {
+            "codeIsoAlpha3": "REU",
+            "codeM49": "638",
+            "name": "Reunión"
+        },
+        {
+            "codeIsoAlpha3": "RWA",
+            "codeM49": "646",
+            "name": "Rwanda"
+        },
+        {
+            "codeIsoAlpha3": "SYC",
+            "codeM49": "690",
+            "name": "Seychelles"
+        },
+        {
+            "codeIsoAlpha3": "SOM",
+            "codeM49": "706",
+            "name": "Somalia"
+        },
+        {
+            "codeIsoAlpha3": "SSD",
+            "codeM49": "728",
+            "name": "Sudán del Sur"
+        },
+        {
+            "codeIsoAlpha3": "UGA",
+            "codeM49": "800",
+            "name": "Uganda"
+        },
+        {
+            "codeIsoAlpha3": "TZA",
+            "codeM49": "834",
+            "name": "República Unida de Tanzanía"
+        },
+        {
+            "codeIsoAlpha3": "ZMB",
+            "codeM49": "894",
+            "name": "Zambia"
+        },
+        {
+            "codeIsoAlpha3": "ZWE",
+            "codeM49": "716",
+            "name": "Zimbabwe"
+        },
+        {
+            "codeIsoAlpha3": "AGO",
+            "codeM49": "024",
+            "name": "Angola"
+        },
+        {
+            "codeIsoAlpha3": "CMR",
+            "codeM49": "120",
+            "name": "Camerún"
+        },
+        {
+            "codeIsoAlpha3": "CAF",
+            "codeM49": "140",
+            "name": "República Centroafricana"
+        },
+        {
+            "codeIsoAlpha3": "TCD",
+            "codeM49": "148",
+            "name": "Chad"
+        },
+        {
+            "codeIsoAlpha3": "COG",
+            "codeM49": "178",
+            "name": "Congo"
+        },
+        {
+            "codeIsoAlpha3": "COD",
+            "codeM49": "180",
+            "name": "República Democrática del Congo"
+        },
+        {
+            "codeIsoAlpha3": "GNQ",
+            "codeM49": "226",
+            "name": "Guinea Ecuatorial"
+        },
+        {
+            "codeIsoAlpha3": "GAB",
+            "codeM49": "266",
+            "name": "Gabón"
+        },
+        {
+            "codeIsoAlpha3": "STP",
+            "codeM49": "678",
+            "name": "Santo Tomé y Príncipe"
+        },
+        {
+            "codeIsoAlpha3": "BWA",
+            "codeM49": "072",
+            "name": "Botswana"
+        },
+        {
+            "codeIsoAlpha3": "SWZ",
+            "codeM49": "748",
+            "name": "Eswatini"
+        },
+        {
+            "codeIsoAlpha3": "LSO",
+            "codeM49": "426",
+            "name": "Lesotho"
+        },
+        {
+            "codeIsoAlpha3": "NAM",
+            "codeM49": "516",
+            "name": "Namibia"
+        },
+        {
+            "codeIsoAlpha3": "ZAF",
+            "codeM49": "710",
+            "name": "Sudáfrica"
+        },
+        {
+            "codeIsoAlpha3": "BEN",
+            "codeM49": "204",
+            "name": "Benin"
+        },
+        {
+            "codeIsoAlpha3": "BFA",
+            "codeM49": "854",
+            "name": "Burkina Faso"
+        },
+        {
+            "codeIsoAlpha3": "CPV",
+            "codeM49": "132",
+            "name": "Cabo Verde"
+        },
+        {
+            "codeIsoAlpha3": "CIV",
+            "codeM49": "384",
+            "name": "Côte d\u2019Ivoire"
+        },
+        {
+            "codeIsoAlpha3": "GMB",
+            "codeM49": "270",
+            "name": "Gambia"
+        },
+        {
+            "codeIsoAlpha3": "GHA",
+            "codeM49": "288",
+            "name": "Ghana"
+        },
+        {
+            "codeIsoAlpha3": "GIN",
+            "codeM49": "324",
+            "name": "Guinea"
+        },
+        {
+            "codeIsoAlpha3": "GNB",
+            "codeM49": "624",
+            "name": "Guinea-Bissau"
+        },
+        {
+            "codeIsoAlpha3": "LBR",
+            "codeM49": "430",
+            "name": "Liberia"
+        },
+        {
+            "codeIsoAlpha3": "MLI",
+            "codeM49": "466",
+            "name": "Malí"
+        },
+        {
+            "codeIsoAlpha3": "MRT",
+            "codeM49": "478",
+            "name": "Mauritania"
+        },
+        {
+            "codeIsoAlpha3": "NER",
+            "codeM49": "562",
+            "name": "Níger"
+        },
+        {
+            "codeIsoAlpha3": "NGA",
+            "codeM49": "566",
+            "name": "Nigeria"
+        },
+        {
+            "codeIsoAlpha3": "SHN",
+            "codeM49": "654",
+            "name": "Santa Elena"
+        },
+        {
+            "codeIsoAlpha3": "SEN",
+            "codeM49": "686",
+            "name": "Senegal"
+        },
+        {
+            "codeIsoAlpha3": "SLE",
+            "codeM49": "694",
+            "name": "Sierra Leona"
+        },
+        {
+            "codeIsoAlpha3": "TGO",
+            "codeM49": "768",
+            "name": "Togo"
+        },
+        {
+            "codeIsoAlpha3": "AIA",
+            "codeM49": "660",
+            "name": "Anguila"
+        },
+        {
+            "codeIsoAlpha3": "ATG",
+            "codeM49": "028",
+            "name": "Antigua y Barbuda"
+        },
+        {
+            "codeIsoAlpha3": "ABW",
+            "codeM49": "533",
+            "name": "Aruba"
+        },
+        {
+            "codeIsoAlpha3": "BHS",
+            "codeM49": "044",
+            "name": "Bahamas"
+        },
+        {
+            "codeIsoAlpha3": "BRB",
+            "codeM49": "052",
+            "name": "Barbados"
+        },
+        {
+            "codeIsoAlpha3": "BES",
+            "codeM49": "535",
+            "name": "Bonaire, San Eustaquio y Saba"
+        },
+        {
+            "codeIsoAlpha3": "VGB",
+            "codeM49": "092",
+            "name": "Islas Vírgenes Británicas"
+        },
+        {
+            "codeIsoAlpha3": "CYM",
+            "codeM49": "136",
+            "name": "Islas Caimán"
+        },
+        {
+            "codeIsoAlpha3": "CUB",
+            "codeM49": "192",
+            "name": "Cuba"
+        },
+        {
+            "codeIsoAlpha3": "CUW",
+            "codeM49": "531",
+            "name": "Curazao"
+        },
+        {
+            "codeIsoAlpha3": "DMA",
+            "codeM49": "212",
+            "name": "Dominica"
+        },
+        {
+            "codeIsoAlpha3": "DOM",
+            "codeM49": "214",
+            "name": "República Dominicana"
+        },
+        {
+            "codeIsoAlpha3": "GRD",
+            "codeM49": "308",
+            "name": "Granada"
+        },
+        {
+            "codeIsoAlpha3": "GLP",
+            "codeM49": "312",
+            "name": "Guadalupe"
+        },
+        {
+            "codeIsoAlpha3": "HTI",
+            "codeM49": "332",
+            "name": "Haití"
+        },
+        {
+            "codeIsoAlpha3": "JAM",
+            "codeM49": "388",
+            "name": "Jamaica"
+        },
+        {
+            "codeIsoAlpha3": "MTQ",
+            "codeM49": "474",
+            "name": "Martinica"
+        },
+        {
+            "codeIsoAlpha3": "MSR",
+            "codeM49": "500",
+            "name": "Montserrat"
+        },
+        {
+            "codeIsoAlpha3": "PRI",
+            "codeM49": "630",
+            "name": "Puerto Rico"
+        },
+        {
+            "codeIsoAlpha3": "BLM",
+            "codeM49": "652",
+            "name": "San Barthélemy"
+        },
+        {
+            "codeIsoAlpha3": "KNA",
+            "codeM49": "659",
+            "name": "Saint Kitts y Nevis"
+        },
+        {
+            "codeIsoAlpha3": "LCA",
+            "codeM49": "662",
+            "name": "Santa Lucía"
+        },
+        {
+            "codeIsoAlpha3": "MAF",
+            "codeM49": "663",
+            "name": "San Martín (parte francesa)"
+        },
+        {
+            "codeIsoAlpha3": "VCT",
+            "codeM49": "670",
+            "name": "San Vicente y las Granadinas"
+        },
+        {
+            "codeIsoAlpha3": "SXM",
+            "codeM49": "534",
+            "name": "San Martín (parte Holandesa)"
+        },
+        {
+            "codeIsoAlpha3": "TTO",
+            "codeM49": "780",
+            "name": "Trinidad y Tabago"
+        },
+        {
+            "codeIsoAlpha3": "TCA",
+            "codeM49": "796",
+            "name": "Islas Turcas y Caicos"
+        },
+        {
+            "codeIsoAlpha3": "VIR",
+            "codeM49": "850",
+            "name": "Islas Vírgenes de los Estados Unidos"
+        },
+        {
+            "codeIsoAlpha3": "BLZ",
+            "codeM49": "084",
+            "name": "Belice"
+        },
+        {
+            "codeIsoAlpha3": "CRI",
+            "codeM49": "188",
+            "name": "Costa Rica"
+        },
+        {
+            "codeIsoAlpha3": "SLV",
+            "codeM49": "222",
+            "name": "El Salvador"
+        },
+        {
+            "codeIsoAlpha3": "GTM",
+            "codeM49": "320",
+            "name": "Guatemala"
+        },
+        {
+            "codeIsoAlpha3": "HND",
+            "codeM49": "340",
+            "name": "Honduras"
+        },
+        {
+            "codeIsoAlpha3": "MEX",
+            "codeM49": "484",
+            "name": "México"
+        },
+        {
+            "codeIsoAlpha3": "NIC",
+            "codeM49": "558",
+            "name": "Nicaragua"
+        },
+        {
+            "codeIsoAlpha3": "PAN",
+            "codeM49": "591",
+            "name": "Panamá"
+        },
+        {
+            "codeIsoAlpha3": "ARG",
+            "codeM49": "032",
+            "name": "Argentina"
+        },
+        {
+            "codeIsoAlpha3": "BOL",
+            "codeM49": "068",
+            "name": "Bolivia (Estado Plurinacional de)"
+        },
+        {
+            "codeIsoAlpha3": "BVT",
+            "codeM49": "074",
+            "name": "Isla Bouvet"
+        },
+        {
+            "codeIsoAlpha3": "BRA",
+            "codeM49": "076",
+            "name": "Brasil"
+        },
+        {
+            "codeIsoAlpha3": "CHL",
+            "codeM49": "152",
+            "name": "Chile"
+        },
+        {
+            "codeIsoAlpha3": "COL",
+            "codeM49": "170",
+            "name": "Colombia"
+        },
+        {
+            "codeIsoAlpha3": "ECU",
+            "codeM49": "218",
+            "name": "Ecuador"
+        },
+        {
+            "codeIsoAlpha3": "FLK",
+            "codeM49": "238",
+            "name": "Islas Malvinas (Falkland)"
+        },
+        {
+            "codeIsoAlpha3": "GUF",
+            "codeM49": "254",
+            "name": "Guayana Francesa"
+        },
+        {
+            "codeIsoAlpha3": "GUY",
+            "codeM49": "328",
+            "name": "Guyana"
+        },
+        {
+            "codeIsoAlpha3": "PRY",
+            "codeM49": "600",
+            "name": "Paraguay"
+        },
+        {
+            "codeIsoAlpha3": "PER",
+            "codeM49": "604",
+            "name": "Perú"
+        },
+        {
+            "codeIsoAlpha3": "SGS",
+            "codeM49": "239",
+            "name": "Georgia del Sur y las Islas Sandwich del Sur"
+        },
+        {
+            "codeIsoAlpha3": "SUR",
+            "codeM49": "740",
+            "name": "Suriname"
+        },
+        {
+            "codeIsoAlpha3": "URY",
+            "codeM49": "858",
+            "name": "Uruguay"
+        },
+        {
+            "codeIsoAlpha3": "VEN",
+            "codeM49": "862",
+            "name": "Venezuela (República Bolivariana de)"
+        },
+        {
+            "codeIsoAlpha3": "BMU",
+            "codeM49": "060",
+            "name": "Bermuda"
+        },
+        {
+            "codeIsoAlpha3": "CAN",
+            "codeM49": "124",
+            "name": "Canadá"
+        },
+        {
+            "codeIsoAlpha3": "GRL",
+            "codeM49": "304",
+            "name": "Groenlandia"
+        },
+        {
+            "codeIsoAlpha3": "SPM",
+            "codeM49": "666",
+            "name": "San Pedro y Miquelón"
+        },
+        {
+            "codeIsoAlpha3": "USA",
+            "codeM49": "840",
+            "name": "Estados Unidos de América"
+        },
+        {
+            "codeIsoAlpha3": "ATA",
+            "codeM49": "010",
+            "name": "Antártida"
+        },
+        {
+            "codeIsoAlpha3": "KAZ",
+            "codeM49": "398",
+            "name": "Kazajstán"
+        },
+        {
+            "codeIsoAlpha3": "KGZ",
+            "codeM49": "417",
+            "name": "Kirguistán"
+        },
+        {
+            "codeIsoAlpha3": "TJK",
+            "codeM49": "762",
+            "name": "Tayikistán"
+        },
+        {
+            "codeIsoAlpha3": "TKM",
+            "codeM49": "795",
+            "name": "Turkmenistán"
+        },
+        {
+            "codeIsoAlpha3": "UZB",
+            "codeM49": "860",
+            "name": "Uzbekistán"
+        },
+        {
+            "codeIsoAlpha3": "CHN",
+            "codeM49": "156",
+            "name": "China"
+        },
+        {
+            "codeIsoAlpha3": "HKG",
+            "codeM49": "344",
+            "name": "Hong Kong, región administrativa especial de China"
+        },
+        {
+            "codeIsoAlpha3": "MAC",
+            "codeM49": "446",
+            "name": "Macao, región administrativa especial de China"
+        },
+        {
+            "codeIsoAlpha3": "PRK",
+            "codeM49": "408",
+            "name": "República Popular Democrática de Corea"
+        },
+        {
+            "codeIsoAlpha3": "JPN",
+            "codeM49": "392",
+            "name": "Japón"
+        },
+        {
+            "codeIsoAlpha3": "MNG",
+            "codeM49": "496",
+            "name": "Mongolia"
+        },
+        {
+            "codeIsoAlpha3": "KOR",
+            "codeM49": "410",
+            "name": "República de Corea"
+        },
+        {
+            "codeIsoAlpha3": "BRN",
+            "codeM49": "096",
+            "name": "Brunei Darussalam"
+        },
+        {
+            "codeIsoAlpha3": "KHM",
+            "codeM49": "116",
+            "name": "Camboya"
+        },
+        {
+            "codeIsoAlpha3": "IDN",
+            "codeM49": "360",
+            "name": "Indonesia"
+        },
+        {
+            "codeIsoAlpha3": "LAO",
+            "codeM49": "418",
+            "name": "República Democrática Popular Lao"
+        },
+        {
+            "codeIsoAlpha3": "MYS",
+            "codeM49": "458",
+            "name": "Malasia"
+        },
+        {
+            "codeIsoAlpha3": "MMR",
+            "codeM49": "104",
+            "name": "Myanmar"
+        },
+        {
+            "codeIsoAlpha3": "PHL",
+            "codeM49": "608",
+            "name": "Filipinas"
+        },
+        {
+            "codeIsoAlpha3": "SGP",
+            "codeM49": "702",
+            "name": "Singapur"
+        },
+        {
+            "codeIsoAlpha3": "THA",
+            "codeM49": "764",
+            "name": "Tailandia"
+        },
+        {
+            "codeIsoAlpha3": "TLS",
+            "codeM49": "626",
+            "name": "Timor-Leste"
+        },
+        {
+            "codeIsoAlpha3": "VNM",
+            "codeM49": "704",
+            "name": "Viet Nam"
+        },
+        {
+            "codeIsoAlpha3": "AFG",
+            "codeM49": "004",
+            "name": "Afganistán"
+        },
+        {
+            "codeIsoAlpha3": "BGD",
+            "codeM49": "050",
+            "name": "Bangladesh"
+        },
+        {
+            "codeIsoAlpha3": "BTN",
+            "codeM49": "064",
+            "name": "Bhután"
+        },
+        {
+            "codeIsoAlpha3": "IND",
+            "codeM49": "356",
+            "name": "India"
+        },
+        {
+            "codeIsoAlpha3": "IRN",
+            "codeM49": "364",
+            "name": "Irán (República Islámica del)"
+        },
+        {
+            "codeIsoAlpha3": "MDV",
+            "codeM49": "462",
+            "name": "Maldivas"
+        },
+        {
+            "codeIsoAlpha3": "NPL",
+            "codeM49": "524",
+            "name": "Nepal"
+        },
+        {
+            "codeIsoAlpha3": "PAK",
+            "codeM49": "586",
+            "name": "Pakistán"
+        },
+        {
+            "codeIsoAlpha3": "LKA",
+            "codeM49": "144",
+            "name": "Sri Lanka"
+        },
+        {
+            "codeIsoAlpha3": "ARM",
+            "codeM49": "051",
+            "name": "Armenia"
+        },
+        {
+            "codeIsoAlpha3": "AZE",
+            "codeM49": "031",
+            "name": "Azerbaiyán"
+        },
+        {
+            "codeIsoAlpha3": "BHR",
+            "codeM49": "048",
+            "name": "Bahrein"
+        },
+        {
+            "codeIsoAlpha3": "CYP",
+            "codeM49": "196",
+            "name": "Chipre"
+        },
+        {
+            "codeIsoAlpha3": "GEO",
+            "codeM49": "268",
+            "name": "Georgia"
+        },
+        {
+            "codeIsoAlpha3": "IRQ",
+            "codeM49": "368",
+            "name": "Iraq"
+        },
+        {
+            "codeIsoAlpha3": "ISR",
+            "codeM49": "376",
+            "name": "Israel"
+        },
+        {
+            "codeIsoAlpha3": "JOR",
+            "codeM49": "400",
+            "name": "Jordania"
+        },
+        {
+            "codeIsoAlpha3": "KWT",
+            "codeM49": "414",
+            "name": "Kuwait"
+        },
+        {
+            "codeIsoAlpha3": "LBN",
+            "codeM49": "422",
+            "name": "Líbano"
+        },
+        {
+            "codeIsoAlpha3": "OMN",
+            "codeM49": "512",
+            "name": "Omán"
+        },
+        {
+            "codeIsoAlpha3": "QAT",
+            "codeM49": "634",
+            "name": "Qatar"
+        },
+        {
+            "codeIsoAlpha3": "SAU",
+            "codeM49": "682",
+            "name": "Arabia Saudita"
+        },
+        {
+            "codeIsoAlpha3": "PSE",
+            "codeM49": "275",
+            "name": "Estado de Palestina"
+        },
+        {
+            "codeIsoAlpha3": "SYR",
+            "codeM49": "760",
+            "name": "República Árabe Siria"
+        },
+        {
+            "codeIsoAlpha3": "TUR",
+            "codeM49": "792",
+            "name": "Turquía"
+        },
+        {
+            "codeIsoAlpha3": "ARE",
+            "codeM49": "784",
+            "name": "Emiratos Árabes Unidos"
+        },
+        {
+            "codeIsoAlpha3": "YEM",
+            "codeM49": "887",
+            "name": "Yemen"
+        },
+        {
+            "codeIsoAlpha3": "BLR",
+            "codeM49": "112",
+            "name": "Belarús"
+        },
+        {
+            "codeIsoAlpha3": "BGR",
+            "codeM49": "100",
+            "name": "Bulgaria"
+        },
+        {
+            "codeIsoAlpha3": "CZE",
+            "codeM49": "203",
+            "name": "Chequia"
+        },
+        {
+            "codeIsoAlpha3": "HUN",
+            "codeM49": "348",
+            "name": "Hungría"
+        },
+        {
+            "codeIsoAlpha3": "POL",
+            "codeM49": "616",
+            "name": "Polonia"
+        },
+        {
+            "codeIsoAlpha3": "MDA",
+            "codeM49": "498",
+            "name": "República de Moldova"
+        },
+        {
+            "codeIsoAlpha3": "ROU",
+            "codeM49": "642",
+            "name": "Rumania"
+        },
+        {
+            "codeIsoAlpha3": "RUS",
+            "codeM49": "643",
+            "name": "Federación Rusa"
+        },
+        {
+            "codeIsoAlpha3": "SVK",
+            "codeM49": "703",
+            "name": "Eslovaquia"
+        },
+        {
+            "codeIsoAlpha3": "UKR",
+            "codeM49": "804",
+            "name": "Ucrania"
+        },
+        {
+            "codeIsoAlpha3": "ALA",
+            "codeM49": "248",
+            "name": "Islas Åland"
+        },
+        {
+            "codeIsoAlpha3": "GGY",
+            "codeM49": "831",
+            "name": "Guernsey"
+        },
+        {
+            "codeIsoAlpha3": "JEY",
+            "codeM49": "832",
+            "name": "Jersey"
+        },
+        {
+            "codeIsoAlpha3": "---",
+            "codeM49": "680",
+            "name": "Sark"
+        },
+        {
+            "codeIsoAlpha3": "DNK",
+            "codeM49": "208",
+            "name": "Dinamarca"
+        },
+        {
+            "codeIsoAlpha3": "EST",
+            "codeM49": "233",
+            "name": "Estonia"
+        },
+        {
+            "codeIsoAlpha3": "FRO",
+            "codeM49": "234",
+            "name": "Islas Feroe"
+        },
+        {
+            "codeIsoAlpha3": "FIN",
+            "codeM49": "246",
+            "name": "Finlandia"
+        },
+        {
+            "codeIsoAlpha3": "ISL",
+            "codeM49": "352",
+            "name": "Islandia"
+        },
+        {
+            "codeIsoAlpha3": "IRL",
+            "codeM49": "372",
+            "name": "Irlanda"
+        },
+        {
+            "codeIsoAlpha3": "IMN",
+            "codeM49": "833",
+            "name": "Isla de Man"
+        },
+        {
+            "codeIsoAlpha3": "LVA",
+            "codeM49": "428",
+            "name": "Letonia"
+        },
+        {
+            "codeIsoAlpha3": "LTU",
+            "codeM49": "440",
+            "name": "Lituania"
+        },
+        {
+            "codeIsoAlpha3": "NOR",
+            "codeM49": "578",
+            "name": "Noruega"
+        },
+        {
+            "codeIsoAlpha3": "SJM",
+            "codeM49": "744",
+            "name": "Islas Svalbard y Jan Mayen"
+        },
+        {
+            "codeIsoAlpha3": "SWE",
+            "codeM49": "752",
+            "name": "Suecia"
+        },
+        {
+            "codeIsoAlpha3": "GBR",
+            "codeM49": "826",
+            "name": "Reino Unido de Gran Bretaña e Irlanda del Norte"
+        },
+        {
+            "codeIsoAlpha3": "ALB",
+            "codeM49": "008",
+            "name": "Albania"
+        },
+        {
+            "codeIsoAlpha3": "AND",
+            "codeM49": "020",
+            "name": "Andorra"
+        },
+        {
+            "codeIsoAlpha3": "BIH",
+            "codeM49": "070",
+            "name": "Bosnia y Herzegovina"
+        },
+        {
+            "codeIsoAlpha3": "HRV",
+            "codeM49": "191",
+            "name": "Croacia"
+        },
+        {
+            "codeIsoAlpha3": "GIB",
+            "codeM49": "292",
+            "name": "Gibraltar"
+        },
+        {
+            "codeIsoAlpha3": "GRC",
+            "codeM49": "300",
+            "name": "Grecia"
+        },
+        {
+            "codeIsoAlpha3": "VAT",
+            "codeM49": "336",
+            "name": "Santa Sede"
+        },
+        {
+            "codeIsoAlpha3": "ITA",
+            "codeM49": "380",
+            "name": "Italia"
+        },
+        {
+            "codeIsoAlpha3": "MLT",
+            "codeM49": "470",
+            "name": "Malta"
+        },
+        {
+            "codeIsoAlpha3": "MNE",
+            "codeM49": "499",
+            "name": "Montenegro"
+        },
+        {
+            "codeIsoAlpha3": "PRT",
+            "codeM49": "620",
+            "name": "Portugal"
+        },
+        {
+            "codeIsoAlpha3": "SMR",
+            "codeM49": "674",
+            "name": "San Marino"
+        },
+        {
+            "codeIsoAlpha3": "SRB",
+            "codeM49": "688",
+            "name": "Serbia"
+        },
+        {
+            "codeIsoAlpha3": "SVN",
+            "codeM49": "705",
+            "name": "Eslovenia"
+        },
+        {
+            "codeIsoAlpha3": "ESP",
+            "codeM49": "724",
+            "name": "España"
+        },
+        {
+            "codeIsoAlpha3": "MKD",
+            "codeM49": "807",
+            "name": "ex República Yugoslava de Macedonia"
+        },
+        {
+            "codeIsoAlpha3": "AUT",
+            "codeM49": "040",
+            "name": "Austria"
+        },
+        {
+            "codeIsoAlpha3": "BEL",
+            "codeM49": "056",
+            "name": "Bélgica"
+        },
+        {
+            "codeIsoAlpha3": "FRA",
+            "codeM49": "250",
+            "name": "Francia"
+        },
+        {
+            "codeIsoAlpha3": "DEU",
+            "codeM49": "276",
+            "name": "Alemania"
+        },
+        {
+            "codeIsoAlpha3": "LIE",
+            "codeM49": "438",
+            "name": "Liechtenstein"
+        },
+        {
+            "codeIsoAlpha3": "LUX",
+            "codeM49": "442",
+            "name": "Luxemburgo"
+        },
+        {
+            "codeIsoAlpha3": "MCO",
+            "codeM49": "492",
+            "name": "Mónaco"
+        },
+        {
+            "codeIsoAlpha3": "NLD",
+            "codeM49": "528",
+            "name": "Países Bajos"
+        },
+        {
+            "codeIsoAlpha3": "CHE",
+            "codeM49": "756",
+            "name": "Suiza"
+        },
+        {
+            "codeIsoAlpha3": "AUS",
+            "codeM49": "036",
+            "name": "Australia"
+        },
+        {
+            "codeIsoAlpha3": "CXR",
+            "codeM49": "162",
+            "name": "Isla Christmas"
+        },
+        {
+            "codeIsoAlpha3": "CCK",
+            "codeM49": "166",
+            "name": "Islas Cocos (Keeling)"
+        },
+        {
+            "codeIsoAlpha3": "HMD",
+            "codeM49": "334",
+            "name": "Islas Heard y McDonald"
+        },
+        {
+            "codeIsoAlpha3": "NZL",
+            "codeM49": "554",
+            "name": "Nueva Zelandia"
+        },
+        {
+            "codeIsoAlpha3": "NFK",
+            "codeM49": "574",
+            "name": "Isla Norfolk"
+        },
+        {
+            "codeIsoAlpha3": "FJI",
+            "codeM49": "242",
+            "name": "Fiji"
+        },
+        {
+            "codeIsoAlpha3": "NCL",
+            "codeM49": "540",
+            "name": "Nueva Caledonia"
+        },
+        {
+            "codeIsoAlpha3": "PNG",
+            "codeM49": "598",
+            "name": "Papua Nueva Guinea"
+        },
+        {
+            "codeIsoAlpha3": "SLB",
+            "codeM49": "090",
+            "name": "Islas Salomón"
+        },
+        {
+            "codeIsoAlpha3": "VUT",
+            "codeM49": "548",
+            "name": "Vanuatu"
+        },
+        {
+            "codeIsoAlpha3": "GUM",
+            "codeM49": "316",
+            "name": "Guam"
+        },
+        {
+            "codeIsoAlpha3": "KIR",
+            "codeM49": "296",
+            "name": "Kiribati"
+        },
+        {
+            "codeIsoAlpha3": "MHL",
+            "codeM49": "584",
+            "name": "Islas Marshall"
+        },
+        {
+            "codeIsoAlpha3": "FSM",
+            "codeM49": "583",
+            "name": "Micronesia (Estados Federados de)"
+        },
+        {
+            "codeIsoAlpha3": "NRU",
+            "codeM49": "520",
+            "name": "Nauru"
+        },
+        {
+            "codeIsoAlpha3": "MNP",
+            "codeM49": "580",
+            "name": "Islas Marianas Septentrionales"
+        },
+        {
+            "codeIsoAlpha3": "PLW",
+            "codeM49": "585",
+            "name": "Palau"
+        },
+        {
+            "codeIsoAlpha3": "UMI",
+            "codeM49": "581",
+            "name": "Islas menores alejadas de Estados Unidos"
+        },
+        {
+            "codeIsoAlpha3": "ASM",
+            "codeM49": "016",
+            "name": "Samoa Americana"
+        },
+        {
+            "codeIsoAlpha3": "COK",
+            "codeM49": "184",
+            "name": "Islas Cook"
+        },
+        {
+            "codeIsoAlpha3": "PYF",
+            "codeM49": "258",
+            "name": "Polinesia Francesa"
+        },
+        {
+            "codeIsoAlpha3": "NIU",
+            "codeM49": "570",
+            "name": "Niue"
+        },
+        {
+            "codeIsoAlpha3": "PCN",
+            "codeM49": "612",
+            "name": "Pitcairn"
+        },
+        {
+            "codeIsoAlpha3": "WSM",
+            "codeM49": "882",
+            "name": "Samoa"
+        },
+        {
+            "codeIsoAlpha3": "TKL",
+            "codeM49": "772",
+            "name": "Tokelau"
+        },
+        {
+            "codeIsoAlpha3": "TON",
+            "codeM49": "776",
+            "name": "Tonga"
+        },
+        {
+            "codeIsoAlpha3": "TUV",
+            "codeM49": "798",
+            "name": "Tuvalu"
+        },
+        {
+            "codeIsoAlpha3": "WLF",
+            "codeM49": "876",
+            "name": "Islas Wallis y Futuna"
+        }
+    ]
+}
