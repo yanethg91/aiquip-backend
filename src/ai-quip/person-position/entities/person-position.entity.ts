@@ -16,5 +16,5 @@ export class PersonPosition extends CBaseEntity {
     description: 'Cargo que ocupa la persona.',
   })
   @AutoMap()
-  position?: string;
+  position: string;
 }
