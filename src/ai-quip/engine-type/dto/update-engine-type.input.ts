@@ -13,11 +13,11 @@ export class UpdateEngineTypeInput extends PartialType(CreateEngineTypeInput) {
   @IsNotEmpty()
   id: string;
 
-  @Field({ description: 'Nombre completo del motor.' })
+  @Field({ description: 'Nombre completo del motor.', nullable: true })
   @AutoMap()
   name?: string;
 
-  @Field({ description: 'Iniciales del motor.' })
+  @Field({ description: 'Iniciales del motor.', nullable: true })
   @AutoMap()
   initials?: string;
 }

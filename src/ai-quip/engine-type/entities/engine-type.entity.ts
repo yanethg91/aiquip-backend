@@ -6,7 +6,7 @@ import { Column, Entity } from 'typeorm';
 @ObjectType()
 @Entity({ name: 'enginetype' })
 export class EngineType extends CBaseEntity {
-  @Column({ type: 'varchar', unique: true })
+  @Column({ type: 'varchar', unique: true, length: 100 })
   @Field({ description: 'Nombre completo del motor.' })
   @AutoMap()
   name: string;

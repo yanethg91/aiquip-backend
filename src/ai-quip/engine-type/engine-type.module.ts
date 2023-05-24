@@ -3,6 +3,6 @@ import { EngineTypeService } from './engine-type.service';
 import { EngineTypeResolver } from './engine-type.resolver';
 
 @Module({
-  providers: [EngineTypeResolver, EngineTypeService]
+  providers: [EngineTypeResolver, EngineTypeService],
 })
 export class EngineTypeModule {}

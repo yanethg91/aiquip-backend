@@ -14,6 +14,8 @@ import { APP_FILTER } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/error-handler/global-error.handler';
 import { PersonPositionModule } from './person-position/person-position.module';
 import { EngineTypeModule } from './engine-type/engine-type.module';
+import { Current=situationModule } from './current=situation/current=situation.module';
+import { CurrentSituationModule } from './current-situation/current-situation.module';
 
 @Module({
   imports: [
@@ -35,6 +37,8 @@ import { EngineTypeModule } from './engine-type/engine-type.module';
     TagModule,
     PersonPositionModule,
     EngineTypeModule,
+    Current=situationModule,
+    CurrentSituationModule,
   ],
   controllers: [],
   providers: [

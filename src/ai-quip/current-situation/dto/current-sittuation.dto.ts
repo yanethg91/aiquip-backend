@@ -3,18 +3,18 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 
 @ObjectType()
-export class EngineTypeDto {
+export class CurrentSituationDto {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('EngineType id'),
+    description: GeneralMessages.fieldDescription('CurrentSituation id'),
   })
   @AutoMap()
   id: string;
 
-  @Field({ description: 'Nombre completo del motor.', nullable: true })
+  @Field({ description: 'Nombre completo de la situación.' })
   @AutoMap()
-  name?: string;
+  name: string;
 
-  @Field({ description: 'Iniciales del motor.', nullable: true })
+  @Field({ description: 'Siglas de la situación.' })
   @AutoMap()
-  initials?: string;
+  initials: string;
 }
