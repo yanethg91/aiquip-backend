@@ -79,6 +79,49 @@ type TechnicalStatePaginationDtoOut {
   items: [TechnicalStateDto!]!
 }
 
+type EquipmentGroup {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Código correspondiente grupo de equipos."""
+  code: String!
+
+  """Nombre  del grupo de equipos."""
+  name: String!
+
+  """Siglas  del grupo de equipos."""
+  initials: String!
+}
+
+type EquipmentGroupDto {
+  """Código correspondiente grupo de equipos."""
+  code: String!
+
+  """Nombre  del grupo de equipos."""
+  name: String!
+
+  """Siglas  del grupo de equipos."""
+  initials: String!
+}
+
+type EquipmentGroupPaginationDtoOut {
+  count: Float!
+  items: [EquipmentGroup!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -88,6 +131,7 @@ type Query {
   getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
   getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
   getTechnicalState(paginationDto: PaginateDTO!): TechnicalStatePaginationDtoOut!
+  getEquipmentGroup(equipmentgroupDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -197,6 +241,9 @@ type Mutation {
   createTechnicalState(createTechnicalState: CreateTechnicalStateInput!): TechnicalStateDto!
   updateTechnicalState(updateTechnicalState: UpdateTechnicalStateInput!): TechnicalStateDto!
   removeTechnicalState(ids: [String!]!): Boolean!
+  createEquipmentGroup(createEquipmentGroup: CreateEquipmentGroupInput!): EquipmentGroupDto!
+  updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroupDto!
+  removeEquipmentGroup(ids: [String!]!): Boolean!
 }
 
 input CreateTagDto {
@@ -285,5 +332,30 @@ input UpdateTechnicalStateInput {
   initials: String
 
   """TechnicalState id database column. Type: string"""
+  id: String!
+}
+
+input CreateEquipmentGroupInput {
+  """Código correspondiente al grupo de equipos."""
+  code: String!
+
+  """Nombre del grupo de equipos."""
+  name: String!
+
+  """Siglas del grupo de equipos."""
+  initials: String!
+}
+
+input UpdateEquipmentGroupInput {
+  """Código correspondiente al grupo de equipos."""
+  code: String
+
+  """Nombre del grupo de equipos."""
+  name: String
+
+  """Siglas del grupo de equipos."""
+  initials: String
+
+  """EquipmentGroup id database column. Type: string"""
   id: String!
 }
