@@ -2,7 +2,8 @@ import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreatePersonPositionInput } from './create-person-position.input';
 import { InputType, Field, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty } from 'class-validator';
+import { IsNotEmpty, Validate } from 'class-validator';
+import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
 
 @InputType()
 export class UpdatePersonPositionInput extends PartialType(
@@ -17,6 +18,7 @@ export class UpdatePersonPositionInput extends PartialType(
 
   @Field({ description: 'Nombre completo de la persona.', nullable: true })
   @AutoMap()
+  @Validate(NotNumberStringValidator)
   name?: string;
 
   @Field({
@@ -24,5 +26,6 @@ export class UpdatePersonPositionInput extends PartialType(
     nullable: true,
   })
   @AutoMap()
+  @Validate(NotNumberStringValidator)
   position?: string;
 }

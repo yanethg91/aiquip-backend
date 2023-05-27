@@ -1,8 +1,10 @@
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty } from 'class-validator';
+import { IsNotEmpty, Validate } from 'class-validator';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateTechnicalStateInput } from './create-technical-state.input';
 import { InputType, Field, PartialType } from '@nestjs/graphql';
+import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
+import { TechnicalStateRules } from 'src/config/rules/technical-state.rules';
 
 @InputType()
 export class UpdateTechnicalStateInput extends PartialType(
@@ -15,13 +17,19 @@ export class UpdateTechnicalStateInput extends PartialType(
   @IsNotEmpty()
   id: string;
 
-  @Field({ description: 'Nombre completo del estado técnico' })
+  @Field({
+    description: 'Nombre completo del estado técnico',
+    nullable: true,
+  })
   @AutoMap()
+  @Validate(NotNumberStringValidator)
   name: string;
 
   @Field({
     description: 'Siglas del estado técnico.',
+    nullable: true,
   })
   @AutoMap()
+  @Validate(NotNumberStringValidator)
   initials: string;
 }

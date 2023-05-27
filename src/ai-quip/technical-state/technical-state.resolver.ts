@@ -18,7 +18,7 @@ export class TechnicalStateResolver {
 
   @Query(() => TechnicalStatePaginationDtoOut)
   async getTechnicalState(
-    @Args('technicalstateDto')
+    @Args('paginationDto')
     pagination: PaginateDTO,
   ): Promise<TechnicalStatePaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
@@ -30,7 +30,7 @@ export class TechnicalStateResolver {
   //}
 
   @Mutation(() => TechnicalStateDto)
-  async createTechnicalStaten(
+  async createTechnicalState(
     @Args('createTechnicalState')
     technicalstateInput: CreateTechnicalStateInput,
   ): Promise<TechnicalStateDto> {

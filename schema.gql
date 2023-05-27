@@ -15,11 +15,79 @@ type TagPaginationDtoOut {
   items: [TagDto!]!
 }
 
+type EngineTypeDto {
+  """EngineType id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del motor."""
+  name: String
+
+  """Iniciales del motor."""
+  initials: String
+}
+
+type EngineTypePaginationDtoOut {
+  count: Float!
+  items: [EngineTypeDto!]!
+}
+
+type PersonPositionDto {
+  """PersonPosition id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la persona."""
+  name: String!
+
+  """Cargo que ocupa la persona."""
+  position: String!
+}
+
+type PersonPositionPaginationDtoOut {
+  count: Float!
+  items: [PersonPositionDto!]!
+}
+
+type CurrentSituationDto {
+  """CurrentSituation id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la situación."""
+  name: String!
+
+  """Siglas de la situación."""
+  initials: String!
+}
+
+type CurrentSituationPaginationDtoOut {
+  count: Float!
+  items: [CurrentSituationDto!]!
+}
+
+type TechnicalStateDto {
+  """TechnicalStates id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del estado técnico"""
+  name: String!
+
+  """Siglas del estado técnico."""
+  initials: String!
+}
+
+type TechnicalStatePaginationDtoOut {
+  count: Float!
+  items: [TechnicalStateDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
 type Query {
   getTag(paginationDto: PaginateDTO!): TagPaginationDtoOut!
+  getPersonPosition(paginationDto: PaginateDTO!): PersonPositionPaginationDtoOut!
+  getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
+  getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
+  getTechnicalState(paginationDto: PaginateDTO!): TechnicalStatePaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -117,6 +185,18 @@ type Mutation {
   createTag(createTag: CreateTagDto!): TagDto!
   updateTag(updateTag: UpdateTagDto!): TagDto!
   remove(ids: [String!]!): Boolean!
+  createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPositionDto!
+  updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPositionDto!
+  removePersonPosition(ids: [String!]!): Boolean!
+  createEngineType(createEngineType: CreateEngineTypeInput!): EngineTypeDto!
+  updateEngineType(updateEngineType: UpdateEngineTypeInput!): EngineTypeDto!
+  removeEngineType(ids: [String!]!): Boolean!
+  createCurrentSituation(createCurrentSituation: CreateCurrentSituationInput!): CurrentSituationDto!
+  updateCurrentSituation(updateCurrentSituation: UpdateCurrentSituationInput!): CurrentSituationDto!
+  removeCurrentSituation(ids: [String!]!): Boolean!
+  createTechnicalState(createTechnicalState: CreateTechnicalStateInput!): TechnicalStateDto!
+  updateTechnicalState(updateTechnicalState: UpdateTechnicalStateInput!): TechnicalStateDto!
+  removeTechnicalState(ids: [String!]!): Boolean!
 }
 
 input CreateTagDto {
@@ -130,4 +210,80 @@ input UpdateTagDto {
 
   """Tag name database column. Type: string"""
   name: String!
+}
+
+input CreatePersonPositionInput {
+  """Nombre completo de la persona."""
+  name: String!
+
+  """Cargo que ocupa la persona."""
+  position: String!
+}
+
+input UpdatePersonPositionInput {
+  """Nombre completo de la persona."""
+  name: String
+
+  """Cargo que ocupa la persona."""
+  position: String
+
+  """PersonPosition id database column. Type: string"""
+  id: String!
+}
+
+input CreateEngineTypeInput {
+  """Nombre completo del motor."""
+  name: String!
+
+  """Iniciales del motor."""
+  initials: String!
+}
+
+input UpdateEngineTypeInput {
+  """Nombre completo del motor."""
+  name: String
+
+  """Iniciales del motor."""
+  initials: String
+
+  """EngineType id database column. Type: string"""
+  id: String!
+}
+
+input CreateCurrentSituationInput {
+  """Nombre completo de la situación."""
+  name: String!
+
+  """Siglas de la situación."""
+  initials: String!
+}
+
+input UpdateCurrentSituationInput {
+  """Nombre completo de la situación."""
+  name: String
+
+  """Siglas de la situación."""
+  initials: String
+
+  """CurrentSituation id database column. Type: string"""
+  id: String!
+}
+
+input CreateTechnicalStateInput {
+  """Nombre completo del estado técnico"""
+  name: String!
+
+  """Siglas del estado técnico."""
+  initials: String!
+}
+
+input UpdateTechnicalStateInput {
+  """Nombre completo del estado técnico"""
+  name: String
+
+  """Siglas del estado técnico."""
+  initials: String
+
+  """TechnicalState id database column. Type: string"""
+  id: String!
 }
