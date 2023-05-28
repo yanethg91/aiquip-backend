@@ -4,6 +4,7 @@ import { EngineType } from './src/ai-quip/engine-type/entities/engine-type.entit
 import { PersonPosition } from './src/ai-quip/person-position/entities/person-position.entity';
 import { TechnicalState } from './src/ai-quip/technical-state/entities/technical-state.entity';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
+import { Model } from 'src/ai-quip/model/entities/model.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -12,4 +13,5 @@ export const ENTITIES = [
   TechnicalState,
   EquipmentGroup,
   Brand,
+  Model,
 ];

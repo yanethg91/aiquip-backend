@@ -7,7 +7,6 @@ import { Pagination } from 'src/config/pagination/pagination';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource, In } from 'typeorm';
-import { EngineType } from '../engine-type/entities/engine-type.entity';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 import { CurrentSituation } from './entities/current-situation.entity';
 
@@ -94,7 +93,9 @@ export class CurrentSituationService {
             id: In(ids),
           },
         });
-      await transactionManager.getRepository(EngineType).softRemove(elements);
+      await transactionManager
+        .getRepository(CurrentSituation)
+        .softRemove(elements);
     });
   }
 }
