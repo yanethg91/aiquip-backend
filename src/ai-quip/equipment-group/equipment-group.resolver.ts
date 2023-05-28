@@ -18,7 +18,7 @@ export class EquipmentGroupResolver {
 
   @Query(() => EquipmentGroupPaginationDtoOut)
   async getEquipmentGroup(
-    @Args('equipmentgroupDto')
+    @Args('paginationDto')
     pagination: PaginateDTO,
   ): Promise<EquipmentGroupPaginationDtoOut> {
     return await this.service.findAllPagination(pagination);

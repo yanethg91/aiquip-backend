@@ -1,8 +1,15 @@
 import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field } from '@nestjs/graphql';
+import { GeneralMessages } from 'src/config/util/messages/general.messages';
 
 @ObjectType()
 export class EquipmentGroupDto {
+  @Field(() => String, {
+    description: GeneralMessages.fieldDescription('EquipmentGroup id'),
+  })
+  @AutoMap()
+  id: string;
+
   @Field({
     description: 'Código correspondiente grupo de equipos.',
   })

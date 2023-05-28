@@ -2,6 +2,33 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type EquipmentGroup {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Código correspondiente grupo de equipos."""
+  code: String!
+
+  """Nombre  del grupo de equipos."""
+  name: String!
+
+  """Siglas  del grupo de equipos."""
+  initials: String!
+}
+
 type TagDto {
   """Tag id database column. Type: string"""
   id: String!
@@ -79,34 +106,10 @@ type TechnicalStatePaginationDtoOut {
   items: [TechnicalStateDto!]!
 }
 
-type EquipmentGroup {
-  """id column"""
+type EquipmentGroupDto {
+  """EquipmentGroup id database column. Type: string"""
   id: String!
 
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Date!
-
-  """Código correspondiente grupo de equipos."""
-  code: String!
-
-  """Nombre  del grupo de equipos."""
-  name: String!
-
-  """Siglas  del grupo de equipos."""
-  initials: String!
-}
-
-type EquipmentGroupDto {
   """Código correspondiente grupo de equipos."""
   code: String!
 
@@ -131,7 +134,7 @@ type Query {
   getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
   getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
   getTechnicalState(paginationDto: PaginateDTO!): TechnicalStatePaginationDtoOut!
-  getEquipmentGroup(equipmentgroupDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
+  getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
 }
 
 input PaginateDTO {
