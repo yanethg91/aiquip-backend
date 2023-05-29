@@ -10,11 +10,15 @@ export class EngineTypeDto {
   @AutoMap()
   id: string;
 
-  @Field({ description: 'Nombre completo del motor.', nullable: true })
+  @Field({
+    description: 'Nombre completo del motor.',
+  })
   @AutoMap()
   name?: string;
 
-  @Field({ description: 'Iniciales del motor.', nullable: true })
+  @Field({
+    description: 'Iniciales del motor.',
+  })
   @AutoMap()
   initials: string;
 }

@@ -10,7 +10,9 @@ export class PersonPositionDto {
   @AutoMap()
   id: string;
 
-  @Field({ description: 'Nombre completo de la persona.' })
+  @Field({
+    description: 'Nombre completo de la persona.',
+  })
   @AutoMap()
   name: string;
 

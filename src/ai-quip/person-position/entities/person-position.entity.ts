@@ -32,9 +32,4 @@ export class PersonPosition extends CBaseEntity {
   })
   @AutoMap()
   position: string;
-
-  @OneToMany(() => Model, (m) => m.brand, { cascade: true })
-  @Field(() => [Model], { description: 'Modelos' })
-  @AutoMap()
-  models: Model[];
 }

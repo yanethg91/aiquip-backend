@@ -19,6 +19,7 @@ import { TechnicalStateModule } from './ai-quip/technical-state/technical-state.
 import { EquipmentGroupModule } from './ai-quip/equipment-group/equipment-group.module';
 import { BrandModule } from './ai-quip/brand/brand.module';
 import { ModelModule } from './ai-quip/model/model.module';
+import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.module';
 @Module({
   imports: [
     // Accept dotenv file for environment control
@@ -44,6 +45,7 @@ import { ModelModule } from './ai-quip/model/model.module';
     EquipmentGroupModule,
     BrandModule,
     ModelModule,
+    EquipmentTypeModule,
   ],
   controllers: [],
   providers: [

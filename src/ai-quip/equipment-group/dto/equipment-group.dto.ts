@@ -1,5 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field } from '@nestjs/graphql';
+import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 
 @ObjectType()
@@ -27,4 +28,11 @@ export class EquipmentGroupDto {
   })
   @AutoMap()
   initials: string;
+
+  @Field(() => [EquipmentType], {
+    description: 'tipos de equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  equipmenttypes?: EquipmentType[];
 }

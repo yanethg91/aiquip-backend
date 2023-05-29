@@ -2,7 +2,8 @@ import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field } from '@nestjs/graphql';
 import { CBaseEntity } from 'src/config/base-entity/base.entity';
 import { EquipmentGroupRules } from 'src/config/rules/equipment-group.rules';
-import { Entity, Column } from 'typeorm';
+import { Entity, Column, OneToMany } from 'typeorm';
+import { EquipmentType } from '../../equipmet-type/entities/equipmet-type.entity';
 
 @ObjectType()
 @Entity({ name: 'equipmentgroup' })
@@ -45,4 +46,9 @@ export class EquipmentGroup extends CBaseEntity {
   })
   @AutoMap()
   initials: string;
+
+  @OneToMany(() => EquipmentType, (t) => t.equipmentgroup, { cascade: true })
+  @Field(() => [EquipmentType], { description: 'tipos de equipo' })
+  @AutoMap()
+  equipmenttypes: EquipmentType[];
 }

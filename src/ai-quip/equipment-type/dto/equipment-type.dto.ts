@@ -1,0 +1,37 @@
+import { AutoMap } from '@automapper/classes';
+import { ObjectType, Field } from '@nestjs/graphql';
+import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
+
+@ObjectType()
+export class EquipmentTypeDto {
+  @Field(() => String, {
+    description: GeneralMessages.fieldDescription('EquipmentType id'),
+  })
+  @AutoMap()
+  id: string;
+
+  @Field({
+    description: 'Nombre completo del tipo de equipo.',
+  })
+  @AutoMap()
+  name: string;
+
+  @Field({
+    description: 'Iniciales del tipo de equipo.',
+  })
+  @AutoMap()
+  initials: string;
+
+  @Field({
+    description: 'Código del tipo de equipo.',
+  })
+  @AutoMap()
+  code: string;
+
+  @Field(() => EquipmentGroup, {
+    description: 'EquipmentGroup',
+  })
+  @AutoMap()
+  equipmentgroup: EquipmentGroup;
+}
