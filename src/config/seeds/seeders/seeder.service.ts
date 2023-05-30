@@ -16,6 +16,4 @@ export class SeedService {
     // await this.seedProvince();
     // await this.seedMunicipality();
   }
-
-
 }

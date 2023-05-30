@@ -2,24 +2,272 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
-type TagDto {
-  """Tag id database column. Type: string"""
+type EquipmentType {
+  """id column"""
   id: String!
 
-  """Tag name database column. Type: string"""
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Nombre completo del tipo de equipo."""
   name: String!
+
+  """Iniciales del tipo de equipo."""
+  initials: String!
+
+  """Código del tipo de equipo."""
+  code: String!
+
+  """EquipmentGroup"""
+  equipmentgroup: EquipmentGroup!
 }
 
-type TagPaginationDtoOut {
+type EquipmentGroup {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Código correspondiente grupo de equipos."""
+  code: String!
+
+  """Nombre  del grupo de equipos."""
+  name: String!
+
+  """Siglas  del grupo de equipos."""
+  initials: String!
+
+  """tipos de equipo"""
+  equipmenttypes: [EquipmentType!]!
+}
+
+type Model {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Nombre completo del modelo."""
+  name: String!
+
+  """Código del modelo."""
+  code: String!
+
+  """Marca"""
+  brand: Brand!
+}
+
+type Brand {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Nombre completo de la marca."""
+  name: String!
+
+  """Modelos"""
+  models: [Model!]!
+}
+
+type EngineTypeDto {
+  """EngineType id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del motor."""
+  name: String!
+
+  """Iniciales del motor."""
+  initials: String!
+}
+
+type EngineTypePaginationDtoOut {
   count: Float!
-  items: [TagDto!]!
+  items: [EngineTypeDto!]!
+}
+
+type PersonPositionDto {
+  """PersonPosition id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la persona."""
+  name: String!
+
+  """Cargo que ocupa la persona."""
+  position: String!
+}
+
+type PersonPositionPaginationDtoOut {
+  count: Float!
+  items: [PersonPositionDto!]!
+}
+
+type CurrentSituationDto {
+  """CurrentSituation id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la situación."""
+  name: String!
+
+  """Siglas de la situación."""
+  initials: String!
+}
+
+type CurrentSituationPaginationDtoOut {
+  count: Float!
+  items: [CurrentSituationDto!]!
+}
+
+type TechnicalStateDto {
+  """TechnicalStates id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del estado técnico"""
+  name: String!
+
+  """Siglas del estado técnico."""
+  initials: String!
+}
+
+type TechnicalStatePaginationDtoOut {
+  count: Float!
+  items: [TechnicalStateDto!]!
+}
+
+type EquipmentTypeDto {
+  """EquipmentTypeTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del tipo de equipo."""
+  name: String!
+
+  """Iniciales del tipo de equipo."""
+  initials: String!
+
+  """Código del tipo de equipo."""
+  code: String!
+
+  """EquipmentGroup"""
+  equipmentgroup: EquipmentGroup!
+}
+
+type EquipmentGroupDto {
+  """EquipmentGroup id database column. Type: string"""
+  id: String!
+
+  """Código correspondiente grupo de equipos."""
+  code: String!
+
+  """Nombre  del grupo de equipos."""
+  name: String!
+
+  """Siglas  del grupo de equipos."""
+  initials: String!
+
+  """tipos de equipo"""
+  equipmenttypes: [EquipmentTypeDto!]
+}
+
+type EquipmentGroupPaginationDtoOut {
+  count: Float!
+  items: [EquipmentGroupDto!]!
+}
+
+type BrandDto {
+  """Brand id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la marca."""
+  name: String!
+
+  """Modelos"""
+  models: [Model!]!
+}
+
+type BrandPaginationDtoOut {
+  count: Float!
+  items: [BrandDto!]!
+}
+
+type ModelDto {
+  """Model id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del modelo."""
+  name: String!
+
+  """Código del modelo."""
+  code: String!
+
+  """Marca"""
+  brand: BrandDto!
+}
+
+type ModelPaginationDtoOut {
+  count: Float!
+  items: [ModelDto!]!
+}
+
+type EquipmentTypePaginationDtoOut {
+  count: Float!
+  items: [EquipmentTypeDto!]!
 }
 
 """Date custom scalar type"""
 scalar Date
 
 type Query {
-  getTag(paginationDto: PaginateDTO!): TagPaginationDtoOut!
+  getPersonPosition(paginationDto: PaginateDTO!): PersonPositionPaginationDtoOut!
+  getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
+  getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
+  getTechnicalState(paginationDto: PaginateDTO!): TechnicalStatePaginationDtoOut!
+  getBrand(paginationDto: PaginateDTO!): BrandPaginationDtoOut!
+  getModel(paginationDto: PaginateDTO!): ModelPaginationDtoOut!
+  getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
+  getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -114,20 +362,198 @@ input FilterOperation {
 }
 
 type Mutation {
-  createTag(createTag: CreateTagDto!): TagDto!
-  updateTag(updateTag: UpdateTagDto!): TagDto!
-  remove(ids: [String!]!): Boolean!
+  createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPositionDto!
+  updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPositionDto!
+  removePersonPosition(ids: [String!]!): Boolean!
+  createEngineType(createEngineType: CreateEngineTypeInput!): EngineTypeDto!
+  updateEngineType(updateEngineType: UpdateEngineTypeInput!): EngineTypeDto!
+  removeEngineType(ids: [String!]!): Boolean!
+  createCurrentSituation(createCurrentSituation: CreateCurrentSituationInput!): CurrentSituationDto!
+  updateCurrentSituation(updateCurrentSituation: UpdateCurrentSituationInput!): CurrentSituationDto!
+  removeCurrentSituation(ids: [String!]!): Boolean!
+  createTechnicalState(createTechnicalState: CreateTechnicalStateInput!): TechnicalStateDto!
+  updateTechnicalState(updateTechnicalState: UpdateTechnicalStateInput!): TechnicalStateDto!
+  removeTechnicalState(ids: [String!]!): Boolean!
+  createBrand(createBrand: CreateBrandInput!): BrandDto!
+  updateBrand(updateBrand: UpdateBrandInput!): BrandDto!
+  removeBrand(ids: [String!]!): Boolean!
+  createModel(createModel: CreateModelInput!): ModelDto!
+  updateModel(updateModel: UpdateModelInput!): ModelDto!
+  removeModel(ids: [String!]!): Boolean!
+  createEquipmentType(createEquipmentType: CreateEquipmentTypeInput!): EquipmentTypeDto!
+  updateEquipmentType(updateEquipmentType: UpdateEquipmentTypeInput!): EquipmentTypeDto!
+  removeEquipmentType(ids: [String!]!): Boolean!
+  createEquipmentGroup(createEquipmentGroup: CreateEquipmentGroupInput!): EquipmentGroupDto!
+  updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroupDto!
+  removeEquipmentGroup(ids: [String!]!): Boolean!
 }
 
-input CreateTagDto {
-  """Tag name database column. Type: string"""
+input CreatePersonPositionInput {
+  """Nombre completo de la persona."""
   name: String!
+
+  """Cargo que ocupa la persona."""
+  position: String!
 }
 
-input UpdateTagDto {
-  """Tag id database column. Type: string"""
+input UpdatePersonPositionInput {
+  """Nombre completo de la persona."""
+  name: String
+
+  """Cargo que ocupa la persona."""
+  position: String
+
+  """PersonPosition id database column. Type: string"""
   id: String!
+}
 
-  """Tag name database column. Type: string"""
+input CreateEngineTypeInput {
+  """Nombre completo del motor."""
   name: String!
+
+  """Iniciales del motor."""
+  initials: String!
+}
+
+input UpdateEngineTypeInput {
+  """Nombre completo del motor."""
+  name: String!
+
+  """Iniciales del motor."""
+  initials: String!
+
+  """EngineType id database column. Type: string"""
+  id: String!
+}
+
+input CreateCurrentSituationInput {
+  """Nombre completo de la situación."""
+  name: String!
+
+  """Siglas de la situación."""
+  initials: String!
+}
+
+input UpdateCurrentSituationInput {
+  """Nombre completo de la situación."""
+  name: String
+
+  """Siglas de la situación."""
+  initials: String
+
+  """CurrentSituation id database column. Type: string"""
+  id: String!
+}
+
+input CreateTechnicalStateInput {
+  """Nombre completo del estado técnico"""
+  name: String!
+
+  """Siglas del estado técnico."""
+  initials: String!
+}
+
+input UpdateTechnicalStateInput {
+  """Nombre completo del estado técnico"""
+  name: String
+
+  """Siglas del estado técnico."""
+  initials: String
+
+  """TechnicalState id database column. Type: string"""
+  id: String!
+}
+
+input CreateBrandInput {
+  """Nombre completo de la marca."""
+  name: String!
+}
+
+input UpdateBrandInput {
+  """Nombre completo de la marca."""
+  name: String
+
+  """Brand id database column. Type: string"""
+  id: String!
+}
+
+input CreateModelInput {
+  """Nombre completo del modelo."""
+  name: String!
+
+  """Nombre completo del modelo."""
+  code: String!
+
+  """Marca"""
+  brand: String!
+}
+
+input UpdateModelInput {
+  """Nombre completo del modelo."""
+  name: String
+
+  """Nombre completo del modelo."""
+  code: String
+
+  """Marca"""
+  brand: String
+
+  """Model id database column. Type: string"""
+  id: String!
+}
+
+input CreateEquipmentTypeInput {
+  """Nombre completo del tipo de equipo."""
+  name: String!
+
+  """Iniciales del tipo de equipo."""
+  initials: String!
+
+  """Código del tipo de equipo."""
+  code: String!
+
+  """EquipmentGroup"""
+  equipmentgroup: String!
+}
+
+input UpdateEquipmentTypeInput {
+  """Nombre completo del tipo de equipo."""
+  name: String
+
+  """Iniciales del tipo de equipo."""
+  initials: String
+
+  """Código del tipo de equipo."""
+  code: String
+
+  """EquipmentGroup"""
+  equipmentgroup: String
+
+  """EquipmentTypeTest id database column. Type: string"""
+  id: String!
+}
+
+input CreateEquipmentGroupInput {
+  """Código correspondiente al grupo de equipos."""
+  code: String!
+
+  """Nombre del grupo de equipos."""
+  name: String!
+
+  """Siglas del grupo de equipos."""
+  initials: String!
+}
+
+input UpdateEquipmentGroupInput {
+  """Código correspondiente al grupo de equipos."""
+  code: String
+
+  """Nombre del grupo de equipos."""
+  name: String
+
+  """Siglas del grupo de equipos."""
+  initials: String
+
+  """EquipmentGroup id database column. Type: string"""
+  id: String!
 }
