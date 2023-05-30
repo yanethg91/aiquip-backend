@@ -4,7 +4,7 @@ import { CreateTechnicalStateInput } from './dto/create-technical-state.input';
 import { UpdateTechnicalStateInput } from './dto/update-technical-state.input';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
-import { PaginateDTO } from 'src/config/pagination/dto/paginate.dto';
+import { PaginateDTO } from '@ai-package/nestjs-common';
 import { TechnicalStatePaginationDtoOut } from './dto/pagination-techical-state.dto';
 import { TechnicalStateDto } from './dto/technical-states.dto';
 import { TechnicalStateService } from './technical-state.service';

@@ -5,7 +5,7 @@ import { Column, Entity } from 'typeorm';
 import { PersonPositionRules } from '../../../config/rules/person-position.rules';
 
 @ObjectType()
-@Entity({ name: 'personposition' })
+@Entity({ name: 'person_position' })
 export class PersonPosition extends CBaseEntity {
   @Column({
     type: 'varchar',

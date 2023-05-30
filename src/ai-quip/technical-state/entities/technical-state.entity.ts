@@ -5,7 +5,7 @@ import { TechnicalStateRules } from 'src/config/rules/technical-state.rules';
 import { Entity, Column } from 'typeorm';
 
 @ObjectType()
-@Entity({ name: 'technicalstate' })
+@Entity({ name: 'technical_state' })
 export class TechnicalState extends CBaseEntity {
   @Column({
     type: 'varchar',

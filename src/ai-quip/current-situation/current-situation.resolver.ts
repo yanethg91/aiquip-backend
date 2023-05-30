@@ -5,7 +5,7 @@ import { CreateCurrentSituationInput } from './dto/create-current-situation.inpu
 import { UpdateCurrentSituationInput } from './dto/update-current-situation.input';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
-import { PaginateDTO } from 'src/config/pagination/dto/paginate.dto';
+import { PaginateDTO } from '@ai-package/nestjs-common';
 import { CurrentSituationDto } from './dto/current-sittuation.dto';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 

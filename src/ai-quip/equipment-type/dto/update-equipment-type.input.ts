@@ -13,7 +13,7 @@ export class UpdateEquipmentTypeInput extends PartialType(
   CreateEquipmentTypeInput,
 ) {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('EquipmentType id'),
+    description: GeneralMessages.fieldDescription('EquipmentTypeTest id'),
   })
   @AutoMap()
   @IsNotEmpty()
@@ -46,7 +46,7 @@ export class UpdateEquipmentTypeInput extends PartialType(
   @Validate(StringToNumberValidator)
   code?: string;
 
-  @Field(() => EquipmentGroup, {
+  @Field(() => String, {
     description: 'EquipmentGroup',
     nullable: true,
   })

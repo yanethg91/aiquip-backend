@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
+import { ObjectType, Field, InputType } from '@nestjs/graphql';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { CBaseEntity } from 'src/config/base-entity/base.entity';
 import { ModelRules } from 'src/config/rules/model.rules';

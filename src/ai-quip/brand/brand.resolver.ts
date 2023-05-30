@@ -5,7 +5,7 @@ import { CreateBrandInput } from './dto/create-brand.input';
 import { UpdateBrandInput } from './dto/update-brand.input';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
-import { PaginateDTO } from 'src/config/pagination/dto/paginate.dto';
+import { PaginateDTO } from '@ai-package/nestjs-common';
 import { BrandDto } from './dto/brand.dto';
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 
@@ -23,11 +23,6 @@ export class BrandResolver {
   ): Promise<BrandPaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
-
-  //@Query(() => Brand, { name: 'brand' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
-  //  return this.brandService.findOne(id);
-  //}
 
   @Mutation(() => BrandDto)
   async createBrand(

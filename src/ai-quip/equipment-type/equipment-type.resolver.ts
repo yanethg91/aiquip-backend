@@ -5,7 +5,7 @@ import { CreateEquipmentTypeInput } from './dto/create-equipment-type.input';
 import { UpdateEquipmentTypeInput } from './dto/update-equipment-type.input';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
-import { PaginateDTO } from 'src/config/pagination/dto/paginate.dto';
+import { PaginateDTO } from '@ai-package/nestjs-common';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
 

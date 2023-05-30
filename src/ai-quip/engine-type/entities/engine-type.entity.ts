@@ -5,7 +5,7 @@ import { EngineTypeRules } from 'src/config/rules/engine-type.rules';
 import { Column, Entity } from 'typeorm';
 
 @ObjectType()
-@Entity({ name: 'enginetype' })
+@Entity({ name: 'engine_type' })
 export class EngineType extends CBaseEntity {
   @Column({
     type: 'varchar',

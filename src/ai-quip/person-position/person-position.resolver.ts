@@ -7,7 +7,7 @@ import { PersonPositionDto } from './dto/person-position.dto';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
-import { PaginateDTO } from 'src/config/pagination/dto/paginate.dto';
+import { PaginateDTO } from '@ai-package/nestjs-common';
 
 @Resolver(() => PersonPosition)
 export class PersonPositionResolver {

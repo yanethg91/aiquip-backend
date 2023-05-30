@@ -35,7 +35,7 @@ export class UpdateModelInput extends PartialType(CreateModelInput) {
   @Validate(StringToNumberValidator)
   code: string;
 
-  @Field(() => Brand, { description: 'Marca', nullable: true })
+  @Field(() => String, { description: 'Marca', nullable: true })
   @AutoMap()
   brand: Brand;
 }

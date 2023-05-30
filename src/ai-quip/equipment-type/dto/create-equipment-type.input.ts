@@ -5,6 +5,7 @@ import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
 import { StringToNumberValidator } from '../../../config/custom-class-validators/string-to-number.validator';
 import { MaxLength, IsNotEmpty, IsString, Validate } from 'class-validator';
 import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
+import { EquipmentGroupDto } from '../../equipment-group/dto/equipment-group.dto';
 
 @InputType()
 export class CreateEquipmentTypeInput {
@@ -41,7 +42,7 @@ export class CreateEquipmentTypeInput {
   @Validate(StringToNumberValidator)
   code: string;
 
-  @Field(() => EquipmentGroup, {
+  @Field(() => String, {
     description: 'EquipmentGroup',
     nullable: EquipmentTypeRules.equipmentgroupNull,
   })

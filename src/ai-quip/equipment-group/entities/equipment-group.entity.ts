@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
+import { ObjectType, Field, InputType } from '@nestjs/graphql';
 import { CBaseEntity } from 'src/config/base-entity/base.entity';
 import { EquipmentGroupRules } from 'src/config/rules/equipment-group.rules';
 import { Entity, Column, OneToMany } from 'typeorm';
-import { EquipmentType } from '../../equipmet-type/entities/equipmet-type.entity';
+import { EquipmentType } from '../../equipment-type/entities/equipment-type.entity';
 
 @ObjectType()
-@Entity({ name: 'equipmentgroup' })
+@Entity({ name: 'equipment_group' })
 export class EquipmentGroup extends CBaseEntity {
   @Column({
     type: 'varchar',

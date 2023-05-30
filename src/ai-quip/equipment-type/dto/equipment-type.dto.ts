@@ -6,7 +6,7 @@ import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-g
 @ObjectType()
 export class EquipmentTypeDto {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('EquipmentType id'),
+    description: GeneralMessages.fieldDescription('EquipmentTypeTest id'),
   })
   @AutoMap()
   id: string;

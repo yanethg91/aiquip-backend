@@ -5,7 +5,7 @@ import { Column, Entity } from 'typeorm';
 import { CurrentSituationRules } from '../../../config/rules/current-situation.rules';
 
 @ObjectType()
-@Entity({ name: 'currentsituation' })
+@Entity({ name: 'current_situation' })
 export class CurrentSituation extends CBaseEntity {
   @Column({
     type: 'varchar',

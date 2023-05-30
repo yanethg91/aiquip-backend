@@ -3,7 +3,7 @@ import { AppModule } from './app.module';
 import { DataSourceConfig } from './config/type-orm/datasource.config';
 import { WinstonModule } from 'nest-winston';
 import { format, transports } from 'winston';
-import { AllExceptionsFilter } from './common/error-handler/global-error.handler';
+import {AllExceptionsFilter} from '@ai-package/nestjs-common'
 import { NestExpressApplication } from '@nestjs/platform-express';
 import DailyRotateFile from 'winston-daily-rotate-file';
 import { useContainer } from '@nestjs/class-validator';
@@ -85,6 +85,7 @@ async function bootstrap(): Promise<void> {
   });
   useContainer(app.select(AppModule), { fallbackOnErrors: true });
   app.useGlobalPipes(new ValidationPipe());
+  app.useGlobalFilters(new AllExceptionsFilter());
 
   app.enableCors({
     origin: '*',

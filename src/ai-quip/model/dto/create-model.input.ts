@@ -30,7 +30,7 @@ export class CreateModelInput {
   @Validate(StringToNumberValidator)
   code: string;
 
-  @Field(() => Brand, { description: 'Marca', nullable: ModelRules.brandNull })
+  @Field(() => String, { description: 'Marca', nullable: ModelRules.brandNull })
   @AutoMap()
   brand: Brand;
 }
