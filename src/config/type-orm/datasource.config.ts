@@ -2,19 +2,21 @@ import { DataSource, DataSourceOptions } from 'typeorm';
 import { TypeOrmConfig } from './typeOrm.config';
 import { HttpException, HttpStatus } from '@nestjs/common';
 import * as Process from 'process';
+import { ConfigService } from '@nestjs/config';
 
 export class DataSourceConfig {
   private static conn: Map<string, DataSource> = new Map<string, DataSource>();
   private static defaultCon = 'default';
 
   public static getConnection(
+    configService: ConfigService,
     name: string = DataSourceConfig.defaultCon,
   ): DataSource {
     if (!DataSourceConfig.conn.has(DataSourceConfig.defaultCon)) {
       name = DataSourceConfig.defaultCon;
       DataSourceConfig.createConnection(
         DataSourceConfig.defaultCon,
-        TypeOrmConfig.dataSourceConnection(),
+        TypeOrmConfig.dataSourceConnection(configService),
       );
     }
 

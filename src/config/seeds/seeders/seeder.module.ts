@@ -17,8 +17,8 @@ export class SeederModule implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
-    await this.connection.transaction(async (manager) => {
-      await this.seederService.seed();
-    });
+    // await this.connection.transaction(async (manager) => {
+    //   await this.seederService.seed();
+    // });
   }
 }

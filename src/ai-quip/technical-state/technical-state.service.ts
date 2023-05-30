@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateTechnicalStateInput } from './dto/create-technical-state.input';
 import { UpdateTechnicalStateInput } from './dto/update-technical-state.input';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
-import { PaginateDTO, Pagination} from '@ai-package/nestjs-common';
+import { PaginateDTO, Pagination } from '@ai-package/nestjs-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource, In } from 'typeorm';

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { DataSourceConfig } from './datasource.config';
+import { ConfigService } from '@nestjs/config';
 
 export const DATA_CONNECTION = 'DataConnection';
 
@@ -7,7 +8,9 @@ export const DATA_CONNECTION = 'DataConnection';
   providers: [
     {
       provide: DATA_CONNECTION,
-      useValue: DataSourceConfig.getConnection(),
+      useFactory: (configService: ConfigService) =>
+        DataSourceConfig.getConnection(configService),
+      inject: [ConfigService],
     },
   ],
   exports: [DATA_CONNECTION],

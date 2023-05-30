@@ -1,5 +1,5 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import {ConfigModule, ConfigService} from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriverConfig } from '@nestjs/apollo';
@@ -23,11 +23,14 @@ import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.mod
     // Accept dotenv file for environment control
     ConfigModule.forRoot({
       isGlobal: true, // Global configuration YESs
+      envFilePath: ['.env.example'],
     }),
     TypeOrmModule.forRootAsync({
-      useFactory: () => {
-        return TypeOrmConfig.database();
+      useFactory: (configService: ConfigService) => {
+        return TypeOrmConfig.database(configService);
       },
+      inject: [ConfigService],
+      imports: [ConfigModule],
     }), // The config Module has the typeorm config
     // GraphQL configuration
     GraphQLModule.forRoot<ApolloDriverConfig>(apollo),
