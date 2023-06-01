@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, MaxLength, Validate } from 'class-validator';
+import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateTechnicalStateInput } from './create-technical-state.input';
 import { InputType, Field, PartialType } from '@nestjs/graphql';
@@ -15,6 +15,7 @@ export class UpdateTechnicalStateInput extends PartialType(
   })
   @AutoMap()
   @IsNotEmpty()
+  @IsUUID()
   id: string;
 
   @Field({

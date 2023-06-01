@@ -3,11 +3,19 @@ import { CreateEngineTypeInput } from './dto/create-engine-type.input';
 import { UpdateEngineTypeInput } from './dto/update-engine-type.input';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource, In } from 'typeorm';
-import { PaginateDTO, Pagination } from '@ai-package/nestjs-common';
+import {
+  AllowedOperation,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nestjs-common';
 import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
 import { EngineType } from './entities/engine-type.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
+import { CurrentSituationDto } from '../current-situation/dto/current-sittuation.dto';
+import { CurrentSituation } from '../current-situation/entities/current-situation.entity';
+import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
+import { EngineTypeDto } from './dto/engine-type.dto';
 
 @Injectable()
 export class EngineTypeService {
@@ -66,7 +74,7 @@ export class EngineTypeService {
     return await this.connection.transaction(async (transactionManager) => {
       const enginetypeOnDB = await transactionManager
         .getRepository(EngineType)
-        .findOne({
+        .findOneOrFail({
           where: {
             id: updateEngineType.id,
           },
@@ -80,15 +88,39 @@ export class EngineTypeService {
     });
   }
 
-  async remove(ids: string[]): Promise<void> {
+  async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-    await this.connection.transaction(async (transactionManager) => {
-      const elements = await transactionManager.getRepository(EngineType).find({
-        where: {
-          id: In(ids),
-        },
-      });
-      await transactionManager.getRepository(EngineType).softRemove(elements);
-    });
+
+    const leftId: EngineTypeDto[] = (
+      await this.findAllPagination({
+        skip: 0,
+        take: -1,
+        searchFields: [
+          {
+            field: 'id',
+            values: ids,
+            operation: AllowedOperation.in,
+          },
+        ],
+      })
+    ).items;
+
+    console.log(leftId);
+
+    try {
+      leftId.length > 0 &&
+        (await this.connection.transaction(async (transactionManager) => {
+          await transactionManager.getRepository(EngineType).softRemove(leftId);
+        }));
+    } catch (_) {
+      throw new CantDeleteAllElements(`Error del servidor al eliminar.`);
+    }
+
+    if (leftId.length < ids.length) {
+      throw new CantDeleteAllElements(
+        `No se pudieron borrar todos los elementos.`,
+      );
+    }
+    return true;
   }
 }

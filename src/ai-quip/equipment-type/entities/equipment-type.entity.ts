@@ -47,7 +47,7 @@ export class EquipmentType extends CBaseEntity {
   @AutoMap()
   code: string;
 
-  @ManyToOne(() => EquipmentGroup, (g) => g.equipmenttypes, {
+  @ManyToOne(() => EquipmentGroup, (g) => g.equipmentTypes, {
     onDelete: 'CASCADE',
     nullable: EquipmentTypeRules.equipmentgroupNull,
   })
@@ -57,5 +57,5 @@ export class EquipmentType extends CBaseEntity {
     nullable: EquipmentTypeRules.equipmentgroupNull,
   })
   @AutoMap()
-  equipmentgroup: EquipmentGroup;
+  equipmentGroup: EquipmentGroup;
 }

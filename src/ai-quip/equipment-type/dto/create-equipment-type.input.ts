@@ -47,5 +47,5 @@ export class CreateEquipmentTypeInput {
     nullable: EquipmentTypeRules.equipmentgroupNull,
   })
   @AutoMap()
-  equipmentgroup: EquipmentGroup;
+  equipmentGroup: EquipmentGroup;
 }

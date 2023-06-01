@@ -58,7 +58,6 @@ export class CurrentSituationResolver {
     @Args('ids', { type: () => [String] })
     input: string[],
   ): Promise<boolean> {
-    await this.service.remove(input);
-    return true;
+    return await this.service.remove(input);
   }
 }

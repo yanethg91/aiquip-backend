@@ -1,6 +1,12 @@
 import { AutoMap } from '@automapper/classes';
 import { InputType, Field } from '@nestjs/graphql';
-import { MaxLength, IsNotEmpty, IsString, Validate } from 'class-validator';
+import {
+  MaxLength,
+  IsNotEmpty,
+  IsString,
+  Validate,
+  IsUUID,
+} from 'class-validator';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
 import { StringToNumberValidator } from 'src/config/custom-class-validators/string-to-number.validator';
@@ -32,5 +38,6 @@ export class CreateModelInput {
 
   @Field(() => String, { description: 'Marca', nullable: ModelRules.brandNull })
   @AutoMap()
+  @IsUUID()
   brand: Brand;
 }
