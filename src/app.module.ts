@@ -23,7 +23,7 @@ import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.mod
     // Accept dotenv file for environment control
     ConfigModule.forRoot({
       isGlobal: true, // Global configuration YESs
-      envFilePath: ['.env.example'],
+      envFilePath: ['.env'],
     }),
     TypeOrmModule.forRootAsync({
       useFactory: (configService: ConfigService) => {

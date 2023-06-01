@@ -2,7 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field } from '@nestjs/graphql';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
-import {EquipmentGroupDto} from "../../equipment-group/dto/equipment-group.dto";
+import { EquipmentGroupDto } from '../../equipment-group/dto/equipment-group.dto';
 
 @ObjectType()
 export class EquipmentTypeDto {
