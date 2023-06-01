@@ -2,12 +2,20 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateCurrentSituationInput } from './dto/create-current-situation.input';
 import { UpdateCurrentSituationInput } from './dto/update-current-situation.input';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
-import { PaginateDTO, Pagination } from '@ai-package/nestjs-common';
+import {
+  AllowedOperation,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nestjs-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource, In } from 'typeorm';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 import { CurrentSituation } from './entities/current-situation.entity';
+import { BrandDto } from '../brand/dto/brand.dto';
+import { Brand } from '../brand/entities/brand.entity';
+import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
+import { CurrentSituationDto } from './dto/current-sittuation.dto';
 
 @Injectable()
 export class CurrentSituationService {
@@ -32,7 +40,7 @@ export class CurrentSituationService {
       sortField,
       this.connection
         .getRepository(CurrentSituation)
-        .createQueryBuilder('currentsituation'),
+        .createQueryBuilder('currentSituation'),
       orSearchFields,
       select,
       reports,
@@ -68,7 +76,7 @@ export class CurrentSituationService {
     return await this.connection.transaction(async (transactionManager) => {
       const currentsituationOnDB = await transactionManager
         .getRepository(CurrentSituation)
-        .findOne({
+        .findOneOrFail({
           where: {
             id: updateCurrentSituation.id,
           },
@@ -82,19 +90,41 @@ export class CurrentSituationService {
     });
   }
 
-  async remove(ids: string[]): Promise<void> {
+  async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-    await this.connection.transaction(async (transactionManager) => {
-      const elements = await transactionManager
-        .getRepository(CurrentSituation)
-        .find({
-          where: {
-            id: In(ids),
+
+    const leftId: CurrentSituationDto[] = (
+      await this.findAllPagination({
+        skip: 0,
+        take: -1,
+        searchFields: [
+          {
+            field: 'id',
+            values: ids,
+            operation: AllowedOperation.in,
           },
-        });
-      await transactionManager
-        .getRepository(CurrentSituation)
-        .softRemove(elements);
-    });
+        ],
+      })
+    ).items;
+
+    console.log(leftId);
+
+    try {
+      leftId.length > 0 &&
+        (await this.connection.transaction(async (transactionManager) => {
+          await transactionManager
+            .getRepository(CurrentSituation)
+            .softRemove(leftId);
+        }));
+    } catch (_) {
+      throw new CantDeleteAllElements(`Error del servidor al eliminar.`);
+    }
+
+    if (leftId.length < ids.length) {
+      throw new CantDeleteAllElements(
+        `No se pudieron borrar todos los elementos.`,
+      );
+    }
+    return true;
   }
 }

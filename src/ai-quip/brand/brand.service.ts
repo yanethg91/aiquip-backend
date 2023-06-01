@@ -2,12 +2,18 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateBrandInput } from './dto/create-brand.input';
 import { UpdateBrandInput } from './dto/update-brand.input';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
-import { PaginateDTO, Pagination } from '@ai-package/nestjs-common';
+import {
+  AllowedOperation,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nestjs-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource, In } from 'typeorm';
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 import { Brand } from './entities/brand.entity';
+import { BrandDto } from './dto/brand.dto';
+import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 
 @Injectable()
 export class BrandService {
@@ -56,11 +62,13 @@ export class BrandService {
 
   async updateBrand(updateBrand: UpdateBrandInput): Promise<Brand> {
     return await this.connection.transaction(async (transactionManager) => {
-      const brandOnDB = await transactionManager.getRepository(Brand).findOne({
-        where: {
-          id: updateBrand.id,
-        },
-      });
+      const brandOnDB = await transactionManager
+        .getRepository(Brand)
+        .findOneOrFail({
+          where: {
+            id: updateBrand.id,
+          },
+        });
 
       reasign(updateBrand, brandOnDB, ['id']);
 
@@ -68,15 +76,53 @@ export class BrandService {
     });
   }
 
-  async remove(ids: string[]): Promise<void> {
+  async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-    await this.connection.transaction(async (transactionManager) => {
-      const elements = await transactionManager.getRepository(Brand).find({
-        where: {
-          id: In(ids),
-        },
-      });
-      await transactionManager.getRepository(Brand).softRemove(elements);
+
+    let leftId: BrandDto[] = (
+      await this.findAllPagination({
+        skip: 0,
+        take: -1,
+        searchFields: [
+          {
+            field: 'brand.id',
+            values: ids,
+            operation: AllowedOperation.in,
+          },
+        ],
+        select: [
+          {
+            key: 'brand.models',
+            alias: 'models',
+          },
+        ],
+      })
+    ).items;
+
+    let hasRelations = false;
+
+    leftId = leftId.filter((data) => {
+      if (data.models.length > 0) {
+        hasRelations = true;
+      }
+      return data.models.length < 1;
     });
+
+    try {
+      leftId.length > 0 &&
+        (await this.connection.transaction(async (transactionManager) => {
+          await transactionManager.getRepository(Brand).softRemove(leftId);
+        }));
+    } catch (_) {
+      throw new CantDeleteAllElements(`Error del servidor al elmiminar`);
+    }
+    if (leftId.length < ids.length) {
+      throw new CantDeleteAllElements(
+        `No se pudieron borrar todos los elementos. ${
+          hasRelations ? 'Algunos elementos poseen relaciones' : ''
+        }`,
+      );
+    }
+    return true;
   }
 }

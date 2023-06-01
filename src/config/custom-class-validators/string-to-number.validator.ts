@@ -12,6 +12,6 @@ export class StringToNumberValidator {
   }
 
   defaultMessage(args: ValidationArguments) {
-    return `${args.property} contains other characters besides the number`;
+    return `${args.property} contains others characters besides the number`;
   }
 }

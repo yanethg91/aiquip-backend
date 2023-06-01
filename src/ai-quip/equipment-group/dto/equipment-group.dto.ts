@@ -34,5 +34,5 @@ export class EquipmentGroupDto {
     nullable: true,
   })
   @AutoMap()
-  equipmenttypes?: EquipmentTypeDto[];
+  equipmentTypes?: EquipmentTypeDto[];
 }

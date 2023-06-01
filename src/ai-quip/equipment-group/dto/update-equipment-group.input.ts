@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, MaxLength, Validate } from 'class-validator';
+import {IsNotEmpty, IsUUID, MaxLength, Validate} from 'class-validator';
 import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
 import { StringToNumberValidator } from 'src/config/custom-class-validators/string-to-number.validator';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
@@ -16,6 +16,7 @@ export class UpdateEquipmentGroupInput extends PartialType(
   })
   @AutoMap()
   @IsNotEmpty()
+  @IsUUID()
   id: string;
 
   @Field({

@@ -2,7 +2,7 @@ import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreatePersonPositionInput } from './create-person-position.input';
 import { InputType, Field, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, MaxLength, Validate } from 'class-validator';
+import {IsNotEmpty, IsUUID, MaxLength, Validate} from 'class-validator';
 import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
 import { PersonPositionRules } from 'src/config/rules/person-position.rules';
 
@@ -14,6 +14,7 @@ export class UpdatePersonPositionInput extends PartialType(
     description: GeneralMessages.fieldDescription('PersonPosition id'),
   })
   @AutoMap()
+  @IsUUID()
   @IsNotEmpty()
   id: string;
 

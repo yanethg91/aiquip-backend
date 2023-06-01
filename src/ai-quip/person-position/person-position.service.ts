@@ -3,11 +3,19 @@ import { CreatePersonPositionInput } from './dto/create-person-position.input';
 import { UpdatePersonPositionInput } from './dto/update-person-position.input';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource, In } from 'typeorm';
-import { PaginateDTO, Pagination } from '@ai-package/nestjs-common';
+import {
+  AllowedOperation,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nestjs-common';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
 import { PersonPosition } from './entities/person-position.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
+import { ModelDto } from '../model/dto/model.dto';
+import { Model } from '../model/entities/model.entity';
+import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
+import { PersonPositionDto } from './dto/person-position.dto';
 
 @Injectable()
 export class PersonPositionService {
@@ -32,7 +40,7 @@ export class PersonPositionService {
       sortField,
       this.connection
         .getRepository(PersonPosition)
-        .createQueryBuilder('personposition'),
+        .createQueryBuilder('personPosition'),
       orSearchFields,
       select,
       reports,
@@ -68,7 +76,7 @@ export class PersonPositionService {
     return await this.connection.transaction(async (transactionManager) => {
       const personpositionOnDB = await transactionManager
         .getRepository(PersonPosition)
-        .findOne({
+        .findOneOrFail({
           where: {
             id: updatePersonPosition.id,
           },
@@ -82,19 +90,39 @@ export class PersonPositionService {
     });
   }
 
-  async remove(ids: string[]): Promise<void> {
+  async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-    await this.connection.transaction(async (transactionManager) => {
-      const elements = await transactionManager
-        .getRepository(PersonPosition)
-        .find({
-          where: {
-            id: In(ids),
+
+    const leftId: PersonPositionDto[] = (
+      await this.findAllPagination({
+        skip: 0,
+        take: -1,
+        searchFields: [
+          {
+            field: 'id',
+            values: ids,
+            operation: AllowedOperation.in,
           },
-        });
-      await transactionManager
-        .getRepository(PersonPosition)
-        .softRemove(elements);
-    });
+        ],
+      })
+    ).items;
+
+    try {
+      leftId.length > 0 &&
+        (await this.connection.transaction(async (transactionManager) => {
+          await transactionManager
+            .getRepository(PersonPosition)
+            .softRemove(leftId);
+        }));
+    } catch (_) {
+      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
+    }
+
+    if (leftId.length < ids.length) {
+      throw new CantDeleteAllElements(
+        `No se pudieron borrar todos los elementos.`,
+      );
+    }
+    return true;
   }
 }

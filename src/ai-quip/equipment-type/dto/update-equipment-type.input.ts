@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, MaxLength, Validate } from 'class-validator';
+import {IsNotEmpty, IsUUID, MaxLength, Validate} from 'class-validator';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
 import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
 import { StringToNumberValidator } from 'src/config/custom-class-validators/string-to-number.validator';
@@ -17,6 +17,7 @@ export class UpdateEquipmentTypeInput extends PartialType(
   })
   @AutoMap()
   @IsNotEmpty()
+  @IsUUID()
   id: string;
 
   @Field({
@@ -51,5 +52,6 @@ export class UpdateEquipmentTypeInput extends PartialType(
     nullable: true,
   })
   @AutoMap()
-  equipmentgroup?: EquipmentGroup;
+  @IsUUID()
+  equipmentGroup?: EquipmentGroup;
 }

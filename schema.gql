@@ -29,7 +29,7 @@ type EquipmentType {
   code: String!
 
   """EquipmentGroup"""
-  equipmentgroup: EquipmentGroup!
+  equipmentGroup: EquipmentGroup!
 }
 
 type EquipmentGroup {
@@ -59,7 +59,7 @@ type EquipmentGroup {
   initials: String!
 
   """tipos de equipo"""
-  equipmenttypes: [EquipmentType!]!
+  equipmentTypes: [EquipmentType!]!
 }
 
 type Model {
@@ -191,7 +191,7 @@ type EquipmentTypeDto {
   code: String!
 
   """EquipmentGroup"""
-  equipmentgroup: EquipmentGroup!
+  equipmentGroup: EquipmentGroupDto
 }
 
 type EquipmentGroupDto {
@@ -208,7 +208,7 @@ type EquipmentGroupDto {
   initials: String!
 
   """tipos de equipo"""
-  equipmenttypes: [EquipmentTypeDto!]
+  equipmentTypes: [EquipmentTypeDto!]
 }
 
 type EquipmentGroupPaginationDtoOut {
@@ -417,10 +417,10 @@ input CreateEngineTypeInput {
 
 input UpdateEngineTypeInput {
   """Nombre completo del motor."""
-  name: String!
+  name: String
 
   """Iniciales del motor."""
-  initials: String!
+  initials: String
 
   """EngineType id database column. Type: string"""
   id: String!
@@ -513,7 +513,7 @@ input CreateEquipmentTypeInput {
   code: String!
 
   """EquipmentGroup"""
-  equipmentgroup: String!
+  equipmentGroup: String!
 }
 
 input UpdateEquipmentTypeInput {
@@ -527,7 +527,7 @@ input UpdateEquipmentTypeInput {
   code: String
 
   """EquipmentGroup"""
-  equipmentgroup: String
+  equipmentGroup: String
 
   """EquipmentTypeTest id database column. Type: string"""
   id: String!

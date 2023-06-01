@@ -14,7 +14,6 @@ export class CreateEquipmentGroupInput {
   @AutoMap()
   @IsNotEmpty()
   @MaxLength(EquipmentGroupRules.codeLength)
-  @IsString()
   @Validate(StringToNumberValidator)
   code: string;
 

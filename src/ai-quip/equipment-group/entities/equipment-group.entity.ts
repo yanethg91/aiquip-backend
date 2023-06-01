@@ -47,8 +47,8 @@ export class EquipmentGroup extends CBaseEntity {
   @AutoMap()
   initials: string;
 
-  @OneToMany(() => EquipmentType, (t) => t.equipmentgroup, { cascade: true })
+  @OneToMany(() => EquipmentType, (t) => t.equipmentGroup, { cascade: true })
   @Field(() => [EquipmentType], { description: 'tipos de equipo' })
   @AutoMap()
-  equipmenttypes: EquipmentType[];
+  equipmentTypes: EquipmentType[];
 }
