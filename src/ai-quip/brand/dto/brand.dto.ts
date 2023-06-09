@@ -2,6 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field } from '@nestjs/graphql';
 import { Model } from 'src/ai-quip/model/entities/model.entity';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { ModelDto } from '../../model/dto/model.dto';
 
 @ObjectType()
 export class BrandDto {
@@ -17,7 +18,7 @@ export class BrandDto {
   @AutoMap()
   name: string;
 
-  @Field(() => [Model], { description: 'Modelos' })
+  @Field(() => [ModelDto], { description: 'Modelos' })
   @AutoMap()
-  models: Model[];
+  models: ModelDto[];
 }

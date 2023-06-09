@@ -216,22 +216,6 @@ type EquipmentGroupPaginationDtoOut {
   items: [EquipmentGroupDto!]!
 }
 
-type BrandDto {
-  """Brand id database column. Type: string"""
-  id: String!
-
-  """Nombre completo de la marca."""
-  name: String!
-
-  """Modelos"""
-  models: [Model!]!
-}
-
-type BrandPaginationDtoOut {
-  count: Float!
-  items: [BrandDto!]!
-}
-
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -244,6 +228,22 @@ type ModelDto {
 
   """Marca"""
   brand: BrandDto!
+}
+
+type BrandDto {
+  """Brand id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la marca."""
+  name: String!
+
+  """Modelos"""
+  models: [ModelDto!]!
+}
+
+type BrandPaginationDtoOut {
+  count: Float!
+  items: [BrandDto!]!
 }
 
 type ModelPaginationDtoOut {

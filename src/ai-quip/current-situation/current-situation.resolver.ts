@@ -6,7 +6,7 @@ import { UpdateCurrentSituationInput } from './dto/update-current-situation.inpu
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
 import { PaginateDTO } from '@ai-package/nestjs-common';
-import { CurrentSituationDto } from './dto/current-sittuation.dto';
+import { CurrentSituationDto } from './dto/current-situation.dto';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 
 @Resolver(() => CurrentSituation)

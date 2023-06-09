@@ -15,7 +15,7 @@ import { CurrentSituation } from './entities/current-situation.entity';
 import { BrandDto } from '../brand/dto/brand.dto';
 import { Brand } from '../brand/entities/brand.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
-import { CurrentSituationDto } from './dto/current-sittuation.dto';
+import { CurrentSituationDto } from './dto/current-situation.dto';
 
 @Injectable()
 export class CurrentSituationService {
