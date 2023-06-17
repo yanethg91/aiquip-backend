@@ -3,6 +3,7 @@ import { WhereConstructorDto } from '../DTO/where.dto';
 import { constructWhere } from '../../config/util/algorithm/where';
 import { HttpException, HttpStatus } from '@nestjs/common';
 import { ErrorMessages } from '../../config/util/messages/error.messages';
+import {} from '@nestjs/common/pipes'
 
 export class ValidatorsCustom {
   public static async findOneAndError<T>(

@@ -26,7 +26,8 @@
     "typeorm:migrate": "typeorm migration:generate -n",
     "typeorm:run": "typeorm migration:run",
     "typeorm:revert": "typeorm migration:revert",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "build:lib": "rimraf dist && tsc -p ./lib/nestjs-common/tsconfig.lib.json"
   },
   "dependencies": {
     "@ai-package/nestjs-common": "9.1.1",
