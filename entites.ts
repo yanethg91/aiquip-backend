@@ -6,6 +6,7 @@ import { TechnicalState } from './src/ai-quip/technical-state/entities/technical
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Model } from 'src/ai-quip/model/entities/model.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
+import { MachinaryType } from 'src/ai-quip/machinary-type/entities/machinary-type.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -16,4 +17,5 @@ export const ENTITIES = [
   Brand,
   Model,
   EquipmentType,
+  MachinaryType,
 ];
