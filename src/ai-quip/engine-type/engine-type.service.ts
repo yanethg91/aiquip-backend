@@ -12,7 +12,7 @@ import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
 import { EngineType } from './entities/engine-type.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
-import { CurrentSituationDto } from '../current-situation/dto/current-sittuation.dto';
+import { CurrentSituationDto } from '../current-situation/dto/current-situation.dto';
 import { CurrentSituation } from '../current-situation/entities/current-situation.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { EngineTypeDto } from './dto/engine-type.dto';

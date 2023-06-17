@@ -2,7 +2,7 @@ import { Mapper, MappingProfile, createMap } from '@automapper/core';
 import { AutomapperProfile, InjectMapper } from '@automapper/nestjs';
 import { Injectable } from '@nestjs/common';
 import { CreateCurrentSituationInput } from '../dto/create-current-situation.input';
-import { CurrentSituationDto } from '../dto/current-sittuation.dto';
+import { CurrentSituationDto } from '../dto/current-situation.dto';
 import { UpdateCurrentSituationInput } from '../dto/update-current-situation.input';
 import { CurrentSituation } from '../entities/current-situation.entity';
 

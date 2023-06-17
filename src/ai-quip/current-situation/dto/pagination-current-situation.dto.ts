@@ -1,5 +1,5 @@
 import { Field, ObjectType } from '@nestjs/graphql';
-import { CurrentSituationDto } from './current-sittuation.dto';
+import { CurrentSituationDto } from './current-situation.dto';
 
 @ObjectType()
 export class CurrentSituationPaginationDtoOut {

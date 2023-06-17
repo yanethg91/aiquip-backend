@@ -8,7 +8,10 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class NotNumberStringValidator {
   validate(value: any, args: ValidationArguments): boolean {
-    if (/\d/.test(value as string) || !/^[a-zA-Z ]+$/.test(value as string)) {
+    if (
+      /\d/.test(value as string) ||
+      !/^[a-zA-ZÀ-ú ]+$/.test(value as string)
+    ) {
       return false;
     }
     return true;
