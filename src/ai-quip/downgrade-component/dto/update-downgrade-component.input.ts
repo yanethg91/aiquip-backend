@@ -19,7 +19,7 @@ export class UpdateDowngradeComponentInput extends PartialType(
   id: string;
 
   @Field({
-    description: 'Nombre completo del equipo de baja',
+    description: 'Nombre completo del componente de baja.',
     nullable: true,
   })
   @AutoMap()
@@ -28,7 +28,7 @@ export class UpdateDowngradeComponentInput extends PartialType(
   name?: string;
 
   @Field({
-    description: 'Descripcion del equipo de baja..',
+    description: 'Descripcion del componente de baja.',
     nullable: true,
   })
   @AutoMap()

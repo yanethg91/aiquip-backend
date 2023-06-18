@@ -7,7 +7,7 @@ import { DowngradeComponentRules } from 'src/config/rules/downgrade-component.ru
 @InputType()
 export class CreateDowngradeComponentInput {
   @Field({
-    description: 'Nombre completo del equipo de baja.',
+    description: 'Nombre completo del componente de baja.',
     nullable: DowngradeComponentRules.nameNull,
   })
   @AutoMap()
@@ -18,7 +18,7 @@ export class CreateDowngradeComponentInput {
   name: string;
 
   @Field({
-    description: 'Descripcion del equipo de baja.',
+    description: 'Descripcion del componente de baja.',
     nullable: DowngradeComponentRules.descriptNull,
   })
   @AutoMap()

@@ -3,11 +3,14 @@ import { DowngradeComponentService } from './downgrade-component.service';
 import { DowngradeComponentResolver } from './downgrade-component.resolver';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSourceConnection } from 'src/config/type-orm/datasource.module';
-import { EquipmentType } from '../equipment-type/entities/equipment-type.entity';
 import { DowngradeComponentProfile } from './mapper/downgrade-component-profile';
+import { DowngradeComponent } from './entities/downgrade-component.entity';
 
 @Module({
-  imports: [DataSourceConnection, TypeOrmModule.forFeature([EquipmentType])],
+  imports: [
+    DataSourceConnection,
+    TypeOrmModule.forFeature([DowngradeComponent]),
+  ],
   providers: [
     DowngradeComponentResolver,
     DowngradeComponentService,

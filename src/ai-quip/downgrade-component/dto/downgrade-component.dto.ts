@@ -5,19 +5,19 @@ import { GeneralMessages } from 'src/config/util/messages/general.messages';
 @ObjectType()
 export class DowngradeComponentDto {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('EquipmentTypeTest id'),
+    description: GeneralMessages.fieldDescription('DowngradeComponentTest id'),
   })
   @AutoMap()
   id: string;
 
   @Field({
-    description: 'Nombre completo del equipo de baja.',
+    description: 'Nombre completo del componente de baja.',
   })
   @AutoMap()
   name: string;
 
   @Field({
-    description: 'Descripcion del equipo de baja.',
+    description: 'Descripcion del componente de baja.',
   })
   @AutoMap()
   descript: string;

@@ -14,7 +14,7 @@ export class DowngradeComponent extends CBaseEntity {
     nullable: DowngradeComponentRules.nameNull,
   })
   @Field({
-    description: 'Nombre completo del equipo de baja.',
+    description: 'Nombre completo del componente de baja.',
     nullable: DowngradeComponentRules.nameNull,
   })
   @AutoMap()
@@ -27,7 +27,7 @@ export class DowngradeComponent extends CBaseEntity {
     nullable: DowngradeComponentRules.descriptNull,
   })
   @Field({
-    description: 'Descripcion del equipo de baja.',
+    description: 'Descripcion del componente de baja.',
     nullable: DowngradeComponentRules.descriptNull,
   })
   @AutoMap()

@@ -1,7 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateDowngradeComponentInput } from './dto/create-downgrade-component.input';
 import { UpdateDowngradeComponentInput } from './dto/update-downgrade-component.input';
-import { PaginateDTO, Pagination, AllowedOperation } from '@ai-package/nestjs-common';
+import {
+  PaginateDTO,
+  Pagination,
+  AllowedOperation,
+} from '@ai-package/nestjs-common';
 import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
