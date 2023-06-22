@@ -7,10 +7,15 @@ describe('DowngradeComponentStateResolver', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [DowngradeComponentStateResolver, DowngradeComponentStateService],
+      providers: [
+        DowngradeComponentStateResolver,
+        DowngradeComponentStateService,
+      ],
     }).compile();
 
-    resolver = module.get<DowngradeComponentStateResolver>(DowngradeComponentStateResolver);
+    resolver = module.get<DowngradeComponentStateResolver>(
+      DowngradeComponentStateResolver,
+    );
   });
 
   it('should be defined', () => {

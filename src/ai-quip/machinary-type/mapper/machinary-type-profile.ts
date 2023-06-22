@@ -7,7 +7,7 @@ import { UpdateMachinaryTypeInput } from '../dto/update-machinary-type.input';
 import { MachinaryType } from '../entities/machinary-type.entity';
 
 @Injectable()
-export class EquipmentTypeProfile extends AutomapperProfile {
+export class MachinaryTypeProfile extends AutomapperProfile {
   constructor(@InjectMapper() mapper: Mapper) {
     super(mapper);
   }

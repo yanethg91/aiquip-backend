@@ -4,9 +4,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { StringToNumberValidator } from '../../config/custom-class-validators/string-to-number.validator';
 import { NotNumberStringValidator } from '../../config/custom-class-validators/not-number-string.validator';
 import { MachinaryType } from './entities/machinary-type.entity';
-import { MachinaryTypeService } from './machynary-type.service';
 import { MachinaryTypeResolver } from './machinary-type.resolver';
 import { MachinaryTypeProfile } from './mapper/machinary-type-profile';
+import { MachinaryTypeService } from './machinary-type.service';
 
 @Module({
   imports: [DataSourceConnection, TypeOrmModule.forFeature([MachinaryType])],

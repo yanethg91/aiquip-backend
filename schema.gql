@@ -113,6 +113,27 @@ type Brand {
   models: [Model!]!
 }
 
+type MachinaryType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
 type EngineTypeDto {
   """EngineType id database column. Type: string"""
   id: String!
@@ -256,6 +277,48 @@ type EquipmentTypePaginationDtoOut {
   items: [EquipmentTypeDto!]!
 }
 
+type MachinaryTypeDto {
+  """MachinaryType id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
+type MachinaryTypePaginationDtoOut {
+  count: Float!
+  items: [MachinaryTypeDto!]!
+}
+
+type DowngradeComponentDto {
+  """DowngradeComponentTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del componente de baja."""
+  name: String!
+
+  """Descripcion del componente de baja."""
+  descript: String!
+}
+
+type DowngradeComponentPaginationDtoOut {
+  count: Float!
+  items: [DowngradeComponentDto!]!
+}
+
+type DowngradeComponentStateDto {
+  """DowngradeComponentStateTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del estado del componente de baja."""
+  name: String!
+}
+
+type DowngradeComponentStatePaginationDtoOut {
+  count: Float!
+  items: [DowngradeComponentStateDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -268,6 +331,9 @@ type Query {
   getModel(paginationDto: PaginateDTO!): ModelPaginationDtoOut!
   getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
+  getMachinaryType(paginationDto: PaginateDTO!): MachinaryTypePaginationDtoOut!
+  getDowngradeComponent(paginationDto: PaginateDTO!): DowngradeComponentPaginationDtoOut!
+  getDowngradeComponentState(paginationDto: PaginateDTO!): DowngradeComponentStatePaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -386,6 +452,15 @@ type Mutation {
   createEquipmentGroup(createEquipmentGroup: CreateEquipmentGroupInput!): EquipmentGroupDto!
   updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroupDto!
   removeEquipmentGroup(ids: [String!]!): Boolean!
+  createMachinaryType(createMachinaryType: CreateMachinaryTypeInput!): MachinaryTypeDto!
+  updateMachinaryType(updateMachinaryType: UpdateMachinaryTypeInput!): MachinaryType!
+  removeMachinaryType(ids: [String!]!): Boolean!
+  createDowngradeComponent(createDowngradeComponent: CreateDowngradeComponentInput!): DowngradeComponentDto!
+  updateDowngradeComponent(updateDowngradeComponent: UpdateDowngradeComponentInput!): DowngradeComponentDto!
+  removeDowngradeComponent(ids: [String!]!): Boolean!
+  createDowngradeComponentState(createDowngradeComponentState: CreateDowngradeComponentStateInput!): DowngradeComponentStateDto!
+  updateDowngradeComponentState(updateDowngradeComponentState: UpdateDowngradeComponentStateInput!): DowngradeComponentStateDto!
+  removeDowngradeComponentState(ids: [String!]!): Boolean!
 }
 
 input CreatePersonPositionInput {
@@ -555,5 +630,50 @@ input UpdateEquipmentGroupInput {
   initials: String
 
   """EquipmentGroup id database column. Type: string"""
+  id: String!
+}
+
+input CreateMachinaryTypeInput {
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
+input UpdateMachinaryTypeInput {
+  """Nombre completo del tipo de maquinaria"""
+  name: String
+
+  """MachinaryType id database column. Type: string"""
+  id: String!
+}
+
+input CreateDowngradeComponentInput {
+  """Nombre completo del componente de baja."""
+  name: String!
+
+  """Descripcion del componente de baja."""
+  descript: String!
+}
+
+input UpdateDowngradeComponentInput {
+  """Nombre completo del componente de baja."""
+  name: String
+
+  """Descripcion del componente de baja."""
+  descript: String
+
+  """DowngradeComponentTest id database column. Type: string"""
+  id: String!
+}
+
+input CreateDowngradeComponentStateInput {
+  """Nombre completo del estado del componente de baja."""
+  name: String!
+}
+
+input UpdateDowngradeComponentStateInput {
+  """Nombre completo del estado del componente de baja."""
+  name: String
+
+  """DowngradeComponentStateTest id database column. Type: string"""
   id: String!
 }

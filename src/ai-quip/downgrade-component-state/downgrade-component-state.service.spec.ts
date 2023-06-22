@@ -9,7 +9,9 @@ describe('DowngradeComponentStateService', () => {
       providers: [DowngradeComponentStateService],
     }).compile();
 
-    service = module.get<DowngradeComponentStateService>(DowngradeComponentStateService);
+    service = module.get<DowngradeComponentStateService>(
+      DowngradeComponentStateService,
+    );
   });
 
   it('should be defined', () => {
