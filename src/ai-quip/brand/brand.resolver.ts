@@ -5,7 +5,7 @@ import { CreateBrandInput } from './dto/create-brand.input';
 import { UpdateBrandInput } from './dto/update-brand.input';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
-import { PaginateDTO } from '@ai-package/nestjs-common';
+import { PaginateDTO } from '@ai-package/nest-common';
 import { BrandDto } from './dto/brand.dto';
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 

@@ -6,7 +6,7 @@ import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
-} from '@ai-package/nestjs-common';
+} from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource, In } from 'typeorm';
@@ -87,7 +87,7 @@ export class BrandService {
           {
             field: 'brand.id',
             values: ids,
-            operation: AllowedOperation.in,
+            operation: AllowedOperation.IN,
           },
         ],
         select: [
