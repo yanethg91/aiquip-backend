@@ -7,7 +7,7 @@ import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
-} from '@ai-package/nestjs-common';
+} from '@ai-package/nest-common';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
 import { PersonPosition } from './entities/person-position.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
@@ -101,7 +101,7 @@ export class PersonPositionService {
           {
             field: 'id',
             values: ids,
-            operation: AllowedOperation.in,
+            operation: AllowedOperation.IN,
           },
         ],
       })

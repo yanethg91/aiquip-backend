@@ -1,7 +1,7 @@
 export enum LogEnum {
-  http = 'Http',
-  exception = 'Exception',
-  service = 'Service',
-  controller = 'Controller',
-  auxiliary = 'Auxiliary',
+  HTTP = 'Http',
+  EXCEPTION = 'Exception',
+  SERVICE = 'Service',
+  CONTROLLER = 'Controller',
+  AUXILIARY = 'Auxiliary',
 }

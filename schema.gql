@@ -310,20 +310,20 @@ input SearchFilter {
 }
 
 enum AllowedOperation {
-  contains
-  notcontains
-  startswith
-  endswith
-  equalsignorecase
-  equals
-  distint
-  moreThan
-  moreThanOrEqual
-  lessThan
-  lessThanOrEqual
-  in
-  notin
-  is
+  CONTAINS
+  NOTCONTAINS
+  STARTSWITH
+  ENDSWITH
+  EQUALSIGNORECASE
+  EQUALS
+  DISTINT
+  MORETHAN
+  MORETHANOREQUAL
+  LESSTHAN
+  LESSTHANOREQUAL
+  IN
+  NOTIN
+  IS
 }
 
 input Sorting {
