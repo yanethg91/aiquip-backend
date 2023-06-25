@@ -7,7 +7,7 @@ import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
-} from '@ai-package/nestjs-common';
+} from '@ai-package/nest-common';
 import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
 import { EngineType } from './entities/engine-type.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
@@ -99,7 +99,7 @@ export class EngineTypeService {
           {
             field: 'id',
             values: ids,
-            operation: AllowedOperation.in,
+            operation: AllowedOperation.IN,
           },
         ],
       })

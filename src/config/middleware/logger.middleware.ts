@@ -16,7 +16,7 @@ export class LoggerMiddleware implements NestMiddleware {
             action: 'Petición',
             method,
             code: statusCode as string,
-            type: LogEnum.http,
+            type: LogEnum.HTTP,
             ip: req.ip as string,
           },
           process.env.LOG_PETITION == 'true' ? 'warn' : 'log',
