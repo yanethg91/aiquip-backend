@@ -17,6 +17,9 @@ import { EquipmentGroupModule } from './ai-quip/equipment-group/equipment-group.
 import { BrandModule } from './ai-quip/brand/brand.module';
 import { ModelModule } from './ai-quip/model/model.module';
 import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.module';
+import { MachinaryTypeModule } from './ai-quip/machinary-type/machinary-type.module';
+import { DowngradeComponentModule } from './ai-quip/downgrade-component/downgrade-component.module';
+import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-state/downgrade-component-state.module';
 
 @Module({
   imports: [
@@ -46,6 +49,9 @@ import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.mod
     ModelModule,
     EquipmentTypeModule,
     EquipmentGroupModule,
+    MachinaryTypeModule,
+    DowngradeComponentModule,
+    DowngradeComponentStateModule,
   ],
   providers: [DateScalar],
 })
