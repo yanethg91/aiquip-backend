@@ -1,11 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import {
-  AllowedOperation,
-  PaginateDTO,
-  Pagination,
-} from '@ai-package/nestjs-common';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { CreateMachinaryTypeInput } from './dto/create-machinary-type.input';
 import { MachinaryTypeDto } from './dto/machinary-type.dto';
@@ -15,6 +10,11 @@ import { MachinaryType } from './entities/machinary-type.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
 import { PersonPosition } from '../person-position/entities/person-position.entity';
+import {
+  PaginateDTO,
+  Pagination,
+  AllowedOperation,
+} from '@ai-package/nest-common';
 
 @Injectable()
 export class MachinaryTypeService {
@@ -99,7 +99,7 @@ export class MachinaryTypeService {
           {
             field: 'id',
             values: ids,
-            operation: AllowedOperation.in,
+            operation: AllowedOperation.IN,
           },
         ],
       })

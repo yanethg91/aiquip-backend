@@ -1,5 +1,4 @@
 import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
-import { PaginateDTO } from '@ai-package/nestjs-common';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
 import { CreateMachinaryTypeInput } from './dto/create-machinary-type.input';
@@ -8,6 +7,7 @@ import { MachinaryTypePaginationDtoOut } from './dto/pagination-machinary-type.d
 import { UpdateMachinaryTypeInput } from './dto/update-machinary-type.input';
 import { MachinaryType } from './entities/machinary-type.entity';
 import { MachinaryTypeService } from './machinary-type.service';
+import { PaginateDTO } from '@ai-package/nest-common';
 
 @Resolver(() => MachinaryType)
 export class MachinaryTypeResolver {

@@ -1,11 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';
 import { UpdateDowngradeComponentStateInput } from './dto/update-downgrade-component-state.input';
-import {
-  PaginateDTO,
-  Pagination,
-  AllowedOperation,
-} from '@ai-package/nestjs-common';
+
 import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
@@ -14,6 +10,7 @@ import { DataSource } from 'typeorm';
 import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto';
 import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
 import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
+import { PaginateDTO, Pagination, AllowedOperation } from '@ai-package/nest-common';
 
 @Injectable()
 export class DowngradeComponentStateService {

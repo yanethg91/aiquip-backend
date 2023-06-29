@@ -3,11 +3,11 @@ import { DowngradeComponentService } from './downgrade-component.service';
 import { DowngradeComponent } from './entities/downgrade-component.entity';
 import { CreateDowngradeComponentInput } from './dto/create-downgrade-component.input';
 import { UpdateDowngradeComponentInput } from './dto/update-downgrade-component.input';
-import { PaginateDTO } from '@ai-package/nestjs-common';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
 import { DowngradeComponentDto } from './dto/downgrade-component.dto';
 import { DowngradeComponentPaginationDtoOut } from './dto/pagination-downgrade-component.dto';
+import { PaginateDTO } from '@ai-package/nest-common';
 
 @Resolver(() => DowngradeComponent)
 export class DowngradeComponentResolver {
