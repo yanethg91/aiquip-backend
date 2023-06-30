@@ -1,4 +1,4 @@
-export class MachinaryTypeRules {
+export class MachineryTypeRules {
   // Unique
   static nameUnique = true;
 

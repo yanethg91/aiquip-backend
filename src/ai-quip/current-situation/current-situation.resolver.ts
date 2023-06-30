@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { CurrentSituationService } from './current-situation.service';
 import { CurrentSituation } from './entities/current-situation.entity';
 import { CreateCurrentSituationInput } from './dto/create-current-situation.input';

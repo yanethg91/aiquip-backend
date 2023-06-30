@@ -1,6 +1,3 @@
-import { HttpStatus } from '@nestjs/common';
-import { DateScalar } from '../../config/graphql/date.scalars';
-
 export interface IGraphError {
   name: string;
   description: string;

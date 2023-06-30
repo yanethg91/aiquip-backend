@@ -2,8 +2,8 @@ import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateTechnicalStateInput } from './create-technical-state.input';
-import { InputType, Field, PartialType } from '@nestjs/graphql';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
+import { Field, InputType, PartialType } from '@nestjs/graphql';
+import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { TechnicalStateRules } from 'src/config/rules/technical-state.rules';
 
 @InputType()

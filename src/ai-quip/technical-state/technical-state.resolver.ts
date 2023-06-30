@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { TechnicalState } from './entities/technical-state.entity';
 import { CreateTechnicalStateInput } from './dto/create-technical-state.input';
 import { UpdateTechnicalStateInput } from './dto/update-technical-state.input';

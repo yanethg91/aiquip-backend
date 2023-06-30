@@ -1,4 +1,4 @@
-import { Mapper, MappingProfile, createMap } from '@automapper/core';
+import { createMap, Mapper, MappingProfile } from '@automapper/core';
 import { AutomapperProfile, InjectMapper } from '@automapper/nestjs';
 import { Injectable } from '@nestjs/common';
 import { CreateModelInput } from '../dto/create-model.input';

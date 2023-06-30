@@ -1,7 +1,7 @@
 import { AutoMap } from '@automapper/classes';
-import { InputType, Field } from '@nestjs/graphql';
+import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
+import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { TechnicalStateRules } from 'src/config/rules/technical-state.rules';
 
 @InputType()

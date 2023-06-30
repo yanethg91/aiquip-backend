@@ -11,9 +11,9 @@ import { DowngradeComponentDto } from './dto/downgrade-component.dto';
 import { DowngradeComponentPaginationDtoOut } from './dto/pagination-downgrade-component.dto';
 import { DowngradeComponent } from './entities/downgrade-component.entity';
 import {
+  AllowedOperation,
   PaginateDTO,
   Pagination,
-  AllowedOperation,
 } from '@ai-package/nest-common';
 
 @Injectable()

@@ -1,8 +1,8 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field, InputType } from '@nestjs/graphql';
-import { CBaseEntity } from 'src/config/base-entity/base.entity';
+import { Field, ObjectType } from '@nestjs/graphql';
+import { CBaseEntity } from '@ai-package/nest-common';
 import { EquipmentGroupRules } from 'src/config/rules/equipment-group.rules';
-import { Entity, Column, OneToMany } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
 import { EquipmentType } from '../../equipment-type/entities/equipment-type.entity';
 
 @ObjectType()

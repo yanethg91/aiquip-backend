@@ -9,11 +9,9 @@ import {
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
-import { DataSource, In } from 'typeorm';
+import { DataSource } from 'typeorm';
 import { EquipmentGroupPaginationDtoOut } from './dto/pagination-equipment-group.dto';
 import { EquipmentGroup } from './entities/equipment-group.entity';
-import { BrandDto } from '../brand/dto/brand.dto';
-import { Brand } from '../brand/entities/brand.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { EquipmentGroupDto } from './dto/equipment-group.dto';
 

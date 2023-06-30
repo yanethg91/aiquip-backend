@@ -1,8 +1,10 @@
-import { InputType, Field } from '@nestjs/graphql';
-import { StringToNumberValidator } from '../../../config/custom-class-validators/string-to-number.validator';
+import { Field, InputType } from '@nestjs/graphql';
+import {
+  NotNumberStringValidator,
+  StringToNumberValidator,
+} from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, MaxLength, IsString, Validate } from 'class-validator';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
+import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
 import { EquipmentGroupRules } from 'src/config/rules/equipment-group.rules';
 
 @InputType()

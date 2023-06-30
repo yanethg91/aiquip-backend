@@ -1,8 +1,8 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
-import { CBaseEntity } from 'src/config/base-entity/base.entity';
+import { Field, ObjectType } from '@nestjs/graphql';
+import { CBaseEntity } from '@ai-package/nest-common';
 import { DowngradeComponentRules } from 'src/config/rules/downgrade-component.rules';
-import { Entity, Column } from 'typeorm';
+import { Column, Entity } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'equipment_type' })

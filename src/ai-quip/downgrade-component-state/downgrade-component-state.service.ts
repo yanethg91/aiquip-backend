@@ -10,7 +10,11 @@ import { DataSource } from 'typeorm';
 import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto';
 import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
 import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
-import { PaginateDTO, Pagination, AllowedOperation } from '@ai-package/nest-common';
+import {
+  AllowedOperation,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nest-common';
 
 @Injectable()
 export class DowngradeComponentStateService {

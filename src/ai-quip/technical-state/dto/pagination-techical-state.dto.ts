@@ -1,4 +1,4 @@
-import { ObjectType, Field } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { TechnicalStateDto } from './technical-states.dto';
 
 @ObjectType()

@@ -1,15 +1,17 @@
 import { AutoMap } from '@automapper/classes';
-import { InputType, Field } from '@nestjs/graphql';
+import { Field, InputType } from '@nestjs/graphql';
 import {
-  MaxLength,
   IsNotEmpty,
   IsString,
-  Validate,
   IsUUID,
+  MaxLength,
+  Validate,
 } from 'class-validator';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
-import { StringToNumberValidator } from 'src/config/custom-class-validators/string-to-number.validator';
+import {
+  NotNumberStringValidator,
+  StringToNumberValidator,
+} from '@ai-package/nest-common';
 import { ModelRules } from 'src/config/rules/model.rules';
 
 @InputType()
