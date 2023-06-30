@@ -26,6 +26,7 @@ export class EquipmentType extends CBaseEntity {
     unique: EquipmentTypeRules.initialsUnique,
     length: EquipmentTypeRules.initialsLength,
     nullable: EquipmentTypeRules.initialsNull,
+    default: 'a',
   })
   @Field({
     description: 'Iniciales del tipo de equipo.',
