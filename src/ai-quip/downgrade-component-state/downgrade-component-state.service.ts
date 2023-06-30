@@ -97,7 +97,7 @@ export class DowngradeComponentStateService {
           {
             field: 'id',
             values: ids,
-            operation: AllowedOperation.in,
+            operation: AllowedOperation.IN,
           },
         ],
       })
