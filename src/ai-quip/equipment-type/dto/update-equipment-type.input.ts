@@ -1,12 +1,14 @@
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
-import { StringToNumberValidator } from 'src/config/custom-class-validators/string-to-number.validator';
+import {
+  NotNumberStringValidator,
+  StringToNumberValidator,
+} from '@ai-package/nest-common';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEquipmentTypeInput } from './create-equipment-type.input';
-import { InputType, Field, PartialType } from '@nestjs/graphql';
+import { Field, InputType, PartialType } from '@nestjs/graphql';
 
 @InputType()
 export class UpdateEquipmentTypeInput extends PartialType(

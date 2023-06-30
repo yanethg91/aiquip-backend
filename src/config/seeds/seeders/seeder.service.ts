@@ -1,11 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { DATA_CONNECTION } from '../../type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import {
-  COUNTRY_SEED,
-  MUNICIPALITIES_ONEI_SEED,
-  PROVINCES_SEED,
-} from '../seed';
 
 @Injectable()
 export class SeedService {

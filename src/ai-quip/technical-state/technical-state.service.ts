@@ -9,11 +9,9 @@ import {
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
-import { DataSource, In } from 'typeorm';
+import { DataSource } from 'typeorm';
 import { TechnicalStatePaginationDtoOut } from './dto/pagination-techical-state.dto';
 import { TechnicalState } from './entities/technical-state.entity';
-import { PersonPositionDto } from '../person-position/dto/person-position.dto';
-import { PersonPosition } from '../person-position/entities/person-position.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { TechnicalStateDto } from './dto/technical-states.dto';
 

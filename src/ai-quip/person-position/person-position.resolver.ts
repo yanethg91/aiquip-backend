@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { PersonPositionService } from './person-position.service';
 import { PersonPosition } from './entities/person-position.entity';
 import { CreatePersonPositionInput } from './dto/create-person-position.input';

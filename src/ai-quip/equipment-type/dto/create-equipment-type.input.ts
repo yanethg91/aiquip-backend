@@ -1,11 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { InputType, Field } from '@nestjs/graphql';
+import { Field, InputType } from '@nestjs/graphql';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
-import { StringToNumberValidator } from '../../../config/custom-class-validators/string-to-number.validator';
-import { MaxLength, IsNotEmpty, IsString, Validate } from 'class-validator';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
-import { EquipmentGroupDto } from '../../equipment-group/dto/equipment-group.dto';
+import {
+  NotNumberStringValidator,
+  StringToNumberValidator,
+} from '@ai-package/nest-common';
+import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
 
 @InputType()
 export class CreateEquipmentTypeInput {

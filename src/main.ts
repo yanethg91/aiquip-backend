@@ -1,4 +1,4 @@
-import { NestFactory, HttpAdapterHost } from '@nestjs/core';
+import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DataSourceConfig } from './config/type-orm/datasource.config';
 import { WinstonModule } from 'nest-winston';

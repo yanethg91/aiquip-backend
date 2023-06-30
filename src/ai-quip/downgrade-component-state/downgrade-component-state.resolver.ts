@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { DowngradeComponentStateService } from './downgrade-component-state.service';
 import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
 import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';

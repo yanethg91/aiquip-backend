@@ -1,5 +1,4 @@
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { GraphQLError, GraphQLFormattedError } from 'graphql';
 
 export const apollo: ApolloDriverConfig = {
   driver: ApolloDriver,

@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { EquipmentGroupDto } from '../../equipment-group/dto/equipment-group.dto';
 

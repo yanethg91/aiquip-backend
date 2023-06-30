@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
-import { CBaseEntity } from 'src/config/base-entity/base.entity';
+import { Field, ObjectType } from '@nestjs/graphql';
+import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity } from 'typeorm';
 import { CurrentSituationRules } from '../../../config/rules/current-situation.rules';
 

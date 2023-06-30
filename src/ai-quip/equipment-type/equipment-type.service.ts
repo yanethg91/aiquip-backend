@@ -9,13 +9,10 @@ import {
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
-import { DataSource, In } from 'typeorm';
+import { DataSource } from 'typeorm';
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
 import { EquipmentType } from './entities/equipment-type.entity';
-import { BrandDto } from '../brand/dto/brand.dto';
-import { Brand } from '../brand/entities/brand.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
-import { EquipmentGroupDto } from '../equipment-group/dto/equipment-group.dto';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
 
 @Injectable()

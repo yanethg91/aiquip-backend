@@ -1,4 +1,4 @@
-import { Logger, NestMiddleware } from '@nestjs/common';
+import { NestMiddleware } from '@nestjs/common';
 import { LoggerCustom } from '../util/algorithm/logger-custom';
 import { LogEnum } from '../../common/enums/log.enum';
 
