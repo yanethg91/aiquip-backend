@@ -11,7 +11,7 @@ import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
-    ValidatorsCustom,
+  ValidatorsCustom,
 } from '@ai-package/nest-common';
 
 @Injectable()
