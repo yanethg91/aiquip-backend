@@ -41,6 +41,7 @@ import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-sta
     AutomapperModule.forRoot({
       strategyInitializer: classes(),
     }),
+    MachineryTypeModule,
     PersonPositionModule,
     EngineTypeModule,
     CurrentSituationModule,
@@ -49,7 +50,6 @@ import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-sta
     ModelModule,
     EquipmentTypeModule,
     EquipmentGroupModule,
-    MachineryTypeModule,
     DowngradeComponentModule,
     DowngradeComponentStateModule,
   ],

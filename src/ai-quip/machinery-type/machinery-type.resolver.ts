@@ -25,26 +25,15 @@ export class MachineryTypeResolver {
     return await this.service.findAllPagination(pagination);
   }
 
-  //@Query(() => MachineryType, { name: 'machinerytype' })
-  //findOne(@Args('id', { type: () => String}) id: string) {
-  //  return this.service.findOne(id);
-  //}
-
   @Mutation(() => MachineryTypeDto)
   async createMachineryType(
     @Args('createMachineryType')
-    machinerytypeInput: CreateMachineryTypeInput,
+    machineryTypeInput: CreateMachineryTypeInput,
   ): Promise<MachineryTypeDto> {
-    return await this.service.createMachineryType(
-      this.mapper.map(
-        machinerytypeInput,
-        CreateMachineryTypeInput,
-        MachineryType,
-      ),
-    );
+    return await this.service.createMachineryType(machineryTypeInput);
   }
 
-  @Mutation(() => MachineryType)
+  @Mutation(() => MachineryTypeDto)
   async updateMachineryType(
     @Args('updateMachineryType')
     machinerytypeInput: UpdateMachineryTypeInput,

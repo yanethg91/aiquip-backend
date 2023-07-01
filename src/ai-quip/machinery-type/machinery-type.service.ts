@@ -61,10 +61,14 @@ export class MachineryTypeService extends CrudServiceBase<MachineryType> {
   async createMachineryType(
     createMachineryType: CreateMachineryTypeInput,
   ): Promise<MachineryType> {
+    console.log(createMachineryType);
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager
-        .getRepository(MachineryType)
-        .save(createMachineryType);
+      console.log('HERE');
+      const p = await transactionManager.getRepository(MachineryType).save({
+        name: createMachineryType.name,
+      });
+      console.log(p);
+      return p;
     });
   }
 

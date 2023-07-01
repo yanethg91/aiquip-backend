@@ -5,7 +5,7 @@ import { AutoMap } from '@automapper/classes';
 import { MachineryTypeRules } from 'src/config/rules/Machinery-type.rules';
 
 @ObjectType()
-@Entity({ name: 'Machinerytype' })
+@Entity({ name: 'machinery_type' })
 export class MachineryType extends CBaseEntity {
   @Column({
     type: 'varchar',
@@ -16,6 +16,7 @@ export class MachineryType extends CBaseEntity {
   @Index()
   @Field({
     description: 'Nombre completo del tipo de maquinaria',
+    nullable: MachineryTypeRules.nameNull,
   })
   @AutoMap()
   name: string;

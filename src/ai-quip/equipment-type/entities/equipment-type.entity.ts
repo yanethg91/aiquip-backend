@@ -5,8 +5,8 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
-@ObjectType()
 @Entity({ name: 'equipment_type' })
+@ObjectType()
 export class EquipmentType extends CBaseEntity {
   @Column({
     type: 'varchar',
