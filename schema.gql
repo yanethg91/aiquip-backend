@@ -113,6 +113,27 @@ type Brand {
   models: [Model!]!
 }
 
+type MachineryType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
 type EngineTypeDto {
   """EngineType id database column. Type: string"""
   id: String!
@@ -256,40 +277,6 @@ type EquipmentTypePaginationDtoOut {
   items: [EquipmentTypeDto!]!
 }
 
-type MachinaryType {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Date!
-
-  """Nombre completo del tipo de maquinaria"""
-  name: String!
-}
-
-type MachinaryTypeDto {
-  """MachinaryType id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del tipo de maquinaria"""
-  name: String!
-}
-
-type MachinaryTypePaginationDtoOut {
-  count: Float!
-  items: [MachinaryTypeDto!]!
-}
-
 type DowngradeComponentDto {
   """DowngradeComponentTest id database column. Type: string"""
   id: String!
@@ -319,11 +306,24 @@ type DowngradeComponentStatePaginationDtoOut {
   items: [DowngradeComponentStateDto!]!
 }
 
+type MachineryTypeDto {
+  """MachinaryType id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
+type MachineryTypePaginationDtoOut {
+  count: Float!
+  items: [MachineryTypeDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
 type Query {
-  getMachinaryType(paginationDto: PaginateDTO!): MachinaryTypePaginationDtoOut!
+  getMachineryType(paginationDto: PaginateDTO!): MachineryTypePaginationDtoOut!
   getPersonPosition(paginationDto: PaginateDTO!): PersonPositionPaginationDtoOut!
   getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
   getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
@@ -428,9 +428,9 @@ input FilterOperation {
 }
 
 type Mutation {
-  createMachinaryType(createMachinaryType: CreateMachinaryTypeInput!): MachinaryTypeDto!
-  updateMachinaryType(updateMachinaryType: UpdateMachinaryTypeInput!): MachinaryType!
-  removeMachinaryType(ids: [String!]!): Boolean!
+  createMachineryType(createMachinaryType: CreateMachineryTypeInput!): MachineryTypeDto!
+  updateMachineryType(updateMachinaryType: UpdateMachineryTypeInput!): MachineryType!
+  removeMachineryType(ids: [String!]!): Boolean!
   createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPositionDto!
   updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPositionDto!
   removePersonPosition(ids: [String!]!): Boolean!
@@ -463,17 +463,17 @@ type Mutation {
   removeDowngradeComponentState(ids: [String!]!): Boolean!
 }
 
-input CreateMachinaryTypeInput {
+input CreateMachineryTypeInput {
   """Nombre completo del tipo de maquinaria"""
   name: String!
 }
 
-input UpdateMachinaryTypeInput {
-  """Nombre completo del tipo de maquinaria"""
-  name: String
-
+input UpdateMachineryTypeInput {
   """MachinaryType id database column. Type: string"""
   id: String!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String
 }
 
 input CreatePersonPositionInput {

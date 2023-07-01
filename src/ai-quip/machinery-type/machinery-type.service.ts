@@ -1,28 +1,27 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
-import { CreateMachinaryTypeInput } from './dto/create-machinary-type.input';
-import { MachinaryTypeDto } from './dto/machinary-type.dto';
-import { MachinaryTypePaginationDtoOut } from './dto/pagination-machinary-type.dto';
-import { UpdateMachinaryTypeInput } from './dto/update-machinary-type.input';
-import { MachinaryType } from './entities/machinary-type.entity';
-import { reasign } from 'src/config/util/algorithm/reasign';
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
+  reasign,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
+import { MachineryType } from './entities/machinery-type.entity';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+import { DataSource } from 'typeorm';
+import { MachineryTypePaginationDtoOut } from './dto/pagination-machinary-type.dto';
+import { CreateMachineryTypeInput } from './dto/create-machinery-type.input';
+import { UpdateMachineryTypeInput } from './dto/update-machinery-type.input';
 
 @Injectable()
-export class MachinaryTypeService extends CrudServiceBase<MachinaryType> {
+export class MachineryTypeService extends CrudServiceBase<MachineryType> {
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
-    super(connection.getRepository(MachinaryType));
+    super(connection.getRepository(MachineryType));
   }
 
   async findAllPagination(
     paginate: PaginateDTO,
-  ): Promise<MachinaryTypePaginationDtoOut> {
+  ): Promise<MachineryTypePaginationDtoOut> {
     const {
       skip,
       take,
@@ -38,18 +37,18 @@ export class MachinaryTypeService extends CrudServiceBase<MachinaryType> {
       searchFields,
       sortField,
       this.connection
-        .getRepository(MachinaryType)
-        .createQueryBuilder('machinarytype'),
+        .getRepository(MachineryType)
+        .createQueryBuilder('machineryType'),
       orSearchFields,
       select,
       reports,
     );
   }
 
-  async findOne(id: string): Promise<MachinaryType> {
+  async findOne(id: string): Promise<MachineryType> {
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
-        .getRepository(MachinaryType)
+        .getRepository(MachineryType)
         .findOneOrFail({
           where: {
             id: id,
@@ -58,22 +57,22 @@ export class MachinaryTypeService extends CrudServiceBase<MachinaryType> {
     });
   }
 
-  async createMachinaryType(
-    createMachinaryType: CreateMachinaryTypeInput,
-  ): Promise<MachinaryType> {
+  async createMachineryType(
+    createMachinaryType: CreateMachineryTypeInput,
+  ): Promise<MachineryType> {
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
-        .getRepository(MachinaryType)
+        .getRepository(MachineryType)
         .save(createMachinaryType);
     });
   }
 
-  async updateMachinaryType(
-    updateMachinaryType: UpdateMachinaryTypeInput,
-  ): Promise<MachinaryTypeDto> {
+  async updateMachineryType(
+    updateMachinaryType: UpdateMachineryTypeInput,
+  ): Promise<MachineryType> {
     return await this.connection.transaction(async (transactionManager) => {
       const machinarytypeOnDB = await transactionManager
-        .getRepository(MachinaryType)
+        .getRepository(MachineryType)
         .findOne({
           where: {
             id: updateMachinaryType.id,
@@ -83,7 +82,7 @@ export class MachinaryTypeService extends CrudServiceBase<MachinaryType> {
       reasign(updateMachinaryType, machinarytypeOnDB, ['id']);
 
       return await transactionManager
-        .getRepository(MachinaryType)
+        .getRepository(MachineryType)
         .save(machinarytypeOnDB);
     });
   }
@@ -91,11 +90,11 @@ export class MachinaryTypeService extends CrudServiceBase<MachinaryType> {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: MachinaryType[] = await this.findByIds(ids, true);
+    const leftId: MachineryType[] = await this.findByIds(ids, true);
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection.getRepository(MachinaryType).softDelete(ids);
+    await this.connection.getRepository(MachineryType).softDelete(ids);
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 

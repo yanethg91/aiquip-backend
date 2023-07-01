@@ -23,6 +23,7 @@ export class UpdateEngineTypeInput extends PartialType(CreateEngineTypeInput) {
   @AutoMap()
   @MaxLength(EngineTypeRules.nameLength)
   @Validate(NotNumberStringValidator)
+  @Validate((object, value) => value !== undefined || null)
   name?: string;
 
   @Field({
@@ -31,6 +32,6 @@ export class UpdateEngineTypeInput extends PartialType(CreateEngineTypeInput) {
   })
   @AutoMap()
   @MaxLength(EngineTypeRules.initialsLength)
-  @Validate(NotNumberStringValidator)
+  @Validate((object, value) => value !== undefined || null)
   initials?: string;
 }

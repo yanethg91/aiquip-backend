@@ -1,5 +1,6 @@
+import { Field, InputType } from '@nestjs/graphql';
+import { MachineryTypeRules } from '../../../config/rules/machinery-type.rules';
 import { AutoMap } from '@automapper/classes';
-import { InputType, Field } from '@nestjs/graphql';
 import {
   IsNotEmpty,
   IsString,
@@ -7,10 +8,9 @@ import {
   Validate,
 } from '@nestjs/class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
-import { MachineryTypeRules } from 'src/config/rules/machinery-type.rules';
 
 @InputType()
-export class CreateMachinaryTypeInput {
+export class CreateMachineryTypeInput {
   @Field({
     description: 'Nombre completo del tipo de maquinaria',
     nullable: MachineryTypeRules.nameNull,
