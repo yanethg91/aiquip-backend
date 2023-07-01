@@ -3,9 +3,9 @@ import { AutoMap } from '@automapper/classes';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 
 @ObjectType()
-export class MachineryTypeDto {
+export class MachinaryTypeDto {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('MachineryType id'),
+    description: GeneralMessages.fieldDescription('MachinaryType id'),
   })
   @AutoMap()
   id: string;

@@ -256,17 +256,38 @@ type EquipmentTypePaginationDtoOut {
   items: [EquipmentTypeDto!]!
 }
 
-type MachineryTypeDto {
-  """MachineryType id database column. Type: string"""
+type MachinaryType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
+type MachinaryTypeDto {
+  """MachinaryType id database column. Type: string"""
   id: String!
 
   """Nombre completo del tipo de maquinaria"""
   name: String!
 }
 
-type MachineryTypePaginationDtoOut {
+type MachinaryTypePaginationDtoOut {
   count: Float!
-  items: [MachineryTypeDto!]!
+  items: [MachinaryTypeDto!]!
 }
 
 type DowngradeComponentDto {
@@ -302,7 +323,7 @@ type DowngradeComponentStatePaginationDtoOut {
 scalar Date
 
 type Query {
-  getMachineryType(paginationDto: PaginateDTO!): MachineryTypePaginationDtoOut!
+  getMachinaryType(paginationDto: PaginateDTO!): MachinaryTypePaginationDtoOut!
   getPersonPosition(paginationDto: PaginateDTO!): PersonPositionPaginationDtoOut!
   getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
   getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
@@ -407,9 +428,9 @@ input FilterOperation {
 }
 
 type Mutation {
-  createMachineryType(createMachineryType: CreateMachineryTypeInput!): MachineryTypeDto!
-  updateMachineryType(updateMachineryType: UpdateMachineryTypeInput!): MachineryTypeDto!
-  removeMachineryType(ids: [String!]!): Boolean!
+  createMachinaryType(createMachinaryType: CreateMachinaryTypeInput!): MachinaryTypeDto!
+  updateMachinaryType(updateMachinaryType: UpdateMachinaryTypeInput!): MachinaryType!
+  removeMachinaryType(ids: [String!]!): Boolean!
   createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPositionDto!
   updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPositionDto!
   removePersonPosition(ids: [String!]!): Boolean!
@@ -442,16 +463,16 @@ type Mutation {
   removeDowngradeComponentState(ids: [String!]!): Boolean!
 }
 
-input CreateMachineryTypeInput {
+input CreateMachinaryTypeInput {
   """Nombre completo del tipo de maquinaria"""
   name: String!
 }
 
-input UpdateMachineryTypeInput {
+input UpdateMachinaryTypeInput {
   """Nombre completo del tipo de maquinaria"""
   name: String
 
-  """MachineryType id database column. Type: string"""
+  """MachinaryType id database column. Type: string"""
   id: String!
 }
 

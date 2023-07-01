@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { MachineryTypeService } from './machinery-type.service';
+import { MachinaryTypeService } from './machinary-type.service';
 
-describe('MachineryTypeService', () => {
-  let service: MachineryTypeService;
+describe('MachinaryTypeService', () => {
+  let service: MachinaryTypeService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [MachineryTypeService],
+      providers: [MachinaryTypeService],
     }).compile();
 
-    service = module.get<MachineryTypeService>(MachineryTypeService);
+    service = module.get<MachinaryTypeService>(MachinaryTypeService);
   });
 
   it('should be defined', () => {

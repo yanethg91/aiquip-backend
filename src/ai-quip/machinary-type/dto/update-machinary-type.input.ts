@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, InputType, PartialType } from '@nestjs/graphql';
+import { InputType, Field, PartialType } from '@nestjs/graphql';
 import {
   IsNotEmpty,
   IsUUID,
@@ -7,16 +7,16 @@ import {
   Validate,
 } from '@nestjs/class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
-import { MachineryTypeRules } from 'src/config/rules/Machinery-type.rules';
-import { CreateMachineryTypeInput } from './create-Machinery-type.input';
+import { MachineryTypeRules } from 'src/config/rules/machinery-type.rules';
+import { CreateMachinaryTypeInput } from './create-machinary-type.input';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 
 @InputType()
-export class UpdateMachineryTypeInput extends PartialType(
-  CreateMachineryTypeInput,
+export class UpdateMachinaryTypeInput extends PartialType(
+  CreateMachinaryTypeInput,
 ) {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('MachineryType id'),
+    description: GeneralMessages.fieldDescription('MachinaryType id'),
   })
   @AutoMap()
   @IsUUID()
