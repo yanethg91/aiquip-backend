@@ -1,12 +1,14 @@
-import { ObjectType, Field } from '@nestjs/graphql';
-import { CBaseEntity } from '@ai-package/nest-common';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { Column, Entity, Index } from 'typeorm';
+import { MachineryTypeRules } from '../../../config/rules/machinery-type.rules';
 import { AutoMap } from '@automapper/classes';
-import { MachineryTypeRules } from 'src/config/rules/machinery-type.rules';
+import { CBaseEntity } from '@ai-package/nest-common';
 
 @ObjectType()
-@Entity({ name: 'machinarytype' })
-export class MachinaryType extends CBaseEntity {
+@Entity({
+  name: 'machinery_type',
+})
+export class MachineryType extends CBaseEntity {
   @Column({
     type: 'varchar',
     unique: MachineryTypeRules.nameUnique,
