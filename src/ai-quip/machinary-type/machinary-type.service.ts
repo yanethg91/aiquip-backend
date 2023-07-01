@@ -1,24 +1,24 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { CreateMachinaryTypeInput } from './dto/create-machinary-type.input';
 import { MachinaryTypeDto } from './dto/machinary-type.dto';
 import { MachinaryTypePaginationDtoOut } from './dto/pagination-machinary-type.dto';
 import { UpdateMachinaryTypeInput } from './dto/update-machinary-type.input';
 import { MachinaryType } from './entities/machinary-type.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
-import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
-import { PersonPosition } from '../person-position/entities/person-position.entity';
 import {
+  CrudServiceBase,
   PaginateDTO,
   Pagination,
-  AllowedOperation,
+    ValidatorsCustom,
 } from '@ai-package/nest-common';
 
 @Injectable()
-export class MachinaryTypeService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+export class MachinaryTypeService extends CrudServiceBase<MachinaryType> {
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+    super(connection.getRepository(MachinaryType));
+  }
 
   async findAllPagination(
     paginate: PaginateDTO,
@@ -91,36 +91,14 @@ export class MachinaryTypeService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: MachinaryTypeDto[] = (
-      await this.findAllPagination({
-        skip: 0,
-        take: -1,
-        searchFields: [
-          {
-            field: 'id',
-            values: ids,
-            operation: AllowedOperation.IN,
-          },
-        ],
-      })
-    ).items;
+    const leftId: MachinaryType[] = await this.findByIds(ids, true);
 
-    try {
-      leftId.length > 0 &&
-        (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(PersonPosition)
-            .softRemove(leftId);
-        }));
-    } catch (_) {
-      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
-    }
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    if (leftId.length < ids.length) {
-      throw new CantDeleteAllElements(
-        `No se pudieron borrar todos los elementos.`,
-      );
-    }
+    await this.connection.getRepository(MachinaryType).softDelete(ids);
+
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
     return true;
   }
 }
