@@ -61,8 +61,7 @@ export class DowngradeComponentService {
   async createDowngradeComponent(
     createDowngradeComponent: CreateDowngradeComponentInput,
   ): Promise<DowngradeComponentDto> {
-
-    console.log("HERERE")
+    console.log('HERERE');
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(DowngradeComponent)
