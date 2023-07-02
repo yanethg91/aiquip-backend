@@ -5,7 +5,7 @@ import { DowngradeComponentStateRules } from 'src/config/rules/downgrade-compone
 import { Column, Entity } from 'typeorm';
 
 @ObjectType()
-@Entity({ name: 'equipment_type' })
+@Entity({ name: 'downgrade_state' })
 export class DowngradeComponentState extends CBaseEntity {
   @Column({
     type: 'varchar',

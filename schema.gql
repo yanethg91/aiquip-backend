@@ -285,7 +285,7 @@ type DowngradeComponentDto {
   name: String!
 
   """Descripcion del componente de baja."""
-  descript: String!
+  description: String!
 }
 
 type DowngradeComponentPaginationDtoOut {
@@ -428,8 +428,8 @@ input FilterOperation {
 }
 
 type Mutation {
-  createMachineryType(createMachinaryType: CreateMachineryTypeInput!): MachineryTypeDto!
-  updateMachineryType(updateMachinaryType: UpdateMachineryTypeInput!): MachineryType!
+  createMachineryType(createMachineryType: CreateMachineryTypeInput!): MachineryTypeDto!
+  updateMachineryType(updateMachineryType: UpdateMachineryTypeInput!): MachineryType!
   removeMachineryType(ids: [String!]!): Boolean!
   createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPositionDto!
   updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPositionDto!
@@ -651,7 +651,7 @@ input CreateDowngradeComponentInput {
   name: String!
 
   """Descripcion del componente de baja."""
-  descript: String!
+  description: String!
 }
 
 input UpdateDowngradeComponentInput {
@@ -659,7 +659,7 @@ input UpdateDowngradeComponentInput {
   name: String
 
   """Descripcion del componente de baja."""
-  descript: String
+  description: String
 
   """DowngradeComponentTest id database column. Type: string"""
   id: String!

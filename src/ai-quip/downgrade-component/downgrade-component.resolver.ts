@@ -32,10 +32,10 @@ export class DowngradeComponentResolver {
   @Mutation(() => DowngradeComponentDto)
   async createDowngradeComponent(
     @Args('createDowngradeComponent')
-    downgradecomponentInput: CreateDowngradeComponentInput,
+    downgradeComponentInput: CreateDowngradeComponentInput,
   ): Promise<DowngradeComponentDto> {
     return this.mapper.map(
-      await this.service.createDowngradeComponent(downgradecomponentInput),
+      await this.service.createDowngradeComponent(downgradeComponentInput),
       DowngradeComponent,
       DowngradeComponentDto,
     );
@@ -44,10 +44,10 @@ export class DowngradeComponentResolver {
   @Mutation(() => DowngradeComponentDto)
   async updateDowngradeComponent(
     @Args('updateDowngradeComponent')
-    downgradecomponentInput: UpdateDowngradeComponentInput,
+    downgradeComponentInput: UpdateDowngradeComponentInput,
   ): Promise<DowngradeComponentDto> {
     return this.mapper.map(
-      await this.service.updateDowngradeComponent(downgradecomponentInput),
+      await this.service.updateDowngradeComponent(downgradeComponentInput),
       DowngradeComponent,
       DowngradeComponentDto,
     );

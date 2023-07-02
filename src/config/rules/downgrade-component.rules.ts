@@ -1,15 +1,15 @@
 export class DowngradeComponentRules {
   // Unique
   static nameUnique = true;
-  static descriptUnique = false;
+  static descriptionUnique = false;
 
   // Length
   static nameLength = 100;
-  static descriptLength = 250;
+  static descriptionLength = 250;
 
   // Null
   static nameNull = false;
-  static descriptNull = false;
+  static descriptionNull = false;
 
   // Description
 

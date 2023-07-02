@@ -5,7 +5,7 @@ import { DowngradeComponentRules } from 'src/config/rules/downgrade-component.ru
 import { Column, Entity } from 'typeorm';
 
 @ObjectType()
-@Entity({ name: 'equipment_type' })
+@Entity({ name: 'downgrade' })
 export class DowngradeComponent extends CBaseEntity {
   @Column({
     type: 'varchar',
@@ -22,14 +22,14 @@ export class DowngradeComponent extends CBaseEntity {
 
   @Column({
     type: 'varchar',
-    unique: DowngradeComponentRules.descriptUnique,
-    length: DowngradeComponentRules.descriptLength,
-    nullable: DowngradeComponentRules.descriptNull,
+    unique: DowngradeComponentRules.descriptionUnique,
+    length: DowngradeComponentRules.descriptionLength,
+    nullable: DowngradeComponentRules.descriptionNull,
   })
   @Field({
     description: 'Descripcion del componente de baja.',
-    nullable: DowngradeComponentRules.descriptNull,
+    nullable: DowngradeComponentRules.descriptionNull,
   })
   @AutoMap()
-  descript: string;
+  description: string;
 }
