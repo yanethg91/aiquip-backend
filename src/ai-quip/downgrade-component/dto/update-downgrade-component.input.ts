@@ -32,6 +32,6 @@ export class UpdateDowngradeComponentInput extends PartialType(
     nullable: true,
   })
   @AutoMap()
-  @MaxLength(DowngradeComponentRules.descriptLength)
-  descript?: string;
+  @MaxLength(DowngradeComponentRules.descriptionLength)
+  description?: string;
 }

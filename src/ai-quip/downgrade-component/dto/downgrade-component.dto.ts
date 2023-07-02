@@ -20,5 +20,5 @@ export class DowngradeComponentDto {
     description: 'Descripcion del componente de baja.',
   })
   @AutoMap()
-  descript: string;
+  description: string;
 }

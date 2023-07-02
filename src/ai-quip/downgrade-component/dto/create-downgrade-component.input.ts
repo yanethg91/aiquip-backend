@@ -19,11 +19,11 @@ export class CreateDowngradeComponentInput {
 
   @Field({
     description: 'Descripcion del componente de baja.',
-    nullable: DowngradeComponentRules.descriptNull,
+    nullable: DowngradeComponentRules.descriptionNull,
   })
   @AutoMap()
-  @MaxLength(DowngradeComponentRules.descriptLength)
+  @MaxLength(DowngradeComponentRules.descriptionLength)
   @IsNotEmpty()
   @IsString()
-  descript: string;
+  description: string;
 }
