@@ -10,9 +10,7 @@ describe('DowngradeComponentResolver', () => {
       providers: [DowngradeComponentResolver, DowngradeComponentService],
     }).compile();
 
-    resolver = module.get<DowngradeComponentResolver>(
-      DowngradeComponentResolver,
-    );
+    resolver = module.get<DowngradeComponentResolver>(DowngradeComponentResolver);
   });
 
   it('should be defined', () => {

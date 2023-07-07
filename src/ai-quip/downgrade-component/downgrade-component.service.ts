@@ -1,9 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateDowngradeComponentInput } from './dto/create-downgrade-component.input';
 import { UpdateDowngradeComponentInput } from './dto/update-downgrade-component.input';
-
-import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
@@ -11,14 +8,18 @@ import { DowngradeComponentDto } from './dto/downgrade-component.dto';
 import { DowngradeComponentPaginationDtoOut } from './dto/pagination-downgrade-component.dto';
 import { DowngradeComponent } from './entities/downgrade-component.entity';
 import {
-  AllowedOperation,
+  CrudServiceBase,
   PaginateDTO,
   Pagination,
+  ValidatorsCustom,
 } from '@ai-package/nest-common';
+import { MachineryType } from '../machinery-type/entities/machinery-type.entity';
 
 @Injectable()
-export class DowngradeComponentService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+export class DowngradeComponentService extends CrudServiceBase<DowngradeComponent> {
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+    super(connection.getRepository(DowngradeComponent));
+  }
 
   async findAllPagination(
     paginate: PaginateDTO,
@@ -92,36 +93,14 @@ export class DowngradeComponentService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: DowngradeComponentDto[] = (
-      await this.findAllPagination({
-        skip: 0,
-        take: -1,
-        searchFields: [
-          {
-            field: 'id',
-            values: ids,
-            operation: AllowedOperation.IN,
-          },
-        ],
-      })
-    ).items;
+    const leftId: MachineryType[] = await this.findByIds(ids, true);
 
-    try {
-      leftId.length > 0 &&
-        (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(DowngradeComponent)
-            .softRemove(leftId);
-        }));
-    } catch (_) {
-      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
-    }
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    if (leftId.length < ids.length) {
-      throw new CantDeleteAllElements(
-        `No se pudieron borrar todos los elementos.`,
-      );
-    }
+    await this.connection.getRepository(MachineryType).softDelete(ids);
+
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
     return true;
   }
 }
