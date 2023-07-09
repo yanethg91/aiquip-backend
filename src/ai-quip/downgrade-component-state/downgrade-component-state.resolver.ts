@@ -24,19 +24,14 @@ export class DowngradeComponentStateResolver {
     return await this.service.findAllPagination(pagination);
   }
 
-  //@Query(() => DowngradeComponentState, { name: 'downgradecomponentstate' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
-  //  return this.downgradecomponentstateService.findOne(id);
-  //}
-
   @Mutation(() => DowngradeComponentStateDto)
   async createDowngradeComponentState(
     @Args('createDowngradeComponentState')
-    downgradecomponentstateInput: CreateDowngradeComponentStateInput,
+    downgradeComponentStateInput: CreateDowngradeComponentStateInput,
   ): Promise<DowngradeComponentStateDto> {
     return this.mapper.map(
       await this.service.createDowngradeComponentState(
-        downgradecomponentstateInput,
+          downgradeComponentStateInput,
       ),
       DowngradeComponentState,
       DowngradeComponentStateDto,
@@ -46,11 +41,11 @@ export class DowngradeComponentStateResolver {
   @Mutation(() => DowngradeComponentStateDto)
   async updateDowngradeComponentState(
     @Args('updateDowngradeComponentState')
-    downgradecomponentstateInput: UpdateDowngradeComponentStateInput,
+    downgradeComponentStateInput: UpdateDowngradeComponentStateInput,
   ): Promise<DowngradeComponentStateDto> {
     return this.mapper.map(
       await this.service.updateDowngradeComponentState(
-        downgradecomponentstateInput,
+          downgradeComponentStateInput,
       ),
       DowngradeComponentState,
       DowngradeComponentStateDto,

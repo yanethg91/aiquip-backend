@@ -24,11 +24,6 @@ export class DowngradeComponentResolver {
     return await this.service.findAllPagination(pagination);
   }
 
-  //@Query(() => DowngradeComponent, { name: 'downgradecomponent' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
-  //  return this.downgradecomponentService.findOne(id);
-  //}
-
   @Mutation(() => DowngradeComponentDto)
   async createDowngradeComponent(
     @Args('createDowngradeComponent')

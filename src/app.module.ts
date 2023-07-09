@@ -8,7 +8,6 @@ import { AutomapperModule } from '@automapper/nestjs';
 import { classes } from '@automapper/classes';
 import { DateScalar } from './config/graphql/date.scalars';
 import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
-import { LoggerMiddleware } from './config/middleware/logger.middleware';
 import { EngineTypeModule } from './ai-quip/engine-type/engine-type.module';
 import { PersonPositionModule } from './ai-quip/person-position/person-position.module';
 import { CurrentSituationModule } from './ai-quip/current-situation/current-situation.module';
@@ -20,6 +19,7 @@ import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.mod
 import { MachineryTypeModule } from './ai-quip/machinery-type/machinery-type.module';
 import { DowngradeComponentModule } from './ai-quip/downgrade-component/downgrade-component.module';
 import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-state/downgrade-component-state.module';
+import { LoggerMiddleware } from './config/middleware/logger.middleware';
 
 @Module({
   imports: [
@@ -45,7 +45,7 @@ import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-sta
     PersonPositionModule,
     EngineTypeModule,
     DowngradeComponentModule,
-      DowngradeComponentStateModule,
+    DowngradeComponentStateModule,
     CurrentSituationModule,
     TechnicalStateModule,
     BrandModule,

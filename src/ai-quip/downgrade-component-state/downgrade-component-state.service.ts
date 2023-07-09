@@ -1,9 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';
 import { UpdateDowngradeComponentStateInput } from './dto/update-downgrade-component-state.input';
-
-import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
@@ -11,14 +8,18 @@ import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto'
 import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
 import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
 import {
-  AllowedOperation,
+  CrudServiceBase,
   PaginateDTO,
   Pagination,
+  ValidatorsCustom,
 } from '@ai-package/nest-common';
+import { MachineryType } from '../machinery-type/entities/machinery-type.entity';
 
 @Injectable()
-export class DowngradeComponentStateService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+export class DowngradeComponentStateService extends CrudServiceBase<DowngradeComponentState> {
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+    super(connection.getRepository(DowngradeComponentState));
+  }
 
   async findAllPagination(
     paginate: PaginateDTO,
@@ -39,7 +40,7 @@ export class DowngradeComponentStateService {
       sortField,
       this.connection
         .getRepository(DowngradeComponentState)
-        .createQueryBuilder('downgradecomponentstate'),
+        .createQueryBuilder('downgradeComponentState'),
       orSearchFields,
       select,
       reports,
@@ -93,36 +94,14 @@ export class DowngradeComponentStateService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: DowngradeComponentStateDto[] = (
-      await this.findAllPagination({
-        skip: 0,
-        take: -1,
-        searchFields: [
-          {
-            field: 'id',
-            values: ids,
-            operation: AllowedOperation.IN,
-          },
-        ],
-      })
-    ).items;
+    const leftId: DowngradeComponentState[] = await this.findByIds(ids, true);
 
-    try {
-      leftId.length > 0 &&
-        (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(DowngradeComponentState)
-            .softRemove(leftId);
-        }));
-    } catch (_) {
-      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
-    }
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    if (leftId.length < ids.length) {
-      throw new CantDeleteAllElements(
-        `No se pudieron borrar todos los elementos.`,
-      );
-    }
+    await this.connection.getRepository(DowngradeComponentState).softDelete(ids);
+
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
     return true;
   }
 }

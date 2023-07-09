@@ -40,7 +40,7 @@ export class DowngradeComponentService extends CrudServiceBase<DowngradeComponen
       sortField,
       this.connection
         .getRepository(DowngradeComponent)
-        .createQueryBuilder('downgradecomponent'),
+        .createQueryBuilder('downgradeComponent'),
       orSearchFields,
       select,
       reports,
@@ -62,7 +62,6 @@ export class DowngradeComponentService extends CrudServiceBase<DowngradeComponen
   async createDowngradeComponent(
     createDowngradeComponent: CreateDowngradeComponentInput,
   ): Promise<DowngradeComponentDto> {
-    console.log('HERERE');
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(DowngradeComponent)
@@ -74,7 +73,7 @@ export class DowngradeComponentService extends CrudServiceBase<DowngradeComponen
     updateDowngradeComponent: UpdateDowngradeComponentInput,
   ): Promise<DowngradeComponent> {
     return await this.connection.transaction(async (transactionManager) => {
-      const downgradecomponentOnDB = await transactionManager
+      const downgradeComponentOnDB = await transactionManager
         .getRepository(DowngradeComponent)
         .findOneOrFail({
           where: {
@@ -82,22 +81,22 @@ export class DowngradeComponentService extends CrudServiceBase<DowngradeComponen
           },
         });
 
-      reasign(updateDowngradeComponent, downgradecomponentOnDB, ['id']);
+      reasign(updateDowngradeComponent, downgradeComponentOnDB, ['id']);
 
       return await transactionManager
         .getRepository(DowngradeComponent)
-        .save(downgradecomponentOnDB);
+        .save(downgradeComponentOnDB);
     });
   }
 
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: MachineryType[] = await this.findByIds(ids, true);
+    const leftId: DowngradeComponent[] = await this.findByIds(ids, true);
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection.getRepository(MachineryType).softDelete(ids);
+    await this.connection.getRepository(DowngradeComponent).softDelete(ids);
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
