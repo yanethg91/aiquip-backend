@@ -31,6 +31,13 @@ module.exports = {
         format: ['camelCase'],
       },
       {
+        "selector": "enumMember",
+        "format": [
+          "UPPER_CASE"
+        ],
+        "leadingUnderscore": "forbid"
+      },
+      {
         selector: 'variable',
         modifiers: ['const'],
         format: ['UPPER_CASE', 'snake_case', 'camelCase'],
@@ -40,6 +47,24 @@ module.exports = {
       {
         selector: 'typeLike',
         format: ['PascalCase'],
+      },
+      {
+        "selector": "classProperty",
+        "format": [
+          "camelCase"
+        ]
+      },
+      {
+        "selector": "classProperty",
+        "modifiers": [
+          "private"
+        ],
+        "format": [
+          "camelCase"
+        ],
+        "prefix": [
+          "_"
+        ]
       },
       {
         selector: 'memberLike',
