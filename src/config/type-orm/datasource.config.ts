@@ -5,23 +5,23 @@ import * as Process from 'process';
 import { ConfigService } from '@nestjs/config';
 
 export class DataSourceConfig {
-  private static conn: Map<string, DataSource> = new Map<string, DataSource>();
-  private static defaultCon = 'default';
+  private static _conn: Map<string, DataSource> = new Map<string, DataSource>();
+  private static _defaultCon = 'default';
 
   public static getConnection(
     configService: ConfigService,
-    name: string = DataSourceConfig.defaultCon,
+    name: string = DataSourceConfig._defaultCon,
   ): DataSource {
-    if (!DataSourceConfig.conn.has(DataSourceConfig.defaultCon)) {
-      name = DataSourceConfig.defaultCon;
+    if (!DataSourceConfig._conn.has(DataSourceConfig._defaultCon)) {
+      name = DataSourceConfig._defaultCon;
       DataSourceConfig.createConnection(
-        DataSourceConfig.defaultCon,
+        DataSourceConfig._defaultCon,
         TypeOrmConfig.dataSourceConnection(configService),
       );
     }
 
-    return name && DataSourceConfig.conn.has(name)
-      ? DataSourceConfig.conn.get(name)
+    return name && DataSourceConfig._conn.has(name)
+      ? DataSourceConfig._conn.get(name)
       : null;
   }
 
@@ -30,12 +30,12 @@ export class DataSourceConfig {
     source: DataSourceOptions,
   ): void {
     DataSourceConfig.connectionValidation(name);
-    DataSourceConfig.conn.set(name, new DataSource(source));
+    DataSourceConfig._conn.set(name, new DataSource(source));
   }
 
   private static connectionValidation(name: string): void {
     if (
-      DataSourceConfig.conn.size ==
+      DataSourceConfig._conn.size ==
       parseInt(Process.env.CONNECTION_LIMIT || '10', 10)
     ) {
       throw new HttpException(
@@ -46,7 +46,7 @@ export class DataSourceConfig {
         },
       );
     }
-    if (DataSourceConfig.conn.has(name)) {
+    if (DataSourceConfig._conn.has(name)) {
       throw new HttpException(
         'Connection error',
         HttpStatus.INTERNAL_SERVER_ERROR,
