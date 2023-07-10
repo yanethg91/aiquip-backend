@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { PersonPositionService } from './person-position.service';
 import { PersonPosition } from './entities/person-position.entity';
 import { CreatePersonPositionInput } from './dto/create-person-position.input';
@@ -7,7 +7,7 @@ import { PersonPositionDto } from './dto/person-position.dto';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
-import { PaginateDTO } from '@ai-package/nestjs-common';
+import { PaginateDTO } from '@ai-package/nest-common';
 
 @Resolver(() => PersonPosition)
 export class PersonPositionResolver {

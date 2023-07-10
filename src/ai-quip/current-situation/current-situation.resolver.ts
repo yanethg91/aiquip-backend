@@ -1,11 +1,11 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { CurrentSituationService } from './current-situation.service';
 import { CurrentSituation } from './entities/current-situation.entity';
 import { CreateCurrentSituationInput } from './dto/create-current-situation.input';
 import { UpdateCurrentSituationInput } from './dto/update-current-situation.input';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
-import { PaginateDTO } from '@ai-package/nestjs-common';
+import { PaginateDTO } from '@ai-package/nest-common';
 import { CurrentSituationDto } from './dto/current-situation.dto';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 

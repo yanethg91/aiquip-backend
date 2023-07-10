@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field, InputType } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
-import { CBaseEntity } from 'src/config/base-entity/base.entity';
+import { CBaseEntity } from '@ai-package/nest-common';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
-import { Entity, Column, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
-@ObjectType()
 @Entity({ name: 'equipment_type' })
+@ObjectType()
 export class EquipmentType extends CBaseEntity {
   @Column({
     type: 'varchar',
@@ -26,6 +26,7 @@ export class EquipmentType extends CBaseEntity {
     unique: EquipmentTypeRules.initialsUnique,
     length: EquipmentTypeRules.initialsLength,
     nullable: EquipmentTypeRules.initialsNull,
+    default: 'a',
   })
   @Field({
     description: 'Iniciales del tipo de equipo.',

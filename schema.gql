@@ -113,6 +113,27 @@ type Brand {
   models: [Model!]!
 }
 
+type MachineryType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Date!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
 type EngineTypeDto {
   """EngineType id database column. Type: string"""
   id: String!
@@ -256,12 +277,57 @@ type EquipmentTypePaginationDtoOut {
   items: [EquipmentTypeDto!]!
 }
 
+type MachineryTypeDto {
+  """MachinaryType id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
+type MachineryTypePaginationDtoOut {
+  count: Float!
+  items: [MachineryTypeDto!]!
+}
+
+type DowngradeComponentDto {
+  """DowngradeComponentTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del componente de baja."""
+  name: String!
+
+  """Descripcion del componente de baja."""
+  description: String!
+}
+
+type DowngradeComponentPaginationDtoOut {
+  count: Float!
+  items: [DowngradeComponentDto!]!
+}
+
+type DowngradeComponentStateDto {
+  """DowngradeComponentStateTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del estado del componente de baja."""
+  name: String!
+}
+
+type DowngradeComponentStatePaginationDtoOut {
+  count: Float!
+  items: [DowngradeComponentStateDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
 type Query {
+  getMachineryType(paginationDto: PaginateDTO!): MachineryTypePaginationDtoOut!
   getPersonPosition(paginationDto: PaginateDTO!): PersonPositionPaginationDtoOut!
   getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
+  getDowngradeComponent(paginationDto: PaginateDTO!): DowngradeComponentPaginationDtoOut!
+  getDowngradeComponentState(paginationDto: PaginateDTO!): DowngradeComponentStatePaginationDtoOut!
   getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
   getTechnicalState(paginationDto: PaginateDTO!): TechnicalStatePaginationDtoOut!
   getBrand(paginationDto: PaginateDTO!): BrandPaginationDtoOut!
@@ -310,20 +376,20 @@ input SearchFilter {
 }
 
 enum AllowedOperation {
-  contains
-  notcontains
-  startswith
-  endswith
-  equalsignorecase
-  equals
-  distint
-  moreThan
-  moreThanOrEqual
-  lessThan
-  lessThanOrEqual
-  in
-  notin
-  is
+  CONTAINS
+  NOT_CONTAINS
+  STARTS_WITH
+  ENDS_WITH
+  EQUALS_IGNORE_CASE
+  EQUALS
+  DISTINCT
+  MORE_THAN
+  MORE_THAN_OR_EQUAL
+  LESS_THAN
+  LESS_THAN_OR_EQUAL
+  IN
+  NOT_IN
+  IS
 }
 
 input Sorting {
@@ -362,12 +428,21 @@ input FilterOperation {
 }
 
 type Mutation {
+  createMachineryType(createMachineryType: CreateMachineryTypeInput!): MachineryTypeDto!
+  updateMachineryType(updateMachineryType: UpdateMachineryTypeInput!): MachineryType!
+  removeMachineryType(ids: [String!]!): Boolean!
   createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPositionDto!
   updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPositionDto!
   removePersonPosition(ids: [String!]!): Boolean!
   createEngineType(createEngineType: CreateEngineTypeInput!): EngineTypeDto!
   updateEngineType(updateEngineType: UpdateEngineTypeInput!): EngineTypeDto!
   removeEngineType(ids: [String!]!): Boolean!
+  createDowngradeComponent(createDowngradeComponent: CreateDowngradeComponentInput!): DowngradeComponentDto!
+  updateDowngradeComponent(updateDowngradeComponent: UpdateDowngradeComponentInput!): DowngradeComponentDto!
+  removeDowngradeComponent(ids: [String!]!): Boolean!
+  createDowngradeComponentState(createDowngradeComponentState: CreateDowngradeComponentStateInput!): DowngradeComponentStateDto!
+  updateDowngradeComponentState(updateDowngradeComponentState: UpdateDowngradeComponentStateInput!): DowngradeComponentStateDto!
+  removeDowngradeComponentState(ids: [String!]!): Boolean!
   createCurrentSituation(createCurrentSituation: CreateCurrentSituationInput!): CurrentSituationDto!
   updateCurrentSituation(updateCurrentSituation: UpdateCurrentSituationInput!): CurrentSituationDto!
   removeCurrentSituation(ids: [String!]!): Boolean!
@@ -386,6 +461,19 @@ type Mutation {
   createEquipmentGroup(createEquipmentGroup: CreateEquipmentGroupInput!): EquipmentGroupDto!
   updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroupDto!
   removeEquipmentGroup(ids: [String!]!): Boolean!
+}
+
+input CreateMachineryTypeInput {
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+}
+
+input UpdateMachineryTypeInput {
+  """MachinaryType id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String
 }
 
 input CreatePersonPositionInput {
@@ -423,6 +511,38 @@ input UpdateEngineTypeInput {
   initials: String
 
   """EngineType id database column. Type: string"""
+  id: String!
+}
+
+input CreateDowngradeComponentInput {
+  """Nombre completo del componente de baja."""
+  name: String!
+
+  """Descripcion del componente de baja."""
+  description: String!
+}
+
+input UpdateDowngradeComponentInput {
+  """Nombre completo del componente de baja."""
+  name: String
+
+  """Descripcion del componente de baja."""
+  description: String
+
+  """DowngradeComponentTest id database column. Type: string"""
+  id: String!
+}
+
+input CreateDowngradeComponentStateInput {
+  """Nombre completo del estado del componente de baja."""
+  name: String!
+}
+
+input UpdateDowngradeComponentStateInput {
+  """Nombre completo del estado del componente de baja."""
+  name: String
+
+  """DowngradeComponentStateTest id database column. Type: string"""
   id: String!
 }
 

@@ -73,6 +73,13 @@ module.exports = {
         leadingUnderscore: 'allow',
       },
       {
+        "selector": "enumMember",
+        "format": [
+          "UPPER_CASE"
+        ],
+        "leadingUnderscore": "forbid"
+      },
+      {
         selector: 'interface',
         format: ['PascalCase'],
         prefix: ['I'],

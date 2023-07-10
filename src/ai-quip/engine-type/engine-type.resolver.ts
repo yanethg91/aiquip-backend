@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { EngineTypeService } from './engine-type.service';
 import { EngineType } from './entities/engine-type.entity';
 import { CreateEngineTypeInput } from './dto/create-engine-type.input';
@@ -7,7 +7,7 @@ import { EngineTypeDto } from './dto/engine-type.dto';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
-import { PaginateDTO } from '@ai-package/nestjs-common';
+import { PaginateDTO } from '@ai-package/nest-common';
 
 @Resolver(() => EngineType)
 export class EngineTypeResolver {

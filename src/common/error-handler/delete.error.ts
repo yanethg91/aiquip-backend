@@ -1,5 +1,4 @@
-import { BadRequestException, HttpException, HttpStatus } from '@nestjs/common';
-import { ErrorMessages } from '../../config/util/messages/error.messages';
+import { BadRequestException } from '@nestjs/common';
 
 export class CantDeleteAllElements extends BadRequestException {
   constructor(mensaje?: string) {

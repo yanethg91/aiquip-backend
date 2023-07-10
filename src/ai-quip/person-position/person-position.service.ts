@@ -2,18 +2,16 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreatePersonPositionInput } from './dto/create-person-position.input';
 import { UpdatePersonPositionInput } from './dto/update-person-position.input';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource, In } from 'typeorm';
+import { DataSource } from 'typeorm';
 import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
-} from '@ai-package/nestjs-common';
+} from '@ai-package/nest-common';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
 import { PersonPosition } from './entities/person-position.entity';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
-import { ModelDto } from '../model/dto/model.dto';
-import { Model } from '../model/entities/model.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { PersonPositionDto } from './dto/person-position.dto';
 
@@ -101,7 +99,7 @@ export class PersonPositionService {
           {
             field: 'id',
             values: ids,
-            operation: AllowedOperation.in,
+            operation: AllowedOperation.IN,
           },
         ],
       })

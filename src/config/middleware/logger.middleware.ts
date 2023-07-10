@@ -1,4 +1,4 @@
-import { Logger, NestMiddleware } from '@nestjs/common';
+import { NestMiddleware } from '@nestjs/common';
 import { LoggerCustom } from '../util/algorithm/logger-custom';
 import { LogEnum } from '../../common/enums/log.enum';
 
@@ -9,23 +9,27 @@ export class LoggerMiddleware implements NestMiddleware {
         ? this.findQueryMethod(req.body.query as string)
         : '';
       const { statusCode } = res;
-      console.log(process.env.LOG_PETITION);
-      if (method.length > 2)
+      if (method.length > 2) {
         LoggerCustom.printSimpleLog(
           {
             action: 'Petición',
             method,
             code: statusCode as string,
-            type: LogEnum.http,
+            type: LogEnum.HTTP,
             ip: req.ip as string,
           },
           process.env.LOG_PETITION == 'true' ? 'warn' : 'log',
         );
+      }
     });
     return next();
   }
 
   findQueryMethod(query: string) {
-    return query.split(' ')[2].split('(')[0];
+    try {
+      return query.trim().split('{')[1].trim().split('(')[0] ?? 'I dont know';
+    } catch (e) {
+      return 'I dont know';
+    }
   }
 }

@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@ai-package/nestjs-common@9.1.1":
-  version "9.1.1"
-  resolved "http://gitlab.netcons.com.cu/api/v4/projects/137/packages/npm/@ai-package/nestjs-common/-/@ai-package/nestjs-common-9.1.1.tgz#0be0248e788fc07c449f808afaf73e18133f5318"
-  integrity sha1-C+AkjniPwHxEn4CK+vc+GBM/Uxg=
+"@ai-package/nest-common@^9.1.4":
+  version "9.1.5"
+  resolved "https://git.netcons.com.cu/api/v4/projects/45/packages/npm/@ai-package/nest-common/-/@ai-package/nest-common-9.1.5.tgz#57379cd4213585d9bd0f5b33a275dce0f8c903ba"
+  integrity sha1-Vzec1CE1hdm9D1szonXc4PjJA7o=
 
 "@ampproject/remapping@^2.2.0":
   version "2.2.0"

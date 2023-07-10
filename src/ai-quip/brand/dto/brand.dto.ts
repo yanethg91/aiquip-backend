@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
-import { Model } from 'src/ai-quip/model/entities/model.entity';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { ModelDto } from '../../model/dto/model.dto';
 

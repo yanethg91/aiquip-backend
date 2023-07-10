@@ -6,14 +6,12 @@ import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
-} from '@ai-package/nestjs-common';
+} from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
-import { DataSource, In } from 'typeorm';
+import { DataSource } from 'typeorm';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 import { CurrentSituation } from './entities/current-situation.entity';
-import { BrandDto } from '../brand/dto/brand.dto';
-import { Brand } from '../brand/entities/brand.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { CurrentSituationDto } from './dto/current-situation.dto';
 
@@ -101,7 +99,7 @@ export class CurrentSituationService {
           {
             field: 'id',
             values: ids,
-            operation: AllowedOperation.in,
+            operation: AllowedOperation.IN,
           },
         ],
       })

@@ -8,7 +8,6 @@ import { AutomapperModule } from '@automapper/nestjs';
 import { classes } from '@automapper/classes';
 import { DateScalar } from './config/graphql/date.scalars';
 import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
-import { LoggerMiddleware } from './config/middleware/logger.middleware';
 import { EngineTypeModule } from './ai-quip/engine-type/engine-type.module';
 import { PersonPositionModule } from './ai-quip/person-position/person-position.module';
 import { CurrentSituationModule } from './ai-quip/current-situation/current-situation.module';
@@ -17,6 +16,10 @@ import { EquipmentGroupModule } from './ai-quip/equipment-group/equipment-group.
 import { BrandModule } from './ai-quip/brand/brand.module';
 import { ModelModule } from './ai-quip/model/model.module';
 import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.module';
+import { MachineryTypeModule } from './ai-quip/machinery-type/machinery-type.module';
+import { DowngradeComponentModule } from './ai-quip/downgrade-component/downgrade-component.module';
+import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-state/downgrade-component-state.module';
+import { LoggerMiddleware } from './config/middleware/logger.middleware';
 
 @Module({
   imports: [
@@ -38,14 +41,20 @@ import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.mod
     AutomapperModule.forRoot({
       strategyInitializer: classes(),
     }),
+    MachineryTypeModule,
     PersonPositionModule,
     EngineTypeModule,
+    DowngradeComponentModule,
+    DowngradeComponentStateModule,
     CurrentSituationModule,
     TechnicalStateModule,
     BrandModule,
     ModelModule,
     EquipmentTypeModule,
     EquipmentGroupModule,
+    MachineryTypeModule,
+    DowngradeComponentModule,
+    DowngradeComponentStateModule,
   ],
   providers: [DateScalar],
 })

@@ -1,9 +1,9 @@
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEngineTypeInput } from './create-engine-type.input';
-import { InputType, Field, PartialType } from '@nestjs/graphql';
+import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
+import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { EngineTypeRules } from 'src/config/rules/engine-type.rules';
 
 @InputType()
@@ -23,6 +23,7 @@ export class UpdateEngineTypeInput extends PartialType(CreateEngineTypeInput) {
   @AutoMap()
   @MaxLength(EngineTypeRules.nameLength)
   @Validate(NotNumberStringValidator)
+  @Validate((object, value) => value !== undefined || null)
   name?: string;
 
   @Field({
@@ -31,6 +32,6 @@ export class UpdateEngineTypeInput extends PartialType(CreateEngineTypeInput) {
   })
   @AutoMap()
   @MaxLength(EngineTypeRules.initialsLength)
-  @Validate(NotNumberStringValidator)
+  @Validate((object, value) => value !== undefined || null)
   initials?: string;
 }

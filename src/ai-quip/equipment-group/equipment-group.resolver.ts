@@ -1,11 +1,11 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { EquipmentGroupService } from './equipment-group.service';
 import { EquipmentGroup } from './entities/equipment-group.entity';
 import { CreateEquipmentGroupInput } from './dto/create-equipment-group.input';
 import { UpdateEquipmentGroupInput } from './dto/update-equipment-group.input';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
-import { PaginateDTO } from '@ai-package/nestjs-common';
+import { PaginateDTO } from '@ai-package/nest-common';
 import { EquipmentGroupDto } from './dto/equipment-group.dto';
 import { EquipmentGroupPaginationDtoOut } from './dto/pagination-equipment-group.dto';
 

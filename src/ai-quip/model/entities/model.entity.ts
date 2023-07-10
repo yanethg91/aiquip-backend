@@ -1,9 +1,9 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field, InputType } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
-import { CBaseEntity } from 'src/config/base-entity/base.entity';
+import { CBaseEntity } from '@ai-package/nest-common';
 import { ModelRules } from 'src/config/rules/model.rules';
-import { Entity, Column, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'model' })

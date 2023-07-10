@@ -1,9 +1,9 @@
 import { AutoMap } from '@automapper/classes';
-import { InputType, Field, PartialType } from '@nestjs/graphql';
+import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateCurrentSituationInput } from './create-current-situation.input';
-import { NotNumberStringValidator } from 'src/config/custom-class-validators/not-number-string.validator';
+import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { CurrentSituationRules } from 'src/config/rules/current-situation.rules';
 
 @InputType()

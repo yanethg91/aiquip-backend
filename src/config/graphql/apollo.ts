@@ -1,25 +1,18 @@
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { GraphQLError, GraphQLFormattedError } from 'graphql';
+import { formatter } from '../error/apollo-error-format';
 
 export const apollo: ApolloDriverConfig = {
   driver: ApolloDriver,
   autoSchemaFile: 'schema.gql',
+  // formatError: formatter,
   // typeDefs:
   installSubscriptionHandlers: true,
   debug: true,
   playground: true,
   introspection: true,
   disableHealthCheck: true,
-  buildSchemaOptions: { skipCheck: true, dateScalarMode: 'isoDate' },
+  buildSchemaOptions: { dateScalarMode: 'isoDate' },
   autoTransformHttpErrors: true,
-  // formatError: (error) => {
-  //   console.log(e rror);
-  //   const graphQLFormattedError: GraphQLFormattedError = {
-  //     message: 'HOLA',
-  //     path: error.path,
-  //   };
-  //   return graphQLFormattedError;
-  // },
   cors: ['*'],
   context: ({ req }) => {
     return { request: req };
