@@ -31,7 +31,7 @@ export class DowngradeComponentStateResolver {
   ): Promise<DowngradeComponentStateDto> {
     return this.mapper.map(
       await this.service.createDowngradeComponentState(
-          downgradeComponentStateInput,
+        downgradeComponentStateInput,
       ),
       DowngradeComponentState,
       DowngradeComponentStateDto,
@@ -45,7 +45,7 @@ export class DowngradeComponentStateResolver {
   ): Promise<DowngradeComponentStateDto> {
     return this.mapper.map(
       await this.service.updateDowngradeComponentState(
-          downgradeComponentStateInput,
+        downgradeComponentStateInput,
       ),
       DowngradeComponentState,
       DowngradeComponentStateDto,
