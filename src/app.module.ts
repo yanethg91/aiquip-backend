@@ -19,7 +19,7 @@ import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.mod
 import { MachineryTypeModule } from './ai-quip/machinery-type/machinery-type.module';
 import { DowngradeComponentModule } from './ai-quip/downgrade-component/downgrade-component.module';
 import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-state/downgrade-component-state.module';
-import { LoggerMiddleware } from './config/middleware/logger.middleware';
+import { LoggerMiddleware } from '@ai-package/nest-common/middleware/log.middleware';
 
 @Module({
   imports: [
