@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable } from "@nestjs/common";
 import { CreateBrandInput } from './dto/create-brand.input';
 import { UpdateBrandInput } from './dto/update-brand.input';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
@@ -22,6 +22,7 @@ export class BrandService {
   async findAllPagination(
     paginate: PaginateDTO,
   ): Promise<BrandPaginationDtoOut> {
+    throw new BadRequestException('Some');
     const {
       skip,
       take,
