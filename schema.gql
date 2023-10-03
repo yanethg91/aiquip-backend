@@ -17,7 +17,7 @@ type EquipmentType {
   version: Float!
 
   """Entity Mutable"""
-  is_mutable: Date!
+  is_mutable: Boolean!
 
   """Nombre completo del tipo de equipo."""
   name: String!
@@ -47,7 +47,7 @@ type EquipmentGroup {
   version: Float!
 
   """Entity Mutable"""
-  is_mutable: Date!
+  is_mutable: Boolean!
 
   """Código correspondiente grupo de equipos."""
   code: String!
@@ -77,7 +77,7 @@ type Model {
   version: Float!
 
   """Entity Mutable"""
-  is_mutable: Date!
+  is_mutable: Boolean!
 
   """Nombre completo del modelo."""
   name: String!
@@ -104,7 +104,7 @@ type Brand {
   version: Float!
 
   """Entity Mutable"""
-  is_mutable: Date!
+  is_mutable: Boolean!
 
   """Nombre completo de la marca."""
   name: String!
@@ -128,7 +128,7 @@ type MachineryType {
   version: Float!
 
   """Entity Mutable"""
-  is_mutable: Date!
+  is_mutable: Boolean!
 
   """Nombre completo del tipo de maquinaria"""
   name: String!

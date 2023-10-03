@@ -8,6 +8,8 @@ import { InjectMapper } from '@automapper/nestjs';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { BrandDto } from './dto/brand.dto';
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
+import { QueryFailedError } from 'typeorm';
+import { BadRequestException, UnprocessableEntityException } from "@nestjs/common";
 
 @Resolver(() => Brand)
 export class BrandResolver {
@@ -21,6 +23,7 @@ export class BrandResolver {
     @Args('paginationDto')
     pagination: PaginateDTO,
   ): Promise<BrandPaginationDtoOut> {
+
     return await this.service.findAllPagination(pagination);
   }
 
