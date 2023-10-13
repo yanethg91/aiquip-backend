@@ -1,8 +1,9 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { Column, Entity } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
 import { CurrentSituationRules } from '../../../config/rules/current-situation.rules';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 
 @ObjectType()
 @Entity({ name: 'current_situation' })
@@ -32,4 +33,9 @@ export class CurrentSituation extends CBaseEntity {
   })
   @AutoMap()
   initials: string;
+
+  @OneToMany(() => Equipment, (e) => e.currentSituation, { cascade: true })
+  @Field(() => [Equipment], { description: 'Equipos' })
+  @AutoMap()
+  equipment: Equipment[];
 }

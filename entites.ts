@@ -9,6 +9,7 @@ import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-typ
 import { MachineryType } from './src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { DowngradeComponent } from './src/ai-quip/downgrade-component/entities/downgrade-component.entity';
 import { DowngradeComponentState } from './src/ai-quip/downgrade-component-state/entities/downgrade-component-state.entity';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -22,4 +23,5 @@ export const ENTITIES = [
   MachineryType,
   DowngradeComponent,
   DowngradeComponentState,
+  Equipment,
 ];

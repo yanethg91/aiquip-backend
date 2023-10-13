@@ -3,7 +3,8 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
-import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 
 @Entity({ name: 'equipment_type' })
 @ObjectType()
@@ -59,4 +60,9 @@ export class EquipmentType extends CBaseEntity {
   })
   @AutoMap()
   equipmentGroup: EquipmentGroup;
+
+  @OneToMany(() => Equipment, (e) => e.type, { cascade: true })
+  @Field(() => [Equipment], { description: 'Equipos' })
+  @AutoMap()
+  equipment: Equipment[];
 }

@@ -3,7 +3,8 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { ModelRules } from 'src/config/rules/model.rules';
-import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 
 @ObjectType()
 @Entity({ name: 'model' })
@@ -42,4 +43,9 @@ export class Model extends CBaseEntity {
   @Field(() => Brand, { description: 'Marca', nullable: ModelRules.brandNull })
   @AutoMap()
   brand: Brand;
+
+  @OneToMany(() => Equipment, (e) => e.model, { cascade: true })
+  @Field(() => [Equipment], { description: 'Equipos' })
+  @AutoMap()
+  equipment: Equipment[];
 }
