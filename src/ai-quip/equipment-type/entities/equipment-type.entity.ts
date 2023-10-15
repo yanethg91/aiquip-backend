@@ -5,6 +5,7 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 
 @Entity({ name: 'equipment_type' })
 @ObjectType()
@@ -61,8 +62,12 @@ export class EquipmentType extends CBaseEntity {
   @AutoMap()
   equipmentGroup: EquipmentGroup;
 
-  @OneToMany(() => Equipment, (e) => e.type, { cascade: true })
-  @Field(() => [Equipment], { description: 'Equipos' })
+  @OneToMany(() => EquipmentClassifier, (e) => e.equipmentType, {
+    cascade: true,
+  })
+  @Field(() => [EquipmentClassifier], {
+    description: 'Clasificador de Equipos',
+  })
   @AutoMap()
-  equipment: Equipment[];
+  classifier: EquipmentClassifier[];
 }

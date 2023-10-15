@@ -21,6 +21,9 @@ import { DowngradeComponentModule } from './ai-quip/downgrade-component/downgrad
 import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-state/downgrade-component-state.module';
 import { LoggerMiddleware } from '@ai-package/nest-common/middleware/log.middleware';
 import { EquipmentModule } from './ai-quip/equipment/equipment.module';
+import { EquipmentClassifierModule } from './equipment-classifier/equipment-classifier.module';
+import { CountryModule } from './country/country.module';
+import { ProvinceModule } from './province/province.module';
 
 @Module({
   imports: [
@@ -57,6 +60,9 @@ import { EquipmentModule } from './ai-quip/equipment/equipment.module';
     DowngradeComponentModule,
     DowngradeComponentStateModule,
     EquipmentModule,
+    EquipmentClassifierModule,
+    CountryModule,
+    ProvinceModule,
   ],
   providers: [DateScalar],
 })

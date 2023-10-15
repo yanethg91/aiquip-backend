@@ -5,6 +5,7 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { BrandRules } from 'src/config/rules/brand.rules';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 
 @ObjectType()
 @Entity({ name: 'brand' })
@@ -27,8 +28,10 @@ export class Brand extends CBaseEntity {
   @AutoMap()
   models: Model[];
 
-  @OneToMany(() => Equipment, (e) => e.brand, { cascade: true })
-  @Field(() => [Equipment], { description: 'Equipos' })
+  @OneToMany(() => EquipmentClassifier, (e) => e.brand, { cascade: true })
+  @Field(() => [EquipmentClassifier], {
+    description: 'Clasificador de Equipos',
+  })
   @AutoMap()
-  equipment: Equipment[];
+  classifier: EquipmentClassifier[];
 }

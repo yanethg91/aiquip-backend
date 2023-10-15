@@ -1,0 +1,21 @@
+import { AutoMap } from '@automapper/classes';
+import { ObjectType, Field } from '@nestjs/graphql';
+import { Province } from 'src/ai-quip/province/entities/province.entity';
+import { GeneralMessages } from 'src/config/util/messages/general.messages';
+
+@ObjectType()
+export class CountryDto {
+  @Field(() => String, {
+    description: GeneralMessages.fieldDescription('Country id'),
+  })
+  @AutoMap()
+  id: string;
+
+  @Field({ description: 'Nombre completo de país.' })
+  @AutoMap()
+  name: string;
+
+  @Field(() => [Province], { nullable: true })
+  @AutoMap()
+  provinces?: Province[];
+}

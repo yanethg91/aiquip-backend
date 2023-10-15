@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateEquipmentTypeInput } from './dto/create-equipment-type.input';
 import { UpdateEquipmentTypeInput } from './dto/update-equipment-type.input';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import {
   AllowedOperation,
+  CrudServiceBase,
   PaginateDTO,
   Pagination,
+  ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
@@ -16,8 +17,10 @@ import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
 
 @Injectable()
-export class EquipmentTypeService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+export class EquipmentTypeService extends CrudServiceBase<EquipmentType> {
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+    super(connection.getRepository(EquipmentType));
+  }
 
   async findAllPagination(
     paginate: PaginateDTO,
@@ -90,36 +93,18 @@ export class EquipmentTypeService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: EquipmentTypeDto[] = (
-      await this.findAllPagination({
-        skip: 0,
-        take: -1,
-        searchFields: [
-          {
-            field: 'id',
-            values: ids,
-            operation: AllowedOperation.IN,
-          },
-        ],
-      })
-    ).items;
+    let leftId: EquipmentType[] = await this.findByIds(ids, true);
 
-    try {
-      leftId.length > 0 &&
-        (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(EquipmentType)
-            .softRemove(leftId);
-        }));
-    } catch (_) {
-      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
-    }
+    leftId = this.excludeWithRelations(leftId, ['classifier']);
 
-    if (leftId.length < ids.length) {
-      throw new CantDeleteAllElements(
-        `No se pudieron borrar todos los elementos.`,
-      );
-    }
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+
+    await this.connection
+      .getRepository(EquipmentType)
+      .delete(leftId.map((data) => data.id));
+
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
     return true;
   }
 }

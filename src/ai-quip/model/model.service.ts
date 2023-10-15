@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateModelInput } from './dto/create-model.input';
 import { UpdateModelInput } from './dto/update-model.input';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import {
   AllowedOperation,
+  CrudServiceBase,
   PaginateDTO,
   Pagination,
+  ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
@@ -16,8 +17,10 @@ import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { ModelDto } from './dto/model.dto';
 
 @Injectable()
-export class ModelService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+export class ModelService extends CrudServiceBase<Model> {
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+    super(connection.getRepository(Model));
+  }
 
   async findAllPagination(
     paginate: PaginateDTO,
@@ -79,34 +82,18 @@ export class ModelService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: ModelDto[] = (
-      await this.findAllPagination({
-        skip: 0,
-        take: -1,
-        searchFields: [
-          {
-            field: 'id',
-            values: ids,
-            operation: AllowedOperation.IN,
-          },
-        ],
-      })
-    ).items;
+    let leftId: Model[] = await this.findByIds(ids, true);
 
-    try {
-      leftId.length > 0 &&
-        (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager.getRepository(Model).softRemove(leftId);
-        }));
-    } catch (_) {
-      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
-    }
+    leftId = this.excludeWithRelations(leftId, ['classifier']);
 
-    if (leftId.length < ids.length) {
-      throw new CantDeleteAllElements(
-        `No se pudieron borrar todos los elementos.`,
-      );
-    }
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+
+    await this.connection
+      .getRepository(Model)
+      .delete(leftId.map((data) => data.id));
+
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
     return true;
   }
 }
