@@ -9,7 +9,9 @@ describe('EquipmentClassifierService', () => {
       providers: [EquipmentClassifierService],
     }).compile();
 
-    service = module.get<EquipmentClassifierService>(EquipmentClassifierService);
+    service = module.get<EquipmentClassifierService>(
+      EquipmentClassifierService,
+    );
   });
 
   it('should be defined', () => {

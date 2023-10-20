@@ -16,6 +16,7 @@ import { MachineryTypeDto } from 'src/ai-quip/machinery-type/dto/machinery-type.
 import { ModelDto } from 'src/ai-quip/model/dto/model.dto';
 import { TechnicalStateDto } from 'src/ai-quip/technical-state/dto/technical-states.dto';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
+import { EquipmentClassifierDto } from 'src/ai-quip/equipment-classifier/dto/equipment-classifier.dto';
 
 @InputType()
 export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
@@ -267,58 +268,14 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @ValidateIf((object, value) => value !== undefined || null)
   quantityB?: number;
 
-  //   @Field(() => String, {
-  //     description: 'Codigo del Equipo',
-  //   })
-  //   @AutoMap()
-  //   code: string;
-
-  //   @Field(() => EquipmentClassifier, {
-  //     description: 'Clasificacion del Equipo',
-  //     nullable: true,
-  //   })
-  //   @AutoMap()
-  //   equipmentClass?: EquipmentClassifier;
-
   @Field(() => String, {
-    description: 'Marca del Equipo',
+    description: 'Classificador del Equipo',
     nullable: true,
   })
   @AutoMap()
   @IsUUID()
   @ValidateIf((object, value) => value !== undefined || null)
-  brand?: BrandDto;
-
-  @Field(() => String, {
-    description: 'Modelo del Equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  @IsUUID()
-  @ValidateIf((object, value) => value !== undefined || null)
-  model?: ModelDto;
-
-  @Field(() => String, {
-    description: 'Tipo del Equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  @IsUUID()
-  @ValidateIf((object, value) => value !== undefined || null)
-  type?: EquipmentTypeDto;
-
-  // @Field(() => String, { description: 'Pais del Equipo', nullable: true })
-  // @AutoMap()
-  // country: CountryDto;
-
-  @Field(() => String, {
-    description: 'Tipo de Maquinaria del Equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  @IsUUID()
-  @ValidateIf((object, value) => value !== undefined || null)
-  machinaryType?: MachineryTypeDto;
+  classifier?: EquipmentClassifierDto;
 
   @Field(() => String, {
     description: 'Situacion Actual del Equipo',
@@ -337,11 +294,4 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @IsUUID()
   @ValidateIf((object, value) => value !== undefined || null)
   technicalState?: TechnicalStateDto;
-
-  // @Field(() => ProvinceDto, {
-  //   description: 'Provincia del Equipo',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // province: ProvinceDto;
 }

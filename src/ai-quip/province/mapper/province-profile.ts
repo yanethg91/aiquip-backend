@@ -2,7 +2,7 @@ import { AutomapperProfile, InjectMapper } from '@automapper/nestjs';
 import { createMap, Mapper, MappingProfile } from '@automapper/core';
 import { Injectable } from '@nestjs/common';
 import { Province } from '../entities/province.entity';
-import { ProvinceDto } from '../dto/privnce.dto';
+import { ProvinceDto } from '../dto/province.dto';
 
 @Injectable()
 export class ProvinceProfile extends AutomapperProfile {

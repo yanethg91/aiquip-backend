@@ -4,11 +4,12 @@ import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { Model } from 'src/ai-quip/model/entities/model.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { EquipmentClassifierRules } from 'src/config/rules/equipment-classifier.rules';
-import { Entity, Column, JoinColumn, ManyToOne } from 'typeorm';
+import { Entity, Column, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'equipment-classifier' })
@@ -81,4 +82,9 @@ export class EquipmentClassifier extends CBaseEntity {
   })
   @AutoMap()
   model: Model;
+
+  @OneToMany(() => Equipment, (e) => e.classifier, { cascade: true })
+  @Field(() => [Equipment], { nullable: true })
+  @AutoMap()
+  equipment: Equipment[];
 }

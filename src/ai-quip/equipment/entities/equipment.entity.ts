@@ -3,9 +3,11 @@ import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
 import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { Model } from 'src/ai-quip/model/entities/model.entity';
+import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
@@ -196,7 +198,7 @@ export class Equipment extends CBaseEntity {
   weigthG: number;
 
   // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
+  //   description: 'Unidad de Medida del Peso Bruto',
   //   nullable: true,
   // })
   // @AutoMap()
@@ -333,66 +335,17 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   quantityB: number;
 
-  //   @Field(() => String, {
-  //     description: 'Codigo del Equipo',
-  //   })
-  //   @AutoMap()
-  //   code: string;
-
-  //   @Field(() => EquipmentClassifier, {
-  //     description: 'Clasificacion del Equipo',
-  //     nullable: true,
-  //   })
-  //   @AutoMap()
-  //   equipmentClass?: EquipmentClassifier;
-
-  @ManyToOne(() => Brand, (b) => b.equipment, {
+  @ManyToOne(() => EquipmentClassifier, (b) => b.equipment, {
     onDelete: 'CASCADE',
-    nullable: EquipmentRules.brandNull,
+    nullable: EquipmentRules.classifierNull,
   })
-  @JoinColumn({ name: 'brand_id' })
-  @Field(() => Brand, {
-    description: 'Marca del Equipo',
-    nullable: EquipmentRules.brandNull,
+  @JoinColumn({ name: 'equipment_classifier_id' })
+  @Field(() => EquipmentClassifier, {
+    description: 'Clasificador del equipo',
+    nullable: EquipmentRules.classifierNull,
   })
   @AutoMap()
-  brand: Brand;
-
-  @ManyToOne(() => Model, (m) => m.equipment, {
-    onDelete: 'CASCADE',
-    nullable: EquipmentRules.modelNull,
-  })
-  @JoinColumn({ name: 'model_id' })
-  @Field(() => Model, {
-    description: 'Modelo del Equipo',
-    nullable: EquipmentRules.modelNull,
-  })
-  @AutoMap()
-  model: Model;
-
-  @ManyToOne(() => EquipmentType, (t) => t.equipment, {
-    onDelete: 'CASCADE',
-    nullable: EquipmentRules.equipmentTypeNull,
-  })
-  @JoinColumn({ name: 'equipment_type_id' })
-  @Field(() => EquipmentType, {
-    description: 'Tipo del Equipo',
-    nullable: EquipmentRules.equipmentTypeNull,
-  })
-  @AutoMap()
-  type: EquipmentType;
-
-  @ManyToOne(() => MachineryType, (m) => m.equipment, {
-    onDelete: 'CASCADE',
-    nullable: EquipmentRules.machinaryTypeNull,
-  })
-  @JoinColumn({ name: 'machinery_type_id' })
-  @Field(() => MachineryType, {
-    description: 'Tipo del Maquinaria del Equipo',
-    nullable: EquipmentRules.machinaryTypeNull,
-  })
-  @AutoMap()
-  machinaryType: MachineryType;
+  classifier: EquipmentClassifier;
 
   @ManyToOne(() => CurrentSituation, (c) => c.equipment, {
     onDelete: 'CASCADE',
@@ -417,4 +370,16 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   technicalState: TechnicalState;
+
+  @ManyToOne(() => Province, (p) => p.equipment, {
+    onDelete: 'CASCADE',
+    nullable: EquipmentRules.provinceNull,
+  })
+  @JoinColumn({ name: 'province_id' })
+  @Field(() => Province, {
+    description: 'Provincia del Equipo',
+    nullable: EquipmentRules.provinceNull,
+  })
+  @AutoMap()
+  province: Province;
 }

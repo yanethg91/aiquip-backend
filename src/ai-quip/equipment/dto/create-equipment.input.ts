@@ -8,6 +8,7 @@ import { EquipmentTypeDto } from 'src/ai-quip/equipment-type/dto/equipment-type.
 import { MachineryTypeDto } from 'src/ai-quip/machinery-type/dto/machinery-type.dto';
 import { ModelDto } from 'src/ai-quip/model/dto/model.dto';
 import { TechnicalStateDto } from 'src/ai-quip/technical-state/dto/technical-states.dto';
+import { EquipmentClassifierDto } from 'src/ai-quip/equipment-classifier/dto/equipment-classifier.dto';
 
 @InputType()
 export class CreateEquipmentInput {
@@ -247,58 +248,14 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   quantityB: number;
 
-  //   @Field(() => String, {
-  //     description: 'Codigo del Equipo',
-  //   })
-  //   @AutoMap()
-  //   code: string;
-
-  //   @Field(() => EquipmentClassifier, {
-  //     description: 'Clasificacion del Equipo',
-  //     nullable: true,
-  //   })
-  //   @AutoMap()
-  //   equipmentClass?: EquipmentClassifier;
-
   @Field(() => String, {
-    description: 'Marca del Equipo',
-    nullable: EquipmentRules.brandNull,
+    description: 'Clasificador del Equipo',
+    nullable: EquipmentRules.classifierNull,
   })
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  brand: BrandDto;
-
-  @Field(() => String, {
-    description: 'Modelo del Equipo',
-    nullable: EquipmentRules.modelNull,
-  })
-  @AutoMap()
-  @IsNotEmpty()
-  @IsUUID()
-  model: ModelDto;
-
-  @Field(() => String, {
-    description: 'Tipo del Equipo',
-    nullable: EquipmentRules.brandNull,
-  })
-  @AutoMap()
-  @IsNotEmpty()
-  @IsUUID()
-  type: EquipmentTypeDto;
-
-  // @Field(() => String, { description: 'Pais del Equipo', nullable: true })
-  // @AutoMap()
-  // country: CountryDto;
-
-  @Field(() => String, {
-    description: 'Tipo de Maquinaria del Equipo',
-    nullable: EquipmentRules.machinaryTypeNull,
-  })
-  @AutoMap()
-  @IsNotEmpty()
-  @IsUUID()
-  machinaryType: MachineryTypeDto;
+  classifier: EquipmentClassifierDto;
 
   @Field(() => String, {
     description: 'Situacion Actual del Equipo',

@@ -3,6 +3,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { Model } from 'src/ai-quip/model/entities/model.entity';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
@@ -47,11 +48,6 @@ export class EquipmentClassifierDto {
   @AutoMap()
   brand: Brand;
 
-  @ManyToOne(() => Model, (m) => m.classifier, {
-    onDelete: 'CASCADE',
-    nullable: false,
-  })
-  @JoinColumn({ name: 'model_id' })
   @Field(() => Model, {
     description: 'Modelo',
     nullable: false,

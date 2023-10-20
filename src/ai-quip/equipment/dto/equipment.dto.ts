@@ -2,6 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { BrandDto } from 'src/ai-quip/brand/dto/brand.dto';
 import { CurrentSituationDto } from 'src/ai-quip/current-situation/dto/current-situation.dto';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { EquipmentTypeDto } from 'src/ai-quip/equipment-type/dto/equipment-type.dto';
 import { MachineryTypeDto } from 'src/ai-quip/machinery-type/dto/machinery-type.dto';
 import { ModelDto } from 'src/ai-quip/model/dto/model.dto';
@@ -102,13 +103,13 @@ export class EquipmentDto {
   price?: number;
 
   @Field(() => Number, {
-    description: 'Peso Gross',
+    description: 'Peso Bruto',
   })
   @AutoMap()
   weigthG?: number;
 
   // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
+  //   description: 'Unidad de Medida del Peso Bruto',
   //   nullable: true,
   // })
   // @AutoMap()
@@ -181,44 +182,12 @@ export class EquipmentDto {
   @AutoMap()
   quantityB: number;
 
-  //   @Field(() => String, {
-  //     description: 'Codigo del Equipo',
-  //   })
-  //   @AutoMap()
-  //   code: string;
-
-  //   @Field(() => EquipmentClassifier, {
-  //     description: 'Clasificacion del Equipo',
-  //     nullable: true,
-  //   })
-  //   @AutoMap()
-  //   equipmentClass?: EquipmentClassifier;
-
-  @Field(() => BrandDto, { description: 'Marca del Equipo', nullable: true })
-  @AutoMap()
-  brand: BrandDto;
-
-  @Field(() => ModelDto, { description: 'Modelo del Equipo', nullable: true })
-  @AutoMap()
-  model: ModelDto;
-
-  @Field(() => EquipmentTypeDto, {
-    description: 'Tipo del Equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  type: EquipmentTypeDto;
-
-  // @Field(() => CountryDto, { description: 'Pais del Equipo', nullable: true })
+  // @Field(() => EquipmentClassifier, {
+  //   description: 'Clasificacion del Equipo',
+  //   nullable: true,
+  // })
   // @AutoMap()
-  // country: CountryDto;
-
-  @Field(() => MachineryTypeDto, {
-    description: 'Tipo de Maquinaria del Equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  machinaryType: MachineryTypeDto;
+  // classifier: EquipmentClassifier;
 
   @Field(() => CurrentSituationDto, {
     description: 'Situacion Actual del Equipo',
@@ -233,11 +202,4 @@ export class EquipmentDto {
   })
   @AutoMap()
   technicalState: TechnicalStateDto;
-
-  // @Field(() => ProvinceDto, {
-  //   description: 'Provincia del Equipo',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // province: ProvinceDto;
 }
