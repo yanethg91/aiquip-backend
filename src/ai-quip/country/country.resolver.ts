@@ -50,11 +50,11 @@ export class CountryResolver {
   //   );
   // }
 
-  @Mutation(() => Boolean)
-  async removeCountry(
-    @Args('ids', { type: () => [String] })
-    input: string[],
-  ): Promise<boolean> {
-    return await this.service.remove(input);
-  }
+  // @Mutation(() => Boolean)
+  // async removeCountry(
+  //   @Args('ids', { type: () => [String] })
+  //   input: string[],
+  // ): Promise<boolean> {
+  //   return await this.service.remove(input);
+  // }
 }

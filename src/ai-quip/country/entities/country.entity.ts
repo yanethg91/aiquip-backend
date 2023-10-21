@@ -25,7 +25,7 @@ export class Country extends CBaseEntity {
   @OneToMany(() => Province, (p) => p.country, { cascade: true })
   @Field(() => [Province], { nullable: true })
   @AutoMap()
-  provinces?: Province[];
+  province?: Province[];
 
   @OneToMany(() => EquipmentClassifier, (e) => e.country, { cascade: true })
   @Field(() => [EquipmentClassifier], { nullable: true })

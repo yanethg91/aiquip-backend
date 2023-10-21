@@ -12,6 +12,7 @@ import { DataSource } from 'typeorm';
 import { Province } from '../province/entities/province.entity';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';
 import { Country } from './entities/country.entity';
+import { CreateCountryInput } from './dto/create-country.dto';
 
 @Injectable()
 export class CountryService extends CrudServiceBase<Country> {
@@ -53,13 +54,13 @@ export class CountryService extends CrudServiceBase<Country> {
     });
   }
 
-  // async createCountry(createCountry: CreateCountryInput): Promise<Country> {
-  //   return await this.connection.transaction(async (transactionManager) => {
-  //     return await transactionManager
-  //       .getRepository(Country)
-  //       .save(createCountry);
-  //   });
-  // }
+  async createCountry(createCountry: CreateCountryInput): Promise<Country> {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager
+        .getRepository(Country)
+        .save(createCountry);
+    });
+  }
 
   // async updateCountry(updateCountry: UpdateCountryInput): Promise<CountryDto> {
   //   return await this.connection.transaction(async (transactionManager) => {
@@ -77,21 +78,21 @@ export class CountryService extends CrudServiceBase<Country> {
   //   });
   // }
 
-  async remove(ids: string[]): Promise<boolean> {
-    ValidatorsCustom.emptyArray(ids);
+  // async remove(ids: string[]): Promise<boolean> {
+  //   ValidatorsCustom.emptyArray(ids);
 
-    let leftId: Country[] = await this.findByIds(ids, true);
+  //   let leftId: Country[] = await this.findByIds(ids, true);
 
-    leftId = this.excludeWithRelations(leftId, ['provinces', 'classifier']);
+  //   leftId = this.excludeWithRelations(leftId, ['provinces', 'classifier']);
 
-    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+  //   ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection
-      .getRepository(Country)
-      .delete(leftId.map((data) => data.id));
+  //   await this.connection
+  //     .getRepository(Country)
+  //     .delete(leftId.map((data) => data.id));
 
-    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+  //   ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
-    return true;
-  }
+  //   return true;
+  // }
 }

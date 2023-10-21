@@ -9,6 +9,7 @@ import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { Province } from './entities/province.entity';
 import { ProvincePaginationDtoOut } from './dto/pagination-province.dto';
+import { CreateProvinceInput } from './dto/create-province.input';
 
 @Injectable()
 export class ProvinceService extends CrudServiceBase<Province> {
@@ -50,14 +51,14 @@ export class ProvinceService extends CrudServiceBase<Province> {
     });
   }
 
-  // async createProvince(createProvince: CreateProvinceInput): Promise<Province> {
-  //   console.log(createProvince);
-  //   return await this.connection.transaction(async (transactionManager) => {
-  //     return await transactionManager
-  //       .getRepository(Province)
-  //       .save(createProvince);
-  //   });
-  // }
+  async createProvince(createProvince: CreateProvinceInput): Promise<Province> {
+    console.log(createProvince);
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager
+        .getRepository(Province)
+        .save(createProvince);
+    });
+  }
 
   // async updateProvince(updateProvince: UpdateProvinceInput): Promise<Province> {
   //   return await this.connection.transaction(async (transactionManager) => {
@@ -77,21 +78,21 @@ export class ProvinceService extends CrudServiceBase<Province> {
   //   });
   // }
 
-  async remove(ids: string[]): Promise<boolean> {
-    ValidatorsCustom.emptyArray(ids);
+  // async remove(ids: string[]): Promise<boolean> {
+  //   ValidatorsCustom.emptyArray(ids);
 
-    let leftId: Province[] = await this.findByIds(ids, true);
+  //   let leftId: Province[] = await this.findByIds(ids, true);
 
-    leftId = this.excludeWithRelations(leftId, ['equipment']);
+  //   leftId = this.excludeWithRelations(leftId, ['equipment']);
 
-    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+  //   ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection
-      .getRepository(Province)
-      .delete(leftId.map((data) => data.id));
+  //   await this.connection
+  //     .getRepository(Province)
+  //     .delete(leftId.map((data) => data.id));
 
-    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+  //   ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
-    return true;
-  }
+  //   return true;
+  // }
 }

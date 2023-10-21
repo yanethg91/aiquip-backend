@@ -26,6 +26,59 @@ export class EquipmentClassifier extends CBaseEntity {
   @AutoMap()
   code: number;
 
+  @Column({
+    type: 'boolean',
+    default: false,
+  })
+  @Field({
+    description: 'Tiene Numero de Serie',
+  })
+  @AutoMap()
+  serial: boolean;
+
+  @Column({
+    type: 'boolean',
+    default: false,
+  })
+  @Field({
+    description: 'Tiene Matricula',
+  })
+  @AutoMap()
+  tuition: boolean;
+
+  @Column({
+    type: 'boolean',
+    default: false,
+  })
+  @Field({
+    description: ' Tiene C-32',
+  })
+  @AutoMap()
+  c32: boolean;
+
+  @Column({
+    type: 'boolean',
+    default: false,
+    name: 'rute_paper',
+  })
+  @Field({
+    description: 'Tiene hoja de ruta',
+  })
+  @AutoMap()
+  rutePaper: boolean;
+
+  @Column({
+    type: 'boolean',
+    default: false,
+    name: 'simple_rute_paper',
+  })
+  @Field({
+    description: 'Hoja de Ruta Simmple',
+    nullable: EquipmentClassifierRules.codeNull,
+  })
+  @AutoMap()
+  simpleRutePaper: boolean;
+
   @ManyToOne(() => Country, (c) => c.classifier, {
     onDelete: 'CASCADE',
     nullable: false,

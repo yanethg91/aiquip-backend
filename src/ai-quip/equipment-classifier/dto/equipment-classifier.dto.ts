@@ -23,6 +23,36 @@ export class EquipmentClassifierDto {
   @AutoMap()
   code: number;
 
+  @Field({
+    description: 'Tiene Numero de Serie',
+  })
+  @AutoMap()
+  serial: boolean;
+
+  @Field({
+    description: 'Tiene Matricula',
+  })
+  @AutoMap()
+  tuition: boolean;
+
+  @Field({
+    description: ' Tiene C-32',
+  })
+  @AutoMap()
+  c32: boolean;
+
+  @Field({
+    description: 'Tiene hoja de ruta',
+  })
+  @AutoMap()
+  rutePaper: boolean;
+
+  @Field({
+    description: 'Hoja de Ruta Simmple',
+  })
+  @AutoMap()
+  simpleRutePaper: boolean;
+
   @Field(() => Country, { description: 'País', nullable: false })
   @AutoMap()
   country: Country;
@@ -34,24 +64,24 @@ export class EquipmentClassifierDto {
   @AutoMap()
   equipmentType: EquipmentType;
 
-  @Field(() => MachineryType, {
-    description: 'Tipo de Maquinaria',
-    nullable: false,
-  })
-  @AutoMap()
-  machinaryType: MachineryType;
+  // @Field(() => MachineryType, {
+  //   description: 'Tipo de Maquinaria',
+  //   nullable: false,
+  // })
+  // @AutoMap()
+  // machinaryType: MachineryType;
 
-  @Field(() => Brand, {
-    description: 'Marca',
-    nullable: false,
-  })
-  @AutoMap()
-  brand: Brand;
+  // @Field(() => Brand, {
+  //   description: 'Marca',
+  //   nullable: false,
+  // })
+  // @AutoMap()
+  // brand: Brand;
 
-  @Field(() => Model, {
-    description: 'Modelo',
-    nullable: false,
-  })
-  @AutoMap()
-  model: Model;
+  // @Field(() => Model, {
+  //   description: 'Modelo',
+  //   nullable: false,
+  // })
+  // @AutoMap()
+  // model: Model;
 }

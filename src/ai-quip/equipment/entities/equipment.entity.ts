@@ -1,14 +1,11 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field, Int } from '@nestjs/graphql';
-import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
-import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
-import { Model } from 'src/ai-quip/model/entities/model.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
+import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
@@ -99,6 +96,18 @@ export class Equipment extends CBaseEntity {
   // @AutoMap()
   // uomPF: UOMDto;
 
+  @ManyToOne(() => Uom, (u) => u.uomPF, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'fundamental_parameter-uom_id' })
+  @Field(() => Uom, {
+    description: 'Unidad de Medida del Parametro Fundamental',
+    nullable: true,
+  })
+  @AutoMap()
+  uomPF: Uom;
+
   @Column({
     type: 'integer',
     name: 'manofactured-year',
@@ -151,12 +160,17 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   weigth?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomeW: UOMDto;
+  @ManyToOne(() => Uom, (u) => u.uomW, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'net_weigth-uom_id' })
+  @Field(() => Uom, {
+    description: 'Unidad de Medida del Peso Neto',
+    nullable: true,
+  })
+  @AutoMap()
+  uomW: Uom;
 
   @Column({
     type: 'integer',
@@ -173,7 +187,7 @@ export class Equipment extends CBaseEntity {
 
   @Column({
     type: 'float',
-    name: 'usefull-life',
+    name: 'price',
     unique: EquipmentRules.priceUnique,
     nullable: EquipmentRules.priceNull,
   })
@@ -197,12 +211,17 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   weigthG: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Bruto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomWG: UOMDto;
+  @ManyToOne(() => Uom, (u) => u.uomWG, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'gross_weigth-uom_id' })
+  @Field(() => Uom, {
+    description: 'Unidad de Medida del Peso Bruto',
+    nullable: true,
+  })
+  @AutoMap()
+  uomWG: Uom;
 
   @Column({
     type: 'varchar',
@@ -254,12 +273,17 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   power: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida de la Potencia del Motor',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // province: UOMDto;
+  @ManyToOne(() => Uom, (u) => u.powerUom, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'power_uom_id' })
+  @Field(() => Uom, {
+    description: 'Unidad de Medida de la Potencia del Motor',
+    nullable: true,
+  })
+  @AutoMap()
+  powerUom: Uom;
 
   @Column({
     type: 'varchar',

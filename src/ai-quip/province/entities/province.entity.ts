@@ -26,7 +26,7 @@ export class Province extends CBaseEntity {
   @MaxLength(ProvinceRules.nameLength)
   name: string;
 
-  @ManyToOne(() => Country, (c) => c.provinces, {
+  @ManyToOne(() => Country, (c) => c.province, {
     onDelete: 'CASCADE',
     nullable: false,
   })

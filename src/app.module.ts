@@ -24,6 +24,12 @@ import { EquipmentModule } from './ai-quip/equipment/equipment.module';
 import { CountryModule } from './ai-quip/country/country.module';
 import { EquipmentClassifierModule } from './ai-quip/equipment-classifier/equipment-classifier.module';
 import { ProvinceModule } from './ai-quip/province/province.module';
+import { LegalPersonRegistryModule } from './ai-quip/legal-person-registry/legal-person-registry.module';
+import { LegalPersonTypeModule } from './ai-quip/legal-person-type/legal-person-type.module';
+import { LegalPersonModule } from './ai-quip/legal-person/legal-person.module';
+import { UomSystemModule } from './ai-quip/uom-system/uom-system.module';
+import { UomTypeModule } from './ai-quip/uom-type/uom-type.module';
+import { UomModule } from './ai-quip/uom/uom.module';
 
 @Module({
   imports: [
@@ -63,6 +69,12 @@ import { ProvinceModule } from './ai-quip/province/province.module';
     EquipmentClassifierModule,
     CountryModule,
     ProvinceModule,
+    UomModule,
+    UomTypeModule,
+    UomSystemModule,
+    LegalPersonModule,
+    LegalPersonRegistryModule,
+    LegalPersonTypeModule,
   ],
   providers: [DateScalar],
 })

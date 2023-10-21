@@ -9,6 +9,11 @@ import { MachineryTypeDto } from 'src/ai-quip/machinery-type/dto/machinery-type.
 import { ModelDto } from 'src/ai-quip/model/dto/model.dto';
 import { TechnicalStateDto } from 'src/ai-quip/technical-state/dto/technical-states.dto';
 import { EquipmentClassifierDto } from 'src/ai-quip/equipment-classifier/dto/equipment-classifier.dto';
+import { ProvinceDto } from 'src/ai-quip/province/dto/province.dto';
+import { Province } from 'src/ai-quip/province/entities/province.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
+import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 
 @InputType()
 export class CreateEquipmentInput {
@@ -255,7 +260,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  classifier: EquipmentClassifierDto;
+  classifier: EquipmentClassifier;
 
   @Field(() => String, {
     description: 'Situacion Actual del Equipo',
@@ -264,7 +269,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  currentSituation: CurrentSituationDto;
+  currentSituation: CurrentSituation;
 
   @Field(() => String, {
     description: 'Estado Tecnico del Equipo',
@@ -273,12 +278,14 @@ export class CreateEquipmentInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  technicalState: TechnicalStateDto;
+  technicalState: TechnicalState;
 
-  // @Field(() => ProvinceDto, {
-  //   description: 'Provincia del Equipo',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // province: ProvinceDto;
+  @Field(() => String, {
+    description: 'Provincia del Equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  province: Province;
 }

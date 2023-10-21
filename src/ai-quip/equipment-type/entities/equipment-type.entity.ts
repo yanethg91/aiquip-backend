@@ -7,8 +7,8 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 
-@Entity({ name: 'equipment_type' })
 @ObjectType()
+@Entity({ name: 'equipment_type' })
 export class EquipmentType extends CBaseEntity {
   @Column({
     type: 'varchar',
@@ -69,5 +69,5 @@ export class EquipmentType extends CBaseEntity {
     description: 'Clasificador de Equipos',
   })
   @AutoMap()
-  classifier: EquipmentClassifier[];
+  classifier?: EquipmentClassifier[];
 }

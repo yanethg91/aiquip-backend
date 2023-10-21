@@ -189,17 +189,17 @@ export class EquipmentDto {
   // @AutoMap()
   // classifier: EquipmentClassifier;
 
-  @Field(() => CurrentSituationDto, {
-    description: 'Situacion Actual del Equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  currentSituation: CurrentSituationDto;
+  // @Field(() => CurrentSituationDto, {
+  //   description: 'Situacion Actual del Equipo',
+  //   nullable: true,
+  // })
+  // @AutoMap()
+  // currentSituation: CurrentSituationDto;
 
-  @Field(() => TechnicalStateDto, {
-    description: 'Estado Tecnico del Equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  technicalState: TechnicalStateDto;
+  // @Field(() => TechnicalStateDto, {
+  //   description: 'Estado Tecnico del Equipo',
+  //   nullable: true,
+  // })
+  // @AutoMap()
+  // technicalState: TechnicalStateDto;
 }

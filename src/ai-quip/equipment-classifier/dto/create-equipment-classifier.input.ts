@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { InputType, Int, Field } from '@nestjs/graphql';
-import { IsNotEmpty, IsUUID } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsUUID, ValidateIf } from 'class-validator';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
@@ -16,12 +16,52 @@ export class CreateEquipmentClassifierInput {
   @IsNotEmpty()
   code: number;
 
+  @Field({
+    description: 'Tiene Numero de Serie',
+  })
+  @AutoMap()
+  @IsBoolean()
+  @ValidateIf((object, value) => value !== undefined || null)
+  serial: boolean;
+
+  @Field({
+    description: 'Tiene Matricula',
+  })
+  @AutoMap()
+  @IsBoolean()
+  @ValidateIf((object, value) => value !== undefined || null)
+  tuition: boolean;
+
+  @Field({
+    description: ' Tiene C-32',
+  })
+  @AutoMap()
+  @IsBoolean()
+  @ValidateIf((object, value) => value !== undefined || null)
+  c32: boolean;
+
+  @Field({
+    description: 'Tiene hoja de ruta',
+  })
+  @AutoMap()
+  @IsBoolean()
+  @ValidateIf((object, value) => value !== undefined || null)
+  rutePaper: boolean;
+
+  @Field({
+    description: 'Hoja de Ruta Simmple',
+  })
+  @AutoMap()
+  @IsBoolean()
+  @ValidateIf((object, value) => value !== undefined || null)
+  simpleRutePaper: boolean;
+
   @Field(() => String, { description: 'País', nullable: false })
   @AutoMap()
   @IsUUID()
   country: Country;
 
-  @Field(() => EquipmentType, {
+  @Field(() => String, {
     description: 'Tipo de Equipo',
     nullable: false,
   })
@@ -29,7 +69,7 @@ export class CreateEquipmentClassifierInput {
   @IsUUID()
   equipmentType: EquipmentType;
 
-  @Field(() => MachineryType, {
+  @Field(() => String, {
     description: 'Tipo de Maquinaria',
     nullable: false,
   })
@@ -37,7 +77,7 @@ export class CreateEquipmentClassifierInput {
   @IsUUID()
   machinaryType: MachineryType;
 
-  @Field(() => Brand, {
+  @Field(() => String, {
     description: 'Marca',
     nullable: false,
   })
@@ -45,7 +85,7 @@ export class CreateEquipmentClassifierInput {
   @IsUUID()
   brand: Brand;
 
-  @Field(() => Model, {
+  @Field(() => String, {
     description: 'Modelo',
     nullable: false,
   })

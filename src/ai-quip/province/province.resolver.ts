@@ -8,10 +8,7 @@ import { ProvincePaginationDtoOut } from './dto/pagination-province.dto';
 
 @Resolver(() => Province)
 export class ProvinceResolver {
-  constructor(
-    private readonly service: ProvinceService,
-    @InjectMapper() private readonly mapper: Mapper,
-  ) {}
+  constructor(private readonly service: ProvinceService) {}
 
   @Query(() => ProvincePaginationDtoOut)
   async getProvince(
@@ -53,11 +50,11 @@ export class ProvinceResolver {
   //   );
   // }
 
-  @Mutation(() => Boolean)
-  async removeProvince(
-    @Args('ids', { type: () => [String] })
-    input: string[],
-  ): Promise<boolean> {
-    return await this.service.remove(input);
-  }
+  // @Mutation(() => Boolean)
+  // async removeProvince(
+  //   @Args('ids', { type: () => [String] })
+  //   input: string[],
+  // ): Promise<boolean> {
+  //   return await this.service.remove(input);
+  // }
 }
