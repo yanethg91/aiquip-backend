@@ -1,8 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, InputType } from '@nestjs/graphql';
 import { Uom } from '../entities/uom.entity';
-import { UomSystem } from 'src/ms-unidades-de-medida/uom-system/entities/uom-system.entity';
-import { UomType } from 'src/ms-unidades-de-medida/uom-type/entities/uom-type.entity';
 import {
   IsNotEmpty,
   IsNumber,
@@ -11,6 +9,8 @@ import {
   ValidateIf,
 } from 'class-validator';
 import { UomRules } from '../../../config/rules/uom.rules';
+import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
+import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
 
 @InputType()
 export class CreateUomInput {

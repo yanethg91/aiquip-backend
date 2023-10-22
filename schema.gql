@@ -86,6 +86,112 @@ type CurrentSituation {
   equipment: [Equipment!]!
 }
 
+type LegalPersonType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único."""
+  code: String!
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
+  initials: String!
+
+  """Nombre completo del tipo de estructura organizativ."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
+}
+
+type LegalPersonRegistry {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String!
+
+  """Nombre completo del registro público."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
+}
+
+type LegalPerson {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String!
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Registro Público al cual pertenece."""
+  legalPersonRegistry: LegalPersonRegistry!
+
+  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
+  legalPersonType: LegalPersonType!
+
+  """Atendido Por"""
+  attendedBy: LegalPersonType
+
+  """Resgistro público de personas jurídicas."""
+  attendedByChildren: [LegalPerson!]
+  legalParent: LegalPerson
+
+  """Tree children"""
+  legalChildren: [LegalPerson]
+
+  """Equipos pertenecientes a la Entidad"""
+  equipment: Equipment
+}
+
 type TechnicalState {
   """id column"""
   id: String!
@@ -111,6 +217,156 @@ type TechnicalState {
 
   """Equipos"""
   equipment: [Equipment!]!
+}
+
+type UomSystem {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """UOM System name column"""
+  name: String!
+
+  """UOM System initials column"""
+  initials: String
+
+  """UOM System description column"""
+  description: String
+  uuom: [Uom!]
+}
+
+type UomType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Base unit measurement"""
+  defaultUom: Uom
+
+  """UOM System name column"""
+  name: String!
+
+  """UOM System description column"""
+  description: String!
+
+  """Dimension Length"""
+  dimensionLength: Int
+
+  """Dimension Mass"""
+  dimensionMass: Int
+
+  """Dimension Time"""
+  dimensionTime: Int
+
+  """Dimension Electric Current"""
+  dimensionElectricCurrent: Int
+
+  """Dimension Thermodinamic Temperature"""
+  dimensionThermodynamicTemperature: Int
+
+  """Dimension Amount Of Sustance"""
+  dimensionAmountOfSubstance: Int
+
+  """Dimension Luminous Intensity"""
+  dimensionLuminousIntensity: Int
+  uuom: [Uom!]
+}
+
+type Uom {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  uomType: UomType!
+  uomSystem: UomSystem!
+
+  """UOM name column"""
+  name: String!
+
+  """UOM symbol column"""
+  symbol: String
+
+  """UOM description"""
+  description: String
+
+  """uom_length"""
+  uomLength: Uom
+  uomLengths: [Uom!]
+
+  """uom_mass"""
+  uomMass: Uom
+  uomMasss: [Uom!]
+
+  """uom_time"""
+  uomTime: Uom
+  uomTimes: [Uom!]
+
+  """uom_electric_current"""
+  uomElectricCurrent: Uom
+  uomElectricCurrents: [Uom!]
+
+  """uom_thermodinamic_temperature"""
+  uomThermodynamicTemperature: Uom
+  uomThermodynamicTemperatures: [Uom!]
+
+  """uom_amount_of_sustance"""
+  uomAmountOfSubstance: Uom
+  uomAmountOfSubstances: [Uom!]
+
+  """uom_luminouse_intensity"""
+  uomLuminousIntensity: Uom
+  uomLuminousIntensitys: [Uom!]
+
+  """factor_from_base"""
+  factorFromBase: Float
+
+  """Constant from base"""
+  constantFromBase: Float
+
+  """Factor to base"""
+  factorToBase: Float
+
+  """Constant to base"""
+  constantToBase: Float
+  powerUom: [Equipment!]
+  uomWG: [Equipment!]
+  uomW: [Equipment!]
+  uomPF: [Equipment!]
 }
 
 type Equipment {
@@ -148,6 +404,9 @@ type Equipment {
   """Parametro Fundamental"""
   fundamental: Int!
 
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: Uom
+
   """Año de Fabricacion"""
   manofactureYear: Int!
 
@@ -160,6 +419,9 @@ type Equipment {
   """Peso Neto"""
   weigth: Float
 
+  """Unidad de Medida del Peso Neto"""
+  uomW: Uom
+
   """Vida Util"""
   useLife: Int
 
@@ -168,6 +430,9 @@ type Equipment {
 
   """Peso Gross"""
   weigthG: Float
+
+  """Unidad de Medida del Peso Bruto"""
+  uomWG: Uom
 
   """Observaciones"""
   observation: String
@@ -180,6 +445,9 @@ type Equipment {
 
   """Potencia"""
   power: Int!
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: Uom
 
   """Medida del Neumatico"""
   extent: String!
@@ -210,6 +478,9 @@ type Equipment {
 
   """Provincia del Equipo"""
   province: Province!
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: LegalPerson!
 }
 
 type Province {
@@ -606,6 +877,9 @@ type EquipmentDto {
   """Parametro Fundamental"""
   fundamental: Int!
 
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: Uom
+
   """Año de Fabricacion"""
   manofactureYear: Int!
 
@@ -618,6 +892,9 @@ type EquipmentDto {
   """Peso Neto"""
   weigth: Float!
 
+  """Unidad de Medida del Peso Neto"""
+  uomW: Uom
+
   """Vida Util"""
   useLife: Int!
 
@@ -626,6 +903,9 @@ type EquipmentDto {
 
   """Peso Bruto"""
   weigthG: Float!
+
+  """Unidad de Medida del Peso Bruto"""
+  uomWG: Uom
 
   """Observaciones"""
   observation: String!
@@ -638,6 +918,9 @@ type EquipmentDto {
 
   """Potencia"""
   power: Int!
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: Uom
 
   """Medida del Neumatico"""
   extent: String!
@@ -656,6 +939,18 @@ type EquipmentDto {
 
   """Cantidad de Baterias"""
   quantityB: Int!
+
+  """Clasificacion del Equipo"""
+  classifier: EquipmentClassifier!
+
+  """Situacion Actual del Equipo"""
+  currentSituation: CurrentSituationDto!
+
+  """Estado Tecnico del Equipo"""
+  technicalState: TechnicalState!
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: LegalPerson!
 }
 
 type EquipmentPaginationDtoOut {
@@ -716,6 +1011,160 @@ type ProvincePaginationDtoOut {
   items: [Province!]!
 }
 
+type LegalPersonRegistryDto {
+  """LegalPersonRegistry id database column. Type: string"""
+  id: String!
+
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String!
+
+  """Nombre completo del registro público."""
+  name: String!
+}
+
+type LegalPersonRegistryPaginationDtoOut {
+  count: Float!
+  items: [LegalPersonRegistryDto!]!
+}
+
+type LegalPersonTypeDto {
+  """LegalPersonType id database column. Type: string"""
+  id: String!
+
+  """Código único."""
+  code: String!
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
+  initials: String!
+
+  """Nombre completo del tipo de estructura organizativ."""
+  name: String!
+}
+
+type LegalPersonDto {
+  """LegalPerson id database column. Type: string"""
+  id: String!
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Legal Person Registry"""
+  legalPersonRegistry: LegalPersonRegistryDto!
+
+  """Legal Person Registry"""
+  legalPersonType: LegalPersonTypeDto!
+
+  """Legal Person Registry"""
+  attendedBy: LegalPersonDto
+
+  """Legal Person Registry"""
+  attendedByChildren: [LegalPersonDto!]
+
+  """Legal Person"""
+  legalParent: LegalPersonDto!
+
+  """Legal Person Children"""
+  legalChildren: [LegalPersonDto!]!
+}
+
+type LegalPersonPaginationDtoOut {
+  count: Float!
+  items: [LegalPersonDto!]!
+}
+
+type UomSystemDto {
+  """UomSystem id database column. Type: string"""
+  id: String!
+
+  """UOM System name column"""
+  name: String!
+
+  """UOM System initials column"""
+  initials: String
+
+  """UOM System description column"""
+  description: String
+  uuom: [Uom!]
+}
+
+type UomSystemPaginationDtoOut {
+  count: Float!
+  items: [UomSystemDto!]!
+}
+
+type UomTypePaginationDtoOut {
+  count: Float!
+  items: [UomType!]!
+}
+
+type UomDto {
+  """Uom id database column. Type: string"""
+  id: String!
+  uomType: UomType!
+  uomSystem: UomSystem!
+
+  """UOM name column"""
+  name: String!
+
+  """UOM symbol column"""
+  symbol: String!
+
+  """UOM description"""
+  description: String!
+
+  """uom_length"""
+  uomLength: Uom
+
+  """uom_mass"""
+  uomMass: Uom
+
+  """uom_time"""
+  uomTime: Uom
+
+  """uom_electric_current"""
+  uomElectricCurrent: Uom
+
+  """uom_thermodinamic_temperature"""
+  uomThermodynamicTemperature: Uom
+
+  """uom_amount_of_sustance"""
+  uomAmountOfSubstance: Uom
+
+  """uom_luminouse_intensity"""
+  uomLuminousIntensity: Uom
+
+  """factor_from_base"""
+  factorFromBase: Float
+
+  """Constant from base"""
+  constantFromBase: Float
+
+  """Factor to base"""
+  factorToBase: Float
+
+  """Constant to base"""
+  constantToBase: Float
+}
+
+type UomPaginationDtoOut {
+  count: Float!
+  items: [UomDto!]!
+}
+
+type LegalPersonTypePaginationDtoOut {
+  count: Float!
+  items: [LegalPersonTypeDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -732,10 +1181,20 @@ type Query {
   getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
   getEquipment(paginationDto: PaginateDTO!): EquipmentPaginationDtoOut!
-  findOne(id: String!): Province!
+  findOne(id: String!): UomSystemDto!
   getEquipmentClassifier(paginationDto: PaginateDTO!): EquipmentClassifierPaginationDtoOut!
   getCountry(paginationDto: PaginateDTO!): CountryPaginationDtoOut!
   getProvince(paginationDto: PaginateDTO!): ProvincePaginationDtoOut!
+  getUom(paginationDto: PaginateDTO!): UomPaginationDtoOut!
+  getOneUom(id: String!): UomDto!
+  convertTest(coeficient: Float!, uomSource: ConverterUomInput!, uomTarget: ConverterUomInput!, dimension: ConverterDimensionInput!): Float!
+  getUomType(paginationDto: PaginateDTO!): UomTypePaginationDtoOut!
+  getOneUomType(id: String!): UomType!
+  getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
+  getOneUomSystem(id: String!): UomSystem!
+  getLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
+  getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -827,6 +1286,61 @@ input FilterOperation {
   field: String
   operation: AllowedOperation
   values: [String!]
+}
+
+input ConverterUomInput {
+  """UUID autogenerated primary key column"""
+  id: String
+
+  """UOM length column"""
+  uomLength: String
+
+  """UOM mass column"""
+  uomMass: String
+
+  """UOM time column"""
+  uomTime: String
+
+  """UOM electri current column"""
+  uomElectricCurrent: String
+
+  """UOM thermodinamic temperature column"""
+  uomThermodinamicTemperature: String
+
+  """UOM samount of sustance column"""
+  uomAmountOfSustance: String
+
+  """UOM luminouse intensity column"""
+  uomLuminouseIntensity: String
+
+  """Is the UOM base?"""
+  isBase: Boolean = false
+}
+
+input ConverterDimensionInput {
+  """UUID autogenerated primary key column"""
+  id: String
+
+  """Dimension Length"""
+  dimensionLength: Int = 0
+
+  """Dimension Mass"""
+  dimensionMass: Int = 0
+
+  """Dimension Mass"""
+  dimensionTime: Int = 0
+
+  """Dimension Electric Current"""
+  dimensionElectricCurrent: Int = 0
+
+  """Dimension Mass"""
+  dimensionThermodynamicTemperature: Int = 0
+
+  """Dimension Mass"""
+  dimensionAmountOfSubstance: Int = 0
+
+  """Dimension Mass"""
+  dimensionLuminousIntensity: Int = 0
 }
 
 type Mutation {
@@ -1105,6 +1619,9 @@ input CreateEquipmentInput {
   """Parametro Fundamental"""
   fundamental: Int!
 
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: String
+
   """Año de Fabricacion"""
   manofactureYear: Int!
 
@@ -1117,6 +1634,9 @@ input CreateEquipmentInput {
   """Peso Neto"""
   weigth: Float
 
+  """Unidad de Medida del Peso Neto"""
+  uomW: String
+
   """Vida Util"""
   useLife: Int
 
@@ -1125,6 +1645,9 @@ input CreateEquipmentInput {
 
   """Peso Gross"""
   weigthG: Float
+
+  """Unidad de Medida del Peso Neto"""
+  uomWG: String
 
   """Observaciones"""
   observation: String
@@ -1137,6 +1660,9 @@ input CreateEquipmentInput {
 
   """Potencia"""
   power: Int!
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: String
 
   """Medida del Neumatico"""
   extent: String!
@@ -1167,6 +1693,9 @@ input CreateEquipmentInput {
 
   """Provincia del Equipo"""
   province: String
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: String!
 }
 
 input UpdateEquipmentInput {
@@ -1188,6 +1717,9 @@ input UpdateEquipmentInput {
   """Parametro Fundamental"""
   fundamental: Int
 
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: String
+
   """Año de Fabricacion"""
   manofactureYear: Int
 
@@ -1200,6 +1732,9 @@ input UpdateEquipmentInput {
   """Peso Neto"""
   weigth: Float
 
+  """Unidad de Medida del Peso Neto"""
+  uomW: String
+
   """Vida Util"""
   useLife: Int
 
@@ -1208,6 +1743,9 @@ input UpdateEquipmentInput {
 
   """Peso Gross"""
   weigthG: Float
+
+  """Unidad de Medida del Peso Neto"""
+  uomWG: String
 
   """Observaciones"""
   observation: String
@@ -1220,6 +1758,9 @@ input UpdateEquipmentInput {
 
   """Potencia"""
   power: Int
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: String
 
   """Medida del Neumatico"""
   extent: String
@@ -1250,6 +1791,9 @@ input UpdateEquipmentInput {
 
   """Provincia del Equipo"""
   province: String
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: String!
 
   """Documento del mincon id database column. Type: string"""
   id: String!

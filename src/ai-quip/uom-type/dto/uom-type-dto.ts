@@ -1,7 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { GeneralMessages } from 'src/common/util/messages/general.messages';
-import { Uom } from 'src/ms-unidades-de-medida/uom/entities/uom.entity';
+import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { GeneralMessages } from 'src/config/util/messages/general.messages';
 
 @ObjectType()
 export class UomTypeDto {
