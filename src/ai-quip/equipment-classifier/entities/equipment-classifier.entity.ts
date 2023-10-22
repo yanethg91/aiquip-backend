@@ -7,7 +7,6 @@ import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-typ
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { Model } from 'src/ai-quip/model/entities/model.entity';
-import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { EquipmentClassifierRules } from 'src/config/rules/equipment-classifier.rules';
 import { Entity, Column, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 

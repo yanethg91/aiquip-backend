@@ -1,12 +1,10 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { BrandDto } from 'src/ai-quip/brand/dto/brand.dto';
 import { CurrentSituationDto } from 'src/ai-quip/current-situation/dto/current-situation.dto';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { EquipmentTypeDto } from 'src/ai-quip/equipment-type/dto/equipment-type.dto';
-import { MachineryTypeDto } from 'src/ai-quip/machinery-type/dto/machinery-type.dto';
-import { ModelDto } from 'src/ai-quip/model/dto/model.dto';
-import { TechnicalStateDto } from 'src/ai-quip/technical-state/dto/technical-states.dto';
+import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
+import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 
 @ObjectType()
 export class EquipmentDto {
@@ -52,12 +50,12 @@ export class EquipmentDto {
   @AutoMap()
   fundamental: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Parametro Fundamental',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomPF: UOMDto;
+  @Field({
+    description: 'Unidad de Medida del Parametro Fundamental',
+    nullable: true,
+  })
+  @AutoMap()
+  uomPF: Uom;
 
   @Field(() => Int, {
     description: 'Año de Fabricacion',
@@ -83,12 +81,12 @@ export class EquipmentDto {
   @AutoMap()
   weigth?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomeW: UOMDto;
+  @Field({
+    description: 'Unidad de Medida del Peso Neto',
+    nullable: true,
+  })
+  @AutoMap()
+  uomW: Uom;
 
   @Field(() => Int, {
     description: 'Vida Util',
@@ -108,12 +106,12 @@ export class EquipmentDto {
   @AutoMap()
   weigthG?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Bruto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomWG: UOMDto;
+  @Field({
+    description: 'Unidad de Medida del Peso Bruto',
+    nullable: true,
+  })
+  @AutoMap()
+  uomWG: Uom;
 
   @Field(() => String, {
     description: 'Observaciones',
@@ -139,12 +137,12 @@ export class EquipmentDto {
   @AutoMap()
   power: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida de la Potencia del Motor',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // province: UOMDto;
+  @Field({
+    description: 'Unidad de Medida de la Potencia del Motor',
+    nullable: true,
+  })
+  @AutoMap()
+  powerUom: Uom;
 
   @Field(() => String, {
     description: 'Medida del Neumatico',
@@ -182,24 +180,31 @@ export class EquipmentDto {
   @AutoMap()
   quantityB: number;
 
-  // @Field(() => EquipmentClassifier, {
-  //   description: 'Clasificacion del Equipo',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // classifier: EquipmentClassifier;
+  @Field({
+    description: 'Clasificacion del Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  classifier: EquipmentClassifier;
 
-  // @Field(() => CurrentSituationDto, {
-  //   description: 'Situacion Actual del Equipo',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // currentSituation: CurrentSituationDto;
+  @Field({
+    description: 'Situacion Actual del Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  currentSituation: CurrentSituationDto;
 
-  // @Field(() => TechnicalStateDto, {
-  //   description: 'Estado Tecnico del Equipo',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // technicalState: TechnicalStateDto;
+  @Field({
+    description: 'Estado Tecnico del Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  technicalState: TechnicalState;
+
+  @Field({
+    description: 'Entidad a la que pertenece el Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  legalPerson: LegalPerson;
 }

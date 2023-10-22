@@ -1,7 +1,77 @@
-import { InputType, Int, Field } from '@nestjs/graphql';
+import { AutoMap } from '@automapper/classes';
+import { IsNotEmpty, IsString } from '@nestjs/class-validator';
+import { Field, InputType } from '@nestjs/graphql';
+import { IsUUID, Validate, ValidateIf } from 'class-validator';
+import { NotNumberStringValidator } from '@ai-package/nest-common';
+import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
+import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
+import { LegalPerson } from '../entities/legal-person.entity';
 
 @InputType()
 export class CreateLegalPersonInput {
-  @Field(() => Int, { description: 'Example field (placeholder)' })
-  exampleField: number;
+  @Field({
+    description:
+      'Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @Validate(NotNumberStringValidator)
+  @ValidateIf((object, value) => value !== undefined || null)
+  initials?: string;
+
+  @Field({ description: 'Nombre completo de la persona jurídica.' })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @Validate(NotNumberStringValidator)
+  name: string;
+
+  @Field({ description: 'Dirección donde está establecida.', nullable: true })
+  @AutoMap()
+  @Validate(NotNumberStringValidator)
+  @ValidateIf((object, value) => value !== undefined || null)
+  address?: string;
+
+  @Field({ description: 'Persona titular.', nullable: true })
+  @AutoMap()
+  @Validate(NotNumberStringValidator)
+  @ValidateIf((object, value) => value !== undefined || null)
+  titular?: string;
+
+  /** FK */
+  @Field(() => String, {
+    description: 'Legal Person Registry ID',
+  })
+  @AutoMap()
+  @IsUUID()
+  @IsNotEmpty()
+  legalPersonRegistry: LegalPersonRegistry;
+
+  @Field(() => String, {
+    description: 'Legal Person Type ID',
+  })
+  @IsUUID()
+  @IsNotEmpty()
+  legalPersonType: LegalPersonType;
+
+  @Field(() => String, {
+    description: 'Legal Person Attended By Id',
+    nullable: true,
+  })
+  @IsUUID()
+  @IsNotEmpty()
+  @ValidateIf((object, value) => value !== undefined || null)
+  attendedBy?: LegalPerson;
+
+  /** Structure */
+  @Field(() => String, {
+    description: 'Legal Person Structure Parent Id',
+    nullable: true,
+  })
+  @IsUUID()
+  @IsNotEmpty()
+  @ValidateIf((object, value) => value !== undefined || null)
+  legalParent?: LegalPerson;
 }

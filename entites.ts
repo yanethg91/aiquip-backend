@@ -14,11 +14,11 @@ import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/e
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
-import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
 import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/legal-person-registry.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
 import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
+import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
 
 export const ENTITIES = [
   CurrentSituation,

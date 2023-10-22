@@ -14,6 +14,8 @@ import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
+import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 
 @InputType()
 export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
@@ -81,12 +83,15 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @ValidateIf((object, value) => value !== undefined || null)
   fundamental?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Parametro Fundamental',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomPF: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida del Parametro Fundamental',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  @ValidateIf((object, value) => value !== undefined || null)
+  uomPF: Uom;
 
   @Field(() => Int, {
     description: 'Año de Fabricacion',
@@ -124,12 +129,15 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @ValidateIf((object, value) => value !== undefined || null)
   weigth?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomeW: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida del Peso Neto',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  @ValidateIf((object, value) => value !== undefined || null)
+  uomW: Uom;
 
   @Field(() => Int, {
     description: 'Vida Util',
@@ -158,12 +166,15 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @ValidateIf((object, value) => value !== undefined || null)
   weigthG?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomWG: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida del Peso Neto',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  @ValidateIf((object, value) => value !== undefined || null)
+  uomWG: Uom;
 
   @Field(() => String, {
     description: 'Observaciones',
@@ -204,12 +215,15 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @ValidateIf((object, value) => value !== undefined || null)
   power?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida de la Potencia del Motor',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // province: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida de la Potencia del Motor',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  @ValidateIf((object, value) => value !== undefined || null)
+  powerUom: Uom;
 
   @Field(() => String, {
     description: 'Medida del Neumatico',
@@ -300,4 +314,14 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @IsUUID()
   @ValidateIf((object, value) => value !== undefined || null)
   province?: Province;
+
+  @Field(() => String, {
+    description: 'Entidad a la que pertenece el Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  @ValidateIf((object, value) => value !== undefined || null)
+  legalPerson: LegalPerson;
 }

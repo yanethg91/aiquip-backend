@@ -1,8 +1,6 @@
-import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { Args, Query, Resolver } from '@nestjs/graphql';
 import { UomSystemService } from './uom-system.service';
 import { UomSystem } from './entities/uom-system.entity';
-import { CreateUomSystemInput } from './dto/create-uom-system.input';
-import { UpdateUomSystemInput } from './dto/update-uom-system.input';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { UomSystemPaginationDtoOut } from './dto/pagination-uom-system.dto';

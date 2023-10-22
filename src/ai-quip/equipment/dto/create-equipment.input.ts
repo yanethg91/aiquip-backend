@@ -2,18 +2,12 @@ import { AutoMap } from '@automapper/classes';
 import { InputType, Int, Field } from '@nestjs/graphql';
 import { IsNotEmpty, IsString, IsUUID, MaxLength } from 'class-validator';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
-import { BrandDto } from 'src/ai-quip/brand/dto/brand.dto';
-import { CurrentSituationDto } from 'src/ai-quip/current-situation/dto/current-situation.dto';
-import { EquipmentTypeDto } from 'src/ai-quip/equipment-type/dto/equipment-type.dto';
-import { MachineryTypeDto } from 'src/ai-quip/machinery-type/dto/machinery-type.dto';
-import { ModelDto } from 'src/ai-quip/model/dto/model.dto';
-import { TechnicalStateDto } from 'src/ai-quip/technical-state/dto/technical-states.dto';
-import { EquipmentClassifierDto } from 'src/ai-quip/equipment-classifier/dto/equipment-classifier.dto';
-import { ProvinceDto } from 'src/ai-quip/province/dto/province.dto';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
+import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 
 @InputType()
 export class CreateEquipmentInput {
@@ -73,12 +67,12 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   fundamental: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Parametro Fundamental',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomPF: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida del Parametro Fundamental',
+    nullable: true,
+  })
+  @AutoMap()
+  uomPF: Uom;
 
   @Field(() => Int, {
     description: 'Año de Fabricacion',
@@ -115,12 +109,14 @@ export class CreateEquipmentInput {
   @MaxLength(EquipmentRules.numberLength)
   weigth?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomeW: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida del Peso Neto',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  uomW: Uom;
 
   @Field(() => Int, {
     description: 'Vida Util',
@@ -146,12 +142,14 @@ export class CreateEquipmentInput {
   @MaxLength(EquipmentRules.numberLength)
   weigthG?: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Peso Neto',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomWG: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida del Peso Neto',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  uomWG: Uom;
 
   @Field(() => String, {
     description: 'Observaciones',
@@ -192,12 +190,14 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   power: number;
 
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida de la Potencia del Motor',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // province: UOMDto;
+  @Field(() => String, {
+    description: 'Unidad de Medida de la Potencia del Motor',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  powerUom: Uom;
 
   @Field(() => String, {
     description: 'Medida del Neumatico',
@@ -288,4 +288,13 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   @IsUUID()
   province: Province;
+
+  @Field(() => String, {
+    description: 'Entidad a la que pertenece el Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  legalPerson: LegalPerson;
 }

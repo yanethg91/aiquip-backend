@@ -9,7 +9,9 @@ describe('LegalPersonRegistryService', () => {
       providers: [LegalPersonRegistryService],
     }).compile();
 
-    service = module.get<LegalPersonRegistryService>(LegalPersonRegistryService);
+    service = module.get<LegalPersonRegistryService>(
+      LegalPersonRegistryService,
+    );
   });
 
   it('should be defined', () => {

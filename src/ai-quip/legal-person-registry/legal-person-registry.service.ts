@@ -1,26 +1,66 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonRegistryInput } from './dto/create-legal-person-registry.input';
-import { UpdateLegalPersonRegistryInput } from './dto/update-legal-person-registry.input';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DataSource, In } from 'typeorm';
+import { LegalPersonRegistryPaginationDtoOut } from './dto/pagination-legal-person-registry.dto';
+import { LegalPersonRegistry } from './entities/legal-person-registry.entity';
+import {
+  CrudServiceBase,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nest-common';
 
 @Injectable()
-export class LegalPersonRegistryService {
-  create(createLegalPersonRegistryInput: CreateLegalPersonRegistryInput) {
-    return 'This action adds a new legalPersonRegistry';
+export class LegalPersonRegistryService extends CrudServiceBase<LegalPersonRegistry> {
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+    super(connection.getRepository(LegalPersonRegistry));
   }
 
-  findAll() {
-    return `This action returns all legalPersonRegistry`;
+  async findAllPagination(
+    paginate: PaginateDTO,
+  ): Promise<LegalPersonRegistryPaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      this.connection
+        .getRepository(LegalPersonRegistry)
+        .createQueryBuilder('legalPersonRegistry'),
+      orSearchFields,
+      select,
+      reports,
+    );
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} legalPersonRegistry`;
+  async findOne(id: string): Promise<LegalPersonRegistry> {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager
+        .getRepository(LegalPersonRegistry)
+        .findOneOrFail({
+          where: {
+            id: id,
+          },
+        });
+    });
   }
 
-  update(id: number, updateLegalPersonRegistryInput: UpdateLegalPersonRegistryInput) {
-    return `This action updates a #${id} legalPersonRegistry`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} legalPersonRegistry`;
+  async createLegalPersonRegistry(
+    createLegalPersonRegistry: CreateLegalPersonRegistryInput,
+  ): Promise<LegalPersonRegistry> {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager
+        .getRepository(LegalPersonRegistry)
+        .save(createLegalPersonRegistry);
+    });
   }
 }

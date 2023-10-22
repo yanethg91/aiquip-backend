@@ -3,6 +3,7 @@ import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
@@ -88,13 +89,6 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   fundamental: number;
-
-  // @Field(() => UOMDto, {
-  //   description: 'Unidad de Medida del Parametro Fundamental',
-  //   nullable: true,
-  // })
-  // @AutoMap()
-  // uomPF: UOMDto;
 
   @ManyToOne(() => Uom, (u) => u.uomPF, {
     onDelete: 'CASCADE',
@@ -406,4 +400,16 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   province: Province;
+
+  @ManyToOne(() => LegalPerson, (l) => l.equipment, {
+    onDelete: 'CASCADE',
+    nullable: false,
+  })
+  @JoinColumn({ name: 'legal_person_id' })
+  @Field(() => LegalPerson, {
+    description: 'Entidad a la que pertenece el Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  legalPerson: LegalPerson;
 }
