@@ -2,13 +2,14 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
+import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
-import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -412,4 +413,13 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   legalPerson: LegalPerson;
+
+  @OneToMany(() => Depreciation, (d) => d.equipment, {
+    cascade: true,
+  })
+  @Field(() => [Depreciation], {
+    description: 'Depreciacion del Equipo',
+  })
+  @AutoMap()
+  depreciation?: Depreciation[];
 }
