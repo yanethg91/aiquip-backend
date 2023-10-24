@@ -20,6 +20,16 @@ import { MachineryTypeModule } from './ai-quip/machinery-type/machinery-type.mod
 import { DowngradeComponentModule } from './ai-quip/downgrade-component/downgrade-component.module';
 import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-state/downgrade-component-state.module';
 import { LoggerMiddleware } from '@ai-package/nest-common/middleware/log.middleware';
+import { EquipmentModule } from './ai-quip/equipment/equipment.module';
+import { CountryModule } from './ai-quip/country/country.module';
+import { EquipmentClassifierModule } from './ai-quip/equipment-classifier/equipment-classifier.module';
+import { ProvinceModule } from './ai-quip/province/province.module';
+import { LegalPersonRegistryModule } from './ai-quip/legal-person-registry/legal-person-registry.module';
+import { LegalPersonModule } from './ai-quip/legal-person/legal-person.module';
+import { UomSystemModule } from './ai-quip/uom-system/uom-system.module';
+import { UomTypeModule } from './ai-quip/uom-type/uom-type.module';
+import { UomModule } from './ai-quip/uom/uom.module';
+import { LegalPersonTypeModule } from './ai-quip/legal-person-type/legal-person-type.module';
 
 @Module({
   imports: [
@@ -55,6 +65,16 @@ import { LoggerMiddleware } from '@ai-package/nest-common/middleware/log.middlew
     MachineryTypeModule,
     DowngradeComponentModule,
     DowngradeComponentStateModule,
+    EquipmentModule,
+    EquipmentClassifierModule,
+    CountryModule,
+    ProvinceModule,
+    UomModule,
+    UomTypeModule,
+    UomSystemModule,
+    LegalPersonModule,
+    LegalPersonRegistryModule,
+    LegalPersonTypeModule,
   ],
   providers: [DateScalar],
 })

@@ -9,6 +9,16 @@ import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-typ
 import { MachineryType } from './src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { DowngradeComponent } from './src/ai-quip/downgrade-component/entities/downgrade-component.entity';
 import { DowngradeComponentState } from './src/ai-quip/downgrade-component-state/entities/downgrade-component-state.entity';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { Country } from 'src/ai-quip/country/entities/country.entity';
+import { Province } from 'src/ai-quip/province/entities/province.entity';
+import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/legal-person-registry.entity';
+import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
+import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
+import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -22,4 +32,14 @@ export const ENTITIES = [
   MachineryType,
   DowngradeComponent,
   DowngradeComponentState,
+  Equipment,
+  EquipmentClassifier,
+  Country,
+  Province,
+  LegalPerson,
+  LegalPersonType,
+  LegalPersonRegistry,
+  Uom,
+  UomSystem,
+  UomType,
 ];

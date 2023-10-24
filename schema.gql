@@ -2,6 +2,611 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type Model {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo del modelo."""
+  name: String!
+
+  """Código del modelo."""
+  code: String!
+
+  """Marca"""
+  brand: Brand!
+
+  """Clasificador de Equipos"""
+  classifier: [EquipmentClassifier!]!
+}
+
+type Brand {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo de la marca."""
+  name: String!
+
+  """Modelos"""
+  models: [Model!]!
+
+  """Clasificador de Equipos"""
+  classifier: [EquipmentClassifier!]!
+}
+
+type CurrentSituation {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo de la situación."""
+  name: String!
+
+  """Siglas de la situación."""
+  initials: String!
+
+  """Equipos"""
+  equipment: [Equipment!]!
+}
+
+type LegalPersonType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único."""
+  code: String!
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
+  initials: String!
+
+  """Nombre completo del tipo de estructura organizativ."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
+}
+
+type LegalPersonRegistry {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String!
+
+  """Nombre completo del registro público."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
+}
+
+type LegalPerson {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String!
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Registro Público al cual pertenece."""
+  legalPersonRegistry: LegalPersonRegistry!
+
+  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
+  legalPersonType: LegalPersonType!
+
+  """Atendido Por"""
+  attendedBy: LegalPersonType
+
+  """Resgistro público de personas jurídicas."""
+  attendedByChildren: [LegalPerson!]
+  legalParent: LegalPerson
+
+  """Tree children"""
+  legalChildren: [LegalPerson]
+
+  """Equipos pertenecientes a la Entidad"""
+  equipment: Equipment
+}
+
+type TechnicalState {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo del estado técnico"""
+  name: String!
+
+  """Siglas del estado técnico."""
+  initials: String!
+
+  """Equipos"""
+  equipment: [Equipment!]!
+}
+
+type UomSystem {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """UOM System name column"""
+  name: String!
+
+  """UOM System initials column"""
+  initials: String
+
+  """UOM System description column"""
+  description: String
+  uuom: [Uom!]
+}
+
+type UomType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Base unit measurement"""
+  defaultUom: Uom
+
+  """UOM System name column"""
+  name: String!
+
+  """UOM System description column"""
+  description: String!
+
+  """Dimension Length"""
+  dimensionLength: Int
+
+  """Dimension Mass"""
+  dimensionMass: Int
+
+  """Dimension Time"""
+  dimensionTime: Int
+
+  """Dimension Electric Current"""
+  dimensionElectricCurrent: Int
+
+  """Dimension Thermodinamic Temperature"""
+  dimensionThermodynamicTemperature: Int
+
+  """Dimension Amount Of Sustance"""
+  dimensionAmountOfSubstance: Int
+
+  """Dimension Luminous Intensity"""
+  dimensionLuminousIntensity: Int
+  uuom: [Uom!]
+}
+
+type Uom {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  uomType: UomType!
+  uomSystem: UomSystem!
+
+  """UOM name column"""
+  name: String!
+
+  """UOM symbol column"""
+  symbol: String
+
+  """UOM description"""
+  description: String
+
+  """uom_length"""
+  uomLength: Uom
+  uomLengths: [Uom!]
+
+  """uom_mass"""
+  uomMass: Uom
+  uomMasss: [Uom!]
+
+  """uom_time"""
+  uomTime: Uom
+  uomTimes: [Uom!]
+
+  """uom_electric_current"""
+  uomElectricCurrent: Uom
+  uomElectricCurrents: [Uom!]
+
+  """uom_thermodinamic_temperature"""
+  uomThermodynamicTemperature: Uom
+  uomThermodynamicTemperatures: [Uom!]
+
+  """uom_amount_of_sustance"""
+  uomAmountOfSubstance: Uom
+  uomAmountOfSubstances: [Uom!]
+
+  """uom_luminouse_intensity"""
+  uomLuminousIntensity: Uom
+  uomLuminousIntensitys: [Uom!]
+
+  """factor_from_base"""
+  factorFromBase: Float
+
+  """Constant from base"""
+  constantFromBase: Float
+
+  """Factor to base"""
+  factorToBase: Float
+
+  """Constant to base"""
+  constantToBase: Float
+  powerUom: [Equipment!]
+  uomWG: [Equipment!]
+  uomW: [Equipment!]
+  uomPF: [Equipment!]
+}
+
+type Equipment {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Numero de Inventario"""
+  noInventary: Int!
+
+  """Original"""
+  original: Boolean!
+
+  """VIN"""
+  vin: String!
+
+  """Matricula"""
+  tuition: String!
+
+  """Numero de Serie"""
+  sNumber: String!
+
+  """Parametro Fundamental"""
+  fundamental: Int!
+
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: Uom
+
+  """Año de Fabricacion"""
+  manofactureYear: Int!
+
+  """Año de Puesta en Marcha"""
+  startUp: Int!
+
+  """Valor de adquisicion"""
+  adqValue: Int!
+
+  """Peso Neto"""
+  weigth: Float
+
+  """Unidad de Medida del Peso Neto"""
+  uomW: Uom
+
+  """Vida Util"""
+  useLife: Int
+
+  """Precio"""
+  price: Float
+
+  """Peso Gross"""
+  weigthG: Float
+
+  """Unidad de Medida del Peso Bruto"""
+  uomWG: Uom
+
+  """Observaciones"""
+  observation: String
+
+  """Numero de Serie del Motor"""
+  sNumberE: String!
+
+  """Marca-Modelo del Motor"""
+  brandModelE: String!
+
+  """Potencia"""
+  power: Int!
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: Uom
+
+  """Medida del Neumatico"""
+  extent: String!
+
+  """Rin"""
+  rin: Int!
+
+  """Cantidad de Neumaticos"""
+  quantityT: Int!
+
+  """Voltaje de la Bateria"""
+  voltage: Int!
+
+  """Amperage de la Bateria"""
+  amperage: Int!
+
+  """Cantidad de Baterias"""
+  quantityB: Int!
+
+  """Clasificador del equipo"""
+  classifier: EquipmentClassifier!
+
+  """Situacion Actual del Equipo"""
+  currentSituation: CurrentSituation!
+
+  """Estado Tecnico del Equipo"""
+  technicalState: TechnicalState!
+
+  """Provincia del Equipo"""
+  province: Province!
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: LegalPerson!
+}
+
+type Province {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo de la provincia."""
+  name: String!
+
+  """País"""
+  country: Country!
+  equipment: [Equipment!]
+}
+
+type Country {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo de país."""
+  name: String!
+  province: [Province!]
+  classifier: [EquipmentClassifier!]
+}
+
+type MachineryType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo del tipo de maquinaria"""
+  name: String!
+
+  """Clasificador de Equipos"""
+  classifier: [EquipmentClassifier!]!
+}
+
+type EquipmentClassifier {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Codigo del clasificador"""
+  code: Int!
+
+  """Tiene Numero de Serie"""
+  serial: Boolean!
+
+  """Tiene Matricula"""
+  tuition: Boolean!
+
+  """ Tiene C-32"""
+  c32: Boolean!
+
+  """Tiene hoja de ruta"""
+  rutePaper: Boolean!
+
+  """Hoja de Ruta Simmple"""
+  simpleRutePaper: Boolean!
+
+  """País"""
+  country: Country!
+
+  """Tipo de Equipo"""
+  equipmentType: EquipmentType!
+
+  """Tipo de Maquinaria"""
+  machinaryType: MachineryType!
+
+  """Marca"""
+  brand: Brand!
+
+  """Modelo"""
+  model: Model!
+  equipment: [Equipment!]
+}
+
 type EquipmentType {
   """id column"""
   id: String!
@@ -30,6 +635,9 @@ type EquipmentType {
 
   """EquipmentGroup"""
   equipmentGroup: EquipmentGroup!
+
+  """Clasificador de Equipos"""
+  classifier: [EquipmentClassifier!]!
 }
 
 type EquipmentGroup {
@@ -60,78 +668,6 @@ type EquipmentGroup {
 
   """tipos de equipo"""
   equipmentTypes: [EquipmentType!]!
-}
-
-type Model {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre completo del modelo."""
-  name: String!
-
-  """Código del modelo."""
-  code: String!
-
-  """Marca"""
-  brand: Brand!
-}
-
-type Brand {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre completo de la marca."""
-  name: String!
-
-  """Modelos"""
-  models: [Model!]!
-}
-
-type MachineryType {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre completo del tipo de maquinaria"""
-  name: String!
 }
 
 type EngineTypeDto {
@@ -319,6 +855,316 @@ type DowngradeComponentStatePaginationDtoOut {
   items: [DowngradeComponentStateDto!]!
 }
 
+type EquipmentDto {
+  """Id del Equipo"""
+  id: String!
+
+  """Numero de Inventario"""
+  noInventary: Int!
+
+  """Original"""
+  original: Boolean!
+
+  """VIN"""
+  vin: String!
+
+  """Matricula"""
+  tuition: String!
+
+  """Numero de Serie"""
+  sNumber: String!
+
+  """Parametro Fundamental"""
+  fundamental: Int!
+
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: Uom
+
+  """Año de Fabricacion"""
+  manofactureYear: Int!
+
+  """Año de Puesta en Marcha"""
+  startUp: Int!
+
+  """Valor de adquisicion"""
+  adqValue: Int!
+
+  """Peso Neto"""
+  weigth: Float!
+
+  """Unidad de Medida del Peso Neto"""
+  uomW: Uom
+
+  """Vida Util"""
+  useLife: Int!
+
+  """Precio"""
+  price: Float!
+
+  """Peso Bruto"""
+  weigthG: Float!
+
+  """Unidad de Medida del Peso Bruto"""
+  uomWG: Uom
+
+  """Observaciones"""
+  observation: String!
+
+  """Numero de Serie del Motor"""
+  sNumberE: String!
+
+  """Marca-Modelo del Motor"""
+  brandModelE: String!
+
+  """Potencia"""
+  power: Int!
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: Uom
+
+  """Medida del Neumatico"""
+  extent: String!
+
+  """Rin"""
+  rin: Int!
+
+  """Cantidad de Neumaticos"""
+  quantityT: Int!
+
+  """Voltaje de la Bateria"""
+  voltage: Int!
+
+  """Amperage de la Bateria"""
+  amperage: Int!
+
+  """Cantidad de Baterias"""
+  quantityB: Int!
+
+  """Clasificacion del Equipo"""
+  classifier: EquipmentClassifier!
+
+  """Situacion Actual del Equipo"""
+  currentSituation: CurrentSituationDto!
+
+  """Estado Tecnico del Equipo"""
+  technicalState: TechnicalState!
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: LegalPerson!
+}
+
+type EquipmentPaginationDtoOut {
+  count: Float!
+  items: [EquipmentDto!]!
+}
+
+type CountryDto {
+  """Country id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de país."""
+  name: String!
+  provinces: [Province!]
+}
+
+type CountryPaginationDtoOut {
+  count: Float!
+  items: [CountryDto!]!
+}
+
+type EquipmentClassifierDto {
+  """Tipo de documento: id database column. Type: string"""
+  id: String!
+
+  """Codigo del clasificador"""
+  code: Int!
+
+  """Tiene Numero de Serie"""
+  serial: Boolean!
+
+  """Tiene Matricula"""
+  tuition: Boolean!
+
+  """ Tiene C-32"""
+  c32: Boolean!
+
+  """Tiene hoja de ruta"""
+  rutePaper: Boolean!
+
+  """Hoja de Ruta Simmple"""
+  simpleRutePaper: Boolean!
+
+  """País"""
+  country: Country!
+
+  """Tipo de Equipo"""
+  equipmentType: EquipmentType!
+}
+
+type EquipmentClassifierPaginationDtoOut {
+  count: Float!
+  items: [EquipmentClassifierDto!]!
+}
+
+type ProvincePaginationDtoOut {
+  count: Float!
+  items: [Province!]!
+}
+
+type LegalPersonRegistryDto {
+  """LegalPersonRegistry id database column. Type: string"""
+  id: String!
+
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String!
+
+  """Nombre completo del registro público."""
+  name: String!
+}
+
+type LegalPersonRegistryPaginationDtoOut {
+  count: Float!
+  items: [LegalPersonRegistryDto!]!
+}
+
+type LegalPersonTypeDto {
+  """LegalPersonType id database column. Type: string"""
+  id: String!
+
+  """Código único."""
+  code: String!
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
+  initials: String!
+
+  """Nombre completo del tipo de estructura organizativ."""
+  name: String!
+}
+
+type LegalPersonDto {
+  """LegalPerson id database column. Type: string"""
+  id: String!
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Legal Person Registry"""
+  legalPersonRegistry: LegalPersonRegistryDto!
+
+  """Legal Person Registry"""
+  legalPersonType: LegalPersonTypeDto!
+
+  """Legal Person Registry"""
+  attendedBy: LegalPersonDto
+
+  """Legal Person Registry"""
+  attendedByChildren: [LegalPersonDto!]
+
+  """Legal Person"""
+  legalParent: LegalPersonDto!
+
+  """Legal Person Children"""
+  legalChildren: [LegalPersonDto!]!
+}
+
+type LegalPersonPaginationDtoOut {
+  count: Float!
+  items: [LegalPersonDto!]!
+}
+
+type UomSystemDto {
+  """UomSystem id database column. Type: string"""
+  id: String!
+
+  """UOM System name column"""
+  name: String!
+
+  """UOM System initials column"""
+  initials: String
+
+  """UOM System description column"""
+  description: String
+  uuom: [Uom!]
+}
+
+type UomSystemPaginationDtoOut {
+  count: Float!
+  items: [UomSystemDto!]!
+}
+
+type UomTypePaginationDtoOut {
+  count: Float!
+  items: [UomType!]!
+}
+
+type UomDto {
+  """Uom id database column. Type: string"""
+  id: String!
+  uomType: UomType!
+  uomSystem: UomSystem!
+
+  """UOM name column"""
+  name: String!
+
+  """UOM symbol column"""
+  symbol: String!
+
+  """UOM description"""
+  description: String!
+
+  """uom_length"""
+  uomLength: Uom
+
+  """uom_mass"""
+  uomMass: Uom
+
+  """uom_time"""
+  uomTime: Uom
+
+  """uom_electric_current"""
+  uomElectricCurrent: Uom
+
+  """uom_thermodinamic_temperature"""
+  uomThermodynamicTemperature: Uom
+
+  """uom_amount_of_sustance"""
+  uomAmountOfSubstance: Uom
+
+  """uom_luminouse_intensity"""
+  uomLuminousIntensity: Uom
+
+  """factor_from_base"""
+  factorFromBase: Float
+
+  """Constant from base"""
+  constantFromBase: Float
+
+  """Factor to base"""
+  factorToBase: Float
+
+  """Constant to base"""
+  constantToBase: Float
+}
+
+type UomPaginationDtoOut {
+  count: Float!
+  items: [UomDto!]!
+}
+
+type LegalPersonTypePaginationDtoOut {
+  count: Float!
+  items: [LegalPersonTypeDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -334,6 +1180,21 @@ type Query {
   getModel(paginationDto: PaginateDTO!): ModelPaginationDtoOut!
   getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
+  getEquipment(paginationDto: PaginateDTO!): EquipmentPaginationDtoOut!
+  findOne(id: String!): UomSystemDto!
+  getEquipmentClassifier(paginationDto: PaginateDTO!): EquipmentClassifierPaginationDtoOut!
+  getCountry(paginationDto: PaginateDTO!): CountryPaginationDtoOut!
+  getProvince(paginationDto: PaginateDTO!): ProvincePaginationDtoOut!
+  getUom(paginationDto: PaginateDTO!): UomPaginationDtoOut!
+  getOneUom(id: String!): UomDto!
+  convertTest(coeficient: Float!, uomSource: ConverterUomInput!, uomTarget: ConverterUomInput!, dimension: ConverterDimensionInput!): Float!
+  getUomType(paginationDto: PaginateDTO!): UomTypePaginationDtoOut!
+  getOneUomType(id: String!): UomType!
+  getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
+  getOneUomSystem(id: String!): UomSystem!
+  getLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
+  getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -427,6 +1288,61 @@ input FilterOperation {
   values: [String!]
 }
 
+input ConverterUomInput {
+  """UUID autogenerated primary key column"""
+  id: String
+
+  """UOM length column"""
+  uomLength: String
+
+  """UOM mass column"""
+  uomMass: String
+
+  """UOM time column"""
+  uomTime: String
+
+  """UOM electri current column"""
+  uomElectricCurrent: String
+
+  """UOM thermodinamic temperature column"""
+  uomThermodinamicTemperature: String
+
+  """UOM samount of sustance column"""
+  uomAmountOfSustance: String
+
+  """UOM luminouse intensity column"""
+  uomLuminouseIntensity: String
+
+  """Is the UOM base?"""
+  isBase: Boolean = false
+}
+
+input ConverterDimensionInput {
+  """UUID autogenerated primary key column"""
+  id: String
+
+  """Dimension Length"""
+  dimensionLength: Int = 0
+
+  """Dimension Mass"""
+  dimensionMass: Int = 0
+
+  """Dimension Mass"""
+  dimensionTime: Int = 0
+
+  """Dimension Electric Current"""
+  dimensionElectricCurrent: Int = 0
+
+  """Dimension Mass"""
+  dimensionThermodynamicTemperature: Int = 0
+
+  """Dimension Mass"""
+  dimensionAmountOfSubstance: Int = 0
+
+  """Dimension Mass"""
+  dimensionLuminousIntensity: Int = 0
+}
+
 type Mutation {
   createMachineryType(createMachineryType: CreateMachineryTypeInput!): MachineryTypeDto!
   updateMachineryType(updateMachineryType: UpdateMachineryTypeInput!): MachineryType!
@@ -461,6 +1377,12 @@ type Mutation {
   createEquipmentGroup(createEquipmentGroup: CreateEquipmentGroupInput!): EquipmentGroupDto!
   updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroupDto!
   removeEquipmentGroup(ids: [String!]!): Boolean!
+  createEquipment(createEquipment: CreateEquipmentInput!): EquipmentDto!
+  updateEquipment(updateEquipment: UpdateEquipmentInput!): EquipmentDto!
+  removeEquipment(ids: [String!]!): Boolean!
+  createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
+  updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
+  removeEquipmentClassifier(ids: [String!]!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -675,5 +1597,277 @@ input UpdateEquipmentGroupInput {
   initials: String
 
   """EquipmentGroup id database column. Type: string"""
+  id: String!
+}
+
+input CreateEquipmentInput {
+  """Numero de Inventario"""
+  noInventary: Int!
+
+  """Original"""
+  original: Boolean!
+
+  """VIN"""
+  vin: String!
+
+  """Matricula"""
+  tuition: String!
+
+  """Numero de Serie"""
+  sNumber: String!
+
+  """Parametro Fundamental"""
+  fundamental: Int!
+
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: String
+
+  """Año de Fabricacion"""
+  manofactureYear: Int!
+
+  """Año de Puesta en Marcha"""
+  startUp: Int!
+
+  """Valor de adquisicion"""
+  adqValue: Int!
+
+  """Peso Neto"""
+  weigth: Float
+
+  """Unidad de Medida del Peso Neto"""
+  uomW: String
+
+  """Vida Util"""
+  useLife: Int
+
+  """Precio"""
+  price: Float
+
+  """Peso Gross"""
+  weigthG: Float
+
+  """Unidad de Medida del Peso Neto"""
+  uomWG: String
+
+  """Observaciones"""
+  observation: String
+
+  """Numero de Serie del Motor"""
+  sNumberE: String!
+
+  """Marca-Modelo del Motor"""
+  brandModelE: String!
+
+  """Potencia"""
+  power: Int!
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: String
+
+  """Medida del Neumatico"""
+  extent: String!
+
+  """Rin"""
+  rin: Int!
+
+  """Cantidad de Neumaticos"""
+  quantityT: Int!
+
+  """Voltaje de la Bateria"""
+  voltage: Int!
+
+  """Amperage de la Bateria"""
+  amperage: Int!
+
+  """Cantidad de Baterias"""
+  quantityB: Int!
+
+  """Clasificador del Equipo"""
+  classifier: String!
+
+  """Situacion Actual del Equipo"""
+  currentSituation: String!
+
+  """Estado Tecnico del Equipo"""
+  technicalState: String!
+
+  """Provincia del Equipo"""
+  province: String
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: String!
+}
+
+input UpdateEquipmentInput {
+  """Numero de Inventario"""
+  noInventary: Int
+
+  """Original"""
+  original: Boolean
+
+  """VIN"""
+  vin: String
+
+  """Matricula"""
+  tuition: String
+
+  """Numero de Serie"""
+  sNumber: String
+
+  """Parametro Fundamental"""
+  fundamental: Int
+
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: String
+
+  """Año de Fabricacion"""
+  manofactureYear: Int
+
+  """Año de Puesta en Marcha"""
+  startUp: Int
+
+  """Valor de adquisicion"""
+  adqValue: Int
+
+  """Peso Neto"""
+  weigth: Float
+
+  """Unidad de Medida del Peso Neto"""
+  uomW: String
+
+  """Vida Util"""
+  useLife: Int
+
+  """Precio"""
+  price: Float
+
+  """Peso Gross"""
+  weigthG: Float
+
+  """Unidad de Medida del Peso Neto"""
+  uomWG: String
+
+  """Observaciones"""
+  observation: String
+
+  """Numero de Serie del Motor"""
+  sNumberE: String
+
+  """Marca-Modelo del Motor"""
+  brandModelE: String
+
+  """Potencia"""
+  power: Int
+
+  """Unidad de Medida de la Potencia del Motor"""
+  powerUom: String
+
+  """Medida del Neumatico"""
+  extent: String
+
+  """Rin"""
+  rin: Int
+
+  """Cantidad de Neumaticos"""
+  quantityT: Int
+
+  """Voltaje de la Bateria"""
+  voltage: Int
+
+  """Amperage de la Bateria"""
+  amperage: Int
+
+  """Cantidad de Baterias"""
+  quantityB: Int
+
+  """Classificador del Equipo"""
+  classifier: String
+
+  """Situacion Actual del Equipo"""
+  currentSituation: String
+
+  """Estado Tecnico del Equipo"""
+  technicalState: String
+
+  """Provincia del Equipo"""
+  province: String
+
+  """Entidad a la que pertenece el Equipo"""
+  legalPerson: String!
+
+  """Documento del mincon id database column. Type: string"""
+  id: String!
+}
+
+input CreateEquipmentClassifierInput {
+  """Codigo del Clasificador"""
+  code: Int!
+
+  """Tiene Numero de Serie"""
+  serial: Boolean!
+
+  """Tiene Matricula"""
+  tuition: Boolean!
+
+  """ Tiene C-32"""
+  c32: Boolean!
+
+  """Tiene hoja de ruta"""
+  rutePaper: Boolean!
+
+  """Hoja de Ruta Simmple"""
+  simpleRutePaper: Boolean!
+
+  """País"""
+  country: String!
+
+  """Tipo de Equipo"""
+  equipmentType: String!
+
+  """Tipo de Maquinaria"""
+  machinaryType: String!
+
+  """Marca"""
+  brand: String!
+
+  """Modelo"""
+  model: String!
+}
+
+input UpdateEquipmentClassifierInput {
+  """Codigo del Clasificador"""
+  code: Int!
+
+  """Tiene Numero de Serie"""
+  serial: Boolean!
+
+  """Tiene Matricula"""
+  tuition: Boolean!
+
+  """ Tiene C-32"""
+  c32: Boolean!
+
+  """Tiene hoja de ruta"""
+  rutePaper: Boolean!
+
+  """Hoja de Ruta Simmple"""
+  simpleRutePaper: Boolean!
+
+  """País"""
+  country: String!
+
+  """Tipo de Equipo"""
+  equipmentType: String!
+
+  """Tipo de Maquinaria"""
+  machinaryType: String!
+
+  """Marca"""
+  brand: String!
+
+  """Modelo"""
+  model: String!
+
+  """Documento del mincon id database column. Type: string"""
   id: String!
 }

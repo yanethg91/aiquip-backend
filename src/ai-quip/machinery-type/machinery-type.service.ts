@@ -90,11 +90,15 @@ export class MachineryTypeService extends CrudServiceBase<MachineryType> {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: MachineryType[] = await this.findByIds(ids, true);
+    let leftId: MachineryType[] = await this.findByIds(ids, true);
+
+    leftId = this.excludeWithRelations(leftId, ['classifier']);
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection.getRepository(MachineryType).softDelete(ids);
+    await this.connection
+      .getRepository(MachineryType)
+      .delete(leftId.map((data) => data.id));
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 

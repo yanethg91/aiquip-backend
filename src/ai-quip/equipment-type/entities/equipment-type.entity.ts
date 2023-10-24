@@ -3,10 +3,12 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
-import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 
-@Entity({ name: 'equipment_type' })
 @ObjectType()
+@Entity({ name: 'equipment_type' })
 export class EquipmentType extends CBaseEntity {
   @Column({
     type: 'varchar',
@@ -59,4 +61,13 @@ export class EquipmentType extends CBaseEntity {
   })
   @AutoMap()
   equipmentGroup: EquipmentGroup;
+
+  @OneToMany(() => EquipmentClassifier, (e) => e.equipmentType, {
+    cascade: true,
+  })
+  @Field(() => [EquipmentClassifier], {
+    description: 'Clasificador de Equipos',
+  })
+  @AutoMap()
+  classifier?: EquipmentClassifier[];
 }

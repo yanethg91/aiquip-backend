@@ -1,8 +1,10 @@
 import { Field, ObjectType } from '@nestjs/graphql';
-import { Column, Entity, Index } from 'typeorm';
+import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { MachineryTypeRules } from '../../../config/rules/machinery-type.rules';
 import { AutoMap } from '@automapper/classes';
 import { CBaseEntity } from '@ai-package/nest-common';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 
 @ObjectType()
 @Entity({
@@ -21,4 +23,13 @@ export class MachineryType extends CBaseEntity {
   })
   @AutoMap()
   name: string;
+
+  @OneToMany(() => EquipmentClassifier, (e) => e.machinaryType, {
+    cascade: true,
+  })
+  @Field(() => [EquipmentClassifier], {
+    description: 'Clasificador de Equipos',
+  })
+  @AutoMap()
+  classifier: EquipmentClassifier[];
 }
