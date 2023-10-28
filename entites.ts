@@ -19,6 +19,7 @@ import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
 import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
 import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
+import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -42,4 +43,5 @@ export const ENTITIES = [
   Uom,
   UomSystem,
   UomType,
+  Depreciation,
 ];
