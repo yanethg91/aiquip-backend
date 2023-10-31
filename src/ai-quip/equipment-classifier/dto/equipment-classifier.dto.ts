@@ -17,11 +17,11 @@ export class EquipmentClassifierDto {
   @AutoMap()
   id: string;
 
-  @Field(() => Int, {
+  @Field(() => String, {
     description: 'Codigo del clasificador',
   })
   @AutoMap()
-  code: number;
+  code: string;
 
   @Field({
     description: 'Tiene Numero de Serie',

@@ -1,5 +1,11 @@
 import { AutoMap } from '@automapper/classes';
-import { IsBoolean, IsNotEmpty, IsUUID, ValidateIf } from 'class-validator';
+import {
+  IsBoolean,
+  IsNotEmpty,
+  IsString,
+  IsUUID,
+  ValidateIf,
+} from 'class-validator';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
@@ -21,13 +27,14 @@ export class UpdateEquipmentClassifierInput extends PartialType(
   @IsUUID()
   id: string;
 
-  @Field(() => Int, {
+  @Field(() => String, {
     description: 'Codigo del Clasificador',
   })
   @AutoMap()
   @IsNotEmpty()
+  @IsString()
   @ValidateIf((object, value) => value !== undefined || null)
-  code?: number;
+  code?: string;
 
   @Field({
     description: 'Tiene Numero de Serie',

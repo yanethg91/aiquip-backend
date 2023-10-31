@@ -15,6 +15,10 @@ export class CountryDto {
   @AutoMap()
   name: string;
 
+  @Field({ description: 'Codigo del país.' })
+  @AutoMap()
+  code: string;
+
   @Field(() => [Province], { nullable: true })
   @AutoMap()
   provinces?: Province[];

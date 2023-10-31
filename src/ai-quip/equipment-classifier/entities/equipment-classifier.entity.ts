@@ -18,12 +18,12 @@ export class EquipmentClassifier extends CBaseEntity {
     unique: EquipmentClassifierRules.codeUnique,
     nullable: EquipmentClassifierRules.codeNull,
   })
-  @Field(() => Int, {
+  @Field(() => String, {
     description: 'Codigo del clasificador',
     nullable: EquipmentClassifierRules.codeNull,
   })
   @AutoMap()
-  code: number;
+  code: string;
 
   @Column({
     type: 'boolean',

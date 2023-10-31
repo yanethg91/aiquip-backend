@@ -50,19 +50,19 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           id: id,
         },
         relations: [
-          'equipment_type',
-          'machinery_type',
-          'model',
+          'equipment-classifier',
           'technical_state',
-          'brand',
           'current_situation',
+          'province',
+          'legal_person',
+          'uom',
         ],
       });
     });
   }
 
   /**
-   * Creates a Doc Mincon entity
+   * Creates a Equipment Classifier entity
    * @param createEquipment
    */
   async createEquipment(

@@ -53,7 +53,13 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
           where: {
             id: id,
           },
-          relations: ['equipmentType', 'machinaryType', 'contry', 'province'],
+          relations: [
+            'equipmentType',
+            'machinaryType',
+            'contry',
+            'brand',
+            'model',
+          ],
         });
     });
   }
