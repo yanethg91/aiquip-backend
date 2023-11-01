@@ -38,7 +38,7 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
       sortField,
       this.connection
         .getRepository(EquipmentClassifier)
-        .createQueryBuilder('equipmentClassifier'),
+        .createQueryBuilder('classifier'),
       orSearchFields,
       select,
       reports,
@@ -55,7 +55,7 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
           },
           relations: [
             'equipmentType',
-            'machinaryType',
+            'machineryType',
             'contry',
             'brand',
             'model',

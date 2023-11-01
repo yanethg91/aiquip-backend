@@ -590,6 +590,9 @@ type MachineryType {
   """Nombre completo del tipo de maquinaria"""
   name: String!
 
+  """Codigo del tipo de maquinaria"""
+  code: String!
+
   """Clasificador de Equipos"""
   classifier: [EquipmentClassifier!]!
 }
@@ -636,7 +639,7 @@ type EquipmentClassifier {
   equipmentType: EquipmentType!
 
   """Tipo de Maquinaria"""
-  machinaryType: MachineryType!
+  machineryType: MachineryType!
 
   """Marca"""
   brand: Brand!
@@ -858,6 +861,9 @@ type MachineryTypeDto {
 
   """Nombre completo del tipo de maquinaria"""
   name: String!
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 type MachineryTypePaginationDtoOut {
@@ -1041,6 +1047,15 @@ type EquipmentClassifierDto {
 
   """Tipo de Equipo"""
   equipmentType: EquipmentType!
+
+  """Tipo de Maquinaria"""
+  machineryType: MachineryType!
+
+  """Marca"""
+  brand: Brand!
+
+  """Modelo"""
+  model: Model!
 }
 
 type EquipmentClassifierPaginationDtoOut {
@@ -1458,6 +1473,9 @@ type Mutation {
 input CreateMachineryTypeInput {
   """Nombre completo del tipo de maquinaria"""
   name: String!
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 input UpdateMachineryTypeInput {
@@ -1466,6 +1484,9 @@ input UpdateMachineryTypeInput {
 
   """Nombre completo del tipo de maquinaria"""
   name: String
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 input CreatePersonPositionInput {
@@ -1895,7 +1916,7 @@ input CreateEquipmentClassifierInput {
   equipmentType: String!
 
   """Tipo de Maquinaria"""
-  machinaryType: String!
+  machineryType: String!
 
   """Marca"""
   brand: String!
@@ -1930,7 +1951,7 @@ input UpdateEquipmentClassifierInput {
   equipmentType: String!
 
   """Tipo de Maquinaria"""
-  machinaryType: String!
+  machineryType: String!
 
   """Marca"""
   brand: String!

@@ -82,7 +82,7 @@ export class CreateEquipmentClassifierInput {
   })
   @AutoMap()
   @IsUUID()
-  machinaryType: MachineryType;
+  machineryType: MachineryType;
 
   @Field(() => String, {
     description: 'Marca',

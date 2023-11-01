@@ -64,24 +64,24 @@ export class EquipmentClassifierDto {
   @AutoMap()
   equipmentType: EquipmentType;
 
-  // @Field(() => MachineryType, {
-  //   description: 'Tipo de Maquinaria',
-  //   nullable: false,
-  // })
-  // @AutoMap()
-  // machinaryType: MachineryType;
+  @Field(() => MachineryType, {
+    description: 'Tipo de Maquinaria',
+    nullable: false,
+  })
+  @AutoMap()
+  machineryType: MachineryType;
 
-  // @Field(() => Brand, {
-  //   description: 'Marca',
-  //   nullable: false,
-  // })
-  // @AutoMap()
-  // brand: Brand;
+  @Field(() => Brand, {
+    description: 'Marca',
+    nullable: false,
+  })
+  @AutoMap()
+  brand: Brand;
 
-  // @Field(() => Model, {
-  //   description: 'Modelo',
-  //   nullable: false,
-  // })
-  // @AutoMap()
-  // model: Model;
+  @Field(() => Model, {
+    description: 'Modelo',
+    nullable: false,
+  })
+  @AutoMap()
+  model: Model;
 }

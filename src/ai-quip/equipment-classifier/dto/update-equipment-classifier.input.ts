@@ -98,7 +98,7 @@ export class UpdateEquipmentClassifierInput extends PartialType(
   @AutoMap()
   @IsUUID()
   @ValidateIf((object, value) => value !== undefined || null)
-  machinaryType: MachineryType;
+  machineryType: MachineryType;
 
   @Field(() => String, {
     description: 'Marca',

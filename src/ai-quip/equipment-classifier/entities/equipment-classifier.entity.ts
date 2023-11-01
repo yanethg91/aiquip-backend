@@ -103,13 +103,13 @@ export class EquipmentClassifier extends CBaseEntity {
     onDelete: 'CASCADE',
     nullable: false,
   })
-  @JoinColumn({ name: 'machinary_type_id' })
+  @JoinColumn({ name: 'machinery_type_id' })
   @Field(() => MachineryType, {
     description: 'Tipo de Maquinaria',
     nullable: false,
   })
   @AutoMap()
-  machinaryType: MachineryType;
+  machineryType: MachineryType;
 
   @ManyToOne(() => Brand, (b) => b.classifier, {
     onDelete: 'CASCADE',
