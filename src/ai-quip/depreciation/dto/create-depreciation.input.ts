@@ -37,7 +37,7 @@ export class CreateDepreciationInput {
   @IsNotEmpty()
   currentValue: number;
 
-  @Field(() => Equipment, {
+  @Field(() => String, {
     description: 'Provincia del Equipo',
     nullable: false,
   })
