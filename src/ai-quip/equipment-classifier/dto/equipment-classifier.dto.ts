@@ -77,7 +77,7 @@ export class EquipmentClassifierDto {
   // })
   // @AutoMap()
   // brand: Brand;
-
+  //
   // @Field(() => Model, {
   //   description: 'Modelo',
   //   nullable: false,
