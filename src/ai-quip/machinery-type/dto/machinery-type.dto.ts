@@ -15,4 +15,10 @@ export class MachineryTypeDto {
   })
   @AutoMap()
   name: string;
+
+  @Field({
+    description: 'Codigo del tipo de maquinaria',
+  })
+  @AutoMap()
+  code: string;
 }

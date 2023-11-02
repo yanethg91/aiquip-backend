@@ -86,6 +86,39 @@ type CurrentSituation {
   equipment: [Equipment!]!
 }
 
+type Depreciation {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Mes de la depreciacion"""
+  month: String!
+
+  """Año de la depreciacion"""
+  year: String!
+
+  """Depreciacion"""
+  depreciation: Float!
+
+  """Valor actual"""
+  currentValue: Float!
+
+  """Provincia del Equipo"""
+  equipment: Equipment!
+}
+
 type LegalPersonType {
   """id column"""
   id: String!
@@ -481,6 +514,9 @@ type Equipment {
 
   """Entidad a la que pertenece el Equipo"""
   legalPerson: LegalPerson!
+
+  """Depreciacion del Equipo"""
+  depreciation: [Depreciation!]!
 }
 
 type Province {
@@ -527,6 +563,9 @@ type Country {
 
   """Nombre completo de país."""
   name: String!
+
+  """Codigo del país."""
+  code: String!
   province: [Province!]
   classifier: [EquipmentClassifier!]
 }
@@ -551,6 +590,9 @@ type MachineryType {
   """Nombre completo del tipo de maquinaria"""
   name: String!
 
+  """Codigo del tipo de maquinaria"""
+  code: String!
+
   """Clasificador de Equipos"""
   classifier: [EquipmentClassifier!]!
 }
@@ -573,7 +615,7 @@ type EquipmentClassifier {
   is_mutable: Boolean!
 
   """Codigo del clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -597,7 +639,7 @@ type EquipmentClassifier {
   equipmentType: EquipmentType!
 
   """Tipo de Maquinaria"""
-  machinaryType: MachineryType!
+  machineryType: MachineryType!
 
   """Marca"""
   brand: Brand!
@@ -819,6 +861,9 @@ type MachineryTypeDto {
 
   """Nombre completo del tipo de maquinaria"""
   name: String!
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 type MachineryTypePaginationDtoOut {
@@ -964,6 +1009,9 @@ type CountryDto {
 
   """Nombre completo de país."""
   name: String!
+
+  """Codigo del país."""
+  code: String!
   provinces: [Province!]
 }
 
@@ -977,7 +1025,7 @@ type EquipmentClassifierDto {
   id: String!
 
   """Codigo del clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -999,6 +1047,15 @@ type EquipmentClassifierDto {
 
   """Tipo de Equipo"""
   equipmentType: EquipmentType!
+
+  """Tipo de Maquinaria"""
+  machineryType: MachineryType!
+
+  """Marca"""
+  brand: Brand!
+
+  """Modelo"""
+  model: Model!
 }
 
 type EquipmentClassifierPaginationDtoOut {
@@ -1165,6 +1222,31 @@ type LegalPersonTypePaginationDtoOut {
   items: [LegalPersonTypeDto!]!
 }
 
+type DepreciationDto {
+  """Id de la Depreciacion"""
+  id: String!
+
+  """Mes de la depreciacion"""
+  month: String!
+
+  """Año de la depreciacion"""
+  year: String!
+
+  """Depreciacion"""
+  depreciation: Float!
+
+  """Valor actual"""
+  currentValue: Float!
+
+  """Provincia del Equipo"""
+  equipment: Equipment!
+}
+
+type DepreciationPaginationDtoOut {
+  count: Float!
+  items: [DepreciationDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -1181,7 +1263,7 @@ type Query {
   getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
   getEquipment(paginationDto: PaginateDTO!): EquipmentPaginationDtoOut!
-  findOne(id: String!): UomSystemDto!
+  findOne(id: String!): Depreciation!
   getEquipmentClassifier(paginationDto: PaginateDTO!): EquipmentClassifierPaginationDtoOut!
   getCountry(paginationDto: PaginateDTO!): CountryPaginationDtoOut!
   getProvince(paginationDto: PaginateDTO!): ProvincePaginationDtoOut!
@@ -1195,6 +1277,7 @@ type Query {
   getLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
+  getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -1383,11 +1466,16 @@ type Mutation {
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
   updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
   removeEquipmentClassifier(ids: [String!]!): Boolean!
+  createDepreciation(createDepreciation: CreateDepreciationInput!): DepreciationDto!
+  removeDepreciation(ids: [String!]!): Boolean!
 }
 
 input CreateMachineryTypeInput {
   """Nombre completo del tipo de maquinaria"""
   name: String!
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 input UpdateMachineryTypeInput {
@@ -1396,6 +1484,9 @@ input UpdateMachineryTypeInput {
 
   """Nombre completo del tipo de maquinaria"""
   name: String
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 input CreatePersonPositionInput {
@@ -1801,7 +1892,7 @@ input UpdateEquipmentInput {
 
 input CreateEquipmentClassifierInput {
   """Codigo del Clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -1825,7 +1916,7 @@ input CreateEquipmentClassifierInput {
   equipmentType: String!
 
   """Tipo de Maquinaria"""
-  machinaryType: String!
+  machineryType: String!
 
   """Marca"""
   brand: String!
@@ -1836,7 +1927,7 @@ input CreateEquipmentClassifierInput {
 
 input UpdateEquipmentClassifierInput {
   """Codigo del Clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -1860,7 +1951,7 @@ input UpdateEquipmentClassifierInput {
   equipmentType: String!
 
   """Tipo de Maquinaria"""
-  machinaryType: String!
+  machineryType: String!
 
   """Marca"""
   brand: String!
@@ -1870,4 +1961,21 @@ input UpdateEquipmentClassifierInput {
 
   """Documento del mincon id database column. Type: string"""
   id: String!
+}
+
+input CreateDepreciationInput {
+  """Mes de la depreciacion"""
+  month: String!
+
+  """Año de la depreciacion"""
+  year: String!
+
+  """Depreciacion"""
+  depreciation: Float!
+
+  """Valor actual"""
+  currentValue: Float!
+
+  """Provincia del Equipo"""
+  equipment: String!
 }

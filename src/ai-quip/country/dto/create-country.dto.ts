@@ -20,6 +20,13 @@ export class CreateCountryInput {
   @IsUUID()
   id: string;
 
+  @Field({ description: 'Codigo del país.' })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @MaxLength(CountryRules.codeLength)
+  code: string;
+
   @Field({ description: 'Nombre completo de país.' })
   @AutoMap()
   @IsNotEmpty()
