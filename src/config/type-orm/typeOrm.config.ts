@@ -2,6 +2,7 @@ import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { DataSourceOptions } from 'typeorm';
 import { ENTITIES } from '../../../entites';
 import { ConfigService } from '@nestjs/config';
+import { Seed1576405409745 } from '../seeds/migrations/Seed1576405409745';
 
 export class TypeOrmConfig {
   public static base = (configService: ConfigService) => {
@@ -21,10 +22,10 @@ export class TypeOrmConfig {
     return {
       type: configService.get('TYPEORM_CONNECTOR') ?? 'postgres',
       ...TypeOrmConfig.base(configService),
-      synchronize: configService.get('TYPEORM_SYNCHRONIZE') ?? true,
-      migrations: ['dist/**/migrations/*.js'],
+      synchronize: configService.get('TYPEORM_SYNCHRONIZE') ?? false,
+      migrations: [],
       logger: 'advanced-console',
-      migrationsRun: configService.get('TYPEORM_SYNCHRONIZE') ?? true,
+      migrationsRun: configService.get('TYPEORM_SYNCHRONIZE') ?? false,
       migrationsTableName:
         configService.get('TYPEORM_MIGRATIONS_NAME') ?? 'migrations',
     };

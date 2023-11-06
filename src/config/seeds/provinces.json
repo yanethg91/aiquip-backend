@@ -1,102 +1,149 @@
 {
     "provinces": [
         {
-
-
             "id": "c869b072-2b4e-46bb-a8e9-de333697b3dc",
             "initials": "PRI",
             "name": "PINAR DEL RIO",
-            "code": "21"
+            "code": "21",
+            "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
+
         },
         {
             "id": "28b36749-b2b6-4dd8-826b-0cdb900f180b",
             "initials": "ART",
             "name": "ARTEMISA",
-            "code": "22"
+            "code": "22",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "e3eb3666-440c-4406-95bf-7dff3ecd796e",
             "initials": "LHA",
             "name": "LA HABANA",
-            "code": "23"
+            "code": "23",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "14e7ec91-35c0-4cf4-b2cd-a44cbfb19f30",
             "initials": "MYB",
             "name": "MAYABEQUE",
-            "code": "24"
+            "code": "24",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "7b451382-89cc-49af-aa3d-b6685c38dcfd",
             "initials": "MTZ",
             "name": "MATANZAS",
-            "code": "25"
+            "code": "25",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "acf4ccde-7580-45af-a82c-566c8aedde92",
             "initials": "VCL",
             "name": "VILLA CLARA",
-            "code": "26"
+            "code": "26",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "cafc7e4f-b00f-4ae3-aa2a-ee21762202cc",
             "initials": "CFG",
             "name": "CIENFUEGOS",
-            "code": "27"
+            "code": "27",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "3b15e625-9986-4643-b7bc-14036126735a",
             "initials": "SSP",
             "name": "SANCTI SPIRITUS",
-            "code": "28"
+            "code": "28",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "e52f1315-4414-4049-a874-016389582883",
             "initials": "CVA",
             "name": "CIEGO DE AVILA",
-            "code": "29"
+            "code": "29",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "01e9b476-af4c-4164-a573-f6dca9ebe0e4",
             "initials": "CMG",
             "name": "CAMAGUEY",
-            "code": "30"
+            "code": "30",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "aa2ffbc4-2c0f-4cc2-8818-602d5b6d119f",
             "initials": "LTU",
             "name": "LAS TUNAS",
-            "code": "31"
+            "code": "31",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "75e07169-3f03-422b-af9f-63933aee1e08",
             "initials": "HOL",
             "name": "HOLGUIN",
-            "code": "32"
+            "code": "32",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "0db1bd59-a15f-4b75-92c1-e6e1309c690f",
             "initials": "GRM",
             "name": "GRANMA",
-            "code": "33"
+            "code": "33",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "1c0e3da6-daf5-4963-afb7-2ed68543084a",
             "initials": "SCU",
             "name": "SANTIAGO DE CUBA",
-            "code": "34"
+            "code": "34",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "b67264cb-dfe6-470f-9d2f-0f6b80a0ced9",
             "initials": "GTM",
             "name": "GUANTANAMO",
-            "code": "35"
+            "code": "35",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         },
         {
             "id": "df0b75c0-dc4f-42da-88b0-f32ca7641e60",
             "initials": "ISJ",
             "name": "ISLA DE LA JUVENTUD",
-            "code": "40"
+            "code": "40",
+              "country": {
+                "id":"2c912b6a-ad8a-4c77-b37b-1cced91115ec"
+            }
         }
     ]
 }

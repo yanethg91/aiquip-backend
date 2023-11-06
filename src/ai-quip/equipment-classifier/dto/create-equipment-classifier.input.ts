@@ -1,6 +1,12 @@
 import { AutoMap } from '@automapper/classes';
 import { InputType, Int, Field } from '@nestjs/graphql';
-import { IsBoolean, IsNotEmpty, IsUUID, ValidateIf } from 'class-validator';
+import {
+  IsBoolean,
+  IsNotEmpty,
+  IsString,
+  IsUUID,
+  ValidateIf,
+} from 'class-validator';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
@@ -9,12 +15,13 @@ import { Model } from 'src/ai-quip/model/entities/model.entity';
 
 @InputType()
 export class CreateEquipmentClassifierInput {
-  @Field(() => Int, {
+  @Field(() => String, {
     description: 'Codigo del Clasificador',
   })
   @AutoMap()
   @IsNotEmpty()
-  code: number;
+  @IsString()
+  code: string;
 
   @Field({
     description: 'Tiene Numero de Serie',
@@ -75,7 +82,7 @@ export class CreateEquipmentClassifierInput {
   })
   @AutoMap()
   @IsUUID()
-  machinaryType: MachineryType;
+  machineryType: MachineryType;
 
   @Field(() => String, {
     description: 'Marca',

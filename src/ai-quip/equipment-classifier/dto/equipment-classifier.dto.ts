@@ -17,11 +17,11 @@ export class EquipmentClassifierDto {
   @AutoMap()
   id: string;
 
-  @Field(() => Int, {
+  @Field(() => String, {
     description: 'Codigo del clasificador',
   })
   @AutoMap()
-  code: number;
+  code: string;
 
   @Field({
     description: 'Tiene Numero de Serie',
@@ -64,24 +64,25 @@ export class EquipmentClassifierDto {
   @AutoMap()
   equipmentType: EquipmentType;
 
-  // @Field(() => MachineryType, {
-  //   description: 'Tipo de Maquinaria',
-  //   nullable: false,
-  // })
-  // @AutoMap()
-  // machinaryType: MachineryType;
+  @Field(() => MachineryType, {
+    description: 'Tipo de Maquinaria',
+    nullable: false,
+  })
+  @AutoMap()
+  machineryType: MachineryType;
 
-  // @Field(() => Brand, {
-  //   description: 'Marca',
-  //   nullable: false,
-  // })
-  // @AutoMap()
-  // brand: Brand;
-  //
-  // @Field(() => Model, {
-  //   description: 'Modelo',
-  //   nullable: false,
-  // })
-  // @AutoMap()
-  // model: Model;
+
+  @Field(() => Brand, {
+    description: 'Marca',
+    nullable: false,
+  })
+  @AutoMap()
+  brand: Brand;
+
+  @Field(() => Model, {
+    description: 'Modelo',
+    nullable: false,
+  })
+  @AutoMap()
+  model: Model;
 }

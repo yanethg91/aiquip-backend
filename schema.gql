@@ -563,6 +563,9 @@ type Country {
 
   """Nombre completo de país."""
   name: String!
+
+  """Codigo del país."""
+  code: String!
   province: [Province!]
   classifier: [EquipmentClassifier!]
 }
@@ -587,6 +590,9 @@ type MachineryType {
   """Nombre completo del tipo de maquinaria"""
   name: String!
 
+  """Codigo del tipo de maquinaria"""
+  code: String!
+
   """Clasificador de Equipos"""
   classifier: [EquipmentClassifier!]!
 }
@@ -609,7 +615,7 @@ type EquipmentClassifier {
   is_mutable: Boolean!
 
   """Codigo del clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -633,7 +639,7 @@ type EquipmentClassifier {
   equipmentType: EquipmentType!
 
   """Tipo de Maquinaria"""
-  machinaryType: MachineryType!
+  machineryType: MachineryType!
 
   """Marca"""
   brand: Brand!
@@ -855,6 +861,9 @@ type MachineryTypeDto {
 
   """Nombre completo del tipo de maquinaria"""
   name: String!
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 type MachineryTypePaginationDtoOut {
@@ -1000,6 +1009,9 @@ type CountryDto {
 
   """Nombre completo de país."""
   name: String!
+
+  """Codigo del país."""
+  code: String!
   provinces: [Province!]
 }
 
@@ -1013,7 +1025,7 @@ type EquipmentClassifierDto {
   id: String!
 
   """Codigo del clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -1035,6 +1047,15 @@ type EquipmentClassifierDto {
 
   """Tipo de Equipo"""
   equipmentType: EquipmentType!
+
+  """Tipo de Maquinaria"""
+  machineryType: MachineryType!
+
+  """Marca"""
+  brand: Brand!
+
+  """Modelo"""
+  model: Model!
 }
 
 type EquipmentClassifierPaginationDtoOut {
@@ -1452,6 +1473,9 @@ type Mutation {
 input CreateMachineryTypeInput {
   """Nombre completo del tipo de maquinaria"""
   name: String!
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 input UpdateMachineryTypeInput {
@@ -1460,6 +1484,9 @@ input UpdateMachineryTypeInput {
 
   """Nombre completo del tipo de maquinaria"""
   name: String
+
+  """Codigo del tipo de maquinaria"""
+  code: String!
 }
 
 input CreatePersonPositionInput {
@@ -1865,7 +1892,7 @@ input UpdateEquipmentInput {
 
 input CreateEquipmentClassifierInput {
   """Codigo del Clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -1889,7 +1916,7 @@ input CreateEquipmentClassifierInput {
   equipmentType: String!
 
   """Tipo de Maquinaria"""
-  machinaryType: String!
+  machineryType: String!
 
   """Marca"""
   brand: String!
@@ -1900,7 +1927,7 @@ input CreateEquipmentClassifierInput {
 
 input UpdateEquipmentClassifierInput {
   """Codigo del Clasificador"""
-  code: Int!
+  code: String!
 
   """Tiene Numero de Serie"""
   serial: Boolean!
@@ -1924,7 +1951,7 @@ input UpdateEquipmentClassifierInput {
   equipmentType: String!
 
   """Tipo de Maquinaria"""
-  machinaryType: String!
+  machineryType: String!
 
   """Marca"""
   brand: String!

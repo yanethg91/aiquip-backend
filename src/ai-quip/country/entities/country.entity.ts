@@ -22,6 +22,12 @@ export class Country extends CBaseEntity {
   @IsString()
   name: string;
 
+  @Field({ description: 'Codigo del país.' })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  code: string;
+
   @OneToMany(() => Province, (p) => p.country, { cascade: true })
   @Field(() => [Province], { nullable: true })
   @AutoMap()

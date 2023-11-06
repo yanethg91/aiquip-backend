@@ -9,6 +9,7 @@ import DailyRotateFile from 'winston-daily-rotate-file';
 import { useContainer } from '@nestjs/class-validator';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Seed1576405409745 } from './config/seeds/migrations/Seed1576405409745';
 
 async function bootstrap(): Promise<void> {
   const defaultPort = 8881;
@@ -76,14 +77,24 @@ async function bootstrap(): Promise<void> {
     }),
   });
   const config = app.get(ConfigService);
+
   // Initialize datasource
-  DataSourceConfig.getConnection(config)
+  await DataSourceConfig.getConnection(config)
     .initialize()
-    .then(() =>
+    .then(() => {
       console.log(
         `DB initialize at ${process.env.TYPEORM_HOST}:${process.env.TYPEORM_PORT}`,
-      ),
-    );
+      );
+    });
+
+  DataSourceConfig.getConnection(config).migrations.push(
+    ...[new Seed1576405409745(DataSourceConfig.getConnection(config))],
+  );
+
+  await DataSourceConfig.getConnection(config).runMigrations();
+
+  if (config.get('RUN_MIGRATIONS_ON_START') == true)
+    await DataSourceConfig.getConnection(config).runMigrations();
 
   useContainer(app.select(AppModule), { fallbackOnErrors: true });
   app.useGlobalPipes(new ValidationPipe());
@@ -104,4 +115,4 @@ async function bootstrap(): Promise<void> {
     );
 }
 
-bootstrap().then(() => console.log('All is well'));
+bootstrap().then(() => console.log("All is well"));

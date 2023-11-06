@@ -24,7 +24,13 @@ export class MachineryType extends CBaseEntity {
   @AutoMap()
   name: string;
 
-  @OneToMany(() => EquipmentClassifier, (e) => e.machinaryType, {
+  @Field({
+    description: 'Codigo del tipo de maquinaria',
+  })
+  @AutoMap()
+  code: string;
+
+  @OneToMany(() => EquipmentClassifier, (e) => e.machineryType, {
     cascade: true,
   })
   @Field(() => [EquipmentClassifier], {
