@@ -71,7 +71,6 @@ export class EquipmentClassifierDto {
   @AutoMap()
   machineryType: MachineryType;
 
-
   @Field(() => Brand, {
     description: 'Marca',
     nullable: false,
