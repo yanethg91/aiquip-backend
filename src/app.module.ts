@@ -31,6 +31,7 @@ import { UomTypeModule } from './ai-quip/uom-type/uom-type.module';
 import { UomModule } from './ai-quip/uom/uom.module';
 import { LegalPersonTypeModule } from './ai-quip/legal-person-type/legal-person-type.module';
 import { DepreciationModule } from './ai-quip/depreciation/depreciation.module';
+import { OperationModule } from './ai-quip/operation/operation.module';
 
 @Module({
   imports: [
@@ -77,6 +78,7 @@ import { DepreciationModule } from './ai-quip/depreciation/depreciation.module';
     LegalPersonRegistryModule,
     LegalPersonTypeModule,
     DepreciationModule,
+    OperationModule,
   ],
   providers: [DateScalar],
 })
