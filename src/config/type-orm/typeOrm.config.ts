@@ -25,7 +25,7 @@ export class TypeOrmConfig {
       synchronize: configService.get('TYPEORM_SYNCHRONIZE') ?? false,
       migrations: [],
       logger: 'advanced-console',
-      migrationsRun: configService.get('TYPEORM_SYNCHRONIZE') ?? false,
+      migrationsRun: false,
       migrationsTableName:
         configService.get('TYPEORM_MIGRATIONS_NAME') ?? 'migrations',
     };
