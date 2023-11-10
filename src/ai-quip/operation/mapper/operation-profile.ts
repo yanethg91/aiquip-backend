@@ -1,7 +1,7 @@
 import { createMap, Mapper, MappingProfile } from '@automapper/core';
 import { AutomapperProfile, InjectMapper } from '@automapper/nestjs';
 import { Injectable } from '@nestjs/common';
-import { OperationDto } from '../dto/operatiom.dtos';
+import { OperationDto } from '../dto/operation.dtos';
 import { Operation } from '../entities/operation.entity';
 import { CreateOperationInput } from '../dto/create-operation.input';
 import { UpdateOperationInput } from '../dto/update-operation.input';

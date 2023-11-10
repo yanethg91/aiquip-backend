@@ -1,5 +1,5 @@
 import { Field, ObjectType } from '@nestjs/graphql';
-import { OperationDto } from './operatiom.dtos';
+import { OperationDto } from './operation.dtos';
 
 @ObjectType()
 export class OperationPaginationDtoOut {

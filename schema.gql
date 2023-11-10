@@ -1269,7 +1269,7 @@ type Query {
   getCurrentSituation(paginationDto: PaginateDTO!): CurrentSituationPaginationDtoOut!
   getTechnicalState(paginationDto: PaginateDTO!): TechnicalStatePaginationDtoOut!
   getBrand(paginationDto: PaginateDTO!): BrandPaginationDtoOut!
-  getModel(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
+  getModel(paginationDto: PaginateDTO!): ModelPaginationDtoOut!
   getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
   getEquipment(paginationDto: PaginateDTO!): EquipmentPaginationDtoOut!
@@ -1288,6 +1288,7 @@ type Query {
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
+  getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
 }
 
 input PaginateDTO {
