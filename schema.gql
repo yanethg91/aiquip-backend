@@ -1247,6 +1247,16 @@ type DepreciationPaginationDtoOut {
   items: [DepreciationDto!]!
 }
 
+type OperationDto {
+  id: ID!
+  name: String!
+}
+
+type OperationPaginationDtoOut {
+  count: Float!
+  items: [OperationDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -1278,6 +1288,7 @@ type Query {
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
+  getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
 }
 
 input PaginateDTO {
@@ -1468,6 +1479,9 @@ type Mutation {
   removeEquipmentClassifier(ids: [String!]!): Boolean!
   createDepreciation(createDepreciation: CreateDepreciationInput!): DepreciationDto!
   removeDepreciation(ids: [String!]!): Boolean!
+  createOperation(createOperationInput: CreateOperationInput!): OperationDto!
+  updateOperation(updateOperationInput: UpdateOperationInput!): OperationDto!
+  removeOperation(ids: [String!]!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -1978,4 +1992,15 @@ input CreateDepreciationInput {
 
   """Provincia del Equipo"""
   equipment: String!
+}
+
+input CreateOperationInput {
+  """Sólo admite letras, acentos y espacio entre palabras."""
+  name: String!
+}
+
+input UpdateOperationInput {
+  """Sólo admite letras, acentos y espacio entre palabras."""
+  name: String!
+  id: ID!
 }
