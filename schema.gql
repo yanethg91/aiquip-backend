@@ -199,23 +199,11 @@ type LegalPerson {
   """Nombre completo de la persona jurídica."""
   name: String!
 
-  """Dirección donde está establecida."""
-  address: String
-
-  """Persona titular."""
-  titular: String
-
   """Registro Público al cual pertenece."""
   legalPersonRegistry: LegalPersonRegistry!
 
   """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
   legalPersonType: LegalPersonType!
-
-  """Atendido Por"""
-  attendedBy: LegalPersonType
-
-  """Resgistro público de personas jurídicas."""
-  attendedByChildren: [LegalPerson!]
   legalParent: LegalPerson
 
   """Tree children"""
@@ -1108,23 +1096,11 @@ type LegalPersonDto {
   """Nombre completo de la persona jurídica."""
   name: String!
 
-  """Dirección donde está establecida."""
-  address: String
-
-  """Persona titular."""
-  titular: String
-
   """Legal Person Registry"""
   legalPersonRegistry: LegalPersonRegistryDto!
 
   """Legal Person Registry"""
   legalPersonType: LegalPersonTypeDto!
-
-  """Legal Person Registry"""
-  attendedBy: LegalPersonDto
-
-  """Legal Person Registry"""
-  attendedByChildren: [LegalPersonDto!]
 
   """Legal Person"""
   legalParent: LegalPersonDto!

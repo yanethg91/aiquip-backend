@@ -11,9 +11,6 @@
             },
         "legalParent":{
             "id": "7fd8f9d4-72cc-46be-85f0-dcb67c01f577"
-            },
-        "legalChildren":{
-            "id":["9809b48e-9837-4bc4-a6b1-57c505440d4c"]
             }
         },
         {
@@ -25,9 +22,6 @@
             },
         "legalPersonType":{
             "id": "9e956bec-4dd8-452c-9fcd-3f30dab7ffc5"
-            },
-        "legalChildren":{
-            "id":["sdeb211a70-e4b8-40dd-8dfa-de1b71d15900"]
             }
         },
         {

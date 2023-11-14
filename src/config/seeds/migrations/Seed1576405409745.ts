@@ -20,13 +20,13 @@ export class Seed1576405409745 implements MigrationInterface {
   public async up(_: QueryRunner): Promise<void> {
     await this.connection.getRepository(Country).save(COUNTRY_SEED);
     await this.connection.getRepository(Province).save(PROVINCES_SEED);
-    // await this.connection.getRepository(LegalPerson).save(LEGAL_PERSON_SEED);
     await this.connection
       .getRepository(LegalPersonRegistry)
       .save(LEGAL_PERSON_REGISTRY_SEED);
     await this.connection
       .getRepository(LegalPersonType)
       .save(LEGAL_PERSON_TYPE_SEED);
+    await this.connection.getRepository(LegalPerson).save(LEGAL_PERSON_SEED);
     console.log('Country and Province Seeded');
   }
 

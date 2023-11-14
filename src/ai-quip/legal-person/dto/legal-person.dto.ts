@@ -26,14 +26,6 @@ export class LegalPersonDto {
   @AutoMap()
   name: string;
 
-  @Field({ description: 'Dirección donde está establecida.', nullable: true })
-  @AutoMap()
-  address?: string;
-
-  @Field({ description: 'Persona titular.', nullable: true })
-  @AutoMap()
-  titular?: string;
-
   /** FK */
   @Field(() => LegalPersonRegistryDto, {
     description: 'Legal Person Registry',
@@ -45,18 +37,6 @@ export class LegalPersonDto {
     description: 'Legal Person Registry',
   })
   legalPersonType: LegalPersonTypeDto;
-
-  @Field(() => LegalPersonDto, {
-    description: 'Legal Person Registry',
-    nullable: true,
-  })
-  attendedBy?: LegalPersonDto;
-
-  @Field(() => [LegalPersonDto], {
-    description: 'Legal Person Registry',
-    nullable: true,
-  })
-  attendedByChildren?: LegalPersonDto[];
 
   /** Structure */
   @Field(() => LegalPersonDto, {
