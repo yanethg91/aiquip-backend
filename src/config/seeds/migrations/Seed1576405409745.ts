@@ -2,10 +2,7 @@ import { DataSource, MigrationInterface, QueryRunner } from 'typeorm';
 import { Inject } from '@nestjs/common';
 import { DATA_CONNECTION } from '../../type-orm/datasource.module';
 import { Country } from '../../../ai-quip/country/entities/country.entity';
-import {
-  COUNTRY_SEED,
-  PROVINCES_SEED,
-} from '../seed';
+import { COUNTRY_SEED, PROVINCES_SEED } from '../seed';
 import { Province } from '../../../ai-quip/province/entities/province.entity';
 
 export class Seed1576405409745 implements MigrationInterface {

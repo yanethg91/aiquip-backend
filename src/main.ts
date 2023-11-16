@@ -115,4 +115,4 @@ async function bootstrap(): Promise<void> {
     );
 }
 
-bootstrap().then(() => console.log("All is well"));
+bootstrap().then(() => console.log('All is well'));

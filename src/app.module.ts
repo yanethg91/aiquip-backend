@@ -82,8 +82,9 @@ import { OperationModule } from './ai-quip/operation/operation.module';
   ],
   providers: [DateScalar],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer.apply(LoggerMiddleware).forRoutes('*');
-  }
-}
+export class AppModule {}
+//   implements NestModule {
+//   configure(consumer: MiddlewareConsumer) {
+//     // consumer.apply(LoggerMiddleware).forRoutes('*');
+//   }
+// }
