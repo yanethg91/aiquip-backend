@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { DepreciationService } from './depreciation.service';
 import { Depreciation } from './entities/depreciation.entity';
 import { CreateDepreciationInput } from './dto/create-depreciation.input';

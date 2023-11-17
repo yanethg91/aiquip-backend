@@ -67,7 +67,6 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
   async createEquipmentClassifier(
     createEquipmentClassifier: CreateEquipmentClassifierInput,
   ): Promise<EquipmentClassifier> {
-    console.log(createEquipmentClassifier);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(EquipmentClassifier)

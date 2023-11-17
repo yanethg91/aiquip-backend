@@ -1,5 +1,4 @@
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { formatter } from '../error/apollo-error-format';
 
 export const apollo: ApolloDriverConfig = {
   driver: ApolloDriver,

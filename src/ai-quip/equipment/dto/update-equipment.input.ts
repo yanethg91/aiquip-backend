@@ -1,6 +1,6 @@
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEquipmentInput } from './create-equipment.input';
-import { InputType, Field, Int, PartialType } from '@nestjs/graphql';
+import { Field, InputType, Int, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
 import {
   IsNotEmpty,

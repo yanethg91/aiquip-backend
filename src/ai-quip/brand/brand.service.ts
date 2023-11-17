@@ -11,7 +11,7 @@ import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 import { Brand } from './entities/brand.entity';
-import { Injectable, Inject } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 
 @Injectable()
 export class BrandService extends CrudServiceBase<Brand> {

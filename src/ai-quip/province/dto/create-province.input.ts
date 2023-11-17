@@ -1,10 +1,10 @@
 import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
-import { InputType, Field } from '@nestjs/graphql';
+import { Field, InputType } from '@nestjs/graphql';
 import {
   IsNotEmpty,
-  IsUUID,
   IsString,
+  IsUUID,
   MaxLength,
   Validate,
 } from 'class-validator';

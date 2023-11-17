@@ -3,7 +3,6 @@ import { AppModule } from './app.module';
 import { DataSourceConfig } from './config/type-orm/datasource.config';
 import { WinstonModule } from 'nest-winston';
 import { format, transports } from 'winston';
-import { AllExceptionsFilter } from '@ai-package/nest-common';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import DailyRotateFile from 'winston-daily-rotate-file';
 import { useContainer } from '@nestjs/class-validator';

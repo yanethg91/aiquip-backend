@@ -1,8 +1,8 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field, Int } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { Entity, Column, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'depreciation' })

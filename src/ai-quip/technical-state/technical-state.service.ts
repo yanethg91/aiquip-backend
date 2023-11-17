@@ -60,7 +60,6 @@ export class TechnicalStateService {
   async createTechnicalState(
     createTechnicalState: CreateTechnicalStateInput,
   ): Promise<TechnicalState> {
-    console.log(createTechnicalState);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(TechnicalState)

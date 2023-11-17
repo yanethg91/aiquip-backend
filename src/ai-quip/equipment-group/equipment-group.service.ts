@@ -60,7 +60,6 @@ export class EquipmentGroupService {
   async createEquipmentGroup(
     createEquipmentGroup: CreateEquipmentGroupInput,
   ): Promise<EquipmentGroup> {
-    console.log(createEquipmentGroup);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(EquipmentGroup)

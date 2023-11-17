@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { EquipmentService } from './equipment.service';
 import { Equipment } from './entities/equipment.entity';
 import { CreateEquipmentInput } from './dto/create-equipment.input';

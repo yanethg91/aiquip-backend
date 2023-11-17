@@ -58,7 +58,6 @@ export class EngineTypeService {
   async createEngineType(
     createEngineType: CreateEngineTypeInput,
   ): Promise<EngineType> {
-    console.log(createEngineType);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(EngineType)
@@ -102,8 +101,6 @@ export class EngineTypeService {
         ],
       })
     ).items;
-
-    console.log(leftId);
 
     try {
       leftId.length > 0 &&

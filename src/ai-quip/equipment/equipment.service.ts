@@ -68,7 +68,6 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
   async createEquipment(
     createEquipment: CreateEquipmentInput,
   ): Promise<Equipment> {
-    console.log(createEquipment);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(Equipment)

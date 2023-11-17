@@ -60,7 +60,6 @@ export class CurrentSituationService {
   async createCurrentSituation(
     createCurrentSituation: CreateCurrentSituationInput,
   ): Promise<CurrentSituation> {
-    console.log(createCurrentSituation);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(CurrentSituation)
@@ -104,8 +103,6 @@ export class CurrentSituationService {
         ],
       })
     ).items;
-
-    console.log(leftId);
 
     try {
       leftId.length > 0 &&

@@ -3,7 +3,6 @@ import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
-  ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
@@ -52,7 +51,6 @@ export class ProvinceService extends CrudServiceBase<Province> {
   }
 
   async createProvince(createProvince: CreateProvinceInput): Promise<Province> {
-    console.log(createProvince);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(Province)

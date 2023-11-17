@@ -18,7 +18,6 @@ export class LegalPersonRegistryResolver {
     @Args('paginationDto')
     pagination: PaginateDTO,
   ): Promise<LegalPersonRegistryPaginationDtoOut> {
-    console.log('AQUIIIII');
     return await this.service.findAllPagination(pagination);
   }
 }

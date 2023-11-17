@@ -2,7 +2,6 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateModelInput } from './dto/create-model.input';
 import { UpdateModelInput } from './dto/update-model.input';
 import {
-  AllowedOperation,
   CrudServiceBase,
   PaginateDTO,
   Pagination,
@@ -13,8 +12,6 @@ import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { ModelPaginationDtoOut } from './dto/pagination-model.dto';
 import { Model } from './entities/model.entity';
-import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
-import { ModelDto } from './dto/model.dto';
 
 @Injectable()
 export class ModelService extends CrudServiceBase<Model> {
@@ -57,7 +54,6 @@ export class ModelService extends CrudServiceBase<Model> {
   }
 
   async createModel(createModel: CreateModelInput): Promise<Model> {
-    console.log(createModel);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager.getRepository(Model).save(createModel);
     });

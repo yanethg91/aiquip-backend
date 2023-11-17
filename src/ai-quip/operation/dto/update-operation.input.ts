@@ -1,5 +1,5 @@
 import { CreateOperationInput } from './create-operation.input';
-import { InputType, Field, PartialType, ID } from '@nestjs/graphql';
+import { Field, ID, InputType, PartialType } from '@nestjs/graphql';
 
 @InputType()
 export class UpdateOperationInput extends PartialType(CreateOperationInput) {

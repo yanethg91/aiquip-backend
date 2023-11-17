@@ -13,7 +13,7 @@ import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-typ
 import { Model } from 'src/ai-quip/model/entities/model.entity';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEquipmentClassifierInput } from './create-equipment-classifier.input';
-import { InputType, Field, Int, PartialType } from '@nestjs/graphql';
+import { Field, InputType, PartialType } from '@nestjs/graphql';
 
 @InputType()
 export class UpdateEquipmentClassifierInput extends PartialType(

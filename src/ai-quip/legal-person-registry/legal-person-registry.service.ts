@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonRegistryInput } from './dto/create-legal-person-registry.input';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource, In } from 'typeorm';
+import { DataSource } from 'typeorm';
 import { LegalPersonRegistryPaginationDtoOut } from './dto/pagination-legal-person-registry.dto';
 import { LegalPersonRegistry } from './entities/legal-person-registry.entity';
 import {

@@ -1,13 +1,11 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { Model } from 'src/ai-quip/model/entities/model.entity';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
-import { ManyToOne, JoinColumn } from 'typeorm';
 
 @ObjectType()
 export class EquipmentClassifierDto {

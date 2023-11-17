@@ -1,4 +1,4 @@
-import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { Args, Query, Resolver } from '@nestjs/graphql';
 import { LegalPersonService } from './legal-person.service';
 import { LegalPerson } from './entities/legal-person.entity';
 import { InjectMapper } from '@automapper/nestjs';

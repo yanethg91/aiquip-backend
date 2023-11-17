@@ -3,7 +3,6 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { LegalPersonRegistryDto } from '../../legal-person-registry/dto/legal-person-registry.dto';
 import { LegalPersonTypeDto } from '../../legal-person-type/dto/legal-person-type.dto';
-import { LegalPerson } from '../entities/legal-person.entity';
 
 @ObjectType()
 export class LegalPersonDto {

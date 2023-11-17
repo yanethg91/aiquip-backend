@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Args, Query, Resolver } from '@nestjs/graphql';
 import { CountryService } from './country.service';
 import { Country } from './entities/country.entity';
 import { PaginateDTO } from '@ai-package/nest-common';
@@ -18,7 +18,6 @@ export class CountryResolver {
     @Args('paginationDto')
     pagination: PaginateDTO,
   ): Promise<CountryPaginationDtoOut> {
-    console.log('AQUIIIII');
     return await this.service.findAllPagination(pagination);
   }
 

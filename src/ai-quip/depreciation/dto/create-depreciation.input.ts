@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { InputType, Int, Field } from '@nestjs/graphql';
+import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsUUID } from 'class-validator';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 

@@ -4,7 +4,6 @@ import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-g
 import { CBaseEntity } from '@ai-package/nest-common';
 import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 
 @ObjectType()

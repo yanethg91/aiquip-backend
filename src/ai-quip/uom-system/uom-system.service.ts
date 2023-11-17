@@ -62,7 +62,6 @@ export class UomSystemService extends CrudServiceBase<UomSystem> {
   async createUomSystem(
     createUomSystem: CreateUomSystemInput,
   ): Promise<UomSystem> {
-    console.log(createUomSystem);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(UomSystem)

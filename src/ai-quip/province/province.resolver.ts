@@ -1,9 +1,7 @@
-import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Args, Query, Resolver } from '@nestjs/graphql';
 import { ProvinceService } from './province.service';
 import { Province } from './entities/province.entity';
 import { PaginateDTO } from '@ai-package/nest-common';
-import { Mapper } from '@automapper/core';
-import { InjectMapper } from '@automapper/nestjs';
 import { ProvincePaginationDtoOut } from './dto/pagination-province.dto';
 
 @Resolver(() => Province)

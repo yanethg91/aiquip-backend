@@ -4,7 +4,6 @@ import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { ModelRules } from 'src/config/rules/model.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 
 @ObjectType()

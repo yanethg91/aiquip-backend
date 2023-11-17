@@ -60,7 +60,6 @@ export class PersonPositionService {
   async createPersonPosition(
     createPersonPosition: CreatePersonPositionInput,
   ): Promise<PersonPosition> {
-    console.log(createPersonPosition);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(PersonPosition)

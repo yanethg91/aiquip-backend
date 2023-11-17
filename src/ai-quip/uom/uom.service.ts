@@ -60,7 +60,6 @@ export class UomService extends CrudServiceBase<Uom> {
   }
 
   async createUom(createUom: CreateUomInput): Promise<Uom> {
-    console.log(createUom);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager.getRepository(Uom).save(createUom);
     });
@@ -98,9 +97,9 @@ export class UomService extends CrudServiceBase<Uom> {
    * @param coeficient value
    * @param source UM
    * @param target UM
+   * @param dimension UM
    * @returns coeficient
    */
-
   async convertir(
     coeficient: number,
     source: ConverterUomInput,

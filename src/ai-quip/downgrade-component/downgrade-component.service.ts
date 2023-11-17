@@ -13,7 +13,6 @@ import {
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { MachineryType } from '../machinery-type/entities/machinery-type.entity';
 
 @Injectable()
 export class DowngradeComponentService extends CrudServiceBase<DowngradeComponent> {

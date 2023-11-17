@@ -2,7 +2,6 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateEquipmentTypeInput } from './dto/create-equipment-type.input';
 import { UpdateEquipmentTypeInput } from './dto/update-equipment-type.input';
 import {
-  AllowedOperation,
   CrudServiceBase,
   PaginateDTO,
   Pagination,
@@ -13,7 +12,6 @@ import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
 import { EquipmentType } from './entities/equipment-type.entity';
-import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
 
 @Injectable()

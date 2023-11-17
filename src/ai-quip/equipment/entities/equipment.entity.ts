@@ -1,6 +1,6 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field, Int } from '@nestjs/graphql';
+import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';

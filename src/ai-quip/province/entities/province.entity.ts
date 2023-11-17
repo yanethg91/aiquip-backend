@@ -1,11 +1,11 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { IsString, MaxLength } from 'class-validator';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { ProvinceRules } from 'src/config/rules/province.rules';
-import { Entity, Column, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'province' })

@@ -63,7 +63,6 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
   async createDepreciation(
     createDepreciation: CreateDepreciationInput,
   ): Promise<Depreciation> {
-    console.log(createDepreciation);
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(Depreciation)

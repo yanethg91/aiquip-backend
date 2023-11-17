@@ -1,4 +1,4 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { GraphQLModule } from '@nestjs/graphql';
@@ -19,7 +19,6 @@ import { EquipmentTypeModule } from './ai-quip/equipment-type/equipment-type.mod
 import { MachineryTypeModule } from './ai-quip/machinery-type/machinery-type.module';
 import { DowngradeComponentModule } from './ai-quip/downgrade-component/downgrade-component.module';
 import { DowngradeComponentStateModule } from './ai-quip/downgrade-component-state/downgrade-component-state.module';
-import { LoggerMiddleware } from '@ai-package/nest-common/middleware/log.middleware';
 import { EquipmentModule } from './ai-quip/equipment/equipment.module';
 import { CountryModule } from './ai-quip/country/country.module';
 import { EquipmentClassifierModule } from './ai-quip/equipment-classifier/equipment-classifier.module';

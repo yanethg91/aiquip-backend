@@ -2,7 +2,6 @@ import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { DataSourceOptions } from 'typeorm';
 import { ENTITIES } from '../../../entites';
 import { ConfigService } from '@nestjs/config';
-import { Seed1576405409745 } from '../seeds/migrations/Seed1576405409745';
 
 export class TypeOrmConfig {
   public static base = (configService: ConfigService) => {

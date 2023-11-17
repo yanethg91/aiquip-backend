@@ -20,7 +20,7 @@ import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
 import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
 import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
 import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
-import {Operation} from "./src/ai-quip/operation/entities/operation.entity";
+import { Operation } from './src/ai-quip/operation/entities/operation.entity';
 
 export const ENTITIES = [
   CurrentSituation,

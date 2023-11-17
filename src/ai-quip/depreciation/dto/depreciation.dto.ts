@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { ObjectType, Field } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 
 @ObjectType()

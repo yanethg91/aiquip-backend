@@ -2,14 +2,10 @@ import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
-  reasign,
-  ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { Injectable, Inject } from '@nestjs/common';
-import { CrudValidation } from 'src/common/validators/class.validation';
+import { Inject, Injectable } from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import { Province } from '../province/entities/province.entity';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';
 import { Country } from './entities/country.entity';
 import { CreateCountryInput } from './dto/create-country.dto';
