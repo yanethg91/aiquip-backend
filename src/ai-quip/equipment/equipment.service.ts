@@ -21,16 +21,31 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
 
   async findAllPagination(
     paginate: PaginateDTO,
+    // TODO(SECURITY): Este es el usuario inyectado por la seguridad
+    // user: User
   ): Promise<EquipmentPaginationDtoOut> {
     const {
       skip,
       take,
-      searchFields,
+      searchFields = [],
       sortField,
       orSearchFields,
-      select,
+      select = [],
       reports,
     } = paginate;
+    // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
+    // const legalPersonAccess: string[] = legalPersonSubordinates(user.legalPerson);
+    // if (!select.some((s) => s.key === 'equipment.legalPerson'))
+    //   select.push({
+    //     key: 'equipment.legalPerson',
+    //     alias: 'legalPerson',
+    //   });
+    // searchFields.push({
+    //   field: 'legalPerson.id',
+    //   operation: AllowedOperation.IN,
+    //   values: legalPersonAccess,
+    // });
+
     return await Pagination.paginate(
       skip,
       take,

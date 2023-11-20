@@ -20,8 +20,13 @@ export class EquipmentResolver {
   async getEquipment(
     @Args('paginationDto')
     pagination: PaginateDTO,
+    // TODO(SECURITY): Este es el usuario inyectado por la seguridad
+    // @UserDecorator() user: User
   ): Promise<EquipmentPaginationDtoOut> {
-    return await this.service.findAllPagination(pagination);
+    return await this.service.findAllPagination(
+      pagination,
+      // user
+    );
   }
 
   @Query(() => Equipment)
