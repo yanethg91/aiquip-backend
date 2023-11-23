@@ -1,0 +1,46 @@
+{
+    "legalPerson":[
+        {
+            "id": "7fd8f9d4-72cc-46be-85f0-dcb67c01f577",
+            "initials": "hfg",
+            "name": "hfgsdfjlsdfjs",
+            "legalPersonRegistry":{
+                "id": "5d307e94-0347-42c8-afd0-c94d1d38bd92"
+            },
+            "legalPersonType":{
+                "id": "dc6428c0-609f-4c66-bba5-33caf94b9ae5"
+            }
+        },
+        {
+        "id": "eb211a70-e4b8-40dd-8dfa-de1b71d15900",
+        "initials": "nvb",
+        "name": "nvbnvbdsfsfh",
+        "legalPersonRegistry":{
+            "id": "5d307e94-0347-42c8-afd0-c94d1d38bd92"
+            },
+        "legalPersonType":{
+            "id": "dc6428c0-609f-4c66-bba5-33caf94b9ae5"
+            },
+        "legalParent":{
+            "id": "7fd8f9d4-72cc-46be-85f0-dcb67c01f577"
+            }
+        },
+
+        {
+        "id": "9809b48e-9837-4bc4-a6b1-57c505440d4c",
+        "initials": "hfg",
+        "name": "hfgsdfjlsdfjs",
+        "legalPersonRegistry":{
+            "id": "5d307e94-0347-42c8-afd0-c94d1d38bd92"
+            },
+        "legalPersonType":{
+            "id": "dc6428c0-609f-4c66-bba5-33caf94b9ae5"
+            },
+        "legalParent":{
+            "id": "eb211a70-e4b8-40dd-8dfa-de1b71d15900"
+            }
+        }
+    
+
+    ]
+}

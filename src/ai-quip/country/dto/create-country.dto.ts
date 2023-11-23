@@ -25,7 +25,15 @@ export class CreateCountryInput {
   @IsNotEmpty()
   @IsString()
   @MaxLength(CountryRules.codeLength)
-  code: string;
+  codeM49: string;
+
+
+  @Field({ description: 'Codigo iso del país.' })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @MaxLength(CountryRules.codeLength)
+  codeIsoAlpha3: string;
 
   @Field({ description: 'Nombre completo de país.' })
   @AutoMap()

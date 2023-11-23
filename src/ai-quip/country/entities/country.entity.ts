@@ -22,11 +22,29 @@ export class Country extends CBaseEntity {
   @IsString()
   name: string;
 
+  @Column({
+    type: 'varchar',
+    unique: CountryRules.codeUnique,
+    length: CountryRules.codeLength,
+    nullable: CountryRules.codeNull,
+  })
   @Field({ description: 'Codigo del país.' })
   @AutoMap()
   @IsNotEmpty()
   @IsString()
-  code: string;
+  codeM49: string;
+
+  @Column({
+    type: 'varchar',
+    unique: CountryRules.codeUnique,
+    length: CountryRules.codeLength,
+    nullable: CountryRules.codeNull,
+  })
+  @Field({ description: 'Codigo iso del país.' })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  codeIsoAlpha3: string;
 
   @OneToMany(() => Province, (p) => p.country, { cascade: true })
   @Field(() => [Province], { nullable: true })
