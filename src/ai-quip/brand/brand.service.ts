@@ -81,7 +81,7 @@ export class BrandService extends CrudServiceBase<Brand> {
 
     let leftId: Brand[] = await this.findByIds(ids, true);
 
-    leftId = this.excludeWithRelations(leftId, ['model', 'classifier']);
+    leftId = this.excludeWithRelations(leftId, ['models', 'classifier']);
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
