@@ -11,8 +11,7 @@ import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/
 import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
 
 export class Seed1576405409745 implements MigrationInterface {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
-  }
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
 
   public async up(_: QueryRunner): Promise<void> {
     await this.connection.getRepository(Country).save(COUNTRY_SEED);

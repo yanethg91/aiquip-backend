@@ -32,7 +32,7 @@ export class Country extends CBaseEntity {
   @AutoMap()
   @IsNotEmpty()
   @IsString()
-  codeM49: string;
+  code: string;
 
   @Column({
     type: 'varchar',

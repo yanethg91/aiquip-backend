@@ -17,7 +17,7 @@ export class CountryDto {
 
   @Field({ description: 'Codigo del país.' })
   @AutoMap()
-  codeM49: string;
+  code: string;
 
   @Field({ description: 'Codigo iso del país.' })
   @AutoMap()
