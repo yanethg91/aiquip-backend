@@ -553,7 +553,7 @@ type Country {
   name: String!
 
   """Codigo del país."""
-  codeM49: String!
+  code: String!
 
   """Codigo iso del país."""
   codeIsoAlpha3: String!
@@ -580,9 +580,6 @@ type MachineryType {
 
   """Nombre completo del tipo de maquinaria"""
   name: String!
-
-  """Codigo del tipo de maquinaria"""
-  code: String!
 
   """Clasificador de Equipos"""
   classifier: [EquipmentClassifier!]!
@@ -852,9 +849,6 @@ type MachineryTypeDto {
 
   """Nombre completo del tipo de maquinaria"""
   name: String!
-
-  """Codigo del tipo de maquinaria"""
-  code: String!
 }
 
 type MachineryTypePaginationDtoOut {
@@ -1002,7 +996,7 @@ type CountryDto {
   name: String!
 
   """Codigo del país."""
-  codeM49: String!
+  code: String!
 
   """Codigo iso del país."""
   codeIsoAlpha3: String!
@@ -1469,9 +1463,6 @@ type Mutation {
 input CreateMachineryTypeInput {
   """Nombre completo del tipo de maquinaria"""
   name: String!
-
-  """Codigo del tipo de maquinaria"""
-  code: String!
 }
 
 input UpdateMachineryTypeInput {
@@ -1480,9 +1471,6 @@ input UpdateMachineryTypeInput {
 
   """Nombre completo del tipo de maquinaria"""
   name: String
-
-  """Codigo del tipo de maquinaria"""
-  code: String!
 }
 
 input CreatePersonPositionInput {

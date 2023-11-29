@@ -23,18 +23,6 @@ export class MachineryType extends CBaseEntity {
   @AutoMap()
   name: string;
 
-  @Column({
-    type: 'varchar',
-    unique: MachineryTypeRules.codeUnique,
-    nullable: MachineryTypeRules.codeNull,
-    length: MachineryTypeRules.codeLength,
-  })
-  @Field({
-    description: 'Codigo del tipo de maquinaria',
-  })
-  @AutoMap()
-  code: string;
-
   @OneToMany(() => EquipmentClassifier, (e) => e.machineryType, {
     cascade: true,
   })
