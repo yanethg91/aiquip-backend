@@ -95,7 +95,7 @@ export class DowngradeComponentService extends CrudServiceBase<DowngradeComponen
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection.getRepository(DowngradeComponent).softDelete(ids);
+    await this.connection.getRepository(DowngradeComponent).delete(ids);
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 

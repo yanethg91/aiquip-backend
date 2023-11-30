@@ -109,7 +109,7 @@ export class TechnicalStateService {
         (await this.connection.transaction(async (transactionManager) => {
           await transactionManager
             .getRepository(TechnicalState)
-            .softRemove(leftId);
+            .delete(leftId.map((dat) => dat.id));
         }));
     } catch (_) {
       throw new CantDeleteAllElements(`Error del servidor al borrar.`);

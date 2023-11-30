@@ -99,7 +99,7 @@ export class DowngradeComponentStateService extends CrudServiceBase<DowngradeCom
 
     await this.connection
       .getRepository(DowngradeComponentState)
-      .softDelete(ids);
+      .delete(ids);
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
