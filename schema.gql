@@ -417,10 +417,10 @@ type Equipment {
   vin: String!
 
   """Matricula"""
-  tuition: String!
+  tuition: String
 
   """Numero de Serie"""
-  sNumber: String!
+  sNumber: String
 
   """Parametro Fundamental"""
   fundamental: Int!
@@ -459,34 +459,34 @@ type Equipment {
   observation: String
 
   """Numero de Serie del Motor"""
-  sNumberE: String!
+  sNumberE: String
 
   """Marca-Modelo del Motor"""
-  brandModelE: String!
+  brandModelE: String
 
   """Potencia"""
-  power: Int!
+  power: Int
 
   """Unidad de Medida de la Potencia del Motor"""
   powerUom: Uom
 
   """Medida del Neumatico"""
-  extent: String!
+  extent: String
 
   """Rin"""
-  rin: Int!
+  rin: Int
 
   """Cantidad de Neumaticos"""
-  quantityT: Int!
+  quantityT: Int
 
   """Voltaje de la Bateria"""
-  voltage: Int!
+  voltage: Int
 
   """Amperage de la Bateria"""
-  amperage: Int!
+  amperage: Int
 
   """Cantidad de Baterias"""
-  quantityB: Int!
+  quantityB: Int
 
   """Clasificador del equipo"""
   classifier: EquipmentClassifier!
@@ -1686,10 +1686,10 @@ input CreateEquipmentInput {
   vin: String!
 
   """Matricula"""
-  tuition: String!
+  tuition: String
 
   """Numero de Serie"""
-  sNumber: String!
+  sNumber: String
 
   """Parametro Fundamental"""
   fundamental: Int!
@@ -1728,34 +1728,34 @@ input CreateEquipmentInput {
   observation: String
 
   """Numero de Serie del Motor"""
-  sNumberE: String!
+  sNumberE: String
 
   """Marca-Modelo del Motor"""
-  brandModelE: String!
+  brandModelE: String
 
   """Potencia"""
-  power: Int!
+  power: Int
 
   """Unidad de Medida de la Potencia del Motor"""
   powerUom: String
 
   """Medida del Neumatico"""
-  extent: String!
+  extent: String
 
   """Rin"""
-  rin: Int!
+  rin: Int
 
   """Cantidad de Neumaticos"""
-  quantityT: Int!
+  quantityT: Int
 
   """Voltaje de la Bateria"""
-  voltage: Int!
+  voltage: Int
 
   """Amperage de la Bateria"""
-  amperage: Int!
+  amperage: Int
 
   """Cantidad de Baterias"""
-  quantityB: Int!
+  quantityB: Int
 
   """Clasificador del Equipo"""
   classifier: String!

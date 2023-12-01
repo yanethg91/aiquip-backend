@@ -241,7 +241,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.sNumberENull,
   })
   @AutoMap()
-  sNumberE: string;
+  sNumberE?: string;
 
   @Column({
     type: 'varchar',
@@ -254,7 +254,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.brandModelNull,
   })
   @AutoMap()
-  brandModelE: string;
+  brandModelE?: string;
 
   @Column({
     type: 'varchar',
@@ -266,7 +266,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.powerNull,
   })
   @AutoMap()
-  power: number;
+  power?: number;
 
   @ManyToOne(() => Uom, (u) => u.powerUom, {
     onDelete: 'CASCADE',
@@ -278,7 +278,7 @@ export class Equipment extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  powerUom: Uom;
+  powerUom?: Uom;
 
   @Column({
     type: 'varchar',
@@ -290,7 +290,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.extentNull,
   })
   @AutoMap()
-  extent: string;
+  extent?: string;
 
   @Column({
     type: 'integer',
@@ -302,7 +302,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.rinNull,
   })
   @AutoMap()
-  rin: number;
+  rin?: number;
 
   @Column({
     type: 'integer',
@@ -315,7 +315,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.quantityNull,
   })
   @AutoMap()
-  quantityT: number;
+  quantityT?: number;
 
   @Column({
     type: 'integer',
@@ -327,7 +327,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.quantityNull,
   })
   @AutoMap()
-  voltage: number;
+  voltage?: number;
 
   @Column({
     type: 'integer',
@@ -339,7 +339,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.amperageNull,
   })
   @AutoMap()
-  amperage: number;
+  amperage?: number;
 
   @Column({
     type: 'integer',
@@ -352,7 +352,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.quantityNull,
   })
   @AutoMap()
-  quantityB: number;
+  quantityB?: number;
 
   @ManyToOne(() => EquipmentClassifier, (b) => b.equipment, {
     onDelete: 'CASCADE',

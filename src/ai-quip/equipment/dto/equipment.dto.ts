@@ -36,13 +36,13 @@ export class EquipmentDto {
     description: 'Matricula',
   })
   @AutoMap()
-  tuition: string;
+  tuition?: string;
 
   @Field(() => String, {
     description: 'Numero de Serie',
   })
   @AutoMap()
-  sNumber: string;
+  sNumber?: string;
 
   @Field(() => Int, {
     description: 'Parametro Fundamental',
@@ -123,62 +123,62 @@ export class EquipmentDto {
     description: 'Numero de Serie del Motor',
   })
   @AutoMap()
-  sNumberE: string;
+  sNumberE?: string;
 
   @Field(() => String, {
     description: 'Marca-Modelo del Motor',
   })
   @AutoMap()
-  brandModelE: string;
+  brandModelE?: string;
 
   @Field(() => Int, {
     description: 'Potencia',
   })
   @AutoMap()
-  power: number;
+  power?: number;
 
   @Field({
     description: 'Unidad de Medida de la Potencia del Motor',
     nullable: true,
   })
   @AutoMap()
-  powerUom: Uom;
+  powerUom?: Uom;
 
   @Field(() => String, {
     description: 'Medida del Neumatico',
   })
   @AutoMap()
-  extent: string;
+  extent?: string;
 
   @Field(() => Int, {
     description: 'Rin',
   })
   @AutoMap()
-  rin: number;
+  rin?: number;
 
   @Field(() => Int, {
     description: 'Cantidad de Neumaticos',
   })
   @AutoMap()
-  quantityT: number;
+  quantityT?: number;
 
   @Field(() => Int, {
     description: 'Voltaje de la Bateria',
   })
   @AutoMap()
-  voltage: number;
+  voltage?: number;
 
   @Field(() => Int, {
     description: 'Amperage de la Bateria',
   })
   @AutoMap()
-  amperage: number;
+  amperage?: number;
 
   @Field(() => Int, {
     description: 'Cantidad de Baterias',
   })
   @AutoMap()
-  quantityB: number;
+  quantityB?: number;
 
   @Field({
     description: 'Clasificacion del Equipo',
