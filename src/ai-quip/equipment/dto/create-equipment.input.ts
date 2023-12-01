@@ -46,7 +46,7 @@ export class CreateEquipmentInput {
   @MaxLength(EquipmentRules.tuitionLength)
   @IsNotEmpty()
   @IsString()
-  tuition: string;
+  tuition?: string;
 
   @Field(() => String, {
     description: 'Numero de Serie',
@@ -56,7 +56,7 @@ export class CreateEquipmentInput {
   @MaxLength(EquipmentRules.sNumberLength)
   @IsNotEmpty()
   @IsString()
-  sNumber: string;
+  sNumber?: string;
 
   @Field(() => Int, {
     description: 'Parametro Fundamental',
@@ -169,7 +169,7 @@ export class CreateEquipmentInput {
   @MaxLength(EquipmentRules.sNumberELength)
   @IsNotEmpty()
   @IsString()
-  sNumberE: string;
+  sNumberE?: string;
 
   @Field(() => String, {
     description: 'Marca-Modelo del Motor',
@@ -179,7 +179,7 @@ export class CreateEquipmentInput {
   @MaxLength(EquipmentRules.brandModelLength)
   @IsNotEmpty()
   @IsString()
-  brandModelE: string;
+  brandModelE?: string;
 
   @Field(() => Int, {
     description: 'Potencia',
@@ -188,7 +188,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.powerLength)
   @IsNotEmpty()
-  power: number;
+  power?: number;
 
   @Field(() => String, {
     description: 'Unidad de Medida de la Potencia del Motor',
@@ -197,7 +197,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  powerUom: Uom;
+  powerUom?: Uom;
 
   @Field(() => String, {
     description: 'Medida del Neumatico',
@@ -206,7 +206,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.extentLength)
   @IsNotEmpty()
-  extent: string;
+  extent?: string;
 
   @Field(() => Int, {
     description: 'Rin',
@@ -215,7 +215,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.rinLength)
   @IsNotEmpty()
-  rin: number;
+  rin?: number;
 
   @Field(() => Int, {
     description: 'Cantidad de Neumaticos',
@@ -224,7 +224,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.quantityLength)
   @IsNotEmpty()
-  quantityT: number;
+  quantityT?: number;
 
   @Field(() => Int, {
     description: 'Voltaje de la Bateria',
@@ -233,7 +233,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
-  voltage: number;
+  voltage?: number;
 
   @Field(() => Int, {
     description: 'Amperage de la Bateria',
@@ -242,7 +242,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
-  amperage: number;
+  amperage?: number;
 
   @Field(() => Int, {
     description: 'Cantidad de Baterias',
@@ -251,7 +251,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.quantityLength)
   @IsNotEmpty()
-  quantityB: number;
+  quantityB?: number;
 
   @Field(() => String, {
     description: 'Clasificador del Equipo',

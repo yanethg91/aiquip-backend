@@ -223,7 +223,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @IsNotEmpty()
   @IsUUID()
   @ValidateIf((object, value) => value !== undefined || null)
-  powerUom: Uom;
+  powerUom?: Uom;
 
   @Field(() => String, {
     description: 'Medida del Neumatico',

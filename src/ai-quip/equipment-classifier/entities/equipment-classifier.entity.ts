@@ -14,7 +14,7 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 @Entity({ name: 'equipment-classifier' })
 export class EquipmentClassifier extends CBaseEntity {
   @Column({
-    type: 'integer',
+    type: 'varchar',
     unique: EquipmentClassifierRules.codeUnique,
     nullable: EquipmentClassifierRules.codeNull,
   })
