@@ -17,6 +17,7 @@ export class EquipmentClassifier extends CBaseEntity {
     type: 'varchar',
     unique: EquipmentClassifierRules.codeUnique,
     nullable: EquipmentClassifierRules.codeNull,
+    default: 'XXXXXX'
   })
   @Field(() => String, {
     description: 'Codigo del clasificador',
