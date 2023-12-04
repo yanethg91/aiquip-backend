@@ -40,6 +40,7 @@ export class EquipmentDto {
 
   @Field(() => String, {
     description: 'Numero de Serie',
+    nullable: true,
   })
   @AutoMap()
   sNumber?: string;
