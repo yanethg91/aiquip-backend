@@ -9,7 +9,7 @@ export class Operation {
   @Field(() => ID)
   id: string;
 
-  @Column()
+  @Column({ unique: true })
   @IsNotEmpty()
   @IsString()
   @Field(() => String)
