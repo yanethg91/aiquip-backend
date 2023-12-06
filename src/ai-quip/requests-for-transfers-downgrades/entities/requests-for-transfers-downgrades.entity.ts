@@ -1,0 +1,72 @@
+import { AutoMap } from '@automapper/classes';
+import { Field, ObjectType } from '@nestjs/graphql';
+import { CBaseEntity } from '@ai-package/nest-common';
+import { Column, Entity } from 'typeorm';
+import { RequestsForTransfersDowngradeRule } from 'src/config/rules/requests-for-transfers-downgrades.rule';
+
+@ObjectType()
+@Entity({ name: 'requests_for_transfers_downgrades' })
+export class RequestsForTransfersDowngrades extends CBaseEntity {
+  @Column({
+    type: 'varchar',
+  })
+  @Field({
+    description: RequestsForTransfersDowngradeRule.noSolicitudDescription,
+  })
+  @AutoMap()
+  noSolicitud: string;
+
+  @Column({
+    type: 'varchar',
+  })
+  @Field({
+    description: RequestsForTransfersDowngradeRule.noInventarioDescription,
+  })
+  @AutoMap()
+  noInventario: string;
+
+  @Column({
+    type: 'varchar',
+  })
+  @Field({
+    description: RequestsForTransfersDowngradeRule.entidadEmisoraDescription,
+  })
+  @AutoMap()
+  entidadEmisora: string;
+
+  @Column({
+    type: 'varchar',
+  })
+  @Field({
+    description: RequestsForTransfersDowngradeRule.entidadReceptoraDescription,
+  })
+  @AutoMap()
+  entidadReceptora: string;
+
+  @Column({
+    type: 'date',
+  })
+  @Field({
+    description: RequestsForTransfersDowngradeRule.fechaDeSolicitudDescription,
+  })
+  @AutoMap()
+  fechaDeSolicitud: Date;
+
+  @Column({
+    type: 'varchar',
+  })
+  @Field({
+    description: RequestsForTransfersDowngradeRule.estadoDesciption,
+  })
+  @AutoMap()
+  estado: string;
+
+  @Column({
+    type: 'varchar',
+  })
+  @Field({
+    description: RequestsForTransfersDowngradeRule.tipoDeTrasladoDescription,
+  })
+  @AutoMap()
+  tipoDeTraslado: string;
+}
