@@ -9,7 +9,9 @@ describe('RequestsForTransfersDowngradesResolver', () => {
       providers: [RequestsForTransfersDowngradesResolver],
     }).compile();
 
-    resolver = module.get<RequestsForTransfersDowngradesResolver>(RequestsForTransfersDowngradesResolver);
+    resolver = module.get<RequestsForTransfersDowngradesResolver>(
+      RequestsForTransfersDowngradesResolver,
+    );
   });
 
   it('should be defined', () => {
