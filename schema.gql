@@ -901,8 +901,8 @@ type EquipmentDto {
   """Matricula"""
   tuition: String!
 
-  """Numero de Serie"""
-  sNumber: String!
+  """Número de Serie"""
+  sNumber: String
 
   """Parametro Fundamental"""
   fundamental: Int!
