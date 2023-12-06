@@ -2,7 +2,10 @@ import { ObjectType, Field } from '@nestjs/graphql';
 import { RequestsForTransfersDowngradesDto } from './requests-for-transfers-downgrades.dto';
 
 @ObjectType()
-export class RequestsForTransfersDowngradesListDto {
+export class RequestsForTransfersDowngradesPaginationDto {
+  @Field()
+  count: number;
+
   @Field((type) => [RequestsForTransfersDowngradesDto])
-  requestsForTransfersDowngrades: RequestsForTransfersDowngradesDto[];
+  items: RequestsForTransfersDowngradesDto[];
 }

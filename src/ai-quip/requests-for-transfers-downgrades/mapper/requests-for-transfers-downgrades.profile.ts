@@ -3,7 +3,7 @@ import { AutomapperProfile, InjectMapper } from '@automapper/nestjs';
 import { Injectable } from '@nestjs/common';
 import { RequestsForTransfersDowngrades } from '../entities/requests-for-transfers-downgrades.entity';
 import { RequestsForTransfersDowngradesDto } from '../dto/requests-for-transfers-downgrades.dto';
-import { RequestsForTransfersDowngradesListDto } from '../dto/requests-for-transfers-downgrades-list.dto';
+import { RequestsForTransfersDowngradesPaginationDto } from '../dto/requests-for-transfers-downgrades-pagination.dto';
 
 @Injectable()
 export class RequestsForTransfersDowngradesProfile extends AutomapperProfile {
@@ -22,10 +22,6 @@ export class RequestsForTransfersDowngradesProfile extends AutomapperProfile {
         mapper,
         RequestsForTransfersDowngradesDto,
         RequestsForTransfersDowngrades,
-      );
-      createMap(mapper, Array, RequestsForTransfersDowngradesListDto).forMember(
-        (destination) => destination.requestsForTransfersDowngrades,
-        (mapFrom) => mapFrom((source) => source),
       );
     };
   }
