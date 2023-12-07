@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { RequestsForTransfersDowngrades } from '../entities/requests-for-transfers-downgrades.entity';
 import { RequestsForTransfersDowngradesDto } from '../dto/requests-for-transfers-downgrades.dto';
 import { RequestsForTransfersDowngradesPaginationDto } from '../dto/requests-for-transfers-downgrades-pagination.dto';
+import { CreateRequestsForTransfersDowngradesDto } from '../dto/requests-for-transfers-downgrades-create.dto';
 
 @Injectable()
 export class RequestsForTransfersDowngradesProfile extends AutomapperProfile {
@@ -21,6 +22,11 @@ export class RequestsForTransfersDowngradesProfile extends AutomapperProfile {
       createMap(
         mapper,
         RequestsForTransfersDowngradesDto,
+        RequestsForTransfersDowngrades,
+      );
+      createMap(
+        mapper,
+        CreateRequestsForTransfersDowngradesDto,
         RequestsForTransfersDowngrades,
       );
     };

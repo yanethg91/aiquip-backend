@@ -1,10 +1,12 @@
 import { InjectMapper } from '@automapper/nestjs';
-import { Args, Query, Resolver } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { RequestsForTransfersDowngradesService } from './requests-for-transfers-downgrades.service';
 import { Mapper } from '@automapper/core';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { RequestsForTransfersDowngradesPaginationDto } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
+import { RequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-downgrades.dto';
+import { CreateRequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-downgrades-create.dto';
 
 @Resolver(() => RequestsForTransfersDowngrades)
 export class RequestsForTransfersDowngradesResolver {
@@ -19,5 +21,19 @@ export class RequestsForTransfersDowngradesResolver {
     pagination: PaginateDTO,
   ): Promise<RequestsForTransfersDowngradesPaginationDto> {
     return await this.service.findAllPagination(pagination);
+  }
+
+  @Mutation(() => RequestsForTransfersDowngradesDto)
+  async createRequestsForTransfersDowngrades(
+    @Args('requestsForTransfersDowngrades')
+    CreateRequestsForTransfersDowngradesInput: CreateRequestsForTransfersDowngradesDto,
+  ): Promise<RequestsForTransfersDowngradesDto> {
+    return await this.service.createRequestsForTransfersDowngrades(
+      this.mapper.map(
+        CreateRequestsForTransfersDowngradesInput,
+        CreateRequestsForTransfersDowngradesDto,
+        RequestsForTransfersDowngrades,
+      ),
+    );
   }
 }

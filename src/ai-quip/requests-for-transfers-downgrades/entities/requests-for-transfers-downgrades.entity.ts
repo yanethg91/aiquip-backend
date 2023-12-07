@@ -44,13 +44,13 @@ export class RequestsForTransfersDowngrades extends CBaseEntity {
   entidadReceptora: string;
 
   @Column({
-    type: 'date',
+    type: 'varchar',
   })
   @Field({
     description: RequestsForTransfersDowngradeRule.fechaDeSolicitudDescription,
   })
   @AutoMap()
-  fechaDeSolicitud: Date;
+  fechaDeSolicitud: string;
 
   @Column({
     type: 'varchar',

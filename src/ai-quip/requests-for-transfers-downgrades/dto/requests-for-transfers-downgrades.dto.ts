@@ -21,7 +21,7 @@ export class RequestsForTransfersDowngradesDto {
 
   @Field()
   @AutoMap()
-  fechaDeSolicitud: Date;
+  fechaDeSolicitud: string;
 
   @Field()
   @AutoMap()
