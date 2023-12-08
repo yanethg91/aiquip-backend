@@ -1233,6 +1233,21 @@ type OperationPaginationDtoOut {
   items: [OperationDto!]!
 }
 
+type RequestsForTransfersDowngradesDto {
+  noSolicitud: String!
+  noInventario: String!
+  entidadEmisora: String!
+  entidadReceptora: String!
+  fechaDeSolicitud: String!
+  estado: String!
+  tipoDeTraslado: String!
+}
+
+type RequestsForTransfersDowngradesPaginationDto {
+  count: Float!
+  items: [RequestsForTransfersDowngradesDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -1265,6 +1280,7 @@ type Query {
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
   getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
+  getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDto!
 }
 
 input PaginateDTO {
@@ -1458,6 +1474,7 @@ type Mutation {
   createOperation(createOperationInput: CreateOperationInput!): OperationDto!
   updateOperation(updateOperationInput: UpdateOperationInput!): OperationDto!
   removeOperation(ids: [String!]!): Boolean!
+  createRequestsForTransfersDowngrades(requestsForTransfersDowngrades: CreateRequestsForTransfersDowngradesDto!): RequestsForTransfersDowngradesDto!
 }
 
 input CreateMachineryTypeInput {
@@ -1973,4 +1990,14 @@ input UpdateOperationInput {
   """Sólo admite letras, acentos y espacio entre palabras."""
   name: String!
   id: ID!
+}
+
+input CreateRequestsForTransfersDowngradesDto {
+  noSolicitud: String!
+  noInventario: String!
+  entidadEmisora: String!
+  entidadReceptora: String!
+  fechaDeSolicitud: String!
+  estado: String!
+  tipoDeTraslado: String!
 }

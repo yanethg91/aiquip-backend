@@ -31,6 +31,7 @@ import { UomModule } from './ai-quip/uom/uom.module';
 import { LegalPersonTypeModule } from './ai-quip/legal-person-type/legal-person-type.module';
 import { DepreciationModule } from './ai-quip/depreciation/depreciation.module';
 import { OperationModule } from './ai-quip/operation/operation.module';
+import { RequestsForTransfersDowngradesModule } from './ai-quip/requests-for-transfers-downgrades/requests-for-transfers-downgrades.module';
 
 @Module({
   imports: [
@@ -78,6 +79,7 @@ import { OperationModule } from './ai-quip/operation/operation.module';
     LegalPersonTypeModule,
     DepreciationModule,
     OperationModule,
+    RequestsForTransfersDowngradesModule,
   ],
   providers: [DateScalar],
 })
