@@ -9,7 +9,7 @@ export class TypeOrmConfig {
       host: configService.get('TYPEORM_HOST') ?? 'host.docker.internal',
       port: parseInt(configService.get('TYPEORM_PORT') || '5432', 10) ?? 5432,
       username: configService.get('TYPEORM_USERNAME') ?? 'postgres',
-      password: configService.get('TYPEORM_PASSWORD ') ?? '210701Bb',
+      password: configService.get('TYPEORM_PASSWORD') ?? '210701Bb',
       database: configService.get('TYPEORM_DATABASE') ?? 'ai-quip',
       entities: ENTITIES,
     };
