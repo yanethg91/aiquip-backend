@@ -21,6 +21,7 @@ import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
 import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
 import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
 import { Operation } from './src/ai-quip/operation/entities/operation.entity';
+import { RequestsForTransfersDowngrades } from 'src/ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -46,4 +47,5 @@ export const ENTITIES = [
   UomType,
   Depreciation,
   Operation,
+  RequestsForTransfersDowngrades,
 ];
