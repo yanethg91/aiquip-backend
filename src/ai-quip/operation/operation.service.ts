@@ -18,14 +18,6 @@ export class OperationService extends CrudServiceBase<Operation> {
   }
 
   async create(createOperationInput: CreateOperationInput): Promise<Operation> {
-    const existingOperation = await this.connection
-      .getRepository(Operation)
-      .findOneOrFail({ where: { name: createOperationInput.name } });
-
-    if (existingOperation) {
-      throw new Error('Operation with this name already exists');
-    }
-
     return await this.connection
       .getRepository(Operation)
       .save(createOperationInput);
@@ -64,14 +56,6 @@ export class OperationService extends CrudServiceBase<Operation> {
   }
 
   async update(updateOperationInput: UpdateOperationInput): Promise<Operation> {
-    const existingOperation = await this.connection
-      .getRepository(Operation)
-      .findOneOrFail({ where: { name: updateOperationInput.name } });
-
-    if (existingOperation && existingOperation.id !== updateOperationInput.id) {
-      throw new Error('Operation with this name already exists');
-    }
-
     return await this.connection
       .getRepository(Operation)
       .save(updateOperationInput);

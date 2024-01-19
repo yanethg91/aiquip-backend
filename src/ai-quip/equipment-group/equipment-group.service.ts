@@ -124,7 +124,7 @@ export class EquipmentGroupService {
         (await this.connection.transaction(async (transactionManager) => {
           await transactionManager
             .getRepository(EquipmentGroup)
-            .delete(leftId.map((dat) => dat.id));
+            .softRemove(leftId);
         }));
     } catch (_) {
       throw new CantDeleteAllElements(

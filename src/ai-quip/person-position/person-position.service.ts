@@ -109,7 +109,7 @@ export class PersonPositionService {
         (await this.connection.transaction(async (transactionManager) => {
           await transactionManager
             .getRepository(PersonPosition)
-            .delete(leftId.map((dat) => dat.id));
+            .softRemove(leftId);
         }));
     } catch (_) {
       throw new CantDeleteAllElements(`Error del servidor al borrar.`);

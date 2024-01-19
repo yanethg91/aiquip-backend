@@ -105,9 +105,7 @@ export class EngineTypeService {
     try {
       leftId.length > 0 &&
         (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(EngineType)
-            .delete(leftId.map((dat) => dat.id));
+          await transactionManager.getRepository(EngineType).softRemove(leftId);
         }));
     } catch (_) {
       throw new CantDeleteAllElements(`Error del servidor al eliminar.`);
