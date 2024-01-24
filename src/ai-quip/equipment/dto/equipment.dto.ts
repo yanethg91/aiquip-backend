@@ -3,6 +3,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { CurrentSituationDto } from 'src/ai-quip/current-situation/dto/current-situation.dto';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 
@@ -99,6 +100,12 @@ export class EquipmentDto {
   })
   @AutoMap()
   price?: number;
+
+  @Field(() => Province, {
+    description: 'Provincia del Equipo',
+  })
+  @AutoMap()
+  province: Province;
 
   @Field(() => Number, {
     description: 'Peso Bruto',

@@ -901,8 +901,8 @@ type EquipmentDto {
   """Matricula"""
   tuition: String!
 
-  """Número de Serie"""
-  sNumber: String
+  """Numero de Serie"""
+  sNumber: String!
 
   """Parametro Fundamental"""
   fundamental: Int!
@@ -930,6 +930,9 @@ type EquipmentDto {
 
   """Precio"""
   price: Float!
+
+  """Provincia del Equipo"""
+  province: Province!
 
   """Peso Bruto"""
   weigthG: Float!
