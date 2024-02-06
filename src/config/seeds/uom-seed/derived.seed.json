@@ -1,0 +1,32 @@
+{
+  "areaSeed": [
+    {
+      "id": "e693edcc-60c3-405d-bdc6-94b232e2666e",
+      "name": "metro cuadrado",
+      "symbol": "m2",
+      "description": "Metro Cuadrado",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "e564d3cd-48af-421e-89ae-63317735ebc4"
+      },
+      "uomLength": "1933ac94-66f4-4f35-8f3e-02b1aad6440a",
+      "isMutable": false
+    },
+    {
+      "id": "e693edcc-60c3-405d-bdc6-94b232e2666f",
+      "name": "metro cúbico",
+      "symbol": "m3",
+      "description": "Metro Cúbico",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "e564d3cd-48af-421e-89ae-63317735ebc5"
+      },
+      "uomLength": "1933ac94-66f4-4f35-8f3e-02b1aad6440a",
+      "isMutable": false
+    }
+  ]
+}

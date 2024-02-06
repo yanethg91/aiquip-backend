@@ -1,0 +1,172 @@
+{
+  "massSeed": [
+    {
+      "id": "326aaabc-cee3-43ad-a511-814222da00e6",
+      "name": "tonelada",
+      "symbol": "t",
+      "description": "Tonelada",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorToBase": 1000,
+      "isMutable": false
+    },
+    {
+      "id": "b14e1553-e2bf-4921-b396-37c0abda0de4",
+      "name": "quintal",
+      "symbol": "q",
+      "description": "Quintal",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorToBase": 100,
+      "isMutable": false
+    },
+    {
+      "id": "b3c10b94-e8dd-4464-a96c-ce21804bd979",
+      "name": "kilogramo",
+      "symbol": "kg",
+      "description": "Kilogramo",
+      "isDefault": true,
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "isMutable": false
+    },
+    {
+      "id": "b3b6ba99-a931-4054-a493-5e97d1f174d4",
+      "name": "hectogramo",
+      "symbol": "hg",
+      "description": "Hectogramo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 100,
+      "isMutable": false
+    },
+    {
+      "id": "b14e1553-e2bf-4921-b396-37c0abda0de5",
+      "name": "onza",
+      "symbol": "oz",
+      "description": "Onza",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 35.27396195,
+      "isMutable": false
+    },
+    {
+      "id": "be8334cf-eae9-42a2-8a69-24485e129448",
+      "name": "decagramo",
+      "symbol": "dag",
+      "description": "Decagramo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 10,
+      "isMutable": false
+    },
+    {
+      "id": "09ad1826-7539-4652-999b-1cd8ce5c92f6",
+      "name": "libra",
+      "symbol": "lbs",
+      "description": "Libra",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 2.2046226218,
+      "isMutable": false
+    },
+    {
+      "id": "f3879a04-5d51-474e-8ca9-c432879d3cbc",
+      "name": "gramo",
+      "symbol": "g",
+      "description": "Gramo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 1000,
+      "isMutable": false
+    },
+    {
+      "id": "d7906b17-dd06-4f73-9b17-07d8d8cd7598",
+      "name": "decigramo",
+      "symbol": "dg",
+      "description": "Decigramo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 10000,
+      "isMutable": false
+    },
+    {
+      "id": "d7906b17-dd06-4f73-9b17-07d8d8cd7599",
+      "name": "centigramo",
+      "symbol": "cg",
+      "description": "Centigramo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 10000,
+      "isMutable": false
+    },
+    {
+      "id": "eef623d1-4639-4476-964f-911b2bcf32f5",
+      "name": "miligramo",
+      "symbol": "mg",
+      "description": "Miligramo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 1000000,
+      "isMutable": false
+    },
+    {
+      "id": "eef623d1-4639-4476-964f-911b2bcf32f4",
+      "name": "microgramo",
+      "symbol": "µg",
+      "description": "Microgramo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310"
+      },
+      "factorFromBase": 1000000000,
+      "isMutable": false
+    }
+  ]
+}

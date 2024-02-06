@@ -1,0 +1,81 @@
+{
+  "uomTypeSeed": [
+    {
+      "id": "d5c053c6-9878-4e83-9063-6556365cb566",
+      "name": "Longitud",
+      "description": "Concepto métrico definible para entidades geométricas sobre la que se ha definido una distancia. La unidad utilizada para medir la longitud en el Sistema Internacional de Unidades es el metro (m).",
+      "isMutable": false,
+      "isBase": true,
+      "dimensionLength": 1
+    },
+    {
+      "id": "68427b3c-660b-45f9-98b7-ee43f9fa8310",
+      "name": "Masa",
+      "description": "Es una propiedad intrínseca de los cuerpos que determina la medida de la masa inercial y de la masa gravitacional. La unidad utilizada para medir la masa en el Sistema Internacional de Unidades es el kilogramo (kg).",
+      "isMutable": false,
+      "isBase": true,
+      "dimensionMass": 1
+    },
+    {
+      "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624",
+      "name": "Tiempo",
+      "description": "El tiempo es una magnitud física con que se mide la duración o separación de acontecimientos. La unidad utilizada para medir el tempo en el Sistema Internacional de Unidades es el segundo (s).",
+      "isMutable": false,
+      "isBase": true,
+      "dimensionTime": 1
+    },
+    {
+      "id": "01019cab-4f50-4406-9245-e557008d58db",
+      "name": "Intensidad eléctrica",
+      "description": "Caudal de corriente (cantidad de carga por unidad de tiempo). La unidad utilizada para medir la intensidad de la corriente en el Sistema Internacional de Unidades es culombios por segundo (C/s).",
+      "isMutable": false,
+      "isBase": true,
+      "dimensionElectricCurrent": 1
+    },
+    {
+      "id": "e58cf3a2-101e-4251-8f3e-1d4151133dc1",
+      "name": "Temperatura",
+      "description": "Noción de calor medible mediante un termómetro. La unidad utilizada para medir la temperatura en el Sistema Internacional de Unidades es el kelvin (k).",
+      "isMutable": false,
+      "isBase": true,
+      "dimensionThermodinamicTemperature": 1
+    },
+    {
+      "id": "b874b4d7-5108-4de1-87d0-c2df30fa3104",
+      "name": "Intensidad luminosa",
+      "description": "Cantidad de flujo luminoso que emite una fuente por unidad de ángulo sólido. Su unidad de medida en el Sistema Internacional de Unidades es la candela (cd).",
+      "isMutable": false,
+      "isBase": true,
+      "dimensionLuminousIntensity": 1
+    },
+    {
+      "id": "1f6fd120-9b19-41a7-bcfc-0a93c757c0d1",
+      "name": "Cantidad de sustancia",
+      "description": "Unidad fundamental que es proporcional al número de entidades elementales presentes. La unidad utilizada para medir la cantidad de sustancia en el Sistema Internacional de Unidades es el mol (mol).",
+      "isMutable": false,
+      "isBase": true,
+      "dimensionAmountOfSustance": 1
+    },
+    {
+      "id": "eacca894-5868-4229-8be7-94d21759f400",
+      "name": "Unidad",
+      "description": "Todas las dimensiones tienen valor 0.",
+      "isMutable": false,
+      "isBase": false
+    },
+    {
+      "id": "e564d3cd-48af-421e-89ae-63317735ebc4",
+      "name": "Área",
+      "description": "Extensión de una región en dos dimensiones",
+      "isMutable": false,
+      "dimensionLength": 2
+    },
+    {
+      "id": "e564d3cd-48af-421e-89ae-63317735ebc5",
+      "name": "Volumen",
+      "description": "Magnitud escalar definida como el espacio ocupado por un cuerpo.",
+      "isMutable": false,
+      "dimensionLength": 3
+    }
+  ]
+}

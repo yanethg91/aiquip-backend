@@ -10,6 +10,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Seed1576405409745 } from './config/seeds/migrations/Seed1576405409745';
 import { Seed1576405409746 } from './config/seeds/migrations/Seed1576405409746';
+import { Seed1635081287026 } from './config/seeds/migrations/Seed1635081287026';
 
 async function bootstrap(): Promise<void> {
   const defaultPort = 8881;
@@ -91,6 +92,7 @@ async function bootstrap(): Promise<void> {
     ...[
       new Seed1576405409745(DataSourceConfig.getConnection(config)),
       new Seed1576405409746(DataSourceConfig.getConnection(config)),
+      new Seed1635081287026(DataSourceConfig.getConnection(config)),
     ],
   );
 

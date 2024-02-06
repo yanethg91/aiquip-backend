@@ -1,0 +1,116 @@
+{
+  "timeSeed": [
+    {
+      "id": "da1ad4d9-a40c-46b5-aa91-b4760149e90f",
+      "name": "segundo",
+      "symbol": "s",
+      "description": "Segundo",
+      "isDefault": true,
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "isMutable": false
+    },
+    {
+      "id": "09215a02-16df-4c7d-ac27-4a44d3196e8b",
+      "name": "minuto",
+      "symbol": "min",
+      "description": "Minuto",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorToBase": 60,
+      "isMutable": false
+    },
+    {
+      "id": "5d3a448d-16a8-425d-975c-2830d25ccdde",
+      "name": "hora",
+      "symbol": "h",
+      "description": "Hora",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorToBase": 3600,
+      "isMutable": false
+    },
+    {
+      "id": "b47bb814-25c0-46a9-9a67-4a0aa1a37423",
+      "name": "dia",
+      "symbol": "d",
+      "description": "Día",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorToBase": 86400,
+      "isMutable": false
+    },
+    {
+      "id": "cdcd1dad-7022-49f9-9d2b-3601be92571a",
+      "name": "semana",
+      "symbol": "w",
+      "description": "Semana",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorToBase": 604800,
+      "isMutable": false
+    },
+    {
+      "id": "8c1861e8-313e-44a7-95cd-a75212a87b8d",
+      "name": "milisegundo",
+      "symbol": "ms",
+      "description": "Milisegundo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorFromBase": 1000,
+      "isMutable": false
+    },
+    {
+      "id": "0251aa94-56eb-441e-94ee-2aa0dd402cc6",
+      "name": "microsegundo",
+      "symbol": "µs",
+      "description": "Microsegundo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorFromBase": 1000000,
+      "isMutable": false
+    },
+    {
+      "id": "e6a3d8b1-c16e-497f-83f7-fee10fde4a8c",
+      "name": "nanosegundo",
+      "symbol": "ns",
+      "description": "Nanosegundo",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorFromBase": 1000000000,
+      "isMutable": false
+    }
+  ]
+}

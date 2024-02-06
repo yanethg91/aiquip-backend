@@ -1,0 +1,18 @@
+{
+  "currentIntensitySeed": [
+    {
+      "id": "3d947240-2d8a-4b13-8046-37d856a893aa",
+      "name": "amperio",
+      "symbol": "A",
+      "description": "Amperio",
+      "isDefault": true,
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "01019cab-4f50-4406-9245-e557008d58db"
+      },
+      "isMutable": false
+    }
+  ]
+}

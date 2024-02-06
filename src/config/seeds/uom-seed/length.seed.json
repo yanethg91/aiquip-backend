@@ -1,0 +1,172 @@
+{
+  "lengthSeed": [
+    {
+      "id": "e683edcc-60c3-405d-bdc6-94b232e2666e",
+      "name": "legua",
+      "symbol": "lea",
+      "description": "Legua",
+      "uomSystem": {
+        "id": "80c9eac4-0577-46d9-ae9c-dcd04e07e77f"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorToBase": 4828,
+      "isMutable": false
+    },
+    {
+      "id": "7b400817-3bde-4199-9637-a5daebba63c4",
+      "name": "milla",
+      "symbol": "mi",
+      "description": "Milla",
+      "uomSystem": {
+        "id": "80c9eac4-0577-46d9-ae9c-dcd04e07e77f"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorToBase": 1609.344,
+      "isMutable": false
+    },
+    {
+      "id": "7f1aa271-76f0-4bda-81ed-366d959d753b",
+      "name": "kilometro",
+      "symbol": "km",
+      "description": "Kilómetro",
+      "uomSystem": {
+        "id": "80c9eac4-0577-46d9-ae9c-dcd04e07e77f"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorToBase": 1000,
+      "isMutable": false
+    },
+    {
+      "id": "1933ac94-66f4-4f35-8f3e-02b1aad6440a",
+      "name": "metro",
+      "symbol": "m",
+      "description": "Metro",
+      "isDefault": true,
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "isMutable": false
+    },
+    {
+      "id": "d7a7fcf5-93d1-42da-9869-c135273b7b52",
+      "name": "yarda",
+      "symbol": "yd",
+      "description": "Yarda",
+      "uomSystem": {
+        "id": "80c9eac4-0577-46d9-ae9c-dcd04e07e77f"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 1.0936132983,
+      "isMutable": false
+    },
+    {
+      "id": "d0e8bc93-5114-4ea6-8988-7dcc02f95c99",
+      "name": "pie",
+      "symbol": "ft",
+      "description": "Pie",
+      "uomSystem": {
+        "id": "80c9eac4-0577-46d9-ae9c-dcd04e07e77f"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 3.280839895,
+      "isMutable": false
+    },
+    {
+      "id": "96008414-b485-4e6b-930d-cc51ef851ea0",
+      "name": "decimetro",
+      "symbol": "dm",
+      "description": "Decímetro",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 10,
+      "isMutable": false
+    },
+    {
+      "id": "6ed3f87b-819b-488e-be5d-0935d10bf901",
+      "name": "pulgada",
+      "symbol": "in",
+      "description": "Pulgada",
+      "uomSystem": {
+        "id": "80c9eac4-0577-46d9-ae9c-dcd04e07e77f"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 39.37007874,
+      "isMutable": false
+    },
+    {
+      "id": "9fd27358-6854-406d-8c6d-021582b8a54b",
+      "name": "centimetro",
+      "symbol": "cm",
+      "description": "Centímetro",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 100,
+      "isMutable": false
+    },
+    {
+      "id": "d2ca8089-0919-4ba4-8d6f-8ef535b7eed2",
+      "name": "milimetro",
+      "symbol": "mm",
+      "description": "Milímetro",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 1000,
+      "isMutable": false
+    },
+    {
+      "id": "6d527f4b-cd49-4ce5-9dc9-93c541e1dec7",
+      "name": "micrometro",
+      "symbol": "µm",
+      "description": "Micrómetro",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 1000000,
+      "isMutable": false
+    },
+    {
+      "id": "f0238094-9b59-41c7-8b48-606291d4d590",
+      "name": "nanometro",
+      "symbol": "nm",
+      "description": "Nanómetro",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "d5c053c6-9878-4e83-9063-6556365cb566"
+      },
+      "factorFromBase": 1000000000,
+      "isMutable": false
+    }
+  ]
+}

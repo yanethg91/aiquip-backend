@@ -1,0 +1,63 @@
+{
+  "temperatureSeed": [
+    {
+      "id": "7d05842e-b1fa-4448-9cc0-3c9f631f21f0",
+      "name": "kelvin",
+      "symbol": "K",
+      "description": "Kelvin",
+      "isDefault": true,
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "isMutable": false
+    },
+    {
+      "id": "56c1f1fb-a0e2-4856-a5b5-ba9f941c5078",
+      "name": "celsius",
+      "symbol": "°C",
+      "description": "Celsius",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "constantFromBase": -273.15,
+      "constantToBase": 273.15,
+      "isMutable": false
+    },
+    {
+      "id": "0900b7be-8620-4b8f-8d5d-0cd3933323d2",
+      "name": "fahrenheit",
+      "symbol": "°F",
+      "description": "Fahrenheit",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorFromBase": 1.8,
+      "constantFromBase": -459.67,
+      "constantToBase": 459.67,
+      "isMutable": false
+    },
+    {
+      "id": "a2c551b6-180e-4f9d-931d-2f6df6764e97",
+      "name": "rankine",
+      "symbol": "°R",
+      "description": "Rankine",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "9f07f989-0bcd-4ca8-9a2f-fa3a22455624"
+      },
+      "factorFromBase": 1.8,
+      "isMutable": false
+    }
+  ]
+}

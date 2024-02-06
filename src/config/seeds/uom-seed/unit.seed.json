@@ -1,0 +1,16 @@
+{
+  "unitSeed": [
+    {
+      "id": "9ec1ceb4-786c-4b40-ae41-1dc255ebacbd",
+      "name": "juego",
+      "symbol": "jg",
+      "description": "Juego",
+      "uomSystem": {
+        "id": "fbc19046-53fd-4e09-8ba4-096929312700"
+      },
+      "uomType": {
+        "id": "eacca894-5868-4229-8be7-94d21759f400"
+      }
+    }
+  ]
+}
