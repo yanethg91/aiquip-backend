@@ -1522,6 +1522,8 @@ type Mutation {
   removeOperation(ids: [String!]!): Boolean!
   createRequestsForTransfersDowngrades(requestsForTransfersDowngrades: CreateRequestsForTransfersDowngradesDto!): RequestsForTransfersDowngradesDto!
   createModel126254(createModel126254: CreateModel126254Input!): Model126254Dto!
+  updateModel126254(updateModel126254: UpdateModel126254Input!): Model126254Dto!
+  removeModel126254(ids: [String!]!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -2055,4 +2057,15 @@ input CreateModel126254Input {
 
   """UM"""
   uom: String!
+}
+
+input UpdateModel126254Input {
+  """Descripción"""
+  description: String
+
+  """Um"""
+  uom: String
+
+  """Model 126254 id database column. Type: string"""
+  id: String!
 }
