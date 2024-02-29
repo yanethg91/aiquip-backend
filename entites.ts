@@ -22,6 +22,7 @@ import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-pe
 import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
 import { Operation } from './src/ai-quip/operation/entities/operation.entity';
 import { RequestsForTransfersDowngrades } from 'src/ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { Model126254 } from "./src/ai-quip/model-126254/entities/model-126254.entity";
 
 export const ENTITIES = [
   CurrentSituation,
@@ -48,4 +49,5 @@ export const ENTITIES = [
   Depreciation,
   Operation,
   RequestsForTransfersDowngrades,
+  Model126254,
 ];
