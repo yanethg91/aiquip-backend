@@ -13,6 +13,7 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
 import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { Model126254 } from '../../model-126254/entities/model-126254.entity';
 
 @ObjectType()
 @Entity({ name: 'uom' })
@@ -265,4 +266,9 @@ export class Uom extends CBaseEntity {
   @Field(() => [Equipment], { nullable: true })
   @AutoMap()
   uomPF?: Equipment[];
+
+  @OneToMany(() => Model126254, (m) => m.uom, { lazy: true })
+  @Field(() => [Model126254], { nullable: true })
+  @AutoMap()
+  um: Model126254[];
 }
