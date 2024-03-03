@@ -9,6 +9,7 @@ import { Uom } from '../../uom/entities/uom.entity';
 export class Model126254 extends CBaseEntity {
   @Column({
     type: 'varchar',
+    unique: true,
     length: 250,
     nullable: false,
   })
@@ -17,7 +18,7 @@ export class Model126254 extends CBaseEntity {
     nullable: false,
   })
   @AutoMap()
-  description: string;
+  descripption: string;
 
   @ManyToOne(() => Uom, (u) => u.um, {
     onDelete: 'CASCADE',

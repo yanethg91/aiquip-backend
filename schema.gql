@@ -335,7 +335,7 @@ type Model126254 {
   is_mutable: Boolean!
 
   """Descripción"""
-  description: String!
+  descripption: String!
 
   """UM"""
   uom: Uom!
@@ -1281,7 +1281,7 @@ type Model126254Dto {
   id: String!
 
   """Descripción"""
-  description: String!
+  descripption: String!
 
   """UM"""
   uom: UomDto!
@@ -2053,7 +2053,7 @@ input CreateRequestsForTransfersDowngradesDto {
 
 input CreateModel126254Input {
   """Descripción"""
-  description: String!
+  descripption: String!
 
   """UM"""
   uom: String!
@@ -2061,7 +2061,7 @@ input CreateModel126254Input {
 
 input UpdateModel126254Input {
   """Descripción"""
-  description: String
+  descripption: String
 
   """Um"""
   uom: String

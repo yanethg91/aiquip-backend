@@ -15,7 +15,7 @@ export class Model126254Dto {
     description: 'Descripción',
   })
   @AutoMap()
-  description: string;
+  descripption: string;
 
   @Field(() => UomDto, { description: 'UM' })
   @AutoMap()
