@@ -23,7 +23,7 @@ export class UpdateModel126254Input extends PartialType(
   })
   @AutoMap()
   @MaxLength(250)
-  description?: string;
+  descripption?: string;
 
   @Field(() => String, { description: 'Um', nullable: true })
   @AutoMap()

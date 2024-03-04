@@ -13,7 +13,7 @@ export class CreateModel126254Input {
   @MaxLength(250)
   @IsNotEmpty()
   @IsString()
-  description: string;
+  descripption: string;
 
   @Field(() => String, { description: 'UM', nullable: false })
   @AutoMap()
