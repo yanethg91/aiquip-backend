@@ -10,7 +10,7 @@ import {
   ManyToOne,
   Tree,
   TreeChildren,
-  TreeParent
+  TreeParent,
 } from 'typeorm';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
@@ -82,6 +82,4 @@ export class LegalPerson extends CBaseEntity {
   })
   @AutoMap()
   legalChildren: LegalPerson[];
-
-
 }

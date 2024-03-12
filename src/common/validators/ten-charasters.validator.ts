@@ -1,7 +1,7 @@
 import {
-    ValidationArguments,
-    ValidatorConstraint,
-    ValidatorConstraintInterface,
+  ValidationArguments,
+  ValidatorConstraint,
+  ValidatorConstraintInterface,
 } from 'class-validator';
 import { validationErrors } from '../validation-error-messages/validaton-error.messages';
 
