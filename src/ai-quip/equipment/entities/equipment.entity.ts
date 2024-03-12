@@ -3,8 +3,10 @@ import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
+import { EquipmentBattery } from 'src/ai-quip/equipment-battery/entities/equipment-battery.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { EquipmentEngine } from 'src/ai-quip/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentWheel } from 'src/ai-quip/equipment-wheel/entities/equipment-wheel.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
@@ -16,7 +18,7 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 export class Equipment extends CBaseEntity {
   @Column({
     type: 'integer',
-    name: 'inventary-number',
+    name: 'inventary_number',
     unique: EquipmentRules.noInventaryUnique,
     nullable: EquipmentRules.noInventaryNull,
   })
@@ -67,7 +69,7 @@ export class Equipment extends CBaseEntity {
 
   @Column({
     type: 'varchar',
-    name: 'serial-number',
+    name: 'serial_number',
     unique: EquipmentRules.sNumberUnique,
     nullable: EquipmentRules.sNumberNull,
   })
@@ -206,18 +208,6 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   weigthG: number;
 
-  @ManyToOne(() => Uom, (u) => u.uomWG, {
-    onDelete: 'CASCADE',
-    nullable: true,
-  })
-  @JoinColumn({ name: 'gross_weigth-uom_id' })
-  @Field(() => Uom, {
-    description: 'Unidad de Medida del Peso Bruto',
-    nullable: true,
-  })
-  @AutoMap()
-  uomWG: Uom;
-
   @Column({
     type: 'varchar',
     unique: EquipmentRules.observationUnique,
@@ -230,45 +220,7 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   observation: string;
 
-  @Column({
-    type: 'varchar',
-    name: 'serial-number-engine',
-    unique: EquipmentRules.sNumberEUnique,
-    nullable: EquipmentRules.sNumberENull,
-  })
-  @Field(() => String, {
-    description: 'Numero de Serie del Motor',
-    nullable: EquipmentRules.sNumberENull,
-  })
-  @AutoMap()
-  sNumberE?: string;
-
-  @Column({
-    type: 'varchar',
-    name: 'brand-model',
-    unique: EquipmentRules.brandModelUnique,
-    nullable: EquipmentRules.brandModelNull,
-  })
-  @Field(() => String, {
-    description: 'Marca-Modelo del Motor',
-    nullable: EquipmentRules.brandModelNull,
-  })
-  @AutoMap()
-  brandModelE?: string;
-
-  @Column({
-    type: 'varchar',
-    unique: EquipmentRules.powerUnique,
-    nullable: EquipmentRules.powerNull,
-  })
-  @Field(() => Int, {
-    description: 'Potencia',
-    nullable: EquipmentRules.powerNull,
-  })
-  @AutoMap()
-  power?: number;
-
-  @ManyToOne(() => Uom, (u) => u.powerUom, {
+  @ManyToOne(() => Uom, (u) => u.uomWG, {
     onDelete: 'CASCADE',
     nullable: true,
   })
@@ -278,81 +230,7 @@ export class Equipment extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  powerUom?: Uom;
-
-  @Column({
-    type: 'varchar',
-    unique: EquipmentRules.extentUnique,
-    nullable: EquipmentRules.extentNull,
-  })
-  @Field(() => String, {
-    description: 'Medida del Neumatico',
-    nullable: EquipmentRules.extentNull,
-  })
-  @AutoMap()
-  extent?: string;
-
-  @Column({
-    type: 'integer',
-    unique: EquipmentRules.rinUnique,
-    nullable: EquipmentRules.rinNull,
-  })
-  @Field(() => Int, {
-    description: 'Rin',
-    nullable: EquipmentRules.rinNull,
-  })
-  @AutoMap()
-  rin?: number;
-
-  @Column({
-    type: 'integer',
-    name: 'quantity-tire',
-    unique: EquipmentRules.quantityUnique,
-    nullable: EquipmentRules.quantityNull,
-  })
-  @Field(() => Int, {
-    description: 'Cantidad de Neumaticos',
-    nullable: EquipmentRules.quantityNull,
-  })
-  @AutoMap()
-  quantityT?: number;
-
-  @Column({
-    type: 'integer',
-    unique: EquipmentRules.voltageUnique,
-    nullable: EquipmentRules.quantityNull,
-  })
-  @Field(() => Int, {
-    description: 'Voltaje de la Bateria',
-    nullable: EquipmentRules.quantityNull,
-  })
-  @AutoMap()
-  voltage?: number;
-
-  @Column({
-    type: 'integer',
-    unique: EquipmentRules.amperageUnique,
-    nullable: EquipmentRules.amperageNull,
-  })
-  @Field(() => Int, {
-    description: 'Amperage de la Bateria',
-    nullable: EquipmentRules.amperageNull,
-  })
-  @AutoMap()
-  amperage?: number;
-
-  @Column({
-    type: 'integer',
-    name: 'quantity-batery',
-    unique: EquipmentRules.quantityUnique,
-    nullable: EquipmentRules.quantityNull,
-  })
-  @Field(() => Int, {
-    description: 'Cantidad de Baterias',
-    nullable: EquipmentRules.quantityNull,
-  })
-  @AutoMap()
-  quantityB?: number;
+  uomWG?: Uom;
 
   @ManyToOne(() => EquipmentClassifier, (b) => b.equipment, {
     onDelete: 'CASCADE',
@@ -402,18 +280,6 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   province: Province;
 
-  @ManyToOne(() => LegalPerson, (l) => l.equipment, {
-    onDelete: 'CASCADE',
-    nullable: false,
-  })
-  @JoinColumn({ name: 'legal_person_id' })
-  @Field(() => LegalPerson, {
-    description: 'Entidad a la que pertenece el Equipo',
-    nullable: false,
-  })
-  @AutoMap()
-  legalPerson: LegalPerson;
-
   @OneToMany(() => Depreciation, (d) => d.equipment, {
     cascade: true,
   })
@@ -422,4 +288,26 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   depreciation?: Depreciation[];
+
+  // One To Many
+  @OneToMany(() => EquipmentBattery, (e) => e.equipment, { cascade: true })
+  @Field(() => [EquipmentBattery], {
+    description: 'Equipment Batteries',
+  })
+  @AutoMap()
+  equipmentBattery: EquipmentBattery[];
+
+  @OneToMany(() => EquipmentEngine, (e) => e.equipment, { cascade: true })
+  @Field(() => [EquipmentEngine], {
+    description: 'Equipment Engine',
+  })
+  @AutoMap()
+  equipmentEngine: EquipmentEngine[];
+
+  @OneToMany(() => EquipmentWheel, (e) => e.equipment, { cascade: true })
+  @Field(() => [EquipmentWheel], {
+    description: 'Equipment Wheel',
+  })
+  @AutoMap()
+  equipmentWheel: EquipmentWheel[];
 }

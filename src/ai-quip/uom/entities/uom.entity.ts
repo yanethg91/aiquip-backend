@@ -1,5 +1,9 @@
+import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, ObjectType } from '@nestjs/graphql';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
+import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
 import {
   Column,
   Entity,
@@ -9,10 +13,6 @@ import {
   OneToMany,
 } from 'typeorm';
 import { UomRules } from '../../../config/rules/uom.rules';
-import { CBaseEntity } from '@ai-package/nest-common';
-import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
-import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 
 @ObjectType()
 @Entity({ name: 'uom' })
@@ -245,11 +245,6 @@ export class Uom extends CBaseEntity {
   })
   @AutoMap()
   constantToBase: number;
-
-  @OneToMany(() => Equipment, (e) => e.powerUom, { lazy: true })
-  @Field(() => [Equipment], { nullable: true })
-  @AutoMap()
-  powerUom?: Equipment[];
 
   @OneToMany(() => Equipment, (e) => e.uomWG, { lazy: true })
   @Field(() => [Equipment], { nullable: true })

@@ -1,27 +1,30 @@
-import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
-import { CurrentSituation } from './src/ai-quip/current-situation/entities/current-situation.entity';
-import { EngineType } from './src/ai-quip/engine-type/entities/engine-type.entity';
-import { PersonPosition } from './src/ai-quip/person-position/entities/person-position.entity';
-import { TechnicalState } from './src/ai-quip/technical-state/entities/technical-state.entity';
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
-import { Model } from 'src/ai-quip/model/entities/model.entity';
-import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
-import { MachineryType } from './src/ai-quip/machinery-type/entities/machinery-type.entity';
-import { DowngradeComponent } from './src/ai-quip/downgrade-component/entities/downgrade-component.entity';
-import { DowngradeComponentState } from './src/ai-quip/downgrade-component-state/entities/downgrade-component-state.entity';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
-import { Province } from 'src/ai-quip/province/entities/province.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
+import { EquipmentBattery } from 'src/ai-quip/equipment-battery/entities/equipment-battery.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { EquipmentEngine } from 'src/ai-quip/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
+import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
+import { EquipmentWheel } from 'src/ai-quip/equipment-wheel/entities/equipment-wheel.entity';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/legal-person-registry.entity';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
+import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { Model } from 'src/ai-quip/model/entities/model.entity';
+import { Province } from 'src/ai-quip/province/entities/province.entity';
+import { RequestsForTransfersDowngrades } from 'src/ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
 import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
-import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
-import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
+import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { CurrentSituation } from './src/ai-quip/current-situation/entities/current-situation.entity';
+import { DowngradeComponentState } from './src/ai-quip/downgrade-component-state/entities/downgrade-component-state.entity';
+import { DowngradeComponent } from './src/ai-quip/downgrade-component/entities/downgrade-component.entity';
+import { EngineType } from './src/ai-quip/engine-type/entities/engine-type.entity';
+import { MachineryType } from './src/ai-quip/machinery-type/entities/machinery-type.entity';
 import { Operation } from './src/ai-quip/operation/entities/operation.entity';
-import { RequestsForTransfersDowngrades } from 'src/ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { PersonPosition } from './src/ai-quip/person-position/entities/person-position.entity';
+import { TechnicalState } from './src/ai-quip/technical-state/entities/technical-state.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -48,4 +51,7 @@ export const ENTITIES = [
   Depreciation,
   Operation,
   RequestsForTransfersDowngrades,
+  EquipmentBattery,
+  EquipmentWheel,
+  EquipmentEngine,
 ];

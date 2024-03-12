@@ -2,63 +2,6 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
-type Model {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre completo del modelo."""
-  name: String!
-
-  """Código del modelo."""
-  code: String!
-
-  """Marca"""
-  brand: Brand!
-
-  """Clasificador de Equipos"""
-  classifier: [EquipmentClassifier!]!
-}
-
-type Brand {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre completo de la marca."""
-  name: String!
-
-  """Modelos"""
-  models: [Model!]!
-
-  """Clasificador de Equipos"""
-  classifier: [EquipmentClassifier!]!
-}
-
 type CurrentSituation {
   """id column"""
   id: String!
@@ -119,7 +62,7 @@ type Depreciation {
   equipment: Equipment!
 }
 
-type LegalPersonType {
+type EquipmentBattery {
   """id column"""
   id: String!
 
@@ -136,84 +79,20 @@ type LegalPersonType {
   """Entity Mutable"""
   is_mutable: Boolean!
 
-  """Código único."""
-  code: String!
+  """Equipment Battery amperage"""
+  amperage: Int!
 
-  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
-  initials: String!
+  """Equipment Battery voltaje"""
+  voltage: Int!
 
-  """Nombre completo del tipo de estructura organizativ."""
-  name: String!
+  """Equipment Battery cantidad"""
+  amount: Int!
 
-  """Resgistro público de personas jurídicas."""
-  legalPeople: [LegalPerson!]
-}
-
-type LegalPersonRegistry {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
-  initials: String!
-
-  """Nombre completo del registro público."""
-  name: String!
-
-  """Resgistro público de personas jurídicas."""
-  legalPeople: [LegalPerson!]
-}
-
-type LegalPerson {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
-  initials: String!
-
-  """Nombre completo de la persona jurídica."""
-  name: String!
-
-  """Registro Público al cual pertenece."""
-  legalPersonRegistry: LegalPersonRegistry!
-
-  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
-  legalPersonType: LegalPersonType!
-  legalParent: LegalPerson
-
-  """Tree children"""
-  legalChildren: [LegalPerson]
-
-  """Equipos pertenecientes a la Entidad"""
+  """Unidad de Medida del Peso Neto"""
   equipment: Equipment
 }
 
-type TechnicalState {
+type EngineType {
   """id column"""
   id: String!
 
@@ -230,14 +109,11 @@ type TechnicalState {
   """Entity Mutable"""
   is_mutable: Boolean!
 
-  """Nombre completo del estado técnico"""
+  """Nombre completo del motor."""
   name: String!
 
-  """Siglas del estado técnico."""
+  """Iniciales del motor."""
   initials: String!
-
-  """Equipos"""
-  equipment: [Equipment!]!
 }
 
 type UomSystem {
@@ -384,10 +260,102 @@ type Uom {
 
   """Constant to base"""
   constantToBase: Float
-  powerUom: [Equipment!]
   uomWG: [Equipment!]
   uomW: [Equipment!]
   uomPF: [Equipment!]
+}
+
+type EquipmentEngine {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Equipment Engine serial number"""
+  serialNumber: Int!
+
+  """Equipment Engine voltaje"""
+  brandModel: String!
+
+  """Equipment Engine cantidad"""
+  power: Int!
+
+  """Equipment Engine engine type"""
+  equipment: Equipment!
+
+  """Equipment Engine engine type"""
+  engineType: EngineType!
+
+  """Equipment Engine unit of measurement"""
+  uom: Uom!
+}
+
+type EquipmentWheel {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Equipment Battery rin"""
+  rin: Int!
+
+  """Equipment Battery voltaje"""
+  measure: String!
+
+  """Equipment Battery cantidad"""
+  amount: Int!
+
+  """Unidad de Medida del Peso Neto"""
+  equipment: Equipment
+}
+
+type TechnicalState {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo del estado técnico"""
+  name: String!
+
+  """Siglas del estado técnico."""
+  initials: String!
+
+  """Equipos"""
+  equipment: [Equipment!]!
 }
 
 type Equipment {
@@ -452,41 +420,11 @@ type Equipment {
   """Peso Gross"""
   weigthG: Float
 
-  """Unidad de Medida del Peso Bruto"""
-  uomWG: Uom
-
   """Observaciones"""
   observation: String
 
-  """Numero de Serie del Motor"""
-  sNumberE: String
-
-  """Marca-Modelo del Motor"""
-  brandModelE: String
-
-  """Potencia"""
-  power: Int
-
   """Unidad de Medida de la Potencia del Motor"""
-  powerUom: Uom
-
-  """Medida del Neumatico"""
-  extent: String
-
-  """Rin"""
-  rin: Int
-
-  """Cantidad de Neumaticos"""
-  quantityT: Int
-
-  """Voltaje de la Bateria"""
-  voltage: Int
-
-  """Amperage de la Bateria"""
-  amperage: Int
-
-  """Cantidad de Baterias"""
-  quantityB: Int
+  uomWG: Uom
 
   """Clasificador del equipo"""
   classifier: EquipmentClassifier!
@@ -500,11 +438,17 @@ type Equipment {
   """Provincia del Equipo"""
   province: Province!
 
-  """Entidad a la que pertenece el Equipo"""
-  legalPerson: LegalPerson!
-
   """Depreciacion del Equipo"""
   depreciation: [Depreciation!]!
+
+  """Equipment Batteries"""
+  equipmentBattery: [EquipmentBattery!]!
+
+  """Equipment Engine"""
+  equipmentEngine: [EquipmentEngine!]!
+
+  """Equipment Wheel"""
+  equipmentWheel: [EquipmentWheel!]!
 }
 
 type Province {
@@ -559,6 +503,69 @@ type Country {
   codeIsoAlpha3: String!
   province: [Province!]
   classifier: [EquipmentClassifier!]
+}
+
+type EquipmentGroup {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código correspondiente grupo de equipos."""
+  code: String!
+
+  """Nombre  del grupo de equipos."""
+  name: String!
+
+  """Siglas  del grupo de equipos."""
+  initials: String!
+
+  """tipos de equipo"""
+  equipmentTypes: [EquipmentType!]!
+}
+
+type EquipmentType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo del tipo de equipo."""
+  name: String!
+
+  """Iniciales del tipo de equipo."""
+  initials: String!
+
+  """Código del tipo de equipo."""
+  code: String!
+
+  """EquipmentGroup"""
+  equipmentGroup: EquipmentGroup!
+
+  """Clasificador de Equipos"""
+  classifier: [EquipmentClassifier!]!
 }
 
 type MachineryType {
@@ -637,7 +644,7 @@ type EquipmentClassifier {
   equipment: [Equipment!]
 }
 
-type EquipmentType {
+type Model {
   """id column"""
   id: String!
 
@@ -654,23 +661,20 @@ type EquipmentType {
   """Entity Mutable"""
   is_mutable: Boolean!
 
-  """Nombre completo del tipo de equipo."""
+  """Nombre completo del modelo."""
   name: String!
 
-  """Iniciales del tipo de equipo."""
-  initials: String!
-
-  """Código del tipo de equipo."""
+  """Código del modelo."""
   code: String!
 
-  """EquipmentGroup"""
-  equipmentGroup: EquipmentGroup!
+  """Marca"""
+  brand: Brand!
 
   """Clasificador de Equipos"""
   classifier: [EquipmentClassifier!]!
 }
 
-type EquipmentGroup {
+type Brand {
   """id column"""
   id: String!
 
@@ -687,17 +691,105 @@ type EquipmentGroup {
   """Entity Mutable"""
   is_mutable: Boolean!
 
-  """Código correspondiente grupo de equipos."""
-  code: String!
-
-  """Nombre  del grupo de equipos."""
+  """Nombre completo de la marca."""
   name: String!
 
-  """Siglas  del grupo de equipos."""
+  """Modelos"""
+  models: [Model!]!
+
+  """Clasificador de Equipos"""
+  classifier: [EquipmentClassifier!]!
+}
+
+type LegalPersonType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único."""
+  code: String!
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
   initials: String!
 
-  """tipos de equipo"""
-  equipmentTypes: [EquipmentType!]!
+  """Nombre completo del tipo de estructura organizativ."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
+}
+
+type LegalPerson {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String!
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Registro Público al cual pertenece."""
+  legalPersonRegistry: LegalPersonRegistry!
+
+  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
+  legalPersonType: LegalPersonType!
+  legalParent: LegalPerson
+
+  """Tree children"""
+  legalChildren: [LegalPerson]
+}
+
+type LegalPersonRegistry {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String!
+
+  """Nombre completo del registro público."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
 }
 
 type EngineTypeDto {
@@ -937,41 +1029,8 @@ type EquipmentDto {
   """Peso Bruto"""
   weigthG: Float!
 
-  """Unidad de Medida del Peso Bruto"""
-  uomWG: Uom
-
   """Observaciones"""
   observation: String!
-
-  """Numero de Serie del Motor"""
-  sNumberE: String!
-
-  """Marca-Modelo del Motor"""
-  brandModelE: String!
-
-  """Potencia"""
-  power: Int!
-
-  """Unidad de Medida de la Potencia del Motor"""
-  powerUom: Uom
-
-  """Medida del Neumatico"""
-  extent: String!
-
-  """Rin"""
-  rin: Int!
-
-  """Cantidad de Neumaticos"""
-  quantityT: Int!
-
-  """Voltaje de la Bateria"""
-  voltage: Int!
-
-  """Amperage de la Bateria"""
-  amperage: Int!
-
-  """Cantidad de Baterias"""
-  quantityB: Int!
 
   """Clasificacion del Equipo"""
   classifier: EquipmentClassifier!
@@ -981,9 +1040,6 @@ type EquipmentDto {
 
   """Estado Tecnico del Equipo"""
   technicalState: TechnicalState!
-
-  """Entidad a la que pertenece el Equipo"""
-  legalPerson: LegalPerson!
 }
 
 type EquipmentPaginationDtoOut {
@@ -1466,7 +1522,7 @@ type Mutation {
   createEquipmentGroup(createEquipmentGroup: CreateEquipmentGroupInput!): EquipmentGroupDto!
   updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroupDto!
   removeEquipmentGroup(ids: [String!]!): Boolean!
-  createEquipment(createEquipment: CreateEquipmentInput!): EquipmentDto!
+  createEquipment(createEquipment: CreateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
   updateEquipment(updateEquipment: UpdateEquipmentInput!): EquipmentDto!
   removeEquipment(ids: [String!]!): Boolean!
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
@@ -1732,6 +1788,9 @@ input CreateEquipmentInput {
   """Unidad de Medida del Peso Neto"""
   uomW: String
 
+  """Unidad de Medida del Peso Neto"""
+  uomWG: String
+
   """Vida Util"""
   useLife: Int
 
@@ -1741,41 +1800,8 @@ input CreateEquipmentInput {
   """Peso Gross"""
   weigthG: Float
 
-  """Unidad de Medida del Peso Neto"""
-  uomWG: String
-
   """Observaciones"""
   observation: String
-
-  """Numero de Serie del Motor"""
-  sNumberE: String
-
-  """Marca-Modelo del Motor"""
-  brandModelE: String
-
-  """Potencia"""
-  power: Int
-
-  """Unidad de Medida de la Potencia del Motor"""
-  powerUom: String
-
-  """Medida del Neumatico"""
-  extent: String
-
-  """Rin"""
-  rin: Int
-
-  """Cantidad de Neumaticos"""
-  quantityT: Int
-
-  """Voltaje de la Bateria"""
-  voltage: Int
-
-  """Amperage de la Bateria"""
-  amperage: Int
-
-  """Cantidad de Baterias"""
-  quantityB: Int
 
   """Clasificador del Equipo"""
   classifier: String!
@@ -1788,20 +1814,56 @@ input CreateEquipmentInput {
 
   """Provincia del Equipo"""
   province: String
+}
 
-  """Entidad a la que pertenece el Equipo"""
-  legalPerson: String!
+input CreateEquipmentWheelInput {
+  """Equipment Battery rin"""
+  rin: Int!
+
+  """Equipment Battery voltaje"""
+  measure: String!
+
+  """Equipment Battery cantidad"""
+  amount: Int!
+}
+
+input CreateEquipmentBatteryInput {
+  """Equipment Battery amperage"""
+  amperage: Int!
+
+  """Equipment Battery voltaje"""
+  voltage: Int!
+
+  """Equipment Battery cantidad"""
+  amount: Int!
+}
+
+input CreateEquipmentEngineInput {
+  """Equipment Engine serial number"""
+  serialNumber: String!
+
+  """Equipment Engine voltaje"""
+  brandModel: String!
+
+  """Equipment Engine cantidad"""
+  power: Int!
+
+  """Equipment Engine engine type"""
+  engineType: String!
+
+  """Equipment Engine unit of measurement"""
+  uom: String!
 }
 
 input UpdateEquipmentInput {
   """Numero de Inventario"""
-  noInventary: Int
+  noInventary: Int!
 
   """Original"""
-  original: Boolean
+  original: Boolean!
 
   """VIN"""
-  vin: String
+  vin: String!
 
   """Matricula"""
   tuition: String
@@ -1810,25 +1872,28 @@ input UpdateEquipmentInput {
   sNumber: String
 
   """Parametro Fundamental"""
-  fundamental: Int
+  fundamental: Int!
 
   """Unidad de Medida del Parametro Fundamental"""
   uomPF: String
 
   """Año de Fabricacion"""
-  manofactureYear: Int
+  manofactureYear: Int!
 
   """Año de Puesta en Marcha"""
-  startUp: Int
+  startUp: Int!
 
   """Valor de adquisicion"""
-  adqValue: Int
+  adqValue: Int!
 
   """Peso Neto"""
   weigth: Float
 
   """Unidad de Medida del Peso Neto"""
   uomW: String
+
+  """Unidad de Medida del Peso Neto"""
+  uomWG: String
 
   """Vida Util"""
   useLife: Int
@@ -1839,56 +1904,20 @@ input UpdateEquipmentInput {
   """Peso Gross"""
   weigthG: Float
 
-  """Unidad de Medida del Peso Neto"""
-  uomWG: String
-
   """Observaciones"""
   observation: String
 
-  """Numero de Serie del Motor"""
-  sNumberE: String
-
-  """Marca-Modelo del Motor"""
-  brandModelE: String
-
-  """Potencia"""
-  power: Int
-
-  """Unidad de Medida de la Potencia del Motor"""
-  powerUom: String
-
-  """Medida del Neumatico"""
-  extent: String
-
-  """Rin"""
-  rin: Int
-
-  """Cantidad de Neumaticos"""
-  quantityT: Int
-
-  """Voltaje de la Bateria"""
-  voltage: Int
-
-  """Amperage de la Bateria"""
-  amperage: Int
-
-  """Cantidad de Baterias"""
-  quantityB: Int
-
-  """Classificador del Equipo"""
-  classifier: String
+  """Clasificador del Equipo"""
+  classifier: String!
 
   """Situacion Actual del Equipo"""
-  currentSituation: String
+  currentSituation: String!
 
   """Estado Tecnico del Equipo"""
-  technicalState: String
+  technicalState: String!
 
   """Provincia del Equipo"""
   province: String
-
-  """Entidad a la que pertenece el Equipo"""
-  legalPerson: String!
 
   """Documento del mincon id database column. Type: string"""
   id: String!

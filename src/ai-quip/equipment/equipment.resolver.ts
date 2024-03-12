@@ -1,13 +1,16 @@
-import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { EquipmentService } from './equipment.service';
-import { Equipment } from './entities/equipment.entity';
-import { CreateEquipmentInput } from './dto/create-equipment.input';
-import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { CreateEquipmentBatteryInput } from '../equipment-battery/dto/create-equipment-battery.input';
+import { CreateEquipmentEngineInput } from '../equipment-engine/dto/create-equipment-engine.input';
+import { CreateEquipmentWheelInput } from '../equipment-wheel/dto/create-equipment-wheel.input';
+import { CreateEquipmentInput } from './dto/create-equipment.input';
 import { EquipmentDto } from './dto/equipment.dto';
 import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
+import { UpdateEquipmentInput } from './dto/update-equipment.input';
+import { Equipment } from './entities/equipment.entity';
+import { EquipmentService } from './equipment.service';
 
 @Resolver(() => Equipment)
 export class EquipmentResolver {
@@ -41,9 +44,26 @@ export class EquipmentResolver {
   async createEquipment(
     @Args('createEquipment')
     equipmentInput: CreateEquipmentInput,
+    @Args('equipmentWheel', {
+      type: () => [CreateEquipmentWheelInput],
+    })
+    equipmentWheel: CreateEquipmentWheelInput[],
+    @Args('equipmentBattery', {
+      type: () => [CreateEquipmentBatteryInput],
+    })
+    equipmentBattery: CreateEquipmentBatteryInput[],
+    @Args('equipmentEngine', {
+      type: () => [CreateEquipmentEngineInput],
+    })
+    equipmentEngine: CreateEquipmentEngineInput[],
   ): Promise<EquipmentDto> {
     return this.mapper.map(
-      await this.service.createEquipment(equipmentInput),
+      await this.service.createEquipment(
+        equipmentInput,
+        equipmentWheel,
+        equipmentBattery,
+        equipmentEngine,
+      ),
       Equipment,
       EquipmentDto,
     );

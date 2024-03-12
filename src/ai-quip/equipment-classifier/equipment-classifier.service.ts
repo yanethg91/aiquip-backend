@@ -1,17 +1,17 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreateEquipmentClassifierInput } from './dto/create-equipment-classifier.input';
-import { UpdateEquipmentClassifierInput } from './dto/update-equipment-classifier.input';
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
-  reasign,
   ValidatorsCustom,
+  reasign,
 } from '@ai-package/nest-common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import { EquipmentClassifier } from './entities/equipment-classifier.entity';
+import { CreateEquipmentClassifierInput } from './dto/create-equipment-classifier.input';
 import { EquipmentClassifierPaginationDtoOut } from './dto/paginate-equipment-classifier.dto';
+import { UpdateEquipmentClassifierInput } from './dto/update-equipment-classifier.input';
+import { EquipmentClassifier } from './entities/equipment-classifier.entity';
 
 @Injectable()
 export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassifier> {

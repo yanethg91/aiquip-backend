@@ -2,7 +2,6 @@ import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { CurrentSituationDto } from 'src/ai-quip/current-situation/dto/current-situation.dto';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
@@ -113,79 +112,11 @@ export class EquipmentDto {
   @AutoMap()
   weigthG?: number;
 
-  @Field({
-    description: 'Unidad de Medida del Peso Bruto',
-    nullable: true,
-  })
-  @AutoMap()
-  uomWG: Uom;
-
   @Field(() => String, {
     description: 'Observaciones',
   })
   @AutoMap()
   observation: string;
-
-  @Field(() => String, {
-    description: 'Numero de Serie del Motor',
-  })
-  @AutoMap()
-  sNumberE?: string;
-
-  @Field(() => String, {
-    description: 'Marca-Modelo del Motor',
-  })
-  @AutoMap()
-  brandModelE?: string;
-
-  @Field(() => Int, {
-    description: 'Potencia',
-  })
-  @AutoMap()
-  power?: number;
-
-  @Field({
-    description: 'Unidad de Medida de la Potencia del Motor',
-    nullable: true,
-  })
-  @AutoMap()
-  powerUom?: Uom;
-
-  @Field(() => String, {
-    description: 'Medida del Neumatico',
-  })
-  @AutoMap()
-  extent?: string;
-
-  @Field(() => Int, {
-    description: 'Rin',
-  })
-  @AutoMap()
-  rin?: number;
-
-  @Field(() => Int, {
-    description: 'Cantidad de Neumaticos',
-  })
-  @AutoMap()
-  quantityT?: number;
-
-  @Field(() => Int, {
-    description: 'Voltaje de la Bateria',
-  })
-  @AutoMap()
-  voltage?: number;
-
-  @Field(() => Int, {
-    description: 'Amperage de la Bateria',
-  })
-  @AutoMap()
-  amperage?: number;
-
-  @Field(() => Int, {
-    description: 'Cantidad de Baterias',
-  })
-  @AutoMap()
-  quantityB?: number;
 
   @Field({
     description: 'Clasificacion del Equipo',
@@ -207,11 +138,4 @@ export class EquipmentDto {
   })
   @AutoMap()
   technicalState: TechnicalState;
-
-  @Field({
-    description: 'Entidad a la que pertenece el Equipo',
-    nullable: false,
-  })
-  @AutoMap()
-  legalPerson: LegalPerson;
 }
