@@ -4,15 +4,15 @@ stages:
   - test
   - trigger
 
-image: 
+image:
   # Usando la imagen de Kaniko.
-  name: docker.netcons.com.cu/kaniko-project/executor:v1.17.0-debug
+  name: kaniko-project/executor:v1.21.0-debug
   entrypoint: [""]
 
 variables:
   # Lista de variables globales
-  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true --cache-ttl=24h --cache-repo=$GLOBAL_REGISTRY_HOST/$LOCAL_PROJECT_DEPLOYMENT/$CI_COMMIT_REF_SLUG"
-  PROJECT_IMAGE_NAME: $GLOBAL_REGISTRY_HOST/$LOCAL_REGISTRY_PROJECT_PATH/$LOCAL_IMAGE_NAME
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true --cache-ttl=24h --cache-repo=$HARBOR_HOST/$HARBOR_PROJECT/$CI_COMMIT_REF_SLUG"
+  PROJECT_IMAGE_NAME: $HARBOR_HOST/$HARBOR_PROJECT/$LOCAL_IMAGE_NAME
 
 build-image-with-kaniko-and-push-job:
   # Usando Kaniko para construir la imagen y luego publicarla en el Registry especificado.
@@ -25,12 +25,15 @@ build-image-with-kaniko-and-push-job:
     - echo "CONFORMANDO EL NOMBRE COMPLETO DE LA IMAGEN ..."
     - PROJECT_IMAGE=$PROJECT_IMAGE_NAME:$PROJECT_IMAGE_TAG
     - echo "CONSTRUYENDO Y PUBLICANDO LA IMAGEN [$PROJECT_IMAGE] ..."
-    - echo "{\"auths\":{\"$GLOBAL_REGISTRY_HOST\":{\"username\":\"$GLOBAL_REGISTRY_USERNAME\",\"password\":\"$GLOBAL_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - echo "{\"auths\":{\"$HARBOR_HOST\":{\"username\":\"$HARBOR_USERNAME\",\"password\":\"$HARBOR_PASSWORD\"}}}" > /kaniko/.docker/config.json
     - /kaniko/executor
       $KANIKO_CACHE_ARGS
-      --context "$CI_PROJECT_DIR" 
-      --dockerfile "$CI_PROJECT_DIR/Dockerfile.example" 
+      --registry-mirror 10.20.10.194
+      --context "$CI_PROJECT_DIR"
+      --dockerfile "$CI_PROJECT_DIR/Dockerfile.example"
       --destination "$PROJECT_IMAGE"
+      --skip-tls-verify
+      --skip-tls-verify-pull
     - echo "EXPORTANDO EL NOMBRE COMPLETO DE LA IMÁGEN PARA EL DESPLIEGUE ..."
     - PROJECT_IMAGE=${LOCAL_REGISTRY_DNS_PROJECT_PATH}/${LOCAL_IMAGE_NAME}:$PROJECT_IMAGE_TAG
     - echo "PROJECT_IMAGE=$PROJECT_IMAGE" >> build.env

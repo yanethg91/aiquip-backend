@@ -193,6 +193,30 @@ type UomType {
   uuom: [Uom!]
 }
 
+type Model126254 {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Descripción"""
+  descripption: String!
+
+  """UM"""
+  uom: Uom!
+}
+
 type Uom {
   """id column"""
   id: String!
@@ -263,6 +287,7 @@ type Uom {
   uomWG: [Equipment!]
   uomW: [Equipment!]
   uomPF: [Equipment!]
+  um: [Model126254!]
 }
 
 type EquipmentEngine {
@@ -1322,6 +1347,22 @@ type RequestsForTransfersDowngradesPaginationDto {
   items: [RequestsForTransfersDowngradesDto!]!
 }
 
+type Model126254Dto {
+  """Model-126254 id database column. Type: string"""
+  id: String!
+
+  """Descripción"""
+  descripption: String!
+
+  """UM"""
+  uom: UomDto!
+}
+
+type Model126254PaginationDtoOut {
+  count: Float!
+  items: [Model126254Dto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -1355,6 +1396,8 @@ type Query {
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
   getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
   getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDto!
+  getModel126254(paginateDto: PaginateDTO!): Model126254PaginationDtoOut!
+  findOneModel126254(id: String!): Model126254!
 }
 
 input PaginateDTO {
@@ -1549,6 +1592,9 @@ type Mutation {
   updateOperation(updateOperationInput: UpdateOperationInput!): OperationDto!
   removeOperation(ids: [String!]!): Boolean!
   createRequestsForTransfersDowngrades(requestsForTransfersDowngrades: CreateRequestsForTransfersDowngradesDto!): RequestsForTransfersDowngradesDto!
+  createModel126254(createModel126254: CreateModel126254Input!): Model126254Dto!
+  updateModel126254(updateModel126254: UpdateModel126254Input!): Model126254Dto!
+  removeModel126254(ids: [String!]!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -2053,4 +2099,23 @@ input CreateRequestsForTransfersDowngradesDto {
   fechaDeSolicitud: String!
   estado: String!
   tipoDeTraslado: String!
+}
+
+input CreateModel126254Input {
+  """Descripción"""
+  descripption: String!
+
+  """UM"""
+  uom: String!
+}
+
+input UpdateModel126254Input {
+  """Descripción"""
+  descripption: String
+
+  """Um"""
+  uom: String
+
+  """Model 126254 id database column. Type: string"""
+  id: String!
 }

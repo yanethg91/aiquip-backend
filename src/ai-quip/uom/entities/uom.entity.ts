@@ -13,6 +13,7 @@ import {
   OneToMany,
 } from 'typeorm';
 import { UomRules } from '../../../config/rules/uom.rules';
+import { Model126254 } from '../../model-126254/entities/model-126254.entity';
 
 @ObjectType()
 @Entity({ name: 'uom' })
@@ -260,4 +261,9 @@ export class Uom extends CBaseEntity {
   @Field(() => [Equipment], { nullable: true })
   @AutoMap()
   uomPF?: Equipment[];
+
+  @OneToMany(() => Model126254, (m) => m.uom, { lazy: true })
+  @Field(() => [Model126254], { nullable: true })
+  @AutoMap()
+  um: Model126254[];
 }

@@ -22,6 +22,7 @@ import { DowngradeComponentState } from './src/ai-quip/downgrade-component-state
 import { DowngradeComponent } from './src/ai-quip/downgrade-component/entities/downgrade-component.entity';
 import { EngineType } from './src/ai-quip/engine-type/entities/engine-type.entity';
 import { MachineryType } from './src/ai-quip/machinery-type/entities/machinery-type.entity';
+import { Model126254 } from './src/ai-quip/model-126254/entities/model-126254.entity';
 import { Operation } from './src/ai-quip/operation/entities/operation.entity';
 import { PersonPosition } from './src/ai-quip/person-position/entities/person-position.entity';
 import { TechnicalState } from './src/ai-quip/technical-state/entities/technical-state.entity';
@@ -54,4 +55,5 @@ export const ENTITIES = [
   EquipmentBattery,
   EquipmentWheel,
   EquipmentEngine,
+  Model126254,
 ];
