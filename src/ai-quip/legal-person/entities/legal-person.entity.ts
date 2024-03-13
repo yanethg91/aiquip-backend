@@ -1,3 +1,4 @@
+import { CBaseEntity, NotNumberStringValidator } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, Validate } from '@nestjs/class-validator';
 import { Field, ObjectType } from '@nestjs/graphql';
@@ -7,15 +8,12 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  OneToMany,
   Tree,
   TreeChildren,
   TreeParent,
 } from 'typeorm';
-import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
-import { CBaseEntity, NotNumberStringValidator } from '@ai-package/nest-common';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
 
 @ObjectType()
 @Tree('closure-table', {
@@ -84,12 +82,4 @@ export class LegalPerson extends CBaseEntity {
   })
   @AutoMap()
   legalChildren: LegalPerson[];
-
-  @OneToMany(() => Equipment, (e) => e.legalPerson, { cascade: true })
-  @Field(() => Equipment, {
-    nullable: true,
-    description: 'Equipos pertenecientes a la Entidad',
-  })
-  @AutoMap()
-  equipment?: Equipment[];
 }

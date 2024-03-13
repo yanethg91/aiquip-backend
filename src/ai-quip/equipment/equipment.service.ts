@@ -1,21 +1,32 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreateEquipmentInput } from './dto/create-equipment.input';
-import { UpdateEquipmentInput } from './dto/update-equipment.input';
-import { Equipment } from './entities/equipment.entity';
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
-  reasign,
   ValidatorsCustom,
+  reasign,
 } from '@ai-package/nest-common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
+import { CreateEquipmentBatteryInput } from '../equipment-battery/dto/create-equipment-battery.input';
+import { EquipmentBatteryService } from '../equipment-battery/equipment-battery.service';
+import { CreateEquipmentEngineInput } from '../equipment-engine/dto/create-equipment-engine.input';
+import { EquipmentEngineService } from '../equipment-engine/equipment-engine.service';
+import { CreateEquipmentWheelInput } from '../equipment-wheel/dto/create-equipment-wheel.input';
+import { EquipmentWheelService } from '../equipment-wheel/equipment-wheel.service';
+import { CreateEquipmentInput } from './dto/create-equipment.input';
 import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
+import { UpdateEquipmentInput } from './dto/update-equipment.input';
+import { Equipment } from './entities/equipment.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(
+    @Inject(DATA_CONNECTION) private connection: DataSource,
+    private readonly wheelService: EquipmentWheelService,
+    private readonly engineService: EquipmentEngineService,
+    private readonly batteryService: EquipmentBatteryService,
+  ) {
     super(connection.getRepository(Equipment));
   }
 
@@ -82,11 +93,28 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
    */
   async createEquipment(
     createEquipment: CreateEquipmentInput,
+    equipmentWheel: CreateEquipmentWheelInput[],
+    equipmentBattery: CreateEquipmentBatteryInput[],
+    equipmentEngine: CreateEquipmentEngineInput[],
   ): Promise<Equipment> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager
+      const equipment = await transactionManager
         .getRepository(Equipment)
         .save(createEquipment);
+
+      for (const dat of equipmentWheel) {
+        await this.wheelService.create(dat, equipment, transactionManager);
+      }
+
+      for (const dat of equipmentBattery) {
+        await this.batteryService.create(dat, equipment, transactionManager);
+      }
+
+      for (const dat of equipmentEngine) {
+        await this.engineService.create(dat, equipment, transactionManager);
+      }
+
+      return equipment;
     });
   }
 

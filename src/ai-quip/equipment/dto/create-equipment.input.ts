@@ -1,13 +1,19 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType, Int } from '@nestjs/graphql';
-import { IsNotEmpty, IsString, IsUUID, MaxLength } from 'class-validator';
-import { EquipmentRules } from 'src/config/rules/equipment.rules';
-import { Province } from 'src/ai-quip/province/entities/province.entity';
-import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  IsUUID,
+  MaxLength,
+  ValidateIf,
+} from 'class-validator';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { EquipmentRules } from 'src/config/rules/equipment.rules';
 
 @InputType()
 export class CreateEquipmentInput {
@@ -16,9 +22,17 @@ export class CreateEquipmentInput {
     nullable: EquipmentRules.noInventaryNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
   noInventary: number;
+
+  @Field(() => Number, {
+    description: 'Precio',
+    nullable: EquipmentRules.initialValueNull,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsNumber()
+  initialValue: number;
 
   @Field({
     description: 'Original',
@@ -44,8 +58,8 @@ export class CreateEquipmentInput {
   })
   @AutoMap()
   @MaxLength(EquipmentRules.tuitionLength)
-  @IsNotEmpty()
   @IsString()
+  @ValidateIf((data) => data.tuition != null)
   tuition?: string;
 
   @Field(() => String, {
@@ -54,8 +68,8 @@ export class CreateEquipmentInput {
   })
   @AutoMap()
   @MaxLength(EquipmentRules.sNumberLength)
-  @IsNotEmpty()
   @IsString()
+  @ValidateIf((data) => data.sNumber != null)
   sNumber?: string;
 
   @Field(() => Int, {
@@ -63,7 +77,6 @@ export class CreateEquipmentInput {
     nullable: EquipmentRules.fundamentalNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
   fundamental: number;
 
@@ -79,7 +92,6 @@ export class CreateEquipmentInput {
     nullable: EquipmentRules.yearNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.yearLength)
   @IsNotEmpty()
   manofactureYear: number;
 
@@ -88,7 +100,6 @@ export class CreateEquipmentInput {
     nullable: EquipmentRules.yearNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.yearLength)
   @IsNotEmpty()
   startUp: number;
 
@@ -97,7 +108,6 @@ export class CreateEquipmentInput {
     nullable: EquipmentRules.valueNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
   adqValue: number;
 
@@ -106,7 +116,6 @@ export class CreateEquipmentInput {
     nullable: EquipmentRules.weigthNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   weigth?: number;
 
   @Field(() => String, {
@@ -118,30 +127,6 @@ export class CreateEquipmentInput {
   @IsUUID()
   uomW: Uom;
 
-  @Field(() => Int, {
-    description: 'Vida Util',
-    nullable: EquipmentRules.useLifeNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.useLifeLength)
-  useLife?: number;
-
-  @Field(() => Number, {
-    description: 'Precio',
-    nullable: EquipmentRules.priceNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
-  price?: number;
-
-  @Field(() => Number, {
-    description: 'Peso Gross',
-    nullable: EquipmentRules.weigthNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
-  weigthG?: number;
-
   @Field(() => String, {
     description: 'Unidad de Medida del Peso Neto',
     nullable: true,
@@ -150,6 +135,27 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   @IsUUID()
   uomWG: Uom;
+
+  @Field(() => Int, {
+    description: 'Vida Util',
+    nullable: EquipmentRules.useLifeNull,
+  })
+  @AutoMap()
+  useLife?: number;
+
+  @Field(() => Number, {
+    description: 'Precio',
+    nullable: EquipmentRules.priceNull,
+  })
+  @AutoMap()
+  price?: number;
+
+  @Field(() => Number, {
+    description: 'Peso Gross',
+    nullable: EquipmentRules.weigthNull,
+  })
+  @AutoMap()
+  weigthG?: number;
 
   @Field(() => String, {
     description: 'Observaciones',
@@ -160,98 +166,6 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   @IsString()
   observation: string;
-
-  @Field(() => String, {
-    description: 'Numero de Serie del Motor',
-    nullable: EquipmentRules.sNumberENull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.sNumberELength)
-  @IsNotEmpty()
-  @IsString()
-  sNumberE?: string;
-
-  @Field(() => String, {
-    description: 'Marca-Modelo del Motor',
-    nullable: EquipmentRules.brandModelNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.brandModelLength)
-  @IsNotEmpty()
-  @IsString()
-  brandModelE?: string;
-
-  @Field(() => Int, {
-    description: 'Potencia',
-    nullable: EquipmentRules.powerNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.powerLength)
-  @IsNotEmpty()
-  power?: number;
-
-  @Field(() => String, {
-    description: 'Unidad de Medida de la Potencia del Motor',
-    nullable: true,
-  })
-  @AutoMap()
-  @IsNotEmpty()
-  @IsUUID()
-  powerUom?: Uom;
-
-  @Field(() => String, {
-    description: 'Medida del Neumatico',
-    nullable: EquipmentRules.extentNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.extentLength)
-  @IsNotEmpty()
-  extent?: string;
-
-  @Field(() => Int, {
-    description: 'Rin',
-    nullable: EquipmentRules.rinNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.rinLength)
-  @IsNotEmpty()
-  rin?: number;
-
-  @Field(() => Int, {
-    description: 'Cantidad de Neumaticos',
-    nullable: EquipmentRules.quantityNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.quantityLength)
-  @IsNotEmpty()
-  quantityT?: number;
-
-  @Field(() => Int, {
-    description: 'Voltaje de la Bateria',
-    nullable: EquipmentRules.voltageNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
-  @IsNotEmpty()
-  voltage?: number;
-
-  @Field(() => Int, {
-    description: 'Amperage de la Bateria',
-    nullable: EquipmentRules.amperageNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
-  @IsNotEmpty()
-  amperage?: number;
-
-  @Field(() => Int, {
-    description: 'Cantidad de Baterias',
-    nullable: EquipmentRules.quantityNull,
-  })
-  @AutoMap()
-  @MaxLength(EquipmentRules.quantityLength)
-  @IsNotEmpty()
-  quantityB?: number;
 
   @Field(() => String, {
     description: 'Clasificador del Equipo',
@@ -288,13 +202,4 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   @IsUUID()
   province: Province;
-
-  @Field(() => String, {
-    description: 'Entidad a la que pertenece el Equipo',
-    nullable: false,
-  })
-  @AutoMap()
-  @IsNotEmpty()
-  @IsUUID()
-  legalPerson: LegalPerson;
 }
