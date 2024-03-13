@@ -6,7 +6,7 @@ import {
   IsString,
   IsUUID,
   MaxLength,
-  ValidateIf
+  ValidateIf,
 } from 'class-validator';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
