@@ -1,8 +1,8 @@
 import { CrudServiceBase } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource, EntityManager } from 'typeorm';
-import { Equipment } from '../equipment/entities/equipment.entity';
 import { CreateEquipmentEngineInput } from './dto/create-equipment-engine.input';
 import { EquipmentEngine } from './entities/equipment-engine.entity';
 
@@ -29,7 +29,9 @@ export class EquipmentEngineService extends CrudServiceBase<EquipmentEngine> {
     return await this.connection.getRepository(EquipmentEngine).find();
   }
 
-  async remove(id: string[]) {
-    await this.connection.getRepository(EquipmentEngine).delete(id);
+  async remove(id: string[], transaction: EntityManager) {
+    await (transaction ? transaction : this.connection)
+      .getRepository(EquipmentEngine)
+      .delete(id);
   }
 }

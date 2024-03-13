@@ -1,6 +1,13 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType, Int, PartialType } from '@nestjs/graphql';
-import { IsNotEmpty, IsString, IsUUID, MaxLength } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  IsUUID,
+  MaxLength,
+  ValidateIf
+} from 'class-validator';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
@@ -25,9 +32,17 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
     nullable: EquipmentRules.noInventaryNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
-  noInventary?: number;
+  noInventary: number;
+
+  @Field(() => Number, {
+    description: 'Precio',
+    nullable: EquipmentRules.initialValueNull,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsNumber()
+  initialValue: number;
 
   @Field({
     description: 'Original',
@@ -35,7 +50,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   })
   @AutoMap()
   @IsNotEmpty()
-  original?: boolean;
+  original: boolean;
 
   @Field(() => String, {
     description: 'VIN',
@@ -45,7 +60,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @MaxLength(EquipmentRules.vinLength)
   @IsNotEmpty()
   @IsString()
-  vin?: string;
+  vin: string;
 
   @Field(() => String, {
     description: 'Matricula',
@@ -53,8 +68,8 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   })
   @AutoMap()
   @MaxLength(EquipmentRules.tuitionLength)
-  @IsNotEmpty()
   @IsString()
+  @ValidateIf((data) => data.tuition != null)
   tuition?: string;
 
   @Field(() => String, {
@@ -63,8 +78,8 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   })
   @AutoMap()
   @MaxLength(EquipmentRules.sNumberLength)
-  @IsNotEmpty()
   @IsString()
+  @ValidateIf((data) => data.sNumber != null)
   sNumber?: string;
 
   @Field(() => Int, {
@@ -72,50 +87,45 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
     nullable: EquipmentRules.fundamentalNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
-  fundamental?: number;
+  fundamental: number;
 
   @Field(() => String, {
     description: 'Unidad de Medida del Parametro Fundamental',
     nullable: true,
   })
   @AutoMap()
-  uomPF?: Uom;
+  uomPF: Uom;
 
   @Field(() => Int, {
     description: 'Año de Fabricacion',
     nullable: EquipmentRules.yearNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.yearLength)
   @IsNotEmpty()
-  manofactureYear?: number;
+  manofactureYear: number;
 
   @Field(() => Int, {
     description: 'Año de Puesta en Marcha',
     nullable: EquipmentRules.yearNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.yearLength)
   @IsNotEmpty()
-  startUp?: number;
+  startUp: number;
 
   @Field(() => Int, {
     description: 'Valor de adquisicion',
     nullable: EquipmentRules.valueNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   @IsNotEmpty()
-  adqValue?: number;
+  adqValue: number;
 
   @Field(() => Number, {
     description: 'Peso Neto',
     nullable: EquipmentRules.weigthNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   weigth?: number;
 
   @Field(() => String, {
@@ -125,14 +135,22 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  uomW?: Uom;
+  uomW: Uom;
+
+  @Field(() => String, {
+    description: 'Unidad de Medida del Peso Neto',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  uomWG: Uom;
 
   @Field(() => Int, {
     description: 'Vida Util',
     nullable: EquipmentRules.useLifeNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.useLifeLength)
   useLife?: number;
 
   @Field(() => Number, {
@@ -140,7 +158,6 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
     nullable: EquipmentRules.priceNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   price?: number;
 
   @Field(() => Number, {
@@ -148,7 +165,6 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
     nullable: EquipmentRules.weigthNull,
   })
   @AutoMap()
-  @MaxLength(EquipmentRules.numberLength)
   weigthG?: number;
 
   @Field(() => String, {
@@ -159,7 +175,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @MaxLength(EquipmentRules.observationLength)
   @IsNotEmpty()
   @IsString()
-  observation?: string;
+  observation: string;
 
   @Field(() => String, {
     description: 'Clasificador del Equipo',
@@ -168,7 +184,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  classifier?: EquipmentClassifier;
+  classifier: EquipmentClassifier;
 
   @Field(() => String, {
     description: 'Situacion Actual del Equipo',
@@ -177,7 +193,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  currentSituation?: CurrentSituation;
+  currentSituation: CurrentSituation;
 
   @Field(() => String, {
     description: 'Estado Tecnico del Equipo',
@@ -186,7 +202,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  technicalState?: TechnicalState;
+  technicalState: TechnicalState;
 
   @Field(() => String, {
     description: 'Provincia del Equipo',
@@ -195,5 +211,5 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  province?: Province;
+  province: Province;
 }

@@ -1,12 +1,12 @@
 import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
-import { EquipmentBattery } from 'src/ai-quip/equipment-battery/entities/equipment-battery.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { EquipmentEngine } from 'src/ai-quip/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentBattery } from 'src/ai-quip/equipment-content/equipment-battery/entities/equipment-battery.entity';
+import { EquipmentEngine } from 'src/ai-quip/equipment-content/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentWheel } from 'src/ai-quip/equipment-content/equipment-wheel/entities/equipment-wheel.entity';
 import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
 import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
-import { EquipmentWheel } from 'src/ai-quip/equipment-wheel/entities/equipment-wheel.entity';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';

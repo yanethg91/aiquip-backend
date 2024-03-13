@@ -8,12 +8,12 @@ import {
 import { Inject, Injectable } from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import { CreateEquipmentBatteryInput } from '../equipment-battery/dto/create-equipment-battery.input';
-import { EquipmentBatteryService } from '../equipment-battery/equipment-battery.service';
-import { CreateEquipmentEngineInput } from '../equipment-engine/dto/create-equipment-engine.input';
-import { EquipmentEngineService } from '../equipment-engine/equipment-engine.service';
-import { CreateEquipmentWheelInput } from '../equipment-wheel/dto/create-equipment-wheel.input';
-import { EquipmentWheelService } from '../equipment-wheel/equipment-wheel.service';
+import { CreateEquipmentBatteryInput } from '../equipment-content/equipment-battery/dto/create-equipment-battery.input';
+import { EquipmentBatteryService } from '../equipment-content/equipment-battery/equipment-battery.service';
+import { CreateEquipmentEngineInput } from '../equipment-content/equipment-engine/dto/create-equipment-engine.input';
+import { EquipmentEngineService } from '../equipment-content/equipment-engine/equipment-engine.service';
+import { CreateEquipmentWheelInput } from '../equipment-content/equipment-wheel/dto/create-equipment-wheel.input';
+import { EquipmentWheelService } from '../equipment-content/equipment-wheel/equipment-wheel.service';
 import { CreateEquipmentInput } from './dto/create-equipment.input';
 import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
@@ -120,6 +120,9 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
 
   async updateEquipment(
     updateEquipment: UpdateEquipmentInput,
+    equipmentWheel: CreateEquipmentWheelInput[],
+    equipmentBattery: CreateEquipmentBatteryInput[],
+    equipmentEngine: CreateEquipmentEngineInput[],
   ): Promise<Equipment> {
     return await this.connection.transaction(async (transactionManager) => {
       const equipmentOnDB = await transactionManager
@@ -128,13 +131,50 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           where: {
             id: updateEquipment.id,
           },
+          loadRelationIds: true,
         });
 
       reasign(updateEquipment, equipmentOnDB, ['id']);
 
-      return await transactionManager
-        .getRepository(Equipment)
-        .save(equipmentOnDB);
+      // Delete OLD content
+      equipmentOnDB.equipmentWheel.length > 0 &&
+        (await this.wheelService.remove(
+          [...equipmentOnDB.equipmentWheel.map((data) => data.id)],
+          transactionManager,
+        ));
+      equipmentOnDB.equipmentBattery.length > 0 &&
+        (await this.batteryService.remove(
+          [...equipmentOnDB.equipmentBattery.map((data) => data.id)],
+          transactionManager,
+        ));
+      equipmentOnDB.equipmentEngine.length > 0 &&
+        (await this.engineService.remove(
+          [...equipmentOnDB.equipmentEngine.map((data) => data.id)],
+          transactionManager,
+        ));
+
+      // for (const dat of equipmentWheel) {
+      //   await this.wheelService.create(dat, equipmentOnDB, transactionManager);
+      // }
+
+      // for (const dat of equipmentBattery) {
+      //   await this.batteryService.create(
+      //     dat,
+      //     equipmentOnDB,
+      //     transactionManager,
+      //   );
+      // }
+
+      // for (const dat of equipmentEngine) {
+      //   await this.engineService.create(dat, equipmentOnDB, transactionManager);
+      // }
+
+      return await transactionManager.getRepository(Equipment).save({
+        ...equipmentOnDB,
+        equipmentWheel: equipmentWheel,
+        equipmentBattery: equipmentBattery,
+        equipmentEngine: equipmentEngine,
+      });
     });
   }
 
