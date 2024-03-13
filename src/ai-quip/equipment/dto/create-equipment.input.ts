@@ -87,8 +87,6 @@ export class CreateEquipmentInput {
   @AutoMap()
   uomPF: Uom;
 
-  
-
   @Field(() => Int, {
     description: 'Año de Fabricacion',
     nullable: EquipmentRules.yearNull,
