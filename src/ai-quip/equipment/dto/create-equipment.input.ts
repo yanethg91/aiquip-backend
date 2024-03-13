@@ -1,6 +1,13 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType, Int } from '@nestjs/graphql';
-import { IsNotEmpty, IsString, IsUUID, MaxLength } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  IsUUID,
+  MaxLength,
+  ValidateIf,
+} from 'class-validator';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
@@ -17,6 +24,15 @@ export class CreateEquipmentInput {
   @AutoMap()
   @IsNotEmpty()
   noInventary: number;
+
+  @Field(() => Number, {
+    description: 'Precio',
+    nullable: EquipmentRules.initialValueNull,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsNumber()
+  initialValue: number;
 
   @Field({
     description: 'Original',
@@ -43,6 +59,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.tuitionLength)
   @IsString()
+  @ValidateIf((data) => data.tuition != null)
   tuition?: string;
 
   @Field(() => String, {
@@ -52,6 +69,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.sNumberLength)
   @IsString()
+  @ValidateIf((data) => data.sNumber != null)
   sNumber?: string;
 
   @Field(() => Int, {
@@ -68,6 +86,8 @@ export class CreateEquipmentInput {
   })
   @AutoMap()
   uomPF: Uom;
+
+  
 
   @Field(() => Int, {
     description: 'Año de Fabricacion',

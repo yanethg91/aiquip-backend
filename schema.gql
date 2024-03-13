@@ -417,6 +417,9 @@ type Equipment {
   """Precio"""
   price: Float
 
+  """Precio"""
+  initialValue: Float!
+
   """Peso Gross"""
   weigthG: Float
 
@@ -991,10 +994,10 @@ type EquipmentDto {
   vin: String!
 
   """Matricula"""
-  tuition: String!
+  tuition: String
 
   """Numero de Serie"""
-  sNumber: String!
+  sNumber: String
 
   """Parametro Fundamental"""
   fundamental: Int!
@@ -1007,6 +1010,9 @@ type EquipmentDto {
 
   """Año de Puesta en Marcha"""
   startUp: Int!
+
+  """Precio"""
+  initialValue: Float!
 
   """Valor de adquisicion"""
   adqValue: Int!
@@ -1040,6 +1046,15 @@ type EquipmentDto {
 
   """Estado Tecnico del Equipo"""
   technicalState: TechnicalState!
+
+  """Equipment Batteries"""
+  equipmentBattery: [EquipmentBattery!]!
+
+  """Equipment Engine"""
+  equipmentEngine: [EquipmentEngine!]!
+
+  """Equipment Wheel"""
+  equipmentWheel: [EquipmentWheel!]!
 }
 
 type EquipmentPaginationDtoOut {
@@ -1755,6 +1770,9 @@ input CreateEquipmentInput {
   """Numero de Inventario"""
   noInventary: Int!
 
+  """Precio"""
+  initialValue: Float!
+
   """Original"""
   original: Boolean!
 
@@ -1858,6 +1876,9 @@ input CreateEquipmentEngineInput {
 input UpdateEquipmentInput {
   """Numero de Inventario"""
   noInventary: Int!
+
+  """Precio"""
+  initialValue: Float
 
   """Original"""
   original: Boolean!

@@ -82,7 +82,7 @@ export class Equipment extends CBaseEntity {
 
   @Column({
     type: 'integer',
-    name: 'fundamental-parameter',
+    name: 'fundamental_parameter',
     unique: EquipmentRules.fundamentalUnique,
     nullable: EquipmentRules.fundamentalNull,
   })
@@ -194,6 +194,19 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   price?: number;
+
+  @Column({
+    type: 'float',
+    name: 'initial_value',
+    unique: EquipmentRules.initialValueUnique,
+    nullable: EquipmentRules.initialValueNull,
+  })
+  @Field(() => Number, {
+    description: 'Precio',
+    nullable: EquipmentRules.initialValueNull,
+  })
+  @AutoMap()
+  initialValue: number;
 
   @Column({
     type: 'float',

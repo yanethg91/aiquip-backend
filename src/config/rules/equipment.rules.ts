@@ -15,6 +15,7 @@ export class EquipmentRules {
   static weigthUnique = false;
   static useLifeUnique = false;
   static priceUnique = false;
+  static initialValueUnique = false;
   static observationUnique = false;
   static sNumberEUnique = true;
   static brandModelUnique = false;
@@ -33,6 +34,7 @@ export class EquipmentRules {
 
   // Length
   static numberLength = 10;
+  static initialValueLength = 10;
   static sNumberELength = 10;
   static vinLength = 17;
   static tuitionLength = 7;
@@ -76,6 +78,7 @@ export class EquipmentRules {
   static equipmentTypeNull = false;
   static countryNull = false;
   static machinaryTypeNull = false;
+  static initialValueNull = false;
 
   // Description
 

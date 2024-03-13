@@ -57,6 +57,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     //   values: legalPersonAccess,
     // });
 
+
     return await Pagination.paginate(
       skip,
       take,

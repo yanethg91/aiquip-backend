@@ -1,10 +1,14 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { CurrentSituationDto } from 'src/ai-quip/current-situation/dto/current-situation.dto';
+import { EquipmentBattery } from 'src/ai-quip/equipment-battery/entities/equipment-battery.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { EquipmentEngine } from 'src/ai-quip/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentWheel } from 'src/ai-quip/equipment-wheel/entities/equipment-wheel.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { EquipmentRules } from 'src/config/rules/equipment.rules';
 
 @ObjectType()
 export class EquipmentDto {
@@ -34,12 +38,14 @@ export class EquipmentDto {
 
   @Field(() => String, {
     description: 'Matricula',
+    nullable: true,
   })
   @AutoMap()
   tuition?: string;
 
   @Field(() => String, {
     description: 'Numero de Serie',
+    nullable: true,
   })
   @AutoMap()
   sNumber?: string;
@@ -68,6 +74,13 @@ export class EquipmentDto {
   })
   @AutoMap()
   startUp: number;
+
+  @Field(() => Number, {
+    description: 'Precio',
+    nullable: EquipmentRules.initialValueNull,
+  })
+  @AutoMap()
+  initialValue: number;
 
   @Field(() => Int, {
     description: 'Valor de adquisicion',
@@ -138,4 +151,22 @@ export class EquipmentDto {
   })
   @AutoMap()
   technicalState: TechnicalState;
+
+  @Field(() => [EquipmentBattery], {
+    description: 'Equipment Batteries',
+  })
+  @AutoMap()
+  equipmentBattery: EquipmentBattery[];
+
+  @Field(() => [EquipmentEngine], {
+    description: 'Equipment Engine',
+  })
+  @AutoMap()
+  equipmentEngine: EquipmentEngine[];
+
+  @Field(() => [EquipmentWheel], {
+    description: 'Equipment Wheel',
+  })
+  @AutoMap()
+  equipmentWheel: EquipmentWheel[];
 }
