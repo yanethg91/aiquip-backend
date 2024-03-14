@@ -35,6 +35,7 @@ import { UomTypeModule } from './ai-quip/uom-type/uom-type.module';
 import { UomModule } from './ai-quip/uom/uom.module';
 import { apollo } from './config/graphql/apollo';
 import { DateScalar } from './config/graphql/date.scalars';
+import { HealthCheckModule } from './config/health-check/health-check.module';
 import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
 
 @Module({
@@ -88,6 +89,7 @@ import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
     EquipmentBatteryModule,
     EquipmentEngineModule,
     Model126254Module,
+    HealthCheckModule,
   ],
   providers: [DateScalar],
 })
