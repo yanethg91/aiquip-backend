@@ -2,9 +2,9 @@ import { PaginateDTO } from '@ai-package/nest-common';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { CreateEquipmentBatteryInput } from '../equipment-battery/dto/create-equipment-battery.input';
-import { CreateEquipmentEngineInput } from '../equipment-engine/dto/create-equipment-engine.input';
-import { CreateEquipmentWheelInput } from '../equipment-wheel/dto/create-equipment-wheel.input';
+import { CreateEquipmentBatteryInput } from '../equipment-content/equipment-battery/dto/create-equipment-battery.input';
+import { CreateEquipmentEngineInput } from '../equipment-content/equipment-engine/dto/create-equipment-engine.input';
+import { CreateEquipmentWheelInput } from '../equipment-content/equipment-wheel/dto/create-equipment-wheel.input';
 import { CreateEquipmentInput } from './dto/create-equipment.input';
 import { EquipmentDto } from './dto/equipment.dto';
 import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
@@ -73,9 +73,26 @@ export class EquipmentResolver {
   async updateEquipment(
     @Args('updateEquipment')
     equipmentInput: UpdateEquipmentInput,
+    @Args('equipmentWheel', {
+      type: () => [CreateEquipmentWheelInput],
+    })
+    equipmentWheel: CreateEquipmentWheelInput[],
+    @Args('equipmentBattery', {
+      type: () => [CreateEquipmentBatteryInput],
+    })
+    equipmentBattery: CreateEquipmentBatteryInput[],
+    @Args('equipmentEngine', {
+      type: () => [CreateEquipmentEngineInput],
+    })
+    equipmentEngine: CreateEquipmentEngineInput[],
   ): Promise<EquipmentDto> {
     return this.mapper.map(
-      await this.service.updateEquipment(equipmentInput),
+      await this.service.updateEquipment(
+        equipmentInput,
+        equipmentWheel,
+        equipmentBattery,
+        equipmentEngine,
+      ),
       Equipment,
       EquipmentDto,
     );

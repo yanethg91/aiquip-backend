@@ -820,109 +820,6 @@ type LegalPersonRegistry {
   legalPeople: [LegalPerson!]
 }
 
-type EngineTypeDto {
-  """EngineType id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del motor."""
-  name: String!
-
-  """Iniciales del motor."""
-  initials: String!
-}
-
-type EngineTypePaginationDtoOut {
-  count: Float!
-  items: [EngineTypeDto!]!
-}
-
-type PersonPositionDto {
-  """PersonPosition id database column. Type: string"""
-  id: String!
-
-  """Nombre completo de la persona."""
-  name: String!
-
-  """Cargo que ocupa la persona."""
-  position: String!
-}
-
-type PersonPositionPaginationDtoOut {
-  count: Float!
-  items: [PersonPositionDto!]!
-}
-
-type CurrentSituationDto {
-  """CurrentSituation id database column. Type: string"""
-  id: String!
-
-  """Nombre completo de la situación."""
-  name: String!
-
-  """Siglas de la situación."""
-  initials: String!
-}
-
-type CurrentSituationPaginationDtoOut {
-  count: Float!
-  items: [CurrentSituationDto!]!
-}
-
-type TechnicalStateDto {
-  """TechnicalStates id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del estado técnico"""
-  name: String!
-
-  """Siglas del estado técnico."""
-  initials: String!
-}
-
-type TechnicalStatePaginationDtoOut {
-  count: Float!
-  items: [TechnicalStateDto!]!
-}
-
-type EquipmentTypeDto {
-  """EquipmentTypeTest id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del tipo de equipo."""
-  name: String!
-
-  """Iniciales del tipo de equipo."""
-  initials: String!
-
-  """Código del tipo de equipo."""
-  code: String!
-
-  """EquipmentGroup"""
-  equipmentGroup: EquipmentGroupDto
-}
-
-type EquipmentGroupDto {
-  """EquipmentGroup id database column. Type: string"""
-  id: String!
-
-  """Código correspondiente grupo de equipos."""
-  code: String!
-
-  """Nombre  del grupo de equipos."""
-  name: String!
-
-  """Siglas  del grupo de equipos."""
-  initials: String!
-
-  """tipos de equipo"""
-  equipmentTypes: [EquipmentTypeDto!]
-}
-
-type EquipmentGroupPaginationDtoOut {
-  count: Float!
-  items: [EquipmentGroupDto!]!
-}
-
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -953,140 +850,6 @@ type BrandPaginationDtoOut {
   items: [BrandDto!]!
 }
 
-type ModelPaginationDtoOut {
-  count: Float!
-  items: [ModelDto!]!
-}
-
-type EquipmentTypePaginationDtoOut {
-  count: Float!
-  items: [EquipmentTypeDto!]!
-}
-
-type MachineryTypeDto {
-  """MachinaryType id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del tipo de maquinaria"""
-  name: String!
-}
-
-type MachineryTypePaginationDtoOut {
-  count: Float!
-  items: [MachineryTypeDto!]!
-}
-
-type DowngradeComponentDto {
-  """DowngradeComponentTest id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del componente de baja."""
-  name: String!
-
-  """Descripcion del componente de baja."""
-  description: String!
-}
-
-type DowngradeComponentPaginationDtoOut {
-  count: Float!
-  items: [DowngradeComponentDto!]!
-}
-
-type DowngradeComponentStateDto {
-  """DowngradeComponentStateTest id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del estado del componente de baja."""
-  name: String!
-}
-
-type DowngradeComponentStatePaginationDtoOut {
-  count: Float!
-  items: [DowngradeComponentStateDto!]!
-}
-
-type EquipmentDto {
-  """Id del Equipo"""
-  id: String!
-
-  """Numero de Inventario"""
-  noInventary: Int!
-
-  """Original"""
-  original: Boolean!
-
-  """VIN"""
-  vin: String!
-
-  """Matricula"""
-  tuition: String
-
-  """Numero de Serie"""
-  sNumber: String
-
-  """Parametro Fundamental"""
-  fundamental: Int!
-
-  """Unidad de Medida del Parametro Fundamental"""
-  uomPF: Uom
-
-  """Año de Fabricacion"""
-  manofactureYear: Int!
-
-  """Año de Puesta en Marcha"""
-  startUp: Int!
-
-  """Precio"""
-  initialValue: Float!
-
-  """Valor de adquisicion"""
-  adqValue: Int!
-
-  """Peso Neto"""
-  weigth: Float!
-
-  """Unidad de Medida del Peso Neto"""
-  uomW: Uom
-
-  """Vida Util"""
-  useLife: Int!
-
-  """Precio"""
-  price: Float!
-
-  """Provincia del Equipo"""
-  province: Province!
-
-  """Peso Bruto"""
-  weigthG: Float!
-
-  """Observaciones"""
-  observation: String!
-
-  """Clasificacion del Equipo"""
-  classifier: EquipmentClassifier!
-
-  """Situacion Actual del Equipo"""
-  currentSituation: CurrentSituationDto!
-
-  """Estado Tecnico del Equipo"""
-  technicalState: TechnicalState!
-
-  """Equipment Batteries"""
-  equipmentBattery: [EquipmentBattery!]!
-
-  """Equipment Engine"""
-  equipmentEngine: [EquipmentEngine!]!
-
-  """Equipment Wheel"""
-  equipmentWheel: [EquipmentWheel!]!
-}
-
-type EquipmentPaginationDtoOut {
-  count: Float!
-  items: [EquipmentDto!]!
-}
-
 type CountryDto {
   """Country id database column. Type: string"""
   id: String!
@@ -1105,6 +868,92 @@ type CountryDto {
 type CountryPaginationDtoOut {
   count: Float!
   items: [CountryDto!]!
+}
+
+type CurrentSituationDto {
+  """CurrentSituation id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la situación."""
+  name: String!
+
+  """Siglas de la situación."""
+  initials: String!
+}
+
+type CurrentSituationPaginationDtoOut {
+  count: Float!
+  items: [CurrentSituationDto!]!
+}
+
+type DepreciationDto {
+  """Id de la Depreciacion"""
+  id: String!
+
+  """Mes de la depreciacion"""
+  month: String!
+
+  """Año de la depreciacion"""
+  year: String!
+
+  """Depreciacion"""
+  depreciation: Float!
+
+  """Valor actual"""
+  currentValue: Float!
+
+  """Provincia del Equipo"""
+  equipment: Equipment!
+}
+
+type DepreciationPaginationDtoOut {
+  count: Float!
+  items: [DepreciationDto!]!
+}
+
+type DowngradeComponentStateDto {
+  """DowngradeComponentStateTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del estado del componente de baja."""
+  name: String!
+}
+
+type DowngradeComponentStatePaginationDtoOut {
+  count: Float!
+  items: [DowngradeComponentStateDto!]!
+}
+
+type DowngradeComponentDto {
+  """DowngradeComponentTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del componente de baja."""
+  name: String!
+
+  """Descripcion del componente de baja."""
+  description: String!
+}
+
+type DowngradeComponentPaginationDtoOut {
+  count: Float!
+  items: [DowngradeComponentDto!]!
+}
+
+type EngineTypeDto {
+  """EngineType id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del motor."""
+  name: String!
+
+  """Iniciales del motor."""
+  initials: String!
+}
+
+type EngineTypePaginationDtoOut {
+  count: Float!
+  items: [EngineTypeDto!]!
 }
 
 type EquipmentClassifierDto {
@@ -1150,9 +999,133 @@ type EquipmentClassifierPaginationDtoOut {
   items: [EquipmentClassifierDto!]!
 }
 
-type ProvincePaginationDtoOut {
+type EquipmentTypeDto {
+  """EquipmentTypeTest id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del tipo de equipo."""
+  name: String!
+
+  """Iniciales del tipo de equipo."""
+  initials: String!
+
+  """Código del tipo de equipo."""
+  code: String!
+
+  """EquipmentGroup"""
+  equipmentGroup: EquipmentGroupDto
+}
+
+type EquipmentGroupDto {
+  """EquipmentGroup id database column. Type: string"""
+  id: String!
+
+  """Código correspondiente grupo de equipos."""
+  code: String!
+
+  """Nombre  del grupo de equipos."""
+  name: String!
+
+  """Siglas  del grupo de equipos."""
+  initials: String!
+
+  """tipos de equipo"""
+  equipmentTypes: [EquipmentTypeDto!]
+}
+
+type EquipmentGroupPaginationDtoOut {
   count: Float!
-  items: [Province!]!
+  items: [EquipmentGroupDto!]!
+}
+
+type EquipmentTypePaginationDtoOut {
+  count: Float!
+  items: [EquipmentTypeDto!]!
+}
+
+type EquipmentDto {
+  """Id del Equipo"""
+  id: String!
+
+  """Numero de Inventario"""
+  noInventary: Int!
+
+  """Original"""
+  original: Boolean!
+
+  """VIN"""
+  vin: String!
+
+  """Matricula"""
+  tuition: String
+
+  """Numero de Serie"""
+  sNumber: String
+
+  """Parametro Fundamental"""
+  fundamental: Int!
+
+  """Unidad de Medida del Parametro Fundamental"""
+  uomPF: Uom
+
+  """Año de Fabricacion"""
+  manofactureYear: Int!
+
+  """Año de Puesta en Marcha"""
+  startUp: Int!
+
+  """Precio"""
+  initialValue: Float!
+
+  """Valor de adquisicion"""
+  adqValue: Int!
+
+  """Peso Neto"""
+  weigth: Float!
+
+  """Unidad de Medida del Peso Neto"""
+  uomW: Uom
+
+  """Unidad de Medida del Peso Neto"""
+  uomWG: Uom
+
+  """Vida Util"""
+  useLife: Int!
+
+  """Precio"""
+  price: Float!
+
+  """Provincia del Equipo"""
+  province: Province!
+
+  """Peso Bruto"""
+  weigthG: Float!
+
+  """Observaciones"""
+  observation: String!
+
+  """Clasificacion del Equipo"""
+  classifier: EquipmentClassifier!
+
+  """Situacion Actual del Equipo"""
+  currentSituation: CurrentSituationDto!
+
+  """Estado Tecnico del Equipo"""
+  technicalState: TechnicalState!
+
+  """Equipment Batteries"""
+  equipmentBattery: [EquipmentBattery!]!
+
+  """Equipment Engine"""
+  equipmentEngine: [EquipmentEngine!]!
+
+  """Equipment Wheel"""
+  equipmentWheel: [EquipmentWheel!]!
+}
+
+type EquipmentPaginationDtoOut {
+  count: Float!
+  items: [EquipmentDto!]!
 }
 
 type LegalPersonRegistryDto {
@@ -1185,6 +1158,11 @@ type LegalPersonTypeDto {
   name: String!
 }
 
+type LegalPersonTypePaginationDtoOut {
+  count: Float!
+  items: [LegalPersonTypeDto!]!
+}
+
 type LegalPersonDto {
   """LegalPerson id database column. Type: string"""
   id: String!
@@ -1213,29 +1191,17 @@ type LegalPersonPaginationDtoOut {
   items: [LegalPersonDto!]!
 }
 
-type UomSystemDto {
-  """UomSystem id database column. Type: string"""
+type MachineryTypeDto {
+  """MachinaryType id database column. Type: string"""
   id: String!
 
-  """UOM System name column"""
+  """Nombre completo del tipo de maquinaria"""
   name: String!
-
-  """UOM System initials column"""
-  initials: String
-
-  """UOM System description column"""
-  description: String
-  uuom: [Uom!]
 }
 
-type UomSystemPaginationDtoOut {
+type MachineryTypePaginationDtoOut {
   count: Float!
-  items: [UomSystemDto!]!
-}
-
-type UomTypePaginationDtoOut {
-  count: Float!
-  items: [UomType!]!
+  items: [MachineryTypeDto!]!
 }
 
 type UomDto {
@@ -1287,39 +1253,25 @@ type UomDto {
   constantToBase: Float
 }
 
-type UomPaginationDtoOut {
-  count: Float!
-  items: [UomDto!]!
-}
-
-type LegalPersonTypePaginationDtoOut {
-  count: Float!
-  items: [LegalPersonTypeDto!]!
-}
-
-type DepreciationDto {
-  """Id de la Depreciacion"""
+type Model126254Dto {
+  """Model-126254 id database column. Type: string"""
   id: String!
 
-  """Mes de la depreciacion"""
-  month: String!
+  """Descripción"""
+  descripption: String!
 
-  """Año de la depreciacion"""
-  year: String!
-
-  """Depreciacion"""
-  depreciation: Float!
-
-  """Valor actual"""
-  currentValue: Float!
-
-  """Provincia del Equipo"""
-  equipment: Equipment!
+  """UM"""
+  uom: UomDto!
 }
 
-type DepreciationPaginationDtoOut {
+type Model126254PaginationDtoOut {
   count: Float!
-  items: [DepreciationDto!]!
+  items: [Model126254Dto!]!
+}
+
+type ModelPaginationDtoOut {
+  count: Float!
+  items: [ModelDto!]!
 }
 
 type OperationDto {
@@ -1330,6 +1282,27 @@ type OperationDto {
 type OperationPaginationDtoOut {
   count: Float!
   items: [OperationDto!]!
+}
+
+type PersonPositionDto {
+  """PersonPosition id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la persona."""
+  name: String!
+
+  """Cargo que ocupa la persona."""
+  position: String!
+}
+
+type PersonPositionPaginationDtoOut {
+  count: Float!
+  items: [PersonPositionDto!]!
+}
+
+type ProvincePaginationDtoOut {
+  count: Float!
+  items: [Province!]!
 }
 
 type RequestsForTransfersDowngradesDto {
@@ -1347,20 +1320,50 @@ type RequestsForTransfersDowngradesPaginationDto {
   items: [RequestsForTransfersDowngradesDto!]!
 }
 
-type Model126254Dto {
-  """Model-126254 id database column. Type: string"""
+type TechnicalStateDto {
+  """TechnicalStates id database column. Type: string"""
   id: String!
 
-  """Descripción"""
-  descripption: String!
+  """Nombre completo del estado técnico"""
+  name: String!
 
-  """UM"""
-  uom: UomDto!
+  """Siglas del estado técnico."""
+  initials: String!
 }
 
-type Model126254PaginationDtoOut {
+type TechnicalStatePaginationDtoOut {
   count: Float!
-  items: [Model126254Dto!]!
+  items: [TechnicalStateDto!]!
+}
+
+type UomSystemDto {
+  """UomSystem id database column. Type: string"""
+  id: String!
+
+  """UOM System name column"""
+  name: String!
+
+  """UOM System initials column"""
+  initials: String
+
+  """UOM System description column"""
+  description: String
+  uuom: [Uom!]
+}
+
+type UomSystemPaginationDtoOut {
+  count: Float!
+  items: [UomSystemDto!]!
+}
+
+type UomTypePaginationDtoOut {
+  count: Float!
+  items: [UomType!]!
+}
+
+type UomPaginationDtoOut {
+  count: Float!
+  items: [UomDto!]!
 }
 
 """Date custom scalar type"""
@@ -1581,7 +1584,7 @@ type Mutation {
   updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroupDto!
   removeEquipmentGroup(ids: [String!]!): Boolean!
   createEquipment(createEquipment: CreateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
-  updateEquipment(updateEquipment: UpdateEquipmentInput!): EquipmentDto!
+  updateEquipment(updateEquipment: UpdateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
   removeEquipment(ids: [String!]!): Boolean!
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
   updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
@@ -1924,7 +1927,7 @@ input UpdateEquipmentInput {
   noInventary: Int!
 
   """Precio"""
-  initialValue: Float
+  initialValue: Float!
 
   """Original"""
   original: Boolean!

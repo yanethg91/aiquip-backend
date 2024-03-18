@@ -3,10 +3,10 @@ import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
 import { Depreciation } from 'src/ai-quip/depreciation/entities/depreciation.entity';
-import { EquipmentBattery } from 'src/ai-quip/equipment-battery/entities/equipment-battery.entity';
 import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { EquipmentEngine } from 'src/ai-quip/equipment-engine/entities/equipment-engine.entity';
-import { EquipmentWheel } from 'src/ai-quip/equipment-wheel/entities/equipment-wheel.entity';
+import { EquipmentBattery } from 'src/ai-quip/equipment-content/equipment-battery/entities/equipment-battery.entity';
+import { EquipmentEngine } from 'src/ai-quip/equipment-content/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentWheel } from 'src/ai-quip/equipment-content/equipment-wheel/entities/equipment-wheel.entity';
 import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
@@ -243,7 +243,7 @@ export class Equipment extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  uomWG?: Uom;
+  uomWG: Uom;
 
   @ManyToOne(() => EquipmentClassifier, (b) => b.equipment, {
     onDelete: 'CASCADE',

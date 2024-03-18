@@ -1,8 +1,8 @@
 import { CrudServiceBase } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
+import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource, EntityManager } from 'typeorm';
-import { Equipment } from '../equipment/entities/equipment.entity';
 import { CreateEquipmentBatteryInput } from './dto/create-equipment-battery.input';
 import { EquipmentBattery } from './entities/equipment-battery.entity';
 
@@ -29,8 +29,8 @@ export class EquipmentBatteryService extends CrudServiceBase<EquipmentBattery> {
     return await this.connection.getRepository(EquipmentBattery).find();
   }
 
-  async remove(batteries: string[]) {
-    return await this.connection
+  async remove(batteries: string[], transaction: EntityManager) {
+    return await (transaction ? transaction : this.connection)
       .getRepository(EquipmentBattery)
       .delete(batteries);
   }
