@@ -153,22 +153,6 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           transactionManager,
         ));
 
-      // for (const dat of equipmentWheel) {
-      //   await this.wheelService.create(dat, equipmentOnDB, transactionManager);
-      // }
-
-      // for (const dat of equipmentBattery) {
-      //   await this.batteryService.create(
-      //     dat,
-      //     equipmentOnDB,
-      //     transactionManager,
-      //   );
-      // }
-
-      // for (const dat of equipmentEngine) {
-      //   await this.engineService.create(dat, equipmentOnDB, transactionManager);
-      // }
-
       return await transactionManager.getRepository(Equipment).save({
         ...equipmentOnDB,
         equipmentWheel: equipmentWheel,
