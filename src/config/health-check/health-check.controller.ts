@@ -11,7 +11,7 @@ import {
 import { DataSource } from 'typeorm';
 import { DATA_CONNECTION } from '../type-orm/datasource.module';
 
-@Controller('health-check')
+@Controller('health')
 export class HealthCheckController {
   constructor(
     private readonly healthService: HealthCheckService,
@@ -23,7 +23,7 @@ export class HealthCheckController {
     @Inject(DATA_CONNECTION) private connection: DataSource,
   ) {}
 
-  @Get()
+  @Get('')
   @HealthCheck()
   check() {
     return this.healthService.check([
