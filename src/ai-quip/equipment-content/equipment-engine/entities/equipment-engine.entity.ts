@@ -17,7 +17,7 @@ export class EquipmentEngine extends CBaseEntity {
     unique: EquipmentEngineRules.serialNumberUnique,
     nullable: EquipmentEngineRules.serialNumberNull,
   })
-  @Field(() => Int, {
+  @Field(() => String, {
     description: EquipmentEngineRules.serialNumberDescription,
     nullable: EquipmentEngineRules.serialNumberNull,
   })
