@@ -125,7 +125,8 @@ export class CreateEquipmentInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  uomW: Uom;
+  @ValidateIf((data) => data.weigth != null)
+  uomW?: Uom;
 
   @Field(() => String, {
     description: 'Unidad de Medida del Peso Neto',
@@ -134,7 +135,8 @@ export class CreateEquipmentInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  uomWG: Uom;
+  @ValidateIf((data) => data.weigthG != null)
+  uomWG?: Uom;
 
   @Field(() => Int, {
     description: 'Vida Util',
@@ -165,7 +167,8 @@ export class CreateEquipmentInput {
   @MaxLength(EquipmentRules.observationLength)
   @IsNotEmpty()
   @IsString()
-  observation: string;
+  @ValidateIf((data) => data.observation != '')
+  observation?: string;
 
   @Field(() => String, {
     description: 'Clasificador del Equipo',

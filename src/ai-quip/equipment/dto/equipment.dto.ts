@@ -90,6 +90,7 @@ export class EquipmentDto {
 
   @Field(() => Number, {
     description: 'Peso Neto',
+    nullable: true,
   })
   @AutoMap()
   weigth?: number;
@@ -99,14 +100,14 @@ export class EquipmentDto {
     nullable: true,
   })
   @AutoMap()
-  uomW: Uom;
+  uomW?: Uom;
 
   @Field({
     description: 'Unidad de Medida del Peso Neto',
     nullable: true,
   })
   @AutoMap()
-  uomWG: Uom;
+  uomWG?: Uom;
 
   @Field(() => Int, {
     description: 'Vida Util',
@@ -116,6 +117,7 @@ export class EquipmentDto {
 
   @Field(() => Number, {
     description: 'Precio',
+    nullable: true,
   })
   @AutoMap()
   price?: number;
@@ -128,6 +130,7 @@ export class EquipmentDto {
 
   @Field(() => Number, {
     description: 'Peso Bruto',
+    nullable: true,
   })
   @AutoMap()
   weigthG?: number;
@@ -136,7 +139,7 @@ export class EquipmentDto {
     description: 'Observaciones',
   })
   @AutoMap()
-  observation: string;
+  observation?: string;
 
   @Field({
     description: 'Clasificacion del Equipo',

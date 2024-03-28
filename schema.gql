@@ -308,7 +308,7 @@ type EquipmentEngine {
   is_mutable: Boolean!
 
   """Equipment Engine serial number"""
-  serialNumber: Int!
+  serialNumber: String!
 
   """Equipment Engine voltaje"""
   brandModel: String!
@@ -1081,7 +1081,7 @@ type EquipmentDto {
   adqValue: Int!
 
   """Peso Neto"""
-  weigth: Float!
+  weigth: Float
 
   """Unidad de Medida del Peso Neto"""
   uomW: Uom
@@ -1093,13 +1093,13 @@ type EquipmentDto {
   useLife: Int!
 
   """Precio"""
-  price: Float!
+  price: Float
 
   """Provincia del Equipo"""
   province: Province!
 
   """Peso Bruto"""
-  weigthG: Float!
+  weigthG: Float
 
   """Observaciones"""
   observation: String!

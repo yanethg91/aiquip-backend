@@ -167,7 +167,7 @@ export class Equipment extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  uomW: Uom;
+  uomW?: Uom;
 
   @Column({
     type: 'integer',
@@ -231,7 +231,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.observationNull,
   })
   @AutoMap()
-  observation: string;
+  observation?: string;
 
   @ManyToOne(() => Uom, (u) => u.uomWG, {
     onDelete: 'CASCADE',
@@ -243,7 +243,7 @@ export class Equipment extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  uomWG: Uom;
+  uomWG?: Uom;
 
   @ManyToOne(() => EquipmentClassifier, (b) => b.equipment, {
     onDelete: 'CASCADE',
