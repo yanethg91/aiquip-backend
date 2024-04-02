@@ -1,4 +1,4 @@
-FROM docker.netcons.com.cu/library/node:18-alpine
+FROM node:18-alpine
 ENV TZ America/Havana
 ENV NODE_ENV prod
 COPY .npmrc.example /home/node/.npmrc
