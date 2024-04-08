@@ -4,7 +4,7 @@ A# Set URL for your scoped packages.
  @ai-package:registry=https://git.netcons.com.cu/api/v4/packages/npm/
 # @ai-package:registry=https://gitlab.netcons.com.cu/api/v4/packages/npm/
 
-registry=http://nexus.netcons.com.cu/repository/npm/
+registry=http://10.20.10.194:8081/repository/npm/
 strict-ssl=false
 
 # Add the token for the scoped packages URL. This will allow you to download
