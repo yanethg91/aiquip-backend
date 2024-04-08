@@ -111,7 +111,7 @@ export class EquipmentDto {
 
   @Field(() => Int, {
     description: 'Vida Util',
-    nullable: true,
+    nullable: EquipmentRules.useLifeNull,
   })
   @AutoMap()
   useLife?: number;
