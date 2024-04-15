@@ -1,19 +1,18 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreatePersonPositionInput } from './dto/create-person-position.input';
-import { UpdatePersonPositionInput } from './dto/update-person-position.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
 import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
 } from '@ai-package/nest-common';
-import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
-import { PersonPosition } from './entities/person-position.entity';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { Inject, Injectable } from '@nestjs/common';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { reasign } from 'src/config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
-import { PersonPositionDto } from './dto/person-position.dto';
+import { CreatePersonPositionInput } from './dto/create-person-position.input';
+import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
+import { UpdatePersonPositionInput } from './dto/update-person-position.input';
+import { PersonPosition } from './entities/person-position.entity';
 
 @Injectable()
 export class PersonPositionService {
@@ -90,7 +89,7 @@ export class PersonPositionService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: PersonPositionDto[] = (
+    const leftId: string[] = (
       await this.findAllPagination({
         skip: 0,
         take: -1,
@@ -102,14 +101,12 @@ export class PersonPositionService {
           },
         ],
       })
-    ).items;
+    ).items.map((data) => data.id);
 
     try {
       leftId.length > 0 &&
         (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(PersonPosition)
-            .softRemove(leftId);
+          await transactionManager.getRepository(PersonPosition).delete(leftId);
         }));
     } catch (_) {
       throw new CantDeleteAllElements(`Error del servidor al borrar.`);

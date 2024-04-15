@@ -1,19 +1,18 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreateEngineTypeInput } from './dto/create-engine-type.input';
-import { UpdateEngineTypeInput } from './dto/update-engine-type.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
 import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
 } from '@ai-package/nest-common';
-import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
-import { EngineType } from './entities/engine-type.entity';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { Inject, Injectable } from '@nestjs/common';
 import { ValidatorsCustom } from 'src/common/validators/validators.custom';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { reasign } from 'src/config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
-import { EngineTypeDto } from './dto/engine-type.dto';
+import { CreateEngineTypeInput } from './dto/create-engine-type.input';
+import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
+import { UpdateEngineTypeInput } from './dto/update-engine-type.input';
+import { EngineType } from './entities/engine-type.entity';
 
 @Injectable()
 export class EngineTypeService {
@@ -88,7 +87,7 @@ export class EngineTypeService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: EngineTypeDto[] = (
+    const leftId: string[] = (
       await this.findAllPagination({
         skip: 0,
         take: -1,
@@ -100,12 +99,12 @@ export class EngineTypeService {
           },
         ],
       })
-    ).items;
+    ).items.map((data) => data.id);
 
     try {
       leftId.length > 0 &&
         (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager.getRepository(EngineType).softRemove(leftId);
+          await transactionManager.getRepository(EngineType).delete(leftId);
         }));
     } catch (_) {
       throw new CantDeleteAllElements(`Error del servidor al eliminar.`);

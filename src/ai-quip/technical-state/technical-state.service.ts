@@ -1,19 +1,18 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreateTechnicalStateInput } from './dto/create-technical-state.input';
-import { UpdateTechnicalStateInput } from './dto/update-technical-state.input';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import {
   AllowedOperation,
   PaginateDTO,
   Pagination,
 } from '@ai-package/nest-common';
+import { Inject, Injectable } from '@nestjs/common';
+import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
-import { TechnicalStatePaginationDtoOut } from './dto/pagination-techical-state.dto';
-import { TechnicalState } from './entities/technical-state.entity';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
-import { TechnicalStateDto } from './dto/technical-states.dto';
+import { CreateTechnicalStateInput } from './dto/create-technical-state.input';
+import { TechnicalStatePaginationDtoOut } from './dto/pagination-techical-state.dto';
+import { UpdateTechnicalStateInput } from './dto/update-technical-state.input';
+import { TechnicalState } from './entities/technical-state.entity';
 
 @Injectable()
 export class TechnicalStateService {
@@ -90,7 +89,7 @@ export class TechnicalStateService {
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: TechnicalStateDto[] = (
+    const leftId: string[] = (
       await this.findAllPagination({
         skip: 0,
         take: -1,
@@ -102,14 +101,12 @@ export class TechnicalStateService {
           },
         ],
       })
-    ).items;
+    ).items.map((data) => data.id);
 
     try {
       leftId.length > 0 &&
         (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(TechnicalState)
-            .softRemove(leftId);
+          await transactionManager.getRepository(TechnicalState).delete(leftId);
         }));
     } catch (_) {
       throw new CantDeleteAllElements(`Error del servidor al borrar.`);
