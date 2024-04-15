@@ -93,13 +93,14 @@ export class DowngradeComponentStateService extends CrudServiceBase<DowngradeCom
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: DowngradeComponentState[] = await this.findByIds(ids, true);
+    const leftId: DowngradeComponentStateDto[] = await this.findByIds(
+      ids,
+      true,
+    );
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection
-      .getRepository(DowngradeComponentState)
-      .softDelete(ids);
+    await this.connection.getRepository(DowngradeComponentState).delete(ids);
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
