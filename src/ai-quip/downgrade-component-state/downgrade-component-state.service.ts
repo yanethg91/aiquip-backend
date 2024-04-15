@@ -1,18 +1,18 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';
-import { UpdateDowngradeComponentStateInput } from './dto/update-downgrade-component-state.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { reasign } from 'src/config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
-import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto';
-import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
-import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
+import { Inject, Injectable } from '@nestjs/common';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { reasign } from 'src/config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
+import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';
+import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto';
+import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
+import { UpdateDowngradeComponentStateInput } from './dto/update-downgrade-component-state.input';
+import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
 
 @Injectable()
 export class DowngradeComponentStateService extends CrudServiceBase<DowngradeComponentState> {
@@ -93,14 +93,13 @@ export class DowngradeComponentStateService extends CrudServiceBase<DowngradeCom
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: DowngradeComponentStateDto[] = await this.findByIds(
-      ids,
-      true,
-    );
+    const leftId: DowngradeComponentState[] = await this.findByIds(ids, true);
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection.getRepository(DowngradeComponentState).delete(ids);
+    await this.connection
+      .getRepository(DowngradeComponentState)
+      .delete(leftId.map((data) => data.id));
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
