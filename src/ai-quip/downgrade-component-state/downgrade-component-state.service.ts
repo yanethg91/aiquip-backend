@@ -1,18 +1,18 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';
-import { UpdateDowngradeComponentStateInput } from './dto/update-downgrade-component-state.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { reasign } from 'src/config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
-import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto';
-import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
-import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
+import { Inject, Injectable } from '@nestjs/common';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { reasign } from 'src/config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
+import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';
+import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto';
+import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
+import { UpdateDowngradeComponentStateInput } from './dto/update-downgrade-component-state.input';
+import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
 
 @Injectable()
 export class DowngradeComponentStateService extends CrudServiceBase<DowngradeComponentState> {
@@ -97,9 +97,7 @@ export class DowngradeComponentStateService extends CrudServiceBase<DowngradeCom
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
-    await this.connection
-      .getRepository(DowngradeComponentState)
-      .softDelete(ids);
+    await this.connection.getRepository(DowngradeComponentState).delete(ids);
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
