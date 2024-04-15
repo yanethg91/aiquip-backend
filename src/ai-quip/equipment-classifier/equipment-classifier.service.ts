@@ -99,7 +99,7 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
 
     let leftId: EquipmentClassifier[] = await this.findByIds(ids, true);
 
-    leftId = this.excludeWithRelations(leftId, ['docMincon']);
+    leftId = this.excludeWithRelations(leftId, ['equipment']);
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
