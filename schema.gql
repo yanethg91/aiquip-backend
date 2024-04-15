@@ -1090,7 +1090,7 @@ type EquipmentDto {
   uomWG: Uom
 
   """Vida Util"""
-  useLife: Int!
+  useLife: Int
 
   """Precio"""
   price: Float
