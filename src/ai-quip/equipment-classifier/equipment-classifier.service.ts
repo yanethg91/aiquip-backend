@@ -12,6 +12,8 @@ import { CreateEquipmentClassifierInput } from './dto/create-equipment-classifie
 import { EquipmentClassifierPaginationDtoOut } from './dto/paginate-equipment-classifier.dto';
 import { UpdateEquipmentClassifierInput } from './dto/update-equipment-classifier.input';
 import { EquipmentClassifier } from './entities/equipment-classifier.entity';
+import { Equipment } from '../equipment/entities/equipment.entity';
+import { Brand } from '../brand/entities/brand.entity';
 
 @Injectable()
 export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassifier> {
@@ -94,19 +96,33 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
     });
   }
 
+  //----- Version antes de la actualizacion -----
+  // async remove(ids: string[]): Promise<boolean> {
+  //   ValidatorsCustom.emptyArray(ids);
+
+  //   let leftId: EquipmentClassifier[] = await this.findByIds(ids, true);
+
+  //   leftId = this.excludeWithRelations(leftId, ['docMincon']);
+
+  //   ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+
+  //   await this.connection
+  //     .getRepository(EquipmentClassifier)
+  //     .delete(leftId.map((data) => data.id));
+
+  //   ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
+  //   return true;
+  // }
+
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-
     let leftId: EquipmentClassifier[] = await this.findByIds(ids, true);
-
-    leftId = this.excludeWithRelations(leftId, ['docMincon']);
-
+    leftId = this.excludeWithRelations(leftId, ['equipment']);
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
-
     await this.connection
       .getRepository(EquipmentClassifier)
       .delete(leftId.map((data) => data.id));
-
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
     return true;
