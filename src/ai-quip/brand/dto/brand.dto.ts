@@ -15,6 +15,7 @@ export class BrandDto {
     description: 'Nombre completo de la marca.',
   })
   @AutoMap()
+  @Field(() => String)
   name: string;
 
   @Field(() => [ModelDto], { description: 'Modelos' })

@@ -28,7 +28,7 @@ export class UpdateEquipmentTypeInput extends PartialType(
   })
   @AutoMap()
   @MaxLength(EquipmentTypeRules.nameLength)
-  @Validate(NotNumberStringValidator)
+  @Field(() => String)
   name?: string;
 
   @Field({

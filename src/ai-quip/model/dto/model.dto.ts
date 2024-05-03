@@ -15,6 +15,7 @@ export class ModelDto {
     description: 'Nombre completo del modelo.',
   })
   @AutoMap()
+  @Field(() => String)
   name: string;
 
   @Field({
