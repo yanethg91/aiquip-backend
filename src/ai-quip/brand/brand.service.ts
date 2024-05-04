@@ -12,6 +12,9 @@ import { DataSource } from 'typeorm';
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 import { Brand } from './entities/brand.entity';
 import { Inject, Injectable } from '@nestjs/common';
+import { BrandDto } from './dto/brand.dto';
+import { AllowedOperation } from '@ai-package/nest-common';
+import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
 
 @Injectable()
 export class BrandService extends CrudServiceBase<Brand> {
@@ -76,21 +79,142 @@ export class BrandService extends CrudServiceBase<Brand> {
     });
   }
 
+  //Remove nuevo con las relaciones
+  /* async remove(ids: string[]): Promise<boolean> {
+    ValidatorsCustom.emptyArray(ids);
+
+    const leftId: BrandDto[] = (
+      await this.findAllPagination({
+        skip: 0,
+        take: -1,
+        searchFields: [
+          {
+            field: 'brand.id',
+            values: ids,
+            operation: AllowedOperation.IN,
+          },
+        ],
+        select: [
+          {
+            key: 'brand.models',
+            alias: 'models',
+          },
+        ],
+      })
+    ).items;
+
+    let hasRelations = false;
+
+    const idForDelete = leftId
+      .filter((data) => {
+        if (data.models.length > 0) {
+          hasRelations = true;
+        }
+        return data.models.length < 1;
+      })
+      .map((data) => data.id);
+
+    try {
+      leftId.length > 0 &&
+        (await this.connection.transaction(async (transactionManager) => {
+          await transactionManager.getRepository(Brand).delete(idForDelete);
+        }));
+    } catch (_) {
+      throw new CantDeleteAllElements(
+        `No se pudieron borrar todos los elementos. ${
+          hasRelations ? 'Algunos elementos poseen relaciones' : ''
+        }`,
+      );
+    }
+    if (leftId.length < ids.length) {
+      throw new CantDeleteAllElements('Error del servidor al eliminar');
+    }
+    return true;
+  }*/
+
+  /*async remove(ids: string[]): Promise<boolean> {
+    ValidatorsCustom.emptyArray(ids);
+
+    const leftId: string[] = (
+      await this.findAllPagination({
+        skip: 0,
+        take: -1,
+        searchFields: [
+          {
+            field: 'id',
+            values: ids,
+            operation: AllowedOperation.IN,
+          },
+        ],
+      })
+    ).items.map((data) => data.id);
+
+    try {
+      leftId.length > 0 &&
+        (await this.connection.transaction(async (transactionManager) => {
+          await transactionManager.getRepository(Brand).delete(leftId);
+        }));
+    } catch (_) {
+      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
+    }
+
+    if (leftId.length < ids.length) {
+      throw new CantDeleteAllElements(
+        `No se pudieron borrar todos los elementos.`,
+      );
+    }
+    return true;
+  }*/
+
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    let leftId: Brand[] = await this.findByIds(ids, true);
+    const leftId: BrandDto[] = (
+      await this.findAllPagination({
+        skip: 0,
+        take: -1,
+        searchFields: [
+          {
+            field: 'brand.id',
+            values: ids,
+            operation: AllowedOperation.IN,
+          },
+        ],
+        select: [
+          {
+            key: 'brand.models',
+            alias: 'models',
+          },
+        ],
+      })
+    ).items;
 
-    leftId = this.excludeWithRelations(leftId, ['models', 'classifier']);
+    let hasRelations = false;
 
-    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+    const idForDelete = leftId
+      .filter((data) => {
+        if (data.models.length > 0) {
+          hasRelations = true;
+        }
+        return data.models.length < 1;
+      })
+      .map((data) => data.id);
 
-    await this.connection
-      .getRepository(Brand)
-      .delete(leftId.map((data) => data.id));
-
-    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
-
+    try {
+      leftId.length > 0 &&
+        (await this.connection.transaction(async (transactionManager) => {
+          await transactionManager.getRepository(Brand).delete(idForDelete);
+        }));
+    } catch (_) {
+      throw new CantDeleteAllElements(
+        `No se pudieron borrar todos los elementos. ${
+          hasRelations ? 'Algunos elementos poseen relaciones' : ''
+        }`,
+      );
+    }
+    if (leftId.length < ids.length) {
+      throw new CantDeleteAllElements('Error del servidor al eliminar');
+    }
     return true;
   }
 }

@@ -94,19 +94,36 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
     });
   }
 
-  async remove(ids: string[]): Promise<boolean> {
-    ValidatorsCustom.emptyArray(ids);
+  //----- Version antes de la actualizacion -----
+  // async remove(ids: string[]): Promise<boolean> {
+  //   ValidatorsCustom.emptyArray(ids);
 
+  //   let leftId: EquipmentClassifier[] = await this.findByIds(ids, true);
+
+  //   leftId = this.excludeWithRelations(leftId, ['docMincon']);
+
+  //   ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+
+  //   await this.connection
+  //     .getRepository(EquipmentClassifier)
+  //     .delete(leftId.map((data) => data.id));
+
+  //   ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
+  //   return true;
+  // }
+
+  async remove(ids: string[]): Promise<boolean> {
+    console.log('SOME WHERE UNDER DE RAINBOW');
+    ValidatorsCustom.emptyArray(ids);
     let leftId: EquipmentClassifier[] = await this.findByIds(ids, true);
 
     leftId = this.excludeWithRelations(leftId, ['equipment']);
 
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
-
     await this.connection
       .getRepository(EquipmentClassifier)
       .delete(leftId.map((data) => data.id));
-
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
     return true;
