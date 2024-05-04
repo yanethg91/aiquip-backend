@@ -1,7 +1,6 @@
 import { Field, ObjectType } from '@nestjs/graphql';
 import { Column, Entity } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { EngineTypeRules } from '../../../config/rules/engine-type.rules';
 import { AutoMap } from '@automapper/classes';
 
 @ObjectType()
