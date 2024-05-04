@@ -37,6 +37,7 @@ import { apollo } from './config/graphql/apollo';
 import { DateScalar } from './config/graphql/date.scalars';
 import { HealthCheckModule } from './config/health-check/health-check.module';
 import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
+import { FuelTypeModule } from './ai-quip/fuel-type/fuel-type.module';
 
 @Module({
   imports: [
@@ -90,6 +91,7 @@ import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
     EquipmentEngineModule,
     Model126254Module,
     HealthCheckModule,
+    FuelTypeModule,
   ],
   providers: [DateScalar],
 })

@@ -26,6 +26,7 @@ import { Model126254 } from './src/ai-quip/model-126254/entities/model-126254.en
 import { Operation } from './src/ai-quip/operation/entities/operation.entity';
 import { PersonPosition } from './src/ai-quip/person-position/entities/person-position.entity';
 import { TechnicalState } from './src/ai-quip/technical-state/entities/technical-state.entity';
+import { FuelType } from "./src/ai-quip/fuel-type/entities/fuel-type.entity";
 
 export const ENTITIES = [
   CurrentSituation,
@@ -56,4 +57,5 @@ export const ENTITIES = [
   EquipmentWheel,
   EquipmentEngine,
   Model126254,
+  FuelType,
 ];
