@@ -12,6 +12,7 @@ import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { ModelPaginationDtoOut } from './dto/pagination-model.dto';
 import { Model } from './entities/model.entity';
+import { log } from 'console';
 
 @Injectable()
 export class ModelService extends CrudServiceBase<Model> {
@@ -59,7 +60,10 @@ export class ModelService extends CrudServiceBase<Model> {
     });
   }
 
-  async updateModel(updateModel: UpdateModelInput): Promise<Model> {
+  async updateModel(updateModel: UpdateModelInput,
+
+  ): Promise<Model> {
+    
     return await this.connection.transaction(async (transactionManager) => {
       const modelOnDB = await transactionManager
         .getRepository(Model)
@@ -67,9 +71,12 @@ export class ModelService extends CrudServiceBase<Model> {
           where: {
             id: updateModel.id,
           },
+          loadRelationIds: true,
         });
 
       reasign(updateModel, modelOnDB, ['id']);
+      //console.log("Valor de model BK",updateModel);
+      
 
       return await transactionManager.getRepository(Model).save(modelOnDB);
     });

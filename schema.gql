@@ -820,6 +820,27 @@ type LegalPersonRegistry {
   legalPeople: [LegalPerson!]
 }
 
+type FuelType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre"""
+  name: String!
+}
+
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -1366,6 +1387,19 @@ type UomPaginationDtoOut {
   items: [UomDto!]!
 }
 
+type FuelTypeDto {
+  """FuelType id database column. Type: string"""
+  id: String!
+
+  """Nombre"""
+  name: String!
+}
+
+type FuelTypePaginationDtoOut {
+  count: Float!
+  items: [FuelTypeDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -1401,6 +1435,8 @@ type Query {
   getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDto!
   getModel126254(paginateDto: PaginateDTO!): Model126254PaginationDtoOut!
   findOneModel126254(id: String!): Model126254!
+  getFuelType(paginateDto: PaginateDTO!): FuelTypePaginationDtoOut!
+  findOneFuelType(id: String!): FuelType!
 }
 
 input PaginateDTO {
@@ -1598,6 +1634,9 @@ type Mutation {
   createModel126254(createModel126254: CreateModel126254Input!): Model126254Dto!
   updateModel126254(updateModel126254: UpdateModel126254Input!): Model126254Dto!
   removeModel126254(ids: [String!]!): Boolean!
+  createFuelType(createFuelType: CreateFuelTypeInput!): FuelTypeDto!
+  updateFuelType(updateFuelType: UpdateFuelTypeInput!): FuelTypeDto!
+  removeFuelType(ids: [String!]!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -2120,5 +2159,18 @@ input UpdateModel126254Input {
   uom: String
 
   """Model 126254 id database column. Type: string"""
+  id: String!
+}
+
+input CreateFuelTypeInput {
+  """Nombre"""
+  name: String!
+}
+
+input UpdateFuelTypeInput {
+  """Nombre"""
+  name: String
+
+  """FuelType id database column. Type: string"""
   id: String!
 }

@@ -26,7 +26,7 @@ export class UpdateModelInput extends PartialType(CreateModelInput) {
   })
   @AutoMap()
   @MaxLength(ModelRules.nameLength)
-  @Validate(NotNumberStringValidator)
+  @Field(() => String)
   name?: string;
 
   @Field({

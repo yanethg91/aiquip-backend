@@ -19,6 +19,6 @@ export class UpdateBrandInput extends PartialType(CreateBrandInput) {
   @Field({ description: 'Nombre completo de la marca.', nullable: true })
   @AutoMap()
   @MaxLength(BrandRules.nameLength)
-  @Validate(NotNumberStringValidator)
+  @Field(() => String)
   name?: string;
 }

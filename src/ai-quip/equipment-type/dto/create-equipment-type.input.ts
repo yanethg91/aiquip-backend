@@ -18,7 +18,7 @@ export class CreateEquipmentTypeInput {
   @MaxLength(EquipmentTypeRules.nameLength)
   @IsNotEmpty()
   @IsString()
-  @Validate(NotNumberStringValidator)
+  @Field(() => String)
   name: string;
 
   @Field({

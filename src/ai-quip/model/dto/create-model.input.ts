@@ -24,7 +24,7 @@ export class CreateModelInput {
   @MaxLength(ModelRules.nameLength)
   @IsNotEmpty()
   @IsString()
-  @Validate(NotNumberStringValidator)
+  @Field(() => String)
   name: string;
 
   @Field({

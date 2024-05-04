@@ -15,6 +15,7 @@ export class EquipmentTypeDto {
     description: 'Nombre completo del tipo de equipo.',
   })
   @AutoMap()
+  @Field(() => String)
   name: string;
 
   @Field({
