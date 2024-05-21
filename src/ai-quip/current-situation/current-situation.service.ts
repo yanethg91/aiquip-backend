@@ -1,10 +1,11 @@
 import {
   AllowedOperation,
+  CrudServiceBase,
   PaginateDTO,
   Pagination,
+  ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
@@ -15,8 +16,10 @@ import { UpdateCurrentSituationInput } from './dto/update-current-situation.inpu
 import { CurrentSituation } from './entities/current-situation.entity';
 
 @Injectable()
-export class CurrentSituationService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+export class CurrentSituationService extends CrudServiceBase<CurrentSituation>{
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+    super(connection.getRepository(CurrentSituation));
+  }
 
   async findAllPagination(
     paginate: PaginateDTO,
@@ -86,39 +89,57 @@ export class CurrentSituationService {
     });
   }
 
+  // async remove(ids: string[]): Promise<boolean> {
+  //   ValidatorsCustom.emptyArray(ids);
+
+  //   const leftId: string[] = (
+  //     await this.findAllPagination({
+  //       skip: 0,
+  //       take: -1,
+  //       searchFields: [
+  //         {
+  //           field: 'id',
+  //           values: ids,
+  //           operation: AllowedOperation.IN,
+  //         },
+  //       ],
+  //     })
+  //   ).items.map((data) => data.id);
+
+  //   try {
+  //     leftId.length > 0 &&
+  //       (await this.connection.transaction(async (transactionManager) => {
+  //         await transactionManager
+  //           .getRepository(CurrentSituation)
+  //           .delete(leftId);
+  //       }));
+  //   } catch (_) {
+  //     throw new CantDeleteAllElements(`Error del servidor al eliminar.`);
+  //   }
+
+  //   if (leftId.length < ids.length) {
+  //     throw new CantDeleteAllElements(
+  //       `No se pudieron borrar todos los elementos.`,
+  //     );
+  //   }
+  //   return true;
+  // }
+
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: string[] = (
-      await this.findAllPagination({
-        skip: 0,
-        take: -1,
-        searchFields: [
-          {
-            field: 'id',
-            values: ids,
-            operation: AllowedOperation.IN,
-          },
-        ],
-      })
-    ).items.map((data) => data.id);
+    let leftId: CurrentSituation[] = await this.findByIds(ids, true);
 
-    try {
-      leftId.length > 0 &&
-        (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager
-            .getRepository(CurrentSituation)
-            .delete(leftId);
-        }));
-    } catch (_) {
-      throw new CantDeleteAllElements(`Error del servidor al eliminar.`);
-    }
+    leftId = this.excludeWithRelations(leftId, ['equipment']);
 
-    if (leftId.length < ids.length) {
-      throw new CantDeleteAllElements(
-        `No se pudieron borrar todos los elementos.`,
-      );
-    }
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+
+    await this.connection
+      .getRepository(CurrentSituation)
+      .delete(leftId.map((data) => data.id));
+
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+
     return true;
   }
 }
