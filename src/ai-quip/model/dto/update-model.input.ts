@@ -30,7 +30,7 @@ export class UpdateModelInput extends PartialType(CreateModelInput) {
   name?: string;
 
   @Field({
-    description: 'Nombre completo del modelo.',
+    description: 'Código del modelo.',
     nullable: true,
   })
   @AutoMap()

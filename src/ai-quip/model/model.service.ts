@@ -50,6 +50,9 @@ export class ModelService extends CrudServiceBase<Model> {
         where: {
           id: id,
         },
+        relations: [
+          'brand',
+        ],
       });
     });
   }
@@ -73,11 +76,7 @@ export class ModelService extends CrudServiceBase<Model> {
           },
           loadRelationIds: true,
         });
-
       reasign(updateModel, modelOnDB, ['id']);
-      //console.log("Valor de model BK",updateModel);
-      
-
       return await transactionManager.getRepository(Model).save(modelOnDB);
     });
   }
