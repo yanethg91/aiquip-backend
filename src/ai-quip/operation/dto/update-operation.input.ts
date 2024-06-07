@@ -1,13 +1,33 @@
-import { CreateOperationInput } from './create-operation.input';
-import { Field, ID, InputType, PartialType } from '@nestjs/graphql';
+import { NotNumberStringValidator } from '@ai-package/nest-common';
+import { AutoMap } from '@automapper/classes';
+import { Field, InputType } from '@nestjs/graphql';
+import {
+  IsNotEmpty,
+  IsUUID,
+  MaxLength,
+  Validate,
+  ValidateIf,
+} from 'class-validator';
+import { OperationRules } from 'src/config/rules/operation.rules';
+import { GeneralMessages } from 'src/config/util/messages/general.messages';
 
 @InputType()
-export class UpdateOperationInput extends PartialType(CreateOperationInput) {
-  @Field(() => ID)
+export class UpdateOperationInput {
+  @Field(() => String, {
+    description: GeneralMessages.fieldDescription('Operation id'),
+  })
+  @AutoMap()
+  @IsUUID()
+  @IsNotEmpty()
   id: string;
 
-  @Field(() => String, {
-    description: 'Sólo admite letras, acentos y espacio entre palabras.',
+  @Field({
+    nullable: true,
+    description: 'Nombre completo de la Operación',
   })
-  name: string;
+  @AutoMap()
+  @MaxLength(OperationRules.nameLength)
+  @Validate(NotNumberStringValidator)
+  @ValidateIf((object, value) => value !== undefined && value !== null)
+  name?: string;
 }
