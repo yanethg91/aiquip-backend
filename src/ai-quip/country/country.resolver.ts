@@ -1,10 +1,12 @@
-import { Args, Query, Resolver } from '@nestjs/graphql';
-import { CountryService } from './country.service';
-import { Country } from './entities/country.entity';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { UserIp } from '@ai-package/trace-nats';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
+import { Args, Query, Resolver } from '@nestjs/graphql';
+import { CountryService } from './country.service';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';
+import { Country } from './entities/country.entity';
+export { UserIp } from '@ai-package/trace-nats';
 
 @Resolver(() => Country)
 export class CountryResolver {
@@ -17,7 +19,9 @@ export class CountryResolver {
   async getCountry(
     @Args('paginationDto')
     pagination: PaginateDTO,
+    @UserIp() ip: string,
   ): Promise<CountryPaginationDtoOut> {
+    console.log({ ip });
     return await this.service.findAllPagination(pagination);
   }
 
