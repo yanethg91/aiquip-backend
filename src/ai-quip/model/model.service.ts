@@ -60,10 +60,7 @@ export class ModelService extends CrudServiceBase<Model> {
     });
   }
 
-  async updateModel(updateModel: UpdateModelInput,
-
-  ): Promise<Model> {
-    
+  async updateModel(updateModel: UpdateModelInput): Promise<Model> {
     return await this.connection.transaction(async (transactionManager) => {
       const modelOnDB = await transactionManager
         .getRepository(Model)
@@ -76,7 +73,6 @@ export class ModelService extends CrudServiceBase<Model> {
 
       reasign(updateModel, modelOnDB, ['id']);
       //console.log("Valor de model BK",updateModel);
-      
 
       return await transactionManager.getRepository(Model).save(modelOnDB);
     });

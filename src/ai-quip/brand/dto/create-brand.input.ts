@@ -13,7 +13,7 @@ export class CreateBrandInput {
   @AutoMap()
   @MaxLength(BrandRules.nameLength)
   @IsNotEmpty()
-  @IsString()  
+  @IsString()
   @Field(() => String)
   name: string;
 }
