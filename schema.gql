@@ -844,8 +844,6 @@ type FuelType {
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
-
-  """Nombre completo del modelo."""
   name: String!
 
   """Código del modelo."""
@@ -858,8 +856,6 @@ type ModelDto {
 type BrandDto {
   """Brand id database column. Type: string"""
   id: String!
-
-  """Nombre completo de la marca."""
   name: String!
 
   """Modelos"""
@@ -1023,8 +1019,6 @@ type EquipmentClassifierPaginationDtoOut {
 type EquipmentTypeDto {
   """EquipmentTypeTest id database column. Type: string"""
   id: String!
-
-  """Nombre completo del tipo de equipo."""
   name: String!
 
   """Iniciales del tipo de equipo."""
@@ -1296,7 +1290,10 @@ type ModelPaginationDtoOut {
 }
 
 type OperationDto {
-  id: ID!
+  """Operation id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la Operación"""
   name: String!
 }
 
@@ -1761,12 +1758,10 @@ input UpdateTechnicalStateInput {
 }
 
 input CreateBrandInput {
-  """Nombre completo de la marca."""
   name: String!
 }
 
 input UpdateBrandInput {
-  """Nombre completo de la marca."""
   name: String
 
   """Brand id database column. Type: string"""
@@ -1774,7 +1769,6 @@ input UpdateBrandInput {
 }
 
 input CreateModelInput {
-  """Nombre completo del modelo."""
   name: String!
 
   """Nombre completo del modelo."""
@@ -1785,10 +1779,9 @@ input CreateModelInput {
 }
 
 input UpdateModelInput {
-  """Nombre completo del modelo."""
   name: String
 
-  """Nombre completo del modelo."""
+  """Código del modelo."""
   code: String
 
   """Marca"""
@@ -1799,7 +1792,6 @@ input UpdateModelInput {
 }
 
 input CreateEquipmentTypeInput {
-  """Nombre completo del tipo de equipo."""
   name: String!
 
   """Iniciales del tipo de equipo."""
@@ -1813,7 +1805,6 @@ input CreateEquipmentTypeInput {
 }
 
 input UpdateEquipmentTypeInput {
-  """Nombre completo del tipo de equipo."""
   name: String
 
   """Iniciales del tipo de equipo."""
@@ -2123,14 +2114,16 @@ input CreateDepreciationInput {
 }
 
 input CreateOperationInput {
-  """Sólo admite letras, acentos y espacio entre palabras."""
+  """Nombre completo la Operación."""
   name: String!
 }
 
 input UpdateOperationInput {
-  """Sólo admite letras, acentos y espacio entre palabras."""
-  name: String!
-  id: ID!
+  """Operation id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la Operación"""
+  name: String
 }
 
 input CreateRequestsForTransfersDowngradesDto {

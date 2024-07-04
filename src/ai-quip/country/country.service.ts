@@ -3,16 +3,21 @@ import {
   PaginateDTO,
   Pagination,
 } from '@ai-package/nest-common';
+import { NatsClientService } from '@ai-package/trace-nats';
 import { Inject, Injectable } from '@nestjs/common';
+import { PROJECT_INFO } from 'src/common/const/project-info.const';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
+import { CreateCountryInput } from './dto/create-country.dto';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';
 import { Country } from './entities/country.entity';
-import { CreateCountryInput } from './dto/create-country.dto';
 
 @Injectable()
 export class CountryService extends CrudServiceBase<Country> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(
+    @Inject(DATA_CONNECTION) private connection: DataSource,
+    private natsService: NatsClientService,
+  ) {
     super(connection.getRepository(Country));
   }
 
@@ -28,6 +33,21 @@ export class CountryService extends CrudServiceBase<Country> {
       select,
       reports,
     } = paginate;
+
+    this.natsService.send({
+      application: PROJECT_INFO.name,
+      date: new Date(),
+      description: {
+        data: { paginate },
+        method: 'findAllPagination',
+        module: CountryService.name,
+      },
+      entity: 'Sandbox',
+      ipClient: 'Sandbox',
+      traceType: 'acceso',
+      user: 'Emilio',
+    });
+
     return await Pagination.paginate(
       skip,
       take,
