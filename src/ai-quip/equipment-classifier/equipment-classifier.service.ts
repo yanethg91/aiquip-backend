@@ -86,9 +86,9 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
           },
           loadRelationIds: true,
         });
-        console.log("antes del reasign",classifierOnDB);
+      console.log('antes del reasign', classifierOnDB);
       reasign(updateEquipmentClassifier, classifierOnDB, ['id']);
-      console.log("despues del reasign",classifierOnDB);
+      console.log('despues del reasign', classifierOnDB);
       return await transactionManager
         .getRepository(EquipmentClassifier)
         .save(classifierOnDB);

@@ -49,9 +49,7 @@ export class ModelService extends CrudServiceBase<Model> {
         where: {
           id: id,
         },
-        relations: [
-          'brand',
-        ],
+        relations: ['brand'],
       });
     });
   }

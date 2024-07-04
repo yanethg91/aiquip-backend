@@ -7,15 +7,6 @@
   resolved "https://git.netcons.com.cu/api/v4/projects/45/packages/npm/@ai-package/nest-common/-/@ai-package/nest-common-9.1.8.tgz#32c163d7795c3a78da9568152e149a4ce414912e"
   integrity sha1-MsFj13lcOnjalWgVLhSaTOQUkS4=
 
-"@ai-package/trace-nats@^1.0.1":
-  version "1.0.1"
-  resolved "https://git.netcons.com.cu/api/v4/projects/166/packages/npm/@ai-package/trace-nats/-/@ai-package/trace-nats-1.0.1.tgz#e43bc1e4b0ffc2b41c78782731fb968d82d78f26"
-  integrity sha1-5DvB5LD/wrQceHgnMfuWjYLXjyY=
-  dependencies:
-    "@nestjs/microservices" "10.3.8"
-    nats "^2.26.0"
-    opossum "^8.1.4"
-
 "@ampproject/remapping@^2.2.0":
   version "2.2.0"
   resolved "https://registry.npmjs.org/@ampproject/remapping/-/remapping-2.2.0.tgz"
@@ -1173,14 +1164,6 @@
   version "1.2.2"
   resolved "https://registry.npmjs.org/@nestjs/mapped-types/-/mapped-types-1.2.2.tgz"
   integrity sha512-3dHxLXs3M0GPiriAcCFFJQHoDFUuzTD5w6JDhE7TyfT89YKpe6tcCCIqOZWdXmt9AZjjK30RkHRSFF+QEnWFQg==
-
-"@nestjs/microservices@10.3.8":
-  version "10.3.8"
-  resolved "https://registry.yarnpkg.com/@nestjs/microservices/-/microservices-10.3.8.tgz#0460731554e73622104ac66049cdcb83a0d8a828"
-  integrity sha512-cLe+4Nfj2ZTSHg+DFauqMswGvjn3UO4cI15haohIlLRAD2nw74vqRA38RORj5urWjxK+osfgA5GUYWRjFlXpsQ==
-  dependencies:
-    iterare "1.2.1"
-    tslib "2.6.2"
 
 "@nestjs/microservices@9.0.0":
   version "9.0.0"
@@ -4819,13 +4802,6 @@ mz@^2.4.0:
     object-assign "^4.0.1"
     thenify-all "^1.0.0"
 
-nats@^2.26.0:
-  version "2.26.0"
-  resolved "https://registry.yarnpkg.com/nats/-/nats-2.26.0.tgz#fc515a68eb8071f189de0a9d476366cc4e399509"
-  integrity sha512-Inal+dsFpWtqZ5K/ea735yW162RMzKK6hg+5YXXvnXiF2BYxADGfuDsOTZsDLQkQHGV904Hp5fHB+t0P8qNDyg==
-  dependencies:
-    nkeys.js "1.1.0"
-
 natural-compare-lite@^1.4.0:
   version "1.4.0"
   resolved "https://registry.npmjs.org/natural-compare-lite/-/natural-compare-lite-1.4.0.tgz"
@@ -4852,13 +4828,6 @@ nest-winston@^1.9.1:
   integrity sha512-L3fjIfas+7ZziKsCQiTYvTVw0Hpv3oN4TDnbLLYLIQgKLNpzQyf/2yZv1/buDPMrGJKrNPwiHLoifjGHon34+A==
   dependencies:
     fast-safe-stringify "^2.1.1"
-
-nkeys.js@1.1.0:
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/nkeys.js/-/nkeys.js-1.1.0.tgz#de83a9a13f396c5b6d7c412788f4b9f7f35d4c18"
-  integrity sha512-tB/a0shZL5UZWSwsoeyqfTszONTt4k2YS0tuQioMOD180+MbombYVgzDUYHlx+gejYK6rgf08n/2Df99WY0Sxg==
-  dependencies:
-    tweetnacl "1.0.3"
 
 node-abort-controller@^3.0.1:
   version "3.1.1"
@@ -4970,11 +4939,6 @@ onetime@^5.1.0, onetime@^5.1.2:
   integrity sha512-kbpaSSGJTWdAY5KPVeMOKXSrPtr8C8C7wodJbcsd51jRnmD+GZu8Y0VoU6Dm5Z4vWr0Ig/1NKuWRKf7j5aaYSg==
   dependencies:
     mimic-fn "^2.1.0"
-
-opossum@^8.1.4:
-  version "8.1.4"
-  resolved "https://registry.yarnpkg.com/opossum/-/opossum-8.1.4.tgz#2fa05e252bff7b936218b7f56909cb705e51d370"
-  integrity sha512-ktDDCD2MKX7yx8ZLtt57JrUE0IyYJthmTyXtaF4dEdPYHvX0kkWRiKkQkhEjtZnTNN5y1ErMriKNqOLqgpYXtQ==
 
 optionator@^0.9.1:
   version "0.9.1"
@@ -6138,11 +6102,6 @@ tsutils@^3.21.0:
   integrity sha512-mHKK3iUXL+3UF6xL5k0PEhKRUBKPBCv/+RkEOpjRWxxx27KKRBmmA60A9pgOUvMi8GKhRMPEmjBRPzs2W7O1OA==
   dependencies:
     tslib "^1.8.1"
-
-tweetnacl@1.0.3:
-  version "1.0.3"
-  resolved "https://registry.yarnpkg.com/tweetnacl/-/tweetnacl-1.0.3.tgz#ac0af71680458d8a6378d0d0d050ab1407d35596"
-  integrity sha512-6rt+RN7aOi1nGMyC4Xa5DdYiukl2UWCbcJft7YhxReBGQD7OAM8Pbxw6YMo4r2diNEA8FEmu32YOn9rhaiE5yw==
 
 type-check@^0.4.0, type-check@~0.4.0:
   version "0.4.0"
