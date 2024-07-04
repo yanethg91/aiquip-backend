@@ -1,4 +1,3 @@
-import { NatsClientService } from '@ai-package/trace-nats';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSourceConnection } from 'src/config/type-orm/datasource.module';
@@ -8,6 +7,6 @@ import { Country } from './entities/country.entity';
 
 @Module({
   imports: [DataSourceConnection, TypeOrmModule.forFeature([Country])],
-  providers: [CountryResolver, CountryService, NatsClientService],
+  providers: [CountryResolver, CountryService],
 })
 export class CountryModule {}

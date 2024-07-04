@@ -16,7 +16,7 @@ import { UpdateCurrentSituationInput } from './dto/update-current-situation.inpu
 import { CurrentSituation } from './entities/current-situation.entity';
 
 @Injectable()
-export class CurrentSituationService extends CrudServiceBase<CurrentSituation>{
+export class CurrentSituationService extends CrudServiceBase<CurrentSituation> {
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
     super(connection.getRepository(CurrentSituation));
   }

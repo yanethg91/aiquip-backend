@@ -16,7 +16,7 @@ import { UpdateTechnicalStateInput } from './dto/update-technical-state.input';
 import { TechnicalState } from './entities/technical-state.entity';
 
 @Injectable()
-export class TechnicalStateService extends CrudServiceBase<TechnicalState>{
+export class TechnicalStateService extends CrudServiceBase<TechnicalState> {
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
     super(connection.getRepository(TechnicalState));
   }
