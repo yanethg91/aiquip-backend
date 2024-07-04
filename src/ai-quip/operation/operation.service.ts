@@ -8,6 +8,8 @@ import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
+  ValidatorsCustom,
+  reasign,
 } from '@ai-package/nest-common';
 import { OperationPaginationDtoOut } from './dto/pagination-operation.dto';
 
@@ -15,12 +17,6 @@ import { OperationPaginationDtoOut } from './dto/pagination-operation.dto';
 export class OperationService extends CrudServiceBase<Operation> {
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
     super(connection.getRepository(Operation));
-  }
-
-  async create(createOperationInput: CreateOperationInput): Promise<Operation> {
-    return await this.connection
-      .getRepository(Operation)
-      .save(createOperationInput);
   }
 
   async findAllPagination(
@@ -48,36 +44,53 @@ export class OperationService extends CrudServiceBase<Operation> {
   }
 
   async findOne(id: string): Promise<Operation> {
-    return await this.connection.getRepository(Operation).findOneOrFail({
-      where: {
-        id: id,
-      },
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager.getRepository(Operation).findOneOrFail({
+        where: {
+          id: id,
+        },
+      });
     });
   }
 
-  async update(updateOperationInput: UpdateOperationInput): Promise<Operation> {
-    return await this.connection
-      .getRepository(Operation)
-      .save(updateOperationInput);
+  async createOperation(
+    createOperation: CreateOperationInput,
+  ): Promise<Operation> {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager
+        .getRepository(Operation)
+        .save(createOperation);
+    });
   }
 
-  async remove(ids: string[]): Promise<boolean> {
-    // ValidatorsCustom.emptyArray(ids);
-    //
-    // let leftId: Operation[] = await this.findByIds(ids, true);
-    //
-    // leftId = this.excludeWithRelations(leftId, ['classifier']);
-    //
-    // ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
-    //
-    // await this.connection
-    //   .getRepository(Operation)
-    //   .delete(leftId.map((data) => data.id));
-    //
-    // ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
-    // TODO: Incluir validaciones de solo eliminar si no se utilizan en otro campo
-    await this.connection.getRepository(Operation).delete(ids);
+  async updateOperation(
+    updateOperation: UpdateOperationInput,
+  ): Promise<Operation> {
+    return await this.connection.transaction(async (transactionManager) => {
+      const operationOnDB = await transactionManager
+        .getRepository(Operation)
+        .findOne({
+          where: {
+            id: updateOperation.id,
+          },
+        });
 
+      reasign(updateOperation, operationOnDB, ['id']);
+
+      return await transactionManager
+        .getRepository(Operation)
+        .save(operationOnDB);
+    });
+  }
+
+  async removeOperation(ids: string[]): Promise<boolean> {
+    ValidatorsCustom.emptyArray(ids);
+    const leftId: Operation[] = await this.findByIds(ids, true);
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+    await this.connection
+      .getRepository(Operation)
+      .delete(leftId.map((data) => data.id));
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
     return true;
   }
 }

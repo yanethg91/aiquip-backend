@@ -1290,7 +1290,10 @@ type ModelPaginationDtoOut {
 }
 
 type OperationDto {
-  id: ID!
+  """Operation id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la Operación"""
   name: String!
 }
 
@@ -1778,7 +1781,7 @@ input CreateModelInput {
 input UpdateModelInput {
   name: String
 
-  """Nombre completo del modelo."""
+  """Código del modelo."""
   code: String
 
   """Marca"""
@@ -2111,14 +2114,16 @@ input CreateDepreciationInput {
 }
 
 input CreateOperationInput {
-  """Sólo admite letras, acentos y espacio entre palabras."""
+  """Nombre completo la Operación."""
   name: String!
 }
 
 input UpdateOperationInput {
-  """Sólo admite letras, acentos y espacio entre palabras."""
-  name: String!
-  id: ID!
+  """Operation id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la Operación"""
+  name: String
 }
 
 input CreateRequestsForTransfersDowngradesDto {
