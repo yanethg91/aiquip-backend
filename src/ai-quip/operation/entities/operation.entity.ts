@@ -15,7 +15,7 @@ export class Operation extends CBaseEntity {
     unique: OperationRules.nameUnique,
     nullable: OperationRules.nameNull,
     length: OperationRules.nameLength,
-    default: '-'
+    default: '-',
   })
   @Field({
     description: 'Nombre completo de la Operación',
