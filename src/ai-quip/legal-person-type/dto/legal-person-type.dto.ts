@@ -18,7 +18,9 @@ export class LegalPersonTypeDto {
   @AutoMap()
   initials: string;
 
-  @Field({ description: 'Nombre completo del tipo de estructura organizativa.' })
+  @Field({
+    description: 'Nombre completo del tipo de estructura organizativa.',
+  })
   @AutoMap()
   name: string;
 }
