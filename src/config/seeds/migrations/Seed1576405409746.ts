@@ -4,12 +4,10 @@ import { DATA_CONNECTION } from '../../type-orm/datasource.module';
 
 import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
 import { LEGAL_PERSON_REGISTRY } from '../legal-person-registry.seed';
 import { LEGAL_PERSON_TYPE_SEED } from '../legal-person-type.seed';
-import { LEGAL_PERSON } from '../legal-person.seed';
 
-export class Seed1576405409745 implements MigrationInterface {
+export class Seed1576405409747 implements MigrationInterface {
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
 
   public async up(_: QueryRunner): Promise<void> {
@@ -19,7 +17,7 @@ export class Seed1576405409745 implements MigrationInterface {
     await this.connection
       .getRepository(LegalPersonType)
       .save(LEGAL_PERSON_TYPE_SEED);
-    await this.connection.getRepository(LegalPerson).save(LEGAL_PERSON);
+    // await this.connection.getRepository(LegalPerson).save(LEGAL_PERSON);
     console.log('Legal Person Seeded');
   }
 
