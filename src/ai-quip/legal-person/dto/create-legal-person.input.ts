@@ -1,8 +1,8 @@
+import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsString } from '@nestjs/class-validator';
 import { Field, InputType } from '@nestjs/graphql';
 import { IsUUID, Validate, ValidateIf } from 'class-validator';
-import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
 import { LegalPerson } from '../entities/legal-person.entity';
@@ -28,6 +28,18 @@ export class CreateLegalPersonInput {
   @Validate(NotNumberStringValidator)
   name: string;
 
+  @Field({ description: 'Dirección donde está establecida.', nullable: true })
+  @AutoMap()
+  @Validate(NotNumberStringValidator)
+  @ValidateIf((object, value) => value !== undefined || null)
+  address?: string;
+
+  @Field({ description: 'Persona titular.', nullable: true })
+  @AutoMap()
+  @Validate(NotNumberStringValidator)
+  @ValidateIf((object, value) => value !== undefined || null)
+  titular?: string;
+
   /** FK */
   @Field(() => String, {
     description: 'Legal Person Registry ID',
@@ -44,6 +56,15 @@ export class CreateLegalPersonInput {
   @IsNotEmpty()
   legalPersonType: LegalPersonType;
 
+  @Field(() => String, {
+    description: 'Legal Person Attended By Id',
+    nullable: true,
+  })
+  @IsUUID()
+  @IsNotEmpty()
+  @ValidateIf((object, value) => value !== undefined || null)
+  attendedBy?: LegalPerson;
+
   /** Structure */
   @Field(() => String, {
     description: 'Legal Person Structure Parent Id',
@@ -53,13 +74,4 @@ export class CreateLegalPersonInput {
   @IsNotEmpty()
   @ValidateIf((object, value) => value !== undefined || null)
   legalParent?: LegalPerson;
-
-  @Field(() => String, {
-    description: 'Legal Person Structure Children Id',
-    nullable: true,
-  })
-  @IsUUID()
-  @IsNotEmpty()
-  @ValidateIf((object, value) => value !== undefined || null)
-  legalChildren?: LegalPerson[];
 }

@@ -1,6 +1,6 @@
-import { Field, InputType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsString } from '@nestjs/class-validator';
+import { Field, InputType } from '@nestjs/graphql';
 
 @InputType()
 export class CreateLegalPersonTypeInput {
@@ -16,7 +16,9 @@ export class CreateLegalPersonTypeInput {
   @IsString()
   initials: string;
 
-  @Field({ description: 'Nombre completo del tipo de estructura organizativ.' })
+  @Field({
+    description: 'Nombre completo del tipo de estructura organizativa.',
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()

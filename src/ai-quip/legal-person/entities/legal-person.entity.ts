@@ -8,6 +8,7 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   Tree,
   TreeChildren,
   TreeParent,
@@ -43,6 +44,16 @@ export class LegalPerson extends CBaseEntity {
   @Validate(NotNumberStringValidator)
   name: string;
 
+  @Column({ type: 'varchar', default: '-' })
+  @Field({ description: 'Dirección donde está establecida.', nullable: true })
+  @AutoMap()
+  address?: string;
+
+  @Column({ type: 'varchar', default: '-' })
+  @Field({ description: 'Persona titular.', nullable: true })
+  @AutoMap()
+  titular?: string;
+
   /** FK */
 
   @ManyToOne(() => LegalPersonRegistry, (l) => l.legalPeople, {
@@ -65,6 +76,26 @@ export class LegalPerson extends CBaseEntity {
   @AutoMap()
   legalPersonType: LegalPersonType;
 
+  @ManyToOne(() => LegalPerson, (l) => l.attendedByChildren, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'attended_by' })
+  @Field(() => LegalPersonType, {
+    description: 'Atendido Por',
+    nullable: true,
+  })
+  @AutoMap()
+  attendedBy?: LegalPerson;
+
+  @OneToMany(() => LegalPerson, (r) => r.attendedBy, { cascade: true })
+  @Field(() => [LegalPerson], {
+    nullable: true,
+    description: 'Resgistro público de personas jurídicas.',
+  })
+  @AutoMap()
+  attendedByChildren?: LegalPerson[];
+
   /** Structure */
 
   @TreeParent({ onDelete: 'CASCADE' })
@@ -73,7 +104,7 @@ export class LegalPerson extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  legalParent: LegalPerson;
+  legalParent?: LegalPerson;
 
   @TreeChildren({ cascade: true })
   @Field(() => [LegalPerson], {
