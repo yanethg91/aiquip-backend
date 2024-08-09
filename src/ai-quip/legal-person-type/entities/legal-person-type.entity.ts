@@ -1,8 +1,8 @@
+import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty } from '@nestjs/class-validator';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { Column, Entity, Index, OneToMany } from 'typeorm';
-import { CBaseEntity } from '@ai-package/nest-common';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()
@@ -23,7 +23,9 @@ export class LegalPersonType extends CBaseEntity {
   initials: string;
 
   @Column({ type: 'varchar' })
-  @Field({ description: 'Nombre completo del tipo de estructura organizativ.' })
+  @Field({
+    description: 'Nombre completo del tipo de estructura organizativa.',
+  })
   @AutoMap()
   @IsNotEmpty()
   name: string;

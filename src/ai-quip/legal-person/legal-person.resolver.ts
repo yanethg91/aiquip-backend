@@ -1,9 +1,12 @@
-import { Args, Query, Resolver } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { LegalPersonService } from './legal-person.service';
 import { LegalPerson } from './entities/legal-person.entity';
+import { CreateLegalPersonInput } from './dto/create-legal-person.input';
+import { UpdateLegalPersonInput } from './dto/update-legal-person.input';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
+import { LegalPersonDto } from './dto/legal-person.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 
 @Resolver(() => LegalPerson)
@@ -19,5 +22,30 @@ export class LegalPersonResolver {
     pagination: PaginateDTO,
   ): Promise<LegalPersonPaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
+  }
+
+  @Mutation(() => LegalPersonDto)
+  async createLegalPerson(
+    @Args('createLegalPerson')
+    legalPersonInput: CreateLegalPersonInput,
+  ): Promise<LegalPersonDto> {
+    return await this.service.createLegalPerson(legalPersonInput);
+  }
+
+  @Mutation(() => LegalPerson)
+  async updateLegalPerson(
+    @Args('updateLegalPerson')
+    legalPersonInput: UpdateLegalPersonInput,
+  ): Promise<LegalPersonDto> {
+    return await this.service.updateLegalPerson(legalPersonInput);
+  }
+
+  @Mutation(() => Boolean)
+  async removeLegalPerson(
+    @Args('ids', { type: () => [String] })
+    input: string[],
+  ): Promise<boolean> {
+    await this.service.remove(input);
+    return true;
   }
 }

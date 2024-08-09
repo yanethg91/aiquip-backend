@@ -752,7 +752,7 @@ type LegalPersonType {
   """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
   initials: String!
 
-  """Nombre completo del tipo de estructura organizativ."""
+  """Nombre completo del tipo de estructura organizativa."""
   name: String!
 
   """Resgistro público de personas jurídicas."""
@@ -782,11 +782,23 @@ type LegalPerson {
   """Nombre completo de la persona jurídica."""
   name: String!
 
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
   """Registro Público al cual pertenece."""
   legalPersonRegistry: LegalPersonRegistry!
 
   """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
   legalPersonType: LegalPersonType!
+
+  """Atendido Por"""
+  attendedBy: LegalPersonType
+
+  """Resgistro público de personas jurídicas."""
+  attendedByChildren: [LegalPerson!]
   legalParent: LegalPerson
 
   """Tree children"""
@@ -1169,7 +1181,7 @@ type LegalPersonTypeDto {
   """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
   initials: String!
 
-  """Nombre completo del tipo de estructura organizativ."""
+  """Nombre completo del tipo de estructura organizativa."""
   name: String!
 }
 
@@ -1188,11 +1200,23 @@ type LegalPersonDto {
   """Nombre completo de la persona jurídica."""
   name: String!
 
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
   """Legal Person Registry"""
   legalPersonRegistry: LegalPersonRegistryDto!
 
   """Legal Person Registry"""
   legalPersonType: LegalPersonTypeDto!
+
+  """Legal Person Registry"""
+  attendedBy: LegalPersonDto
+
+  """Legal Person Registry"""
+  attendedByChildren: [LegalPersonDto!]
 
   """Legal Person"""
   legalParent: LegalPersonDto!
@@ -1622,6 +1646,15 @@ type Mutation {
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
   updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
   removeEquipmentClassifier(ids: [String!]!): Boolean!
+  createLegalPerson(createLegalPerson: CreateLegalPersonInput!): LegalPersonDto!
+  updateLegalPerson(updateLegalPerson: UpdateLegalPersonInput!): LegalPerson!
+  removeLegalPerson(ids: [String!]!): Boolean!
+  createLegalPersonRegistry(createLegalPersonRegistry: CreateLegalPersonRegistryInput!): LegalPersonRegistryDto!
+  updateLegalPersonRegistry(updateLegalPersonRegistry: UpdateLegalPersonRegistryInput!): LegalPersonRegistry!
+  removeLegalPersonRegistry(ids: [String!]!): Boolean!
+  createLegalPersonType(createLegalPersonType: CreateLegalPersonTypeInput!): LegalPersonTypeDto!
+  updateLegalPersonType(updateLegalPersonType: UpdateLegalPersonTypeInput!): LegalPersonType!
+  removeLegalPersonType(ids: [String!]!): Boolean!
   createDepreciation(createDepreciation: CreateDepreciationInput!): DepreciationDto!
   removeDepreciation(ids: [String!]!): Boolean!
   createOperation(createOperationInput: CreateOperationInput!): OperationDto!
@@ -2093,6 +2126,105 @@ input UpdateEquipmentClassifierInput {
   model: String!
 
   """Documento del mincon id database column. Type: string"""
+  id: String!
+}
+
+input CreateLegalPersonInput {
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Legal Person Registry ID"""
+  legalPersonRegistry: String!
+
+  """Legal Person Type ID"""
+  legalPersonType: String!
+
+  """Legal Person Attended By Id"""
+  attendedBy: String
+
+  """Legal Person Structure Parent Id"""
+  legalParent: String
+}
+
+input UpdateLegalPersonInput {
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String
+
+  """Nombre completo de la persona jurídica."""
+  name: String
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Legal Person Registry ID"""
+  legalPersonRegistry: String
+
+  """Legal Person Type ID"""
+  legalPersonType: String
+
+  """Legal Person Attended By Id"""
+  attendedBy: String
+
+  """Legal Person Structure Parent Id"""
+  legalParent: String
+
+  """LegalPerson id database column. Type: string"""
+  id: String!
+}
+
+input CreateLegalPersonRegistryInput {
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String!
+
+  """Nombre completo del registro público."""
+  name: String!
+}
+
+input UpdateLegalPersonRegistryInput {
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String
+
+  """Nombre completo del registro público."""
+  name: String
+
+  """LegalPersonRegistry id database column. Type: string"""
+  id: String!
+}
+
+input CreateLegalPersonTypeInput {
+  """Código único."""
+  code: String!
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
+  initials: String!
+
+  """Nombre completo del tipo de estructura organizativa."""
+  name: String!
+}
+
+input UpdateLegalPersonTypeInput {
+  """Código único."""
+  code: String
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
+  initials: String
+
+  """Nombre completo del tipo de estructura organizativa."""
+  name: String
+
+  """LegalPerson id database column. Type: string"""
   id: String!
 }
 
