@@ -7,7 +7,7 @@ import { WinstonModule } from 'nest-winston';
 import { format, transports } from 'winston';
 import DailyRotateFile from 'winston-daily-rotate-file';
 import { AppModule } from './app.module';
-import { Seed1576405409747 } from './config/seeds/migrations/Seed1576405409746';
+import { Seed1576405409740 } from './config/seeds/migrations/Seed1576405409740';
 import { DataSourceConfig } from './config/type-orm/datasource.config';
 
 async function bootstrap(): Promise<void> {
@@ -89,7 +89,7 @@ async function bootstrap(): Promise<void> {
   DataSourceConfig.getConnection(config).migrations.push(
     ...[
       // new Seed1576405409745(DataSourceConfig.getConnection(config)),
-      new Seed1576405409747(DataSourceConfig.getConnection(config)),
+      new Seed1576405409740(DataSourceConfig.getConnection(config)),
       // new Seed1635081287026(DataSourceConfig.getConnection(config)),
     ],
   );
