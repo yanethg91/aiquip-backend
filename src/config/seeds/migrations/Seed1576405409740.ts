@@ -14,7 +14,7 @@ export class Seed1576405409740 implements MigrationInterface {
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
 
   public async up(_: QueryRunner): Promise<void> {
-    await this.down(_);
+    // await this.down(_);
     await this.connection
       .getRepository(LegalPersonRegistry)
       .save(LEGAL_PERSON_REGISTRY);

@@ -96,8 +96,8 @@ async function bootstrap(): Promise<void> {
 
   await DataSourceConfig.getConnection(config).runMigrations();
 
-  if (config.get('RUN_MIGRATIONS_ON_START') == true)
-    await DataSourceConfig.getConnection(config).runMigrations();
+  // if (config.get('RUN_MIGRATIONS_ON_START') == true)
+  //   await DataSourceConfig.getConnection(config).runMigrations();
 
   useContainer(app.select(AppModule), { fallbackOnErrors: true });
   app.useGlobalPipes(new ValidationPipe());
