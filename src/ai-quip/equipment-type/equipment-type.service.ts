@@ -13,6 +13,7 @@ import { DataSource } from 'typeorm';
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
 import { EquipmentType } from './entities/equipment-type.entity';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
+import { Country } from '../country/entities/country.entity';
 
 @Injectable()
 export class EquipmentTypeService extends CrudServiceBase<EquipmentType> {
@@ -104,5 +105,16 @@ export class EquipmentTypeService extends CrudServiceBase<EquipmentType> {
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
     return true;
+  }
+
+  async getEquipmentTypeCodeByName(name: string): Promise<string> {
+    return await this.connection.transaction(async (transactionManager) => {
+      const equipmentType = await transactionManager
+        .getRepository(EquipmentType)
+        .findOne({
+          where: { name },
+        });
+      return equipmentType ? equipmentType.code : null;
+    });
   }
 }
