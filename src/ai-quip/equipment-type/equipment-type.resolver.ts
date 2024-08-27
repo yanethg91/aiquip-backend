@@ -29,6 +29,11 @@ export class EquipmentTypeResolver {
   //  return this.equipmenttypeService.findOne(id);
   //}
 
+  @Query(() => String, { nullable: true })
+  getEquipmentTypeCodeByName(@Args('name') name: string): Promise<string> {
+    return this.service.getEquipmentTypeCodeByName(name);
+  }
+
   @Mutation(() => EquipmentTypeDto)
   async createEquipmentType(
     @Args('createEquipmentType')

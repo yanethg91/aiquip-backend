@@ -12,6 +12,8 @@ import { CreateModelInput } from './dto/create-model.input';
 import { ModelPaginationDtoOut } from './dto/pagination-model.dto';
 import { UpdateModelInput } from './dto/update-model.input';
 import { Model } from './entities/model.entity';
+import { Args, Query } from '@nestjs/graphql';
+import { Country } from '../country/entities/country.entity';
 
 @Injectable()
 export class ModelService extends CrudServiceBase<Model> {
@@ -51,6 +53,15 @@ export class ModelService extends CrudServiceBase<Model> {
         },
         relations: ['brand'],
       });
+    });
+  }
+
+  async getModelCodeByName(name: string): Promise<string> {
+    return await this.connection.transaction(async (transactionManager) => {
+      const model = await transactionManager.getRepository(Model).findOne({
+        where: { name },
+      });
+      return model ? model.code : null;
     });
   }
 

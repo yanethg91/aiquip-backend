@@ -29,6 +29,11 @@ export class ModelResolver {
   //  return this.ModelService.findOne(id);
   //}
 
+  @Query(() => String, { nullable: true })
+  getModelCodeByName(@Args('name') name: string): Promise<string> {
+    return this.service.getModelCodeByName(name);
+  }
+
   @Mutation(() => ModelDto)
   async createModel(
     @Args('createModel')
