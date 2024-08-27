@@ -51,6 +51,15 @@ export class CountryService extends CrudServiceBase<Country> {
     });
   }
 
+  async getCountryCodeByName(name: string): Promise<string> {
+    return await this.connection.transaction(async (transactionManager) => {
+      const country = await transactionManager.getRepository(Country).findOne({
+        where: { name },
+      });
+      return country ? country.code : null;
+    });
+  }
+
   async createCountry(createCountry: CreateCountryInput): Promise<Country> {
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
