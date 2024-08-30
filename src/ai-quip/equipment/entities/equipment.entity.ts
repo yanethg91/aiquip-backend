@@ -12,6 +12,7 @@ import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-s
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -323,4 +324,16 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   equipmentWheel: EquipmentWheel[];
+
+  @ManyToOne(() => LegalPerson, (b) => b.equipments, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'legal_person_id' })
+  @Field(() => LegalPerson, {
+    description: 'Entidad',
+    nullable: true,
+  })
+  @AutoMap()
+  legalPerson: LegalPerson;
 }

@@ -15,6 +15,7 @@ import {
 } from 'typeorm';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
+import { Equipment } from '../../equipment/entities/equipment.entity';
 
 @ObjectType()
 @Tree('closure-table', {
@@ -113,4 +114,8 @@ export class LegalPerson extends CBaseEntity {
   })
   @AutoMap()
   legalChildren: LegalPerson[];
+
+  @OneToMany(() => Equipment, (e) => e.legalPerson, { cascade: true })
+  @Field(() => [Equipment], { nullable: true })
+  equipments: Equipment[];
 }
