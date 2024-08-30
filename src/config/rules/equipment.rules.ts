@@ -11,6 +11,7 @@ export class EquipmentRules {
   static currentUnique = false;
   static technicalUnique = false;
   static provinceUnique = false;
+  static legalpersonUnique = false;
   static valueUnique = false;
   static weigthUnique = false;
   static useLifeUnique = false;
@@ -63,6 +64,7 @@ export class EquipmentRules {
   static currentNull = false;
   static technicalNull = false;
   static provinceNull = false;
+  static legalpersonNull = true;
   static extentNull = true;
   static valueNull = false;
   static weigthNull = true;

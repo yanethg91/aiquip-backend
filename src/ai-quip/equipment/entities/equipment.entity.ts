@@ -294,6 +294,18 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   province: Province;
 
+  @ManyToOne(() => LegalPerson, (l) => l.equipment, {
+    onDelete: 'CASCADE',
+    nullable: EquipmentRules.legalpersonNull,
+  })
+  @JoinColumn({ name: 'legal_person_id' })
+  @Field(() => LegalPerson, {
+    description: 'Entidad del Equipo',
+    nullable: EquipmentRules.legalpersonNull,
+  })
+  @AutoMap()
+  legalPerson: LegalPerson;
+
   @OneToMany(() => Depreciation, (d) => d.equipment, {
     cascade: true,
   })
