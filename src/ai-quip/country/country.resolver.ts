@@ -29,7 +29,6 @@ export class CountryResolver {
     return await this.service.findOne(id);
   }
 
-
   @Query(() => String, { nullable: true })
   getCountryCodeByName(@Args('name') name: string): Promise<string> {
     return this.service.getCountryCodeByName(name);
