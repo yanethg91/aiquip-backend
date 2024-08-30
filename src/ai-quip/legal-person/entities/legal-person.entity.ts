@@ -117,6 +117,5 @@ export class LegalPerson extends CBaseEntity {
 
   @OneToMany(() => Equipment, (e) => e.legalPerson, { cascade: true })
   @Field(() => [Equipment], { nullable: true })
-  @AutoMap()
-  equipment?: Equipment[];
+  equipments: Equipment[];
 }

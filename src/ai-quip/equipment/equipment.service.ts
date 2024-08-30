@@ -76,13 +76,22 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           id: id,
         },
         relations: [
-          'equipment-classifier',
-          'technical_state',
-          'current_situation',
-          'province',
-          'legal_person',
-          'uom',
+          'classifier',
+          'classifier.model',
+          'classifier.brand',
+          'classifier.machineryType',
+          'legalPerson',
         ],
+      });
+    });
+  }
+
+  async findOneById(id: string) {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager.getRepository(Equipment).findOneOrFail({
+        where: {
+          id: id,
+        },
       });
     });
   }
@@ -90,6 +99,9 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
   /**
    * Creates a Equipment Classifier entity
    * @param createEquipment
+   * @param equipmentWheel
+   * @param equipmentBattery
+   * @param equipmentEngine
    */
   async createEquipment(
     createEquipment: CreateEquipmentInput,

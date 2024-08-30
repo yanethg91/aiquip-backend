@@ -336,4 +336,16 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   equipmentWheel: EquipmentWheel[];
+
+  @ManyToOne(() => LegalPerson, (b) => b.equipments, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'legal_person_id' })
+  @Field(() => LegalPerson, {
+    description: 'Entidad',
+    nullable: true,
+  })
+  @AutoMap()
+  legalPerson: LegalPerson;
 }

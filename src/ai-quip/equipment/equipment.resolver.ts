@@ -40,6 +40,18 @@ export class EquipmentResolver {
     return await this.service.findOne(id);
   }
 
+  @Query(() => Equipment, { name: 'findEquipmentById' })
+  async findOneById(@Args('id', { type: () => String }) id: string) {
+    return await this.service.findOneById(id);
+  }
+
+  @Query(() => Equipment, { name: 'findEquipmentByIdWithRelationships' })
+  async findOneByIdWithRelationships(
+    @Args('id', { type: () => String }) id: string,
+  ) {
+    return await this.service.findOne(id);
+  }
+
   @Mutation(() => EquipmentDto)
   async createEquipment(
     @Args('createEquipment')
