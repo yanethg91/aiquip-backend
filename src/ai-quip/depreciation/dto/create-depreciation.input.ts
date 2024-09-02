@@ -5,44 +5,60 @@ import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 
 @InputType()
 export class CreateDepreciationInput {
-  @Field(() => String, {
-    description: 'Mes de la depreciacion',
+  @Field(() => Number, {
+    description: 'Valor inicial',
     nullable: false,
   })
   @AutoMap()
   @IsNotEmpty()
-  month: string;
-
-  @Field(() => String, {
-    description: 'Año de la depreciacion',
-    nullable: false,
-  })
-  @AutoMap()
-  @IsNotEmpty()
-  year: string;
+  initialValue: number;
 
   @Field(() => Number, {
-    description: 'Depreciacion',
+    description: 'Valor contable',
     nullable: false,
   })
   @AutoMap()
   @IsNotEmpty()
-  depreciation: number;
+  bookValue: number;
 
   @Field(() => Number, {
-    description: 'Valor actual',
+    description: 'Tasa a depreciar',
     nullable: false,
   })
   @AutoMap()
   @IsNotEmpty()
-  currentValue: number;
+  rateDepreciation: number;
+
+  @Field(() => Number, {
+    description: 'Depreciación acumulada',
+    nullable: false,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  accumulatedDepreciation: number;
+
+  @Field(() => Number, {
+    description: 'Valor residual',
+    nullable: false,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  residualValue: number;
 
   @Field(() => String, {
-    description: 'Provincia del Equipo',
+    description: 'Equipo',
     nullable: false,
   })
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
   equipment: Equipment;
+
+  @Field(() => String, {
+    description: 'ID del equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  equipmentId: string;
 }

@@ -3,7 +3,6 @@ import { DepreciationService } from './depreciation.service';
 import { Depreciation } from './entities/depreciation.entity';
 import { CreateDepreciationInput } from './dto/create-depreciation.input';
 import { PaginateDTO } from '@ai-package/nest-common';
-import { DepreciationDto } from './dto/depreciation.dto';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
@@ -15,7 +14,7 @@ export class DepreciationResolver {
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
-  @Query(() => DepreciationPaginationDtoOut)
+  @Query(() => DepreciationPaginationDtoOut, { name: 'getDepreciation' })
   async getDepreciation(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -23,7 +22,7 @@ export class DepreciationResolver {
     return await this.service.findAllPagination(pagination);
   }
 
-  @Query(() => Depreciation)
+  @Query(() => Depreciation, { name: 'findOne' })
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -31,16 +30,28 @@ export class DepreciationResolver {
     return await this.service.findOne(id);
   }
 
-  @Mutation(() => DepreciationDto)
+  @Query(() => Depreciation)
+  // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
+  async findOneByEquipmentId(
+    @Args('equipmentId', { type: () => String }) equipmentId: string,
+  ) {
+    return await this.service.findByEquipmentId(equipmentId);
+  }
+
+  @Mutation(() => Boolean)
   async createDepreciation(
     @Args('createDepreciation')
-    depreciationInput: CreateDepreciationInput,
-  ): Promise<DepreciationDto> {
+    createDepreciation: CreateDepreciationInput,
+  ): Promise<boolean> {
+    /*
     return this.mapper.map(
-      await this.service.createDepreciation(depreciationInput),
+      await this.service.createDepreciation(createDepreciation),
       Depreciation,
       DepreciationDto,
     );
+    */
+    console.log(createDepreciation);
+    return await this.service.createDepreciation(createDepreciation);
   }
 
   @Mutation(() => Boolean)

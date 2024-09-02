@@ -10,10 +10,14 @@ import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
+import { EquipmentService } from '../equipment/equipment.service';
 
 @Injectable()
 export class DepreciationService extends CrudServiceBase<Depreciation> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(
+    @Inject(DATA_CONNECTION) private connection: DataSource,
+    private readonly equipmentService: EquipmentService,
+  ) {
     super(connection.getRepository(Depreciation));
   }
 
@@ -36,7 +40,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       sortField,
       this.connection
         .getRepository(Depreciation)
-        .createQueryBuilder('Depreciation'),
+        .createQueryBuilder('depreciation'),
       orSearchFields,
       select,
       reports,
@@ -62,11 +66,22 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
    */
   async createDepreciation(
     createDepreciation: CreateDepreciationInput,
-  ): Promise<Depreciation> {
+  ): Promise<boolean> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager
+      await transactionManager
         .getRepository(Depreciation)
         .save(createDepreciation);
+      return true;
+    });
+  }
+
+  async findByEquipmentId(equipmentId: string) {
+    return await this.connection.transaction(async (transactionManager) => {
+      return transactionManager.getRepository(Depreciation).findOneOrFail({
+        where: {
+          equipmentId: equipmentId,
+        },
+      });
     });
   }
 
