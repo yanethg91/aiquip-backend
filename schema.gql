@@ -46,20 +46,26 @@ type Depreciation {
   """Entity Mutable"""
   is_mutable: Boolean!
 
-  """Mes de la depreciacion"""
-  month: String!
+  """Valor inicial"""
+  initialValue: Float!
 
-  """Año de la depreciacion"""
-  year: String!
+  """Valor contable"""
+  bookValue: Float!
 
-  """Depreciacion"""
-  depreciation: Float!
+  """Tasa a depreciar"""
+  rateDepreciation: Float!
 
-  """Valor actual"""
-  currentValue: Float!
+  """Depreciación acumulada"""
+  accumulatedDepreciation: Float!
 
-  """Provincia del Equipo"""
-  equipment: Equipment!
+  """Valor residual"""
+  residualValue: Float!
+
+  """Equipo"""
+  equipment: String!
+
+  """Id del equipo"""
+  equipmentId: String!
 }
 
 type EquipmentBattery {
@@ -383,6 +389,110 @@ type TechnicalState {
   equipment: [Equipment!]!
 }
 
+type LegalPersonRegistry {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
+  initials: String!
+
+  """Nombre completo del registro público."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
+}
+
+type LegalPersonType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único."""
+  code: String!
+
+  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
+  initials: String!
+
+  """Nombre completo del tipo de estructura organizativa."""
+  name: String!
+
+  """Resgistro público de personas jurídicas."""
+  legalPeople: [LegalPerson!]
+}
+
+type LegalPerson {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String!
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Registro Público al cual pertenece."""
+  legalPersonRegistry: LegalPersonRegistry!
+
+  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
+  legalPersonType: LegalPersonType!
+
+  """Atendido Por"""
+  attendedBy: LegalPersonType
+
+  """Resgistro público de personas jurídicas."""
+  attendedByChildren: [LegalPerson!]
+  legalParent: LegalPerson
+
+  """Tree children"""
+  legalChildren: [LegalPerson]
+  equipments: [Equipment!]
+}
+
 type Equipment {
   """id column"""
   id: String!
@@ -477,6 +587,9 @@ type Equipment {
 
   """Equipment Wheel"""
   equipmentWheel: [EquipmentWheel!]!
+
+  """Entidad"""
+  legalPerson: LegalPerson
 }
 
 type Province {
@@ -729,109 +842,6 @@ type Brand {
   classifier: [EquipmentClassifier!]!
 }
 
-type LegalPersonType {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Código único."""
-  code: String!
-
-  """Tipo de estructura organizativa. [OACE, OSDE, ect]."""
-  initials: String!
-
-  """Nombre completo del tipo de estructura organizativa."""
-  name: String!
-
-  """Resgistro público de personas jurídicas."""
-  legalPeople: [LegalPerson!]
-}
-
-type LegalPerson {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
-  initials: String!
-
-  """Nombre completo de la persona jurídica."""
-  name: String!
-
-  """Dirección donde está establecida."""
-  address: String
-
-  """Persona titular."""
-  titular: String
-
-  """Registro Público al cual pertenece."""
-  legalPersonRegistry: LegalPersonRegistry!
-
-  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
-  legalPersonType: LegalPersonType!
-
-  """Atendido Por"""
-  attendedBy: LegalPersonType
-
-  """Resgistro público de personas jurídicas."""
-  attendedByChildren: [LegalPerson!]
-  legalParent: LegalPerson
-
-  """Tree children"""
-  legalChildren: [LegalPerson]
-}
-
-type LegalPersonRegistry {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
-  initials: String!
-
-  """Nombre completo del registro público."""
-  name: String!
-
-  """Resgistro público de personas jurídicas."""
-  legalPeople: [LegalPerson!]
-}
-
 type FuelType {
   """id column"""
   id: String!
@@ -919,19 +929,25 @@ type DepreciationDto {
   """Id de la Depreciacion"""
   id: String!
 
-  """Mes de la depreciacion"""
-  month: String!
+  """Valor inicial"""
+  initialValue: Float!
 
-  """Año de la depreciacion"""
-  year: String!
+  """Valor contable"""
+  bookValue: Float!
 
-  """Depreciacion"""
-  depreciation: Float!
+  """Tasa a depreciar"""
+  rateDepreciation: Float!
 
-  """Valor actual"""
-  currentValue: Float!
+  """Depreciación acumulada"""
+  accumulatedDepreciation: Float!
 
-  """Provincia del Equipo"""
+  """Valor residual"""
+  residualValue: Float!
+
+  """Equipo"""
+  equipmentId: String!
+
+  """Equipo"""
   equipment: Equipment!
 }
 
@@ -1148,6 +1164,9 @@ type EquipmentDto {
 
   """Equipment Wheel"""
   equipmentWheel: [EquipmentWheel!]!
+
+  """Legal Person"""
+  legalPerson: LegalPerson
 }
 
 type EquipmentPaginationDtoOut {
@@ -1434,12 +1453,17 @@ type Query {
   getTechnicalState(paginationDto: PaginateDTO!): TechnicalStatePaginationDtoOut!
   getBrand(paginationDto: PaginateDTO!): BrandPaginationDtoOut!
   getModel(paginationDto: PaginateDTO!): ModelPaginationDtoOut!
+  getModelCodeByName(name: String!): String
   getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
+  getEquipmentTypeCodeByName(name: String!): String
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
   getEquipment(paginationDto: PaginateDTO!): EquipmentPaginationDtoOut!
   findOne(id: String!): Depreciation!
+  findEquipmentById(id: String!): Equipment!
+  findEquipmentByIdWithRelationships(id: String!): Equipment!
   getEquipmentClassifier(paginationDto: PaginateDTO!): EquipmentClassifierPaginationDtoOut!
   getCountry(paginationDto: PaginateDTO!): CountryPaginationDtoOut!
+  getCountryCodeByName(name: String!): String
   getProvince(paginationDto: PaginateDTO!): ProvincePaginationDtoOut!
   getUom(paginationDto: PaginateDTO!): UomPaginationDtoOut!
   getOneUom(id: String!): UomDto!
@@ -1452,6 +1476,7 @@ type Query {
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
+  findOneByEquipmentId(equipmentId: String!): Depreciation!
   getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
   getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDto!
   getModel126254(paginateDto: PaginateDTO!): Model126254PaginationDtoOut!
@@ -1655,7 +1680,7 @@ type Mutation {
   createLegalPersonType(createLegalPersonType: CreateLegalPersonTypeInput!): LegalPersonTypeDto!
   updateLegalPersonType(updateLegalPersonType: UpdateLegalPersonTypeInput!): LegalPersonType!
   removeLegalPersonType(ids: [String!]!): Boolean!
-  createDepreciation(createDepreciation: CreateDepreciationInput!): DepreciationDto!
+  createDepreciation(createDepreciation: CreateDepreciationInput!): Boolean!
   removeDepreciation(ids: [String!]!): Boolean!
   createOperation(createOperationInput: CreateOperationInput!): OperationDto!
   updateOperation(updateOperationInput: UpdateOperationInput!): OperationDto!
@@ -2229,20 +2254,26 @@ input UpdateLegalPersonTypeInput {
 }
 
 input CreateDepreciationInput {
-  """Mes de la depreciacion"""
-  month: String!
+  """Valor inicial"""
+  initialValue: Float!
 
-  """Año de la depreciacion"""
-  year: String!
+  """Valor contable"""
+  bookValue: Float!
 
-  """Depreciacion"""
-  depreciation: Float!
+  """Tasa a depreciar"""
+  rateDepreciation: Float!
 
-  """Valor actual"""
-  currentValue: Float!
+  """Depreciación acumulada"""
+  accumulatedDepreciation: Float!
 
-  """Provincia del Equipo"""
+  """Valor residual"""
+  residualValue: Float!
+
+  """Equipo"""
   equipment: String!
+
+  """ID del equipo"""
+  equipmentId: String!
 }
 
 input CreateOperationInput {

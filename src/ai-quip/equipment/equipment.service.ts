@@ -77,6 +77,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
         },
         relations: [
           'classifier',
+          'classifier.equipmentType',
           'classifier.model',
           'classifier.brand',
           'classifier.machineryType',
