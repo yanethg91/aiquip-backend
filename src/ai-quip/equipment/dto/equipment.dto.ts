@@ -10,6 +10,7 @@ import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-s
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
+import { Depreciation } from '../../depreciation/entities/depreciation.entity';
 
 @ObjectType()
 export class EquipmentDto {

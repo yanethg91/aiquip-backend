@@ -1458,6 +1458,7 @@ type Query {
   getEquipmentTypeCodeByName(name: String!): String
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
   getEquipment(paginationDto: PaginateDTO!): EquipmentPaginationDtoOut!
+  getEquipmentsEmptyEngineSerialNumber: [Equipment!]!
   findOne(id: String!): Depreciation!
   findEquipmentById(id: String!): Equipment!
   findEquipmentByIdWithRelationships(id: String!): Equipment!

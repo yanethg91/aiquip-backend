@@ -5,7 +5,11 @@ import {
   ValidatorsCustom,
   reasign,
 } from '@ai-package/nest-common';
-import { Inject, Injectable } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { CreateEquipmentBatteryInput } from '../equipment-content/equipment-battery/dto/create-equipment-battery.input';
@@ -18,6 +22,7 @@ import { CreateEquipmentInput } from './dto/create-equipment.input';
 import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
+import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -67,6 +72,43 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       select,
       reports,
     );
+  }
+
+  async findAllWithEmptyEngineSerialNumber(filter?: IEquipmentFilterInterface) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment');
+
+    if (
+      filter &&
+      filter.equipmentEngine &&
+      filter.equipmentEngine.serialNumber !== undefined
+    ) {
+      queryBuilder.leftJoinAndSelect('equipment.equipmentEngine', 'engine');
+
+      if (
+        filter.equipmentEngine.serialNumber === null ||
+        filter.equipmentEngine.serialNumber === ''
+      ) {
+        queryBuilder.where(
+          'engine.serialNumber IS NULL OR engine.serialNumber = :emptyString',
+          { emptyString: '' },
+        );
+      } else {
+        queryBuilder.where('engine.serialNumber = :serialNumber', {
+          serialNumber: filter.equipmentEngine.serialNumber,
+        });
+      }
+    }
+
+    try {
+      return queryBuilder.getMany();
+    } catch (e) {
+      console.log('Error: ', e);
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos con motor sin número de serie.',
+      );
+    }
   }
 
   async findOne(id: string): Promise<Equipment> {
