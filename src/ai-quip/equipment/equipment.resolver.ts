@@ -32,6 +32,17 @@ export class EquipmentResolver {
     );
   }
 
+  @Query(() => [Equipment])
+  async getEquipmentsEmptyEngineSerialNumber() {
+    const equipments = await this.service.findAllWithEmptyEngineSerialNumber({
+      equipmentEngine: {
+        serialNumber: null,
+      },
+    });
+
+    return equipments;
+  }
+
   @Query(() => Equipment)
   async findOne(
     @Args('id', { type: () => String })
