@@ -138,4 +138,20 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
   }
+
+  getAllDescendants(legalPerson: LegalPerson) {
+    const descendants: LegalPerson[] = [];
+    if (!legalPerson) {
+      return descendants;
+    }
+
+    descendants.push(legalPerson);
+    if (legalPerson.legalChildren) {
+      for (const child of legalPerson.legalChildren) {
+        descendants.push(...this.getAllDescendants(child));
+      }
+    }
+
+    return descendants;
+  }
 }

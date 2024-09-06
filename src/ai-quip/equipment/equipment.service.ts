@@ -77,7 +77,17 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
   async findAllWithEmptyEngineSerialNumber(filter?: IEquipmentFilterInterface) {
     const queryBuilder = this.connection
       .getRepository(Equipment)
-      .createQueryBuilder('equipment');
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.province', 'province')
+      .leftJoinAndSelect('province.country', 'country');
 
     if (
       filter &&
@@ -104,7 +114,6 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     try {
       return queryBuilder.getMany();
     } catch (e) {
-      console.log('Error: ', e);
       throw new InternalServerErrorException(
         'Ha fallado el recuperar equipos con motor sin número de serie.',
       );
@@ -123,7 +132,9 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           'classifier.model',
           'classifier.brand',
           'classifier.machineryType',
+          'classifier.country',
           'legalPerson',
+          'currentSituation',
         ],
       });
     });

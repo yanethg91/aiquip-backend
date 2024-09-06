@@ -253,7 +253,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'equipment_classifier_id' })
   @Field(() => EquipmentClassifier, {
     description: 'Clasificador del equipo',
-    nullable: EquipmentRules.classifierNull,
+    nullable: true,
   })
   @AutoMap()
   classifier: EquipmentClassifier;
@@ -265,7 +265,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'current_situation_id' })
   @Field(() => CurrentSituation, {
     description: 'Situacion Actual del Equipo',
-    nullable: EquipmentRules.currentNull,
+    nullable: true,
   })
   @AutoMap()
   currentSituation: CurrentSituation;
@@ -277,7 +277,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'technical_state_id' })
   @Field(() => TechnicalState, {
     description: 'Estado Tecnico del Equipo',
-    nullable: EquipmentRules.technicalNull,
+    nullable: true,
   })
   @AutoMap()
   technicalState: TechnicalState;
@@ -289,7 +289,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'province_id' })
   @Field(() => Province, {
     description: 'Provincia del Equipo',
-    nullable: EquipmentRules.provinceNull,
+    nullable: true,
   })
   @AutoMap()
   province: Province;

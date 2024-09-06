@@ -31,7 +31,7 @@ export class Province extends CBaseEntity {
   })
   @JoinColumn({ name: 'country_id' })
   // Aquí tuviste error en el Field y en el country
-  @Field(() => Country, { description: 'País', nullable: false })
+  @Field(() => Country, { description: 'País', nullable: true })
   @AutoMap()
   country: Country;
 

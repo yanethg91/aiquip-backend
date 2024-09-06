@@ -565,16 +565,16 @@ type Equipment {
   uomWG: Uom
 
   """Clasificador del equipo"""
-  classifier: EquipmentClassifier!
+  classifier: EquipmentClassifier
 
   """Situacion Actual del Equipo"""
-  currentSituation: CurrentSituation!
+  currentSituation: CurrentSituation
 
   """Estado Tecnico del Equipo"""
-  technicalState: TechnicalState!
+  technicalState: TechnicalState
 
   """Provincia del Equipo"""
-  province: Province!
+  province: Province
 
   """Depreciacion del Equipo"""
   depreciation: [Depreciation!]!
@@ -613,7 +613,7 @@ type Province {
   name: String!
 
   """País"""
-  country: Country!
+  country: Country
   equipment: [Equipment!]
 }
 
@@ -772,7 +772,7 @@ type EquipmentClassifier {
   country: Country!
 
   """Tipo de Equipo"""
-  equipmentType: EquipmentType!
+  equipmentType: EquipmentType
 
   """Tipo de Maquinaria"""
   machineryType: MachineryType!
