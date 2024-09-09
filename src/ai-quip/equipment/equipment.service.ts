@@ -135,6 +135,22 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
         where: {
           id: id,
         },
+        relations: [
+          'classifier',
+          'classifier.equipmentType',
+          'classifier.model',
+          'classifier.brand',
+          'classifier.country',
+          'classifier.machineryType',
+          'currentSituation',
+          'technicalState',
+          'province',
+          'depreciation',
+          'legalPerson',
+          'equipmentEngine',
+          'equipmentWheel',
+          'equipmentBattery',
+        ],
       });
     });
   }
