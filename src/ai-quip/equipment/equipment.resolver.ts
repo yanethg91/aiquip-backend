@@ -39,7 +39,6 @@ export class EquipmentResolver {
         serialNumber: null,
       },
     });
-
     return equipments;
   }
 
@@ -53,6 +52,8 @@ export class EquipmentResolver {
 
   @Query(() => Equipment, { name: 'findEquipmentById' })
   async findOneById(@Args('id', { type: () => String }) id: string) {
+    const equipment = await this.service.findOneById(id);
+    console.log(equipment);
     return await this.service.findOneById(id);
   }
 
