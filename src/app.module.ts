@@ -38,6 +38,10 @@ import { DateScalar } from './config/graphql/date.scalars';
 import { HealthCheckModule } from './config/health-check/health-check.module';
 import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
 import { FuelTypeModule } from './ai-quip/fuel-type/fuel-type.module';
+import { StructureModule } from './ai-quip/structure/structure.module';
+import { EmailModule } from './ai-quip/email/email.module';
+import { PhoneNumberModule } from './ai-quip/phone-number/phone-number.module';
+import { MunicipalityModule } from './ai-quip/municipality/municipality.module';
 
 @Module({
   imports: [
@@ -92,6 +96,10 @@ import { FuelTypeModule } from './ai-quip/fuel-type/fuel-type.module';
     Model126254Module,
     HealthCheckModule,
     FuelTypeModule,
+    StructureModule,
+    EmailModule,
+    PhoneNumberModule,
+    MunicipalityModule,
   ],
   providers: [DateScalar],
 })

@@ -16,29 +16,31 @@ export class LegalPersonResolver {
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
-  @Query(() => LegalPersonPaginationDtoOut)
-  async getLegalPerson(
-    @Args('paginationDto')
-    pagination: PaginateDTO,
-  ): Promise<LegalPersonPaginationDtoOut> {
-    return await this.service.findAllPagination(pagination);
-  }
+  // @Query(() => LegalPersonPaginationDtoOut)
+  // async getLegalPerson(
+  //   @Args('paginationDto')
+  //   pagination: PaginateDTO,
+  // ): Promise<LegalPersonPaginationDtoOut> {
+  //   return await this.service.findAllPagination(pagination);
+  // }
 
-  @Mutation(() => LegalPersonDto)
+  /*
+  * @Mutation(() => LegalPersonDto)
   async createLegalPerson(
     @Args('createLegalPerson')
     legalPersonInput: CreateLegalPersonInput,
   ): Promise<LegalPersonDto> {
     return await this.service.createLegalPerson(legalPersonInput);
   }
+  * */
 
-  @Mutation(() => LegalPerson)
-  async updateLegalPerson(
-    @Args('updateLegalPerson')
-    legalPersonInput: UpdateLegalPersonInput,
-  ): Promise<LegalPersonDto> {
-    return await this.service.updateLegalPerson(legalPersonInput);
-  }
+  // @Mutation(() => LegalPerson)
+  // async updateLegalPerson(
+  //   @Args('updateLegalPerson')
+  //   legalPersonInput: UpdateLegalPersonInput,
+  // ): Promise<LegalPersonDto> {
+  //   return await this.service.updateLegalPerson(legalPersonInput);
+  // }
 
   @Mutation(() => Boolean)
   async removeLegalPerson(

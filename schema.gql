@@ -446,6 +446,175 @@ type LegalPersonType {
   legalPeople: [LegalPerson!]
 }
 
+type Structure {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  parentChildren(
+    """Cantidad de páginas a saltar (0 por defecto)."""
+    skip: Int
+
+    """
+    Cantidad de elementos a obtener de la página seleccionada (10 por defecto).
+    """
+    take: Int
+
+    """Listado de campos filtrados"""
+    searchFields: [SearchFilter!]
+
+    """Campo por el cual ordenar"""
+    sortField: Sorting
+
+    """Ignora el límite máximo de 100 elementos."""
+    reports: Boolean
+  ): [Structure!]!
+  parent: Structure
+
+  """Organización superior a la cual pertenece."""
+  organizationChildren: [Structure!]
+  organization: Structure
+
+  """Organización superior que la atiende."""
+  attendedByChildren: [Structure!]
+  attendedBy: Structure
+  legalPerson: LegalPerson!
+  migrationId: Int!
+}
+
+input SearchFilter {
+  field: String!
+  operation: AllowedOperation!
+  values: [String!]!
+}
+
+enum AllowedOperation {
+  CONTAINS
+  NOT_CONTAINS
+  STARTS_WITH
+  ENDS_WITH
+  EQUALS_IGNORE_CASE
+  EQUALS
+  DISTINCT
+  MORE_THAN
+  MORE_THAN_OR_EQUAL
+  LESS_THAN
+  LESS_THAN_OR_EQUAL
+  IN
+  NOT_IN
+  IS
+}
+
+input Sorting {
+  """Select a valid field to sort."""
+  selector: String!
+
+  """There is just two options: false for ASCENDENT | true for DESCENDENT"""
+  desc: Boolean!
+}
+
+type PhoneNumber {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Número de teléfono"""
+  phoneNumber: String!
+
+  """
+  Identifica la intención del número de teléfono. [cliente, oficial, etc]
+  """
+  scope: String!
+  legalPerson: LegalPerson!
+}
+
+type Email {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Correo"""
+  email: String!
+
+  """Identifica la intención del correo. [cliente, oficial, etc]"""
+  scope: String!
+  legalPerson: LegalPerson!
+}
+
+type Municipality {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código identificativo del municipio."""
+  code: String
+
+  """Iniciales del municipio."""
+  initials: String
+
+  """Nombre completo del municipio."""
+  name: String!
+
+  """Provincia"""
+  province: Province
+
+  """Personas jurídicas."""
+  legalPeople: [LegalPerson!]!
+
+  """Fecha de creación en el sistema."""
+  createdAt: Date!
+
+  """Fecha de la última actualización en el sistema."""
+  updatedAt: Date!
+}
+
 type LegalPerson {
   """id column"""
   id: String!
@@ -462,6 +631,11 @@ type LegalPerson {
 
   """Entity Mutable"""
   is_mutable: Boolean!
+
+  """
+  Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.
+  """
+  registryCode: String!
 
   """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
   initials: String!
@@ -480,17 +654,20 @@ type LegalPerson {
 
   """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
   legalPersonType: LegalPersonType!
-
-  """Atendido Por"""
-  attendedBy: LegalPersonType
-
-  """Resgistro público de personas jurídicas."""
-  attendedByChildren: [LegalPerson!]
-  legalParent: LegalPerson
-
-  """Tree children"""
-  legalChildren: [LegalPerson]
   equipments: [Equipment!]
+
+  """Estructura organizativa a la cual pertenece."""
+  structure: Structure
+
+  """Teléfonos."""
+  phoneNumbers: [PhoneNumber!]!
+
+  """Correos."""
+  emails: [Email!]!
+  migrationId: Int!
+
+  """Municipio de residencia."""
+  municipality: Municipality
 }
 
 type Equipment {
@@ -615,6 +792,9 @@ type Province {
   """País"""
   country: Country
   equipment: [Equipment!]
+
+  """Municipios"""
+  municipalities: [Municipality!]!
 }
 
 type Country {
@@ -1209,44 +1389,37 @@ type LegalPersonTypePaginationDtoOut {
   items: [LegalPersonTypeDto!]!
 }
 
-type LegalPersonDto {
-  """LegalPerson id database column. Type: string"""
-  id: String!
+type StructureDto {
+  """Estructura inmediata superior."""
+  parentChildren: [Structure!]
 
-  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
-  initials: String
+  """Estructuras inmediatas inferiores."""
+  parent: Structure
+  parentId: String!
 
-  """Nombre completo de la persona jurídica."""
-  name: String!
+  """Organización superior a la cual pertenece."""
+  organizationChildren: [Structure!]
 
-  """Dirección donde está establecida."""
-  address: String
+  """Estructuras subordinadas a un organismo."""
+  organization: Structure
+  organizationId: String!
 
-  """Persona titular."""
-  titular: String
+  """Organización superior que la atiende."""
+  attendedByChildren: [Structure!]
 
-  """Legal Person Registry"""
-  legalPersonRegistry: LegalPersonRegistryDto!
+  """Estructuras atendidas."""
+  attendedBy: Structure
+  attendedById: String!
 
-  """Legal Person Registry"""
-  legalPersonType: LegalPersonTypeDto!
-
-  """Legal Person Registry"""
-  attendedBy: LegalPersonDto
-
-  """Legal Person Registry"""
-  attendedByChildren: [LegalPersonDto!]
-
-  """Legal Person"""
-  legalParent: LegalPersonDto!
-
-  """Legal Person Children"""
-  legalChildren: [LegalPersonDto!]!
+  """Persona jurídica correspondiente a esta estructura organizativa."""
+  legalPerson: LegalPerson!
+  legalPersonId: String!
+  migrationId: Int!
 }
 
-type LegalPersonPaginationDtoOut {
+type StructurePaginationDtoOut {
   count: Float!
-  items: [LegalPersonDto!]!
+  items: [StructureDto!]!
 }
 
 type MachineryTypeDto {
@@ -1473,9 +1646,21 @@ type Query {
   getOneUomType(id: String!): UomType!
   getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
   getOneUomSystem(id: String!): UomSystem!
-  getLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
+
+  """Listado de estructuras organizativas."""
+  findAllStructures(paginationDto: PaginateDTO!): StructurePaginationDtoOut!
+
+  """Listado de estructuras organizativas acticas y eliminadas."""
+  findAllWithDeletedStructures(pagination: PaginateDTO!): StructurePaginationDtoOut!
+
+  """Filtrar por el identificador único."""
+  findOneStructure(searchFields: StructureFindDto!): Structure!
+
+  """Filtrar por el identificador único."""
+  findOneStructureWithDeleted(searchFields: StructureFindDto!): StructureDto!
+  email(id: Int!): Email!
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
   findOneByEquipmentId(equipmentId: String!): Depreciation!
   getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
@@ -1484,6 +1669,7 @@ type Query {
   findOneModel126254(id: String!): Model126254!
   getFuelType(paginateDto: PaginateDTO!): FuelTypePaginationDtoOut!
   findOneFuelType(id: String!): FuelType!
+  municipality(id: Int!): Municipality!
 }
 
 input PaginateDTO {
@@ -1517,37 +1703,6 @@ input PaginateDTO {
 
   """Campos para Filtar"""
   filterOperation: FilterOperation
-}
-
-input SearchFilter {
-  field: String!
-  operation: AllowedOperation!
-  values: [String!]!
-}
-
-enum AllowedOperation {
-  CONTAINS
-  NOT_CONTAINS
-  STARTS_WITH
-  ENDS_WITH
-  EQUALS_IGNORE_CASE
-  EQUALS
-  DISTINCT
-  MORE_THAN
-  MORE_THAN_OR_EQUAL
-  LESS_THAN
-  LESS_THAN_OR_EQUAL
-  IN
-  NOT_IN
-  IS
-}
-
-input Sorting {
-  """Select a valid field to sort."""
-  selector: String!
-
-  """There is just two options: false for ASCENDENT | true for DESCENDENT"""
-  desc: Boolean!
 }
 
 input ISelect {
@@ -1632,6 +1787,18 @@ input ConverterDimensionInput {
   dimensionLuminousIntensity: Int = 0
 }
 
+"""Datos de entrada"""
+input StructureFindDto {
+  """Estructura directa superior."""
+  parentId: String
+
+  """Persona jurídica asignada."""
+  legalPersonId: String
+
+  """Código hash único autogenerado por aicros para cada estructura."""
+  id: String
+}
+
 type Mutation {
   createMachineryType(createMachineryType: CreateMachineryTypeInput!): MachineryTypeDto!
   updateMachineryType(updateMachineryType: UpdateMachineryTypeInput!): MachineryType!
@@ -1672,8 +1839,6 @@ type Mutation {
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
   updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
   removeEquipmentClassifier(ids: [String!]!): Boolean!
-  createLegalPerson(createLegalPerson: CreateLegalPersonInput!): LegalPersonDto!
-  updateLegalPerson(updateLegalPerson: UpdateLegalPersonInput!): LegalPerson!
   removeLegalPerson(ids: [String!]!): Boolean!
   createLegalPersonRegistry(createLegalPersonRegistry: CreateLegalPersonRegistryInput!): LegalPersonRegistryDto!
   updateLegalPersonRegistry(updateLegalPersonRegistry: UpdateLegalPersonRegistryInput!): LegalPersonRegistry!
@@ -1681,6 +1846,11 @@ type Mutation {
   createLegalPersonType(createLegalPersonType: CreateLegalPersonTypeInput!): LegalPersonTypeDto!
   updateLegalPersonType(updateLegalPersonType: UpdateLegalPersonTypeInput!): LegalPersonType!
   removeLegalPersonType(ids: [String!]!): Boolean!
+  createStructure(createStructureInput: CreateStructureInput!): Structure!
+  createEmail(createEmailInput: CreateEmailInput!): Email!
+  updateEmail(updateEmailInput: UpdateEmailInput!): Email!
+  removeEmail(id: Int!): Email!
+  createPhoneNumber(createPhoneNumberInput: CreatePhoneNumberInput!): PhoneNumber!
   createDepreciation(createDepreciation: CreateDepreciationInput!): Boolean!
   removeDepreciation(ids: [String!]!): Boolean!
   createOperation(createOperationInput: CreateOperationInput!): OperationDto!
@@ -1693,6 +1863,9 @@ type Mutation {
   createFuelType(createFuelType: CreateFuelTypeInput!): FuelTypeDto!
   updateFuelType(updateFuelType: UpdateFuelTypeInput!): FuelTypeDto!
   removeFuelType(ids: [String!]!): Boolean!
+  createMunicipality(createMunicipalityInput: CreateMunicipalityInput!): Municipality!
+  updateMunicipality(updateMunicipalityInput: UpdateMunicipalityInput!): Municipality!
+  removeMunicipality(id: Int!): Municipality!
 }
 
 input CreateMachineryTypeInput {
@@ -2155,61 +2328,6 @@ input UpdateEquipmentClassifierInput {
   id: String!
 }
 
-input CreateLegalPersonInput {
-  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
-  initials: String
-
-  """Nombre completo de la persona jurídica."""
-  name: String!
-
-  """Dirección donde está establecida."""
-  address: String
-
-  """Persona titular."""
-  titular: String
-
-  """Legal Person Registry ID"""
-  legalPersonRegistry: String!
-
-  """Legal Person Type ID"""
-  legalPersonType: String!
-
-  """Legal Person Attended By Id"""
-  attendedBy: String
-
-  """Legal Person Structure Parent Id"""
-  legalParent: String
-}
-
-input UpdateLegalPersonInput {
-  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
-  initials: String
-
-  """Nombre completo de la persona jurídica."""
-  name: String
-
-  """Dirección donde está establecida."""
-  address: String
-
-  """Persona titular."""
-  titular: String
-
-  """Legal Person Registry ID"""
-  legalPersonRegistry: String
-
-  """Legal Person Type ID"""
-  legalPersonType: String
-
-  """Legal Person Attended By Id"""
-  attendedBy: String
-
-  """Legal Person Structure Parent Id"""
-  legalParent: String
-
-  """LegalPerson id database column. Type: string"""
-  id: String!
-}
-
 input CreateLegalPersonRegistryInput {
   """Iniciales de cada registro. Ej. REEUP, REUCO, REEANE, etc."""
   initials: String!
@@ -2252,6 +2370,40 @@ input UpdateLegalPersonTypeInput {
 
   """LegalPerson id database column. Type: string"""
   id: String!
+}
+
+input CreateStructureInput {
+  """Estructura directa superior."""
+  parentId: String
+
+  """Organización superior."""
+  organizationId: String
+
+  """Estructura superior que lo atiende."""
+  attendedById: String
+
+  """Persona jurídica asignada."""
+  legalPersonId: String
+}
+
+input CreateEmailInput {
+  """Example field (placeholder)"""
+  exampleField: Int!
+}
+
+input UpdateEmailInput {
+  """Example field (placeholder)"""
+  exampleField: Int
+  id: Int!
+}
+
+input CreatePhoneNumberInput {
+  """Correo"""
+  phoneNumber: String!
+
+  """Identifica la intención del número telefónico. [cliente, oficial, etc]"""
+  scope: String!
+  legalPersonId: String!
 }
 
 input CreateDepreciationInput {
@@ -2330,4 +2482,33 @@ input UpdateFuelTypeInput {
 
   """FuelType id database column. Type: string"""
   id: String!
+}
+
+input CreateMunicipalityInput {
+  """Iniciales del municipio."""
+  initials: String!
+
+  """Código identificativo de la provincia"""
+  code: String!
+
+  """Nombre completo de la provincia."""
+  name: String!
+
+  """Identidicador del país al cual pertenece."""
+  provinceId: String!
+}
+
+input UpdateMunicipalityInput {
+  """Iniciales del municipio."""
+  initials: String
+
+  """Código identificativo de la provincia"""
+  code: String
+
+  """Nombre completo de la provincia."""
+  name: String
+
+  """Identidicador del país al cual pertenece."""
+  provinceId: String
+  id: Int!
 }

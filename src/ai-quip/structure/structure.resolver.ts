@@ -1,0 +1,216 @@
+import {
+  Args,
+  Mutation,
+  Parent,
+  Query,
+  ResolveField,
+  Resolver,
+} from '@nestjs/graphql';
+import { StructureService } from './structure.service';
+import { Structure } from './entities/structure.entity';
+import { CreateStructureInput } from './dto/create-structure.input';
+import { forwardRef, Inject } from '@nestjs/common';
+import { LegalPersonService } from '../legal-person/legal-person.service';
+import {
+  AllowedOperation,
+  PaginateDTO,
+  PaginateOutDTO,
+} from '@ai-package/nest-common';
+import { StructurePaginateDto } from './dto/structure-paginate.dto';
+import { StructureFindDto } from './dto/structure-find.dto';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { PaginateArgs } from '../config/pagination/dto/paginate.args';
+import { SearchFilter } from '../config/pagination/dto/search-filter.dto';
+import { StructurePaginationDtoOut } from './dto/pagination-structure.dto';
+import { StructureDto } from './dto/structure.dto';
+
+@Resolver(() => Structure)
+export class StructureResolver {
+  constructor(
+    private readonly structureService: StructureService,
+    @Inject(forwardRef(() => LegalPersonService))
+    private readonly legalPersonService: LegalPersonService,
+  ) {}
+
+  @Mutation(() => Structure)
+  createStructure(
+    @Args('createStructureInput') createStructureInput: CreateStructureInput,
+  ) {
+    return this.structureService.create(createStructureInput);
+  }
+
+  @Query(() => StructurePaginationDtoOut, {
+    description: 'Listado de estructuras organizativas.',
+  })
+  async findAllStructures(
+    @Args({ name: 'paginationDto' })
+    pagination: PaginateDTO,
+  ): Promise<StructurePaginationDtoOut> {
+    return await this.structureService.findAll(pagination);
+  }
+
+  /**
+   * Find all structure records active and deleted on database.
+   *
+   * @param pagination filters
+   */
+  @Query(() => StructurePaginationDtoOut, {
+    description: 'Listado de estructuras organizativas acticas y eliminadas.',
+  })
+  async findAllWithDeletedStructures(
+    @Args({ name: 'pagination' })
+    pagination: PaginateDTO,
+  ): Promise<StructurePaginationDtoOut> {
+    return await this.structureService.findAllWithDeleted(pagination);
+  }
+
+  @Query(() => Structure, {
+    description: 'Filtrar por el identificador único.',
+  })
+  async findOneStructure(
+    @Args('searchFields') structureFindDto: StructureFindDto,
+  ): Promise<Structure> {
+    return await this.structureService.findOne(structureFindDto);
+  }
+
+  /**
+   * Find one structure even if it is deleted.
+   *
+   * @param structureFindDto
+   */
+  @Query(() => StructureDto, {
+    description: 'Filtrar por el identificador único.',
+  })
+  async findOneStructureWithDeleted(
+    @Args('searchFields') structureFindDto: StructureFindDto,
+  ): Promise<StructureDto> {
+    return await this.structureService.findOneWithDeleted({
+      orSearchFields: [
+        {
+          field: 'structure.id',
+          operation: AllowedOperation.EQUALS,
+          values: [structureFindDto.id],
+        },
+        {
+          field: 'structure.legalPersonId',
+          operation: AllowedOperation.EQUALS,
+          values: [structureFindDto.legalPersonId],
+        },
+        {
+          field: 'structure.parentId',
+          operation: AllowedOperation.EQUALS,
+          values: [structureFindDto.parentId],
+        },
+      ],
+    });
+  }
+
+  /**
+   * Field Resolvers
+   */
+  @ResolveField('parent', () => Structure, { nullable: true })
+  async getParent(@Parent() structure: Structure) {
+    const { parentId } = structure;
+    return await this.structureService.findOne({ id: parentId });
+  }
+
+  @ResolveField('organization', () => Structure, { nullable: true })
+  async getOrganization(@Parent() structure: Structure) {
+    const { organizationId } = structure;
+    return await this.structureService.findOne({ id: organizationId });
+  }
+
+  @ResolveField('attendedBy', () => Structure, { nullable: true })
+  async getAttendedBy(
+    @Parent() structure: Structure,
+  ): Promise<Structure | undefined> {
+    const { attendedById } = structure;
+    return await this.structureService.findOne({ id: attendedById });
+  }
+
+  @ResolveField('legalPerson', () => LegalPerson)
+  async getLegalPerson(@Parent() structure: Structure) {
+    const { legalPersonId } = structure;
+    return await this.legalPersonService.findOneWithDeleted({
+      orSearchFields: [
+        {
+          field: 'legalPerson.id',
+          operation: AllowedOperation.EQUALS,
+          values: [legalPersonId],
+        },
+      ],
+    });
+  }
+
+  @ResolveField('parentChildren', () => [Structure])
+  async getParentChildren(
+    @Parent() structure: Structure,
+    @Args() pagination: PaginateArgs,
+  ) {
+    const { parentId } = structure;
+    const { skip, take, searchFields, sortField } = pagination;
+    return (
+      await this.structureService.findAll({
+        skip,
+        take,
+        searchFields: [
+          {
+            field: 'structure.parentId',
+            operation: AllowedOperation.EQUALS,
+            values: [parentId],
+          },
+        ],
+        sortField,
+        reports: true,
+      })
+    ).items;
+  }
+
+  // @ResolveField('organizationChildren', () => [Structure])
+  // async getOrganizationChildren(
+  //   @Parent() structure: Structure,
+  //   @Args() pagination: PaginateArgs,
+  // ) {
+  //   const { organizationId } = structure;
+  //   const { skip, take, searchFields, sortField } = pagination;
+  //   return (
+  //     await this.structureService.findAll({
+  //       skip,
+  //       take,
+  //       searchFields: [
+  //         {
+  //           field: 'structure.organizationId',
+  //           operation: AllowedOperation.EQUALS,
+  //           values: [organizationId],
+  //         },
+  //       ],
+  //       sortField,
+  //       reports: true,
+  //     })
+  //   ).items;
+  // }
+  //
+  // @ResolveField('attendedByChildren', () => [Structure])
+  // async getAttendedByChildren(
+  //   @Parent() structure: Structure,
+  //   @Args() pagination: PaginateArgs,
+  // ) {
+  //   const { attendedById } = structure;
+  //   const { skip, take, searchFields, sortField } = pagination;
+  //   return (
+  //     await this.structureService.findAll({
+  //       skip,
+  //       take,
+  //       searchFields: [
+  //         {
+  //           field: 'structure.attendedById',
+  //           operation: AllowedOperation.EQUALS,
+  //           values: [attendedById],
+  //         },
+  //       ],
+  //       sortField,
+  //       reports: true,
+  //     })
+  //   ).items;
+  // }
+}

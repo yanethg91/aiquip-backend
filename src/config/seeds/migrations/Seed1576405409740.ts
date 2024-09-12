@@ -21,7 +21,7 @@ export class Seed1576405409740 implements MigrationInterface {
     await this.connection
       .getRepository(LegalPersonType)
       .save(LEGAL_PERSON_TYPE_SEED);
-    await this.connection.getRepository(LegalPerson).save(LEGAL_PERSON);
+    //await this.connection.getRepository(LegalPerson).save(LEGAL_PERSON);
     await this.connection
       .getRepository(LegalPerson)
       .save(LEGAL_PERSON_STRUCTURE);

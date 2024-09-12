@@ -6,6 +6,7 @@ import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { ProvinceRules } from 'src/config/rules/province.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import {Municipality} from "../../municipality/entities/municipality.entity";
 
 @ObjectType()
 @Entity({ name: 'province' })
@@ -39,4 +40,9 @@ export class Province extends CBaseEntity {
   @Field(() => [Equipment], { nullable: true })
   @AutoMap()
   equipment?: Equipment[];
+
+  @OneToMany(() => Municipality, (m) => m.province, { cascade: true })
+  @Field(() => [Municipality], { description: 'Municipios' })
+  municipalities: Municipality[];
+
 }
