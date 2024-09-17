@@ -1,4 +1,7 @@
-import { NotNumberStringValidator } from '@ai-package/nest-common';
+import {
+  NotNumberStringValidator,
+  StringToNumberValidator,
+} from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
 import {
@@ -21,6 +24,12 @@ export class CreateProvinceInput {
   @IsNotEmpty()
   @IsUUID()
   id: string;
+
+  @Field({ description: 'Código identificativo de la provincia' })
+  @AutoMap()
+  @MaxLength(ProvinceRules.codeLength)
+  @Validate(StringToNumberValidator)
+  code: string;
 
   @Field({ description: 'Nombre completo de la provincia.' })
   @AutoMap()

@@ -13,6 +13,10 @@ export class ProvinceDto {
 
   @Field({})
   @AutoMap()
+  code: string;
+
+  @Field({})
+  @AutoMap()
   name: string;
 
   @Field(() => Province, { description: 'País', nullable: true })
