@@ -1,12 +1,13 @@
-import { CBaseEntity } from '@ai-package/nest-common';
+import {CBaseEntity, StringToNumberValidator} from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { IsString, MaxLength } from 'class-validator';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { ProvinceRules } from 'src/config/rules/province.rules';
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import {Column, Entity, Index, JoinColumn, ManyToOne, OneToMany} from 'typeorm';
 import { Municipality } from '../../municipality/entities/municipality.entity';
+import {Validate} from "@nestjs/class-validator";
 
 @ObjectType()
 @Entity({ name: 'province' })
@@ -25,6 +26,26 @@ export class Province extends CBaseEntity {
   @IsString()
   @MaxLength(ProvinceRules.nameLength)
   name: string;
+
+  @Column({
+    type: 'varchar',
+    unique: ProvinceRules.codeUnique,
+    length: ProvinceRules.codeLength,
+    nullable: ProvinceRules.codeNull,
+  })
+  @Index()
+  @Field({
+    description: 'Código identificativo de la provincia',
+    nullable: ProvinceRules.codeNull,
+  })
+  @AutoMap()
+  @MaxLength(ProvinceRules.codeLength)
+  @Validate(StringToNumberValidator)
+  code: string;
+
+  @Column({ type: 'int', name: 'migration_id', unique: true, nullable: true })
+  @Index()
+  migrationId: number;
 
   @ManyToOne(() => Country, (c) => c.province, {
     onDelete: 'CASCADE',
