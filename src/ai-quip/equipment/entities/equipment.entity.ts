@@ -216,7 +216,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.weigthNull,
   })
   @Field(() => Number, {
-    description: 'Peso Gross',
+    description: 'Peso Bruto',
     nullable: EquipmentRules.weigthNull,
   })
   @AutoMap()

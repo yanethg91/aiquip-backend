@@ -40,8 +40,11 @@ export class Pagination {
         this.generateFilter(filter),
       );
       const [where2, params2] = this.getWhere(orFilters, true);
+      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
       if (where !== '') where = `(${where}) and `;
+      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
       where += `(${where2})`;
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       Object.keys(params2).forEach((x) => {
         params[x] = params2[x];
       });
@@ -54,6 +57,7 @@ export class Pagination {
     // END 1
     this.addSelect(sqb, select);
     const [items, count] = await sqb
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       .where(where, params)
       .skip(skip)
       .take(limit)
@@ -141,12 +145,14 @@ export class Pagination {
       case '<=':
         return { field: filter.field, operation: '<=', value: filter.value };
       case 'in':
+        // eslint-disable-next-line no-case-declarations
         const v = filter.value
           .split(',')
           .map((x) => `'${x.trim()}'`)
           .toLocaleString();
         return { field: filter.field, operation: 'IN', value: v };
       case 'notin':
+        // eslint-disable-next-line no-case-declarations
         const v2 = filter.value
           .split(',')
           .map((x) => `'${x.trim()}'`)

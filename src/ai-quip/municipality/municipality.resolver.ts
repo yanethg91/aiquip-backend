@@ -9,7 +9,10 @@ export class MunicipalityResolver {
   constructor(private readonly municipalityService: MunicipalityService) {}
 
   @Mutation(() => Municipality)
-  createMunicipality(@Args('createMunicipalityInput') createMunicipalityInput: CreateMunicipalityInput) {
+  createMunicipality(
+    @Args('createMunicipalityInput')
+    createMunicipalityInput: CreateMunicipalityInput,
+  ) {
     return this.municipalityService.create(createMunicipalityInput);
   }
 
@@ -24,8 +27,14 @@ export class MunicipalityResolver {
   }
 
   @Mutation(() => Municipality)
-  updateMunicipality(@Args('updateMunicipalityInput') updateMunicipalityInput: UpdateMunicipalityInput) {
-    return this.municipalityService.update(updateMunicipalityInput.id, updateMunicipalityInput);
+  updateMunicipality(
+    @Args('updateMunicipalityInput')
+    updateMunicipalityInput: UpdateMunicipalityInput,
+  ) {
+    return this.municipalityService.update(
+      updateMunicipalityInput.id,
+      updateMunicipalityInput,
+    );
   }
 
   @Mutation(() => Municipality)

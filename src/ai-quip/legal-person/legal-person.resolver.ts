@@ -16,6 +16,16 @@ export class LegalPersonResolver {
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
+  @Query(() => LegalPersonPaginationDtoOut, {
+    name: 'findAllPaginationLegalPerson',
+  })
+  async getAllLegalPersons(
+    @Args('paginationDto')
+    paginationDto: PaginateDTO,
+  ) {
+    return this.service.findAll(paginationDto);
+  }
+
   // @Query(() => LegalPersonPaginationDtoOut)
   // async getLegalPerson(
   //   @Args('paginationDto')

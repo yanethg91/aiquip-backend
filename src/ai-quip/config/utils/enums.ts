@@ -1,8 +1,9 @@
 import { registerEnumType } from '@nestjs/graphql';
 
+// eslint-disable-next-line @typescript-eslint/naming-convention
 export enum structureOperation {
-  New = 'New',
-  Update = 'Update',
-  Move = 'Move',
-  Delete = 'Delete',
+  NEW = 'NEW',
+  UPDATE = 'UPDATE',
+  MOVE = 'MOVE',
+  DELETE = 'DELETE',
 }

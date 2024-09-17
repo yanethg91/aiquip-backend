@@ -3,8 +3,8 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { LegalPersonRegistryDto } from '../../legal-person-registry/dto/legal-person-registry.dto';
 import { LegalPersonTypeDto } from '../../legal-person-type/dto/legal-person-type.dto';
-import {JoinColumn, ManyToOne} from "typeorm";
-import {Municipality} from "../../municipality/entities/municipality.entity";
+import { JoinColumn, ManyToOne } from 'typeorm';
+import { Municipality } from '../../municipality/entities/municipality.entity';
 
 @ObjectType()
 export class LegalPersonDto {
@@ -14,6 +14,14 @@ export class LegalPersonDto {
   })
   @AutoMap()
   id: string;
+
+  @Field({
+    description:
+      'Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.',
+    nullable: true,
+  })
+  @AutoMap()
+  registryCode?: string;
 
   @Field({
     description:

@@ -113,8 +113,7 @@ export class StructureService {
     relationships?: string[],
   ): Promise<Structure> {
     const where = parseDTO(structureFindDto);
-    let structure: Structure;
-    structure = await this.structureRepository.findOne({
+    const structure = await this.structureRepository.findOne({
       where,
       relations: relationships,
     });

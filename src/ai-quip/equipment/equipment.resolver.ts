@@ -1,4 +1,9 @@
-import { PaginateDTO } from '@ai-package/nest-common';
+import {
+  AllowedOperation,
+  ISelect,
+  PaginateDTO,
+  SearchFilter,
+} from '@ai-package/nest-common';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
@@ -26,10 +31,61 @@ export class EquipmentResolver {
     // TODO(SECURITY): Este es el usuario inyectado por la seguridad
     // @UserDecorator() user: User
   ): Promise<EquipmentPaginationDtoOut> {
+    const select: ISelect[] = [
+      { key: 'equipment.classifier', alias: 'clasiffier' },
+      { key: 'equipment.legalPerson', alias: 'legalPerson' },
+      { key: 'equipment.equipmentEngine', alias: 'equipmentEngine' },
+      { key: 'equipment.technicalState', alias: 'technicalState' },
+      { key: 'equipment.brand', alias: 'brand' },
+      { key: 'equipment.model', alias: 'model' },
+      { key: 'equipment.equipmentType', alias: 'equipmentType' },
+      { key: 'equipment.currentSituation', alias: 'currentSituation' },
+      { key: 'equipment.province', alias: 'province' },
+      { key: 'equipment.country', alias: 'country' },
+      { key: 'equipment.equipmentBattery', alias: 'equipmentBattery' },
+      { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
+      { key: 'legalPerson.municipality', alias: 'municipality' },
+      { key: 'municipality.province', alias: 'province' },
+    ];
+    pagination.select = select;
     return await this.service.findAllPagination(
       pagination,
       // user
     );
+  }
+
+  @Query(() => EquipmentPaginationDtoOut, {
+    name: 'findAllEquipmentsByLegalPerson',
+  })
+  async getEquipmentsByLegalPersons(
+    @Args('paginationDto') pagination: PaginateDTO,
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonids?: string[],
+  ): Promise<EquipmentPaginationDtoOut> {
+    if (legalPersonids && legalPersonids.length > 0) {
+      pagination.searchFields.push({
+        field: 'equipment.legalPerson.id',
+        operation: AllowedOperation.IN,
+        values: legalPersonids,
+      });
+    }
+    const select: ISelect[] = [
+      { key: 'equipment.classifier', alias: 'clasiffier' },
+      { key: 'equipment.legalPerson', alias: 'legalPerson' },
+      { key: 'equipment.equipmentEngine', alias: 'equipmentEngine' },
+      { key: 'equipment.technicalState', alias: 'technicalState' },
+      { key: 'equipment.brand', alias: 'brand' },
+      { key: 'equipment.model', alias: 'model' },
+      { key: 'equipment.equipmentType', alias: 'equipmentType' },
+      { key: 'equipment.currentSituation', alias: 'currentSituation' },
+      { key: 'equipment.province', alias: 'province' },
+      { key: 'equipment.country', alias: 'country' },
+      { key: 'equipment.equipmentBattery', alias: 'equipmentBattery' },
+      { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
+      { key: 'legalPerson.municipality', alias: 'municipality' },
+      { key: 'municipality.province', alias: 'province' },
+    ];
+    pagination.select = select;
+    return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => [Equipment])
