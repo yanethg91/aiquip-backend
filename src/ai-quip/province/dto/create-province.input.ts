@@ -10,6 +10,7 @@ import {
   IsUUID,
   MaxLength,
   Validate,
+  ValidateIf,
 } from 'class-validator';
 import { Country } from 'src/ai-quip/country/entities/country.entity';
 import { ProvinceRules } from 'src/config/rules/province.rules';
@@ -38,6 +39,16 @@ export class CreateProvinceInput {
   @MaxLength(ProvinceRules.nameLength)
   @Validate(NotNumberStringValidator)
   name: string;
+
+  @Field({
+    description: 'Iniciales de la provincia. Palabra de 3 letras mayúsculas.',
+    nullable: true,
+  })
+  @AutoMap()
+  @MaxLength(ProvinceRules.initialsLength)
+  @Validate(NotNumberStringValidator)
+  @ValidateIf((object, value) => value !== undefined || null)
+  initials?: string;
 
   @Field(() => String, { description: 'País', nullable: true })
   @AutoMap()
