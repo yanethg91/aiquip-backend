@@ -42,6 +42,7 @@ import { StructureModule } from './ai-quip/structure/structure.module';
 import { EmailModule } from './ai-quip/email/email.module';
 import { PhoneNumberModule } from './ai-quip/phone-number/phone-number.module';
 import { MunicipalityModule } from './ai-quip/municipality/municipality.module';
+import { FavoriteModule } from './ai-quip/favorite/favorite.module';
 
 @Module({
   imports: [
@@ -100,6 +101,7 @@ import { MunicipalityModule } from './ai-quip/municipality/municipality.module';
     EmailModule,
     PhoneNumberModule,
     MunicipalityModule,
+    FavoriteModule,
   ],
   providers: [DateScalar],
 })

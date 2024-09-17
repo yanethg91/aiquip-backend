@@ -79,7 +79,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       select,
       reports,
     } = pagination;
-    const query = getRepository(LegalPerson)
+    const query = this.legalPersonRepository
       .createQueryBuilder('legalPerson')
       .select('legalPerson');
     return await Pagination.paginate(

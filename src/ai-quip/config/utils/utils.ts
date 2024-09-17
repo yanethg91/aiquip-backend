@@ -14,12 +14,15 @@ export function parseDTO(filter: string[]) {
 }
 
 export async function requestApi(endpoint, query, headers, variables) {
+  // eslint-disable-next-line no-useless-catch
   try {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const client = new GraphQLClient(endpoint, {
       headers: headers,
       //credentials: 'include',
       mode: 'cors',
     });
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     return await client.request(query, variables);
   } catch (error) {
     throw error;

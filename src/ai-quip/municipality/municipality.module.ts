@@ -3,6 +3,6 @@ import { MunicipalityService } from './municipality.service';
 import { MunicipalityResolver } from './municipality.resolver';
 
 @Module({
-  providers: [MunicipalityResolver, MunicipalityService]
+  providers: [MunicipalityResolver, MunicipalityService],
 })
 export class MunicipalityModule {}

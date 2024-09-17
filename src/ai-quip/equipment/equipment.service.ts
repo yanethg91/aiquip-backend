@@ -23,6 +23,7 @@ import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
+import { isEmpty } from 'rxjs';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {

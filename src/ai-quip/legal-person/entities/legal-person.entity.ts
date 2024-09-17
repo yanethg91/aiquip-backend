@@ -29,7 +29,9 @@ export class LegalPerson extends CBaseEntity {
   @Field({
     description:
       'Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.',
+    nullable: true,
   })
+  @AutoMap()
   registryCode: string;
 
   @Column({ type: 'varchar', default: '-', nullable: false })

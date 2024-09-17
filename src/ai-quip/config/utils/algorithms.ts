@@ -2,6 +2,7 @@ export const MAX_ELEMENTS_FOR_REPORTS = 999999;
 
 export function parseDTO(filter: any) {
   const where = {};
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   Object.keys(filter).forEach((key) => {
     where[key] = filter[key];
   });

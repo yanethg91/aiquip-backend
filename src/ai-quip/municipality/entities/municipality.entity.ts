@@ -3,7 +3,8 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import {
   Column,
   CreateDateColumn,
-  DeleteDateColumn, Entity,
+  DeleteDateColumn,
+  Entity,
   Index,
   JoinColumn,
   ManyToOne,
