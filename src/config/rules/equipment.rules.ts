@@ -1,6 +1,6 @@
 export class EquipmentRules {
   // Unique
-  static noInventaryUnique = true;
+  static noInventaryUnique = false;
   static originalUnique = false;
   static vinUnique = false;
   static tuitionUnique = true;
