@@ -39,6 +39,7 @@ export class EquipmentResolver {
       { key: 'classifier.brand', alias: 'brand' },
       { key: 'classifier.model', alias: 'model' },
       { key: 'classifier.equipmentType', alias: 'equipmentType' },
+      { key: 'classifier.machineryType', alias: 'machineryType' },
       { key: 'equipment.currentSituation', alias: 'currentSituation' },
       { key: 'equipment.province', alias: 'province' },
       { key: 'classifier.country', alias: 'country' },
