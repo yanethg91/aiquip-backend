@@ -189,4 +189,18 @@ export class EquipmentDto {
   })
   @AutoMap()
   legalPerson: LegalPerson;
+
+  @Field(() => [Depreciation], {
+    description: 'Depreciación',
+  })
+  @AutoMap()
+  depreciation?: Depreciation[];
+
+  @Field({
+    description:
+      'El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.',
+    nullable: true,
+  })
+  @AutoMap()
+  isBlocked: boolean;
 }

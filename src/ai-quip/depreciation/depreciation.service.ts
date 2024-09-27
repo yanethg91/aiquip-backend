@@ -11,13 +11,13 @@ import { DataSource } from 'typeorm';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
 import { EquipmentService } from '../equipment/equipment.service';
+import { UpdateDepreciationInput } from './dto/update-depreciation.input';
+import { reasign } from '../../config/util/algorithm/reasign';
+import { Equipment } from '../equipment/entities/equipment.entity';
 
 @Injectable()
 export class DepreciationService extends CrudServiceBase<Depreciation> {
-  constructor(
-    @Inject(DATA_CONNECTION) private connection: DataSource,
-    private readonly equipmentService: EquipmentService,
-  ) {
+  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
     super(connection.getRepository(Depreciation));
   }
 
@@ -72,6 +72,29 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
         .getRepository(Depreciation)
         .save(createDepreciation);
       return true;
+    });
+  }
+
+  async udpdateDepreciation(updateDepreciationInput: UpdateDepreciationInput) {
+    return await this.connection.transaction(async (transactionManager) => {
+      const depreciation = await transactionManager
+        .getRepository(Depreciation)
+        .findOneOrFail({
+          where: {
+            id: updateDepreciationInput.id,
+          },
+        });
+      if (depreciation.bookValue > 0) {
+        const equipment = await transactionManager
+          .getRepository(Equipment)
+          .findOneOrFail({
+            where: {
+              id: depreciation.equipmentId,
+            },
+          });
+        equipment.isBlocked = false;
+      }
+      reasign(updateDepreciationInput, depreciation, ['id']);
     });
   }
 
