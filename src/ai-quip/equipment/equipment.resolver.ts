@@ -114,6 +114,39 @@ export class EquipmentResolver {
     return equipments;
   }
 
+  //Report406
+  @Query(() => [Equipment])
+  async getEquipmentsByEquipmentType(
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+  ): Promise<Equipment[]> {
+    const equipments: Equipment[] = await this.service.findAllByEquipmentType(
+      legalPersonIds,
+    );
+    return equipments;
+  }
+
+  //Report-Equipments WithRepeated Inventary Number
+  @Query(() => [Equipment])
+  async getEquipmentsWithRepeatedInventoryNumber(
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+  ): Promise<Equipment[]> {
+    const equipments: Equipment[] =
+      await this.service.findAllEquipmentsWithRepeatedInventoryNumber(
+        legalPersonIds,
+      );
+    return equipments;
+  }
+
+  //Report415
+  @Query(() => [Equipment])
+  async getEquipmentsReport415(
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+  ): Promise<Equipment[]> {
+    const equipments: Equipment[] =
+      await this.service.findAllEquipmentsReport415(legalPersonIds);
+    return equipments;
+  }
+
   @Query(() => Equipment)
   async findOne(
     @Args('id', { type: () => String })
