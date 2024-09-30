@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @ObjectType()
 export class LegalPersonRegistryDto {

@@ -8,8 +8,8 @@ import {
   Validate,
   ValidateIf,
 } from 'class-validator';
-import { OperationRules } from 'src/config/rules/operation.rules';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { OperationRules } from '../../../config/rules/operation.rules';
 
 @InputType()
 export class UpdateOperationInput {

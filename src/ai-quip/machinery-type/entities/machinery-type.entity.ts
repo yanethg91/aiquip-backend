@@ -3,7 +3,7 @@ import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { MachineryTypeRules } from '../../../config/rules/machinery-type.rules';
 import { AutoMap } from '@automapper/classes';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { EquipmentClassifier } from '../../equipment-classifier/entities/equipment-classifier.entity';
 
 @ObjectType()
 @Entity({

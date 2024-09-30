@@ -4,10 +4,10 @@ import {
   NotNumberStringValidator,
   StringToNumberValidator,
 } from '@ai-package/nest-common';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEquipmentGroupInput } from './create-equipment-group.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { EquipmentGroupRules } from 'src/config/rules/equipment-group.rules';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @InputType()
 export class UpdateEquipmentGroupInput extends PartialType(

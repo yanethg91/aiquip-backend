@@ -4,7 +4,6 @@ import {
   Pagination,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { reasign } from 'src/config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
@@ -13,6 +12,7 @@ import { CreateEngineTypeInput } from './dto/create-engine-type.input';
 import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
 import { UpdateEngineTypeInput } from './dto/update-engine-type.input';
 import { EngineType } from './entities/engine-type.entity';
+import { ValidatorsCustom } from '../../common/validators/validators.custom';
 
 @Injectable()
 export class EngineTypeService {

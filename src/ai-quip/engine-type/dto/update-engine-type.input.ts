@@ -1,10 +1,10 @@
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEngineTypeInput } from './create-engine-type.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { EngineTypeRules } from 'src/config/rules/engine-type.rules';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @InputType()
 export class UpdateEngineTypeInput extends PartialType(CreateEngineTypeInput) {
