@@ -2,7 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
-import { CurrentSituationRules } from 'src/config/rules/current-situation.rules';
+import { CurrentSituationRules } from '../../../config/rules/current-situation.rules';
 
 @InputType()
 export class CreateCurrentSituationInput {

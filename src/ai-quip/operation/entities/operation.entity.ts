@@ -1,9 +1,8 @@
-import { Field, ID, ObjectType } from '@nestjs/graphql';
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-import { IsNotEmpty, IsString } from 'class-validator';
+import { Field, ObjectType } from '@nestjs/graphql';
+import { Column, Entity } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { OperationRules } from 'src/config/rules/operation.rules';
 import { AutoMap } from '@automapper/classes';
+import { OperationRules } from '../../../config/rules/operation.rules';
 
 @ObjectType()
 @Entity({

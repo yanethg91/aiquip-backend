@@ -5,7 +5,7 @@ import {
 } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
-import { EquipmentGroupRules } from 'src/config/rules/equipment-group.rules';
+import { EquipmentGroupRules } from '../../../config/rules/equipment-group.rules';
 
 @InputType()
 export class CreateEquipmentGroupInput {

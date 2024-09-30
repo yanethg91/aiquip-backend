@@ -1,8 +1,8 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { DowngradeComponentStateRules } from 'src/config/rules/downgrade-component-state.rules';
 import { Column, Entity } from 'typeorm';
+import { DowngradeComponentStateRules } from '../../../config/rules/downgrade-component-state.rules';
 
 @ObjectType()
 @Entity({ name: 'downgrade_state' })
