@@ -24,6 +24,7 @@ import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
 import { isEmpty } from 'rxjs';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -75,7 +76,10 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     );
   }
 
-  async findAllWithEmptyEngineSerialNumber(filter?: IEquipmentFilterInterface) {
+  async findAllWithEmptyEngineSerialNumber(
+    filter?: IEquipmentFilterInterface,
+    legalPersonIds?: string[],
+  ) {
     const queryBuilder = this.connection
       .getRepository(Equipment)
       .createQueryBuilder('equipment')
@@ -89,6 +93,12 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
       .leftJoinAndSelect('equipment.province', 'province')
       .leftJoinAndSelect('province.country', 'country');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('legal_person.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
 
     if (
       filter &&
@@ -113,8 +123,11 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     }
 
     try {
-      return queryBuilder.getMany();
+      const result = await queryBuilder.getMany();
+      console.log('Result: ', result);
+      return result;
     } catch (e) {
+      console.error('Error in findAllWithEmptyEngineSerialNumber:', e);
       throw new InternalServerErrorException(
         'Ha fallado el recuperar equipos con motor sin número de serie.',
       );

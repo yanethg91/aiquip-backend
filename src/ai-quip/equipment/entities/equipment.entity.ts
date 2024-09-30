@@ -36,7 +36,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.originalNull,
     default: false,
   })
-  @Field({
+  @Field(() => Boolean, {
     description: 'Original',
     nullable: EquipmentRules.originalNull,
     defaultValue: true,
@@ -336,4 +336,13 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   legalPerson: LegalPerson;
+
+  @Column({ name: 'is_blocked', nullable: true })
+  @Field({
+    description:
+      'El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.',
+    nullable: true,
+  })
+  @AutoMap()
+  isBlocked: boolean;
 }

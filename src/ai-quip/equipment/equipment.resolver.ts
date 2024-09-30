@@ -35,18 +35,20 @@ export class EquipmentResolver {
       { key: 'equipment.classifier', alias: 'classifier' },
       { key: 'equipment.legalPerson', alias: 'legalPerson' },
       { key: 'equipment.equipmentEngine', alias: 'equipmentEngine' },
+      { key: 'equipmentEngine.engineType', alias: 'engineType' },
       { key: 'equipment.technicalState', alias: 'technicalState' },
       { key: 'classifier.brand', alias: 'brand' },
       { key: 'classifier.model', alias: 'model' },
       { key: 'classifier.equipmentType', alias: 'equipmentType' },
       { key: 'classifier.machineryType', alias: 'machineryType' },
       { key: 'equipment.currentSituation', alias: 'currentSituation' },
+      { key: 'legalPerson.municipality', alias: 'municipality' },
       { key: 'equipment.province', alias: 'province' },
+      { key: 'legalPerson.structure', alias: 'structure' },
       { key: 'classifier.country', alias: 'country' },
       { key: 'equipment.equipmentBattery', alias: 'equipmentBattery' },
       { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
-      { key: 'legalPerson.municipality', alias: 'municipality' },
-      { key: 'municipality.province', alias: 'provinceLegalPerson' },
+      { key: 'equipment.depreciation', alias: 'depreciation' },
     ];
     pagination.select = select;
     return await this.service.findAllPagination(
@@ -60,42 +62,55 @@ export class EquipmentResolver {
   })
   async getEquipmentsByLegalPersons(
     @Args('paginationDto') pagination: PaginateDTO,
-    @Args('legalPersonIds', { type: () => [String] }) legalPersonids?: string[],
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
   ): Promise<EquipmentPaginationDtoOut> {
-    if (legalPersonids && legalPersonids.length > 0) {
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      if (!pagination.searchFields) {
+        pagination.searchFields = [];
+      }
+
       pagination.searchFields.push({
         field: 'equipment.legalPerson.id',
         operation: AllowedOperation.IN,
-        values: legalPersonids,
+        values: legalPersonIds,
       });
     }
     const select: ISelect[] = [
       { key: 'equipment.classifier', alias: 'classifier' },
       { key: 'equipment.legalPerson', alias: 'legalPerson' },
       { key: 'equipment.equipmentEngine', alias: 'equipmentEngine' },
+      { key: 'equipmentEngine.engineType', alias: 'engineType' },
       { key: 'equipment.technicalState', alias: 'technicalState' },
       { key: 'classifier.brand', alias: 'brand' },
       { key: 'classifier.model', alias: 'model' },
       { key: 'classifier.equipmentType', alias: 'equipmentType' },
+      { key: 'classifier.machineryType', alias: 'machineryType' },
       { key: 'equipment.currentSituation', alias: 'currentSituation' },
+      { key: 'legalPerson.municipality', alias: 'municipality' },
       { key: 'equipment.province', alias: 'province' },
+      { key: 'legalPerson.structure', alias: 'structure' },
       { key: 'classifier.country', alias: 'country' },
       { key: 'equipment.equipmentBattery', alias: 'equipmentBattery' },
       { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
-      { key: 'legalPerson.municipality', alias: 'municipality' },
-      { key: 'municipality.province', alias: 'provinceLegalPerson' },
+      { key: 'equipment.depreciation', alias: 'depreciation' },
     ];
     pagination.select = select;
     return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => [Equipment])
-  async getEquipmentsEmptyEngineSerialNumber() {
-    const equipments = await this.service.findAllWithEmptyEngineSerialNumber({
-      equipmentEngine: {
-        serialNumber: null,
-      },
-    });
+  async getEquipmentsEmptyEngineSerialNumber(
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+  ): Promise<Equipment[]> {
+    const equipments: Equipment[] =
+      await this.service.findAllWithEmptyEngineSerialNumber(
+        {
+          equipmentEngine: {
+            serialNumber: null,
+          },
+        },
+        legalPersonIds,
+      );
     return equipments;
   }
 
