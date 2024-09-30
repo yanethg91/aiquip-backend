@@ -23,8 +23,6 @@ import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
-import { isEmpty } from 'rxjs';
-import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -130,6 +128,98 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       console.error('Error in findAllWithEmptyEngineSerialNumber:', e);
       throw new InternalServerErrorException(
         'Ha fallado el recuperar equipos con motor sin número de serie.',
+      );
+    }
+  }
+
+  //Report406
+  async findAllByEquipmentType(legalPersonIds?: string[]) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result = await queryBuilder.getMany();
+      console.log('Result: ', result);
+      return result;
+    } catch (e) {
+      console.error('Error in findAllByEquipmentType:', e);
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos por su tipo de equipo.',
+      );
+    }
+  }
+
+  //Report-Equipments WithRepeated Inventary Number
+  async findAllEquipmentsWithRepeatedInventoryNumber(
+    legalPersonIds?: string[],
+  ) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result = await queryBuilder.getMany();
+      console.log('Result: ', result);
+      return result;
+    } catch (e) {
+      console.error('Error in findAllByEquipmentType:', e);
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos por su tipo de equipo.',
+      );
+    }
+  }
+
+  //Report415
+  async findAllEquipmentsReport415(legalPersonIds?: string[]) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result = await queryBuilder.getMany();
+      console.log('Result: ', result);
+      return result;
+    } catch (e) {
+      console.error('Error in findAllByEquipmentType:', e);
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos por su tipo de equipo.',
       );
     }
   }
