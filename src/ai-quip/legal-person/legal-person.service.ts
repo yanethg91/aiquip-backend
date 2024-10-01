@@ -1,6 +1,5 @@
 import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonInput } from './dto/create-legal-person.input';
-import { UpdateLegalPersonInput } from './dto/update-legal-person.input';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import {
   DataSource,
@@ -8,10 +7,7 @@ import {
   getRepository,
   Repository,
 } from 'typeorm';
-import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
 import { LegalPerson } from './entities/legal-person.entity';
-import { reasign } from 'src/config/util/algorithm/reasign';
-import { LegalPersonDto } from './dto/legal-person.dto';
 import {
   AllowedOperation,
   CrudServiceBase,
@@ -309,5 +305,15 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       });
     }
     return legalPersonStructureDetails;
+  }
+
+  //Get many legal people names by ids
+  async findManyLegalPeopleNamesByIds(ids: string[]): Promise<string> {
+    return await this.connection.transaction(async (transactionManager) => {
+      const legalPeople = await transactionManager
+        .getRepository(LegalPerson)
+        .findByIds(ids);
+      return legalPeople.map((legalPerson) => legalPerson.name).join(', ');
+    });
   }
 }
