@@ -3,8 +3,8 @@ import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
 import { CreateTechnicalStateInput } from './create-technical-state.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
-import { TechnicalStateRules } from 'src/config/rules/technical-state.rules';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
+import { TechnicalStateRules } from '../../../config/rules/technical-state.rules';
 
 @InputType()
 export class UpdateTechnicalStateInput extends PartialType(

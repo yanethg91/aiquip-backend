@@ -13,9 +13,9 @@ import { Brand } from './entities/brand.entity';
 import { Inject, Injectable } from '@nestjs/common';
 import { BrandDto } from './dto/brand.dto';
 import { AllowedOperation } from '@ai-package/nest-common';
-import { CantDeleteAllElements } from 'src/common/error-handler/delete.error';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 
 @Injectable()
 export class BrandService extends CrudServiceBase<Brand> {

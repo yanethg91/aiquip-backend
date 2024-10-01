@@ -6,8 +6,8 @@ import {
 } from '@ai-package/nest-common';
 import { CreateEquipmentGroupInput } from './create-equipment-group.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
-import { EquipmentGroupRules } from 'src/config/rules/equipment-group.rules';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
+import { EquipmentGroupRules } from '../../../config/rules/equipment-group.rules';
 
 @InputType()
 export class UpdateEquipmentGroupInput extends PartialType(
