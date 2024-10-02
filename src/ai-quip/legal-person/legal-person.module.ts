@@ -9,11 +9,12 @@ import { LegalPersonTypeModule } from '../legal-person-type/legal-person-type.mo
 import { StructureModule } from '../structure/structure.module';
 import { EmailModule } from '../email/email.module';
 import { PhoneNumberModule } from '../phone-number/phone-number.module';
+import { Structure } from '../structure/entities/structure.entity';
 
 @Module({
   imports: [
     DataSourceConnection,
-    TypeOrmModule.forFeature([LegalPerson]),
+    TypeOrmModule.forFeature([LegalPerson, Structure]),
     forwardRef(() => LegalPersonRegistryModule),
     forwardRef(() => LegalPersonTypeModule),
     forwardRef(() => LegalPersonModule),

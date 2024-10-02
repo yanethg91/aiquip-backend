@@ -25,7 +25,7 @@ export class Structure extends CBaseEntity {
   @ManyToOne(() => Structure, (s) => s.parentChildren, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'parent_id' })
   @Field(() => Structure, {
-    description: 'Estructuras inmediatas inferiores.',
+    description: 'Padre de la estructrura.',
     nullable: true,
   })
   @AutoMap()
@@ -46,7 +46,7 @@ export class Structure extends CBaseEntity {
   })
   @JoinColumn({ name: 'organization_id' })
   @Field(() => Structure, {
-    description: 'Estructuras subordinadas a un organismo.',
+    description: 'Organismo al que pertenece la estructura.',
     nullable: true,
   })
   @AutoMap()
@@ -65,7 +65,7 @@ export class Structure extends CBaseEntity {
   @ManyToOne(() => Structure, (structure) => structure.attendedByChildren)
   @JoinColumn({ name: 'attended_by_id' })
   @Field(() => Structure, {
-    description: 'Estructuras atendidas.',
+    description: 'Organismo que atienda a la estructura.',
     nullable: true,
   })
   @AutoMap()

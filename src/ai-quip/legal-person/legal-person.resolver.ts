@@ -1,9 +1,12 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { LegalPersonService } from './legal-person.service';
 import { LegalPerson } from './entities/legal-person.entity';
+import { CreateLegalPersonInput } from './dto/create-legal-person.input';
+import { UpdateLegalPersonInput } from './dto/update-legal-person.input';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
+import { LegalPersonDto } from './dto/legal-person.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 
 @Resolver(() => LegalPerson)
@@ -23,6 +26,33 @@ export class LegalPersonResolver {
     return this.service.findAll(paginationDto);
   }
 
+  @Query(() => [LegalPerson], {
+    name: 'findLegalPersonParent',
+  })
+  findLegalPersonBranch(
+    @Args('legalPersonId') legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    return this.service.findLegalPersonBranch(legalPersonId);
+  }
+
+  @Query(() => [LegalPerson], {
+    name: 'findLegalPersonChildrens',
+  })
+  findLegalPersonChildrens(
+    @Args('legalPersonId') legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    return this.service.findLegalPersonFullChildrens(legalPersonId);
+  }
+
+  @Query(() => LegalPerson, {
+    name: 'findLegalPersonForSync',
+  })
+  findLegalPersonForSync(
+    @Args('legalPersonId') legalPersonId: string,
+  ): Promise<LegalPerson> {
+    return this.service.findLegalPersonForSync(legalPersonId);
+  }
+
   //Get many legal people names by ids
   @Query(() => String)
   async getManyLegalPeopleNames(
@@ -31,6 +61,7 @@ export class LegalPersonResolver {
     const names = await this.service.findManyLegalPeopleNamesByIds(ids);
     return names;
   }
+
   // @Query(() => LegalPersonPaginationDtoOut)
   // async getLegalPerson(
   //   @Args('paginationDto')

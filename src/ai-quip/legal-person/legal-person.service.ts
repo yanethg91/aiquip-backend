@@ -22,6 +22,7 @@ import { LegalPersonFindDto } from './dto/legal-person-find.dto';
 import { parseDTO } from '../config/utils/algorithms';
 import { LegalPersonForLicensesArgs } from './dto/legal-person-for-licenses.args';
 import { LegalPersonLicenseDto } from './dto/legal-person-license.dto';
+import { Structure } from '../structure/entities/structure.entity';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
@@ -30,6 +31,8 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     private connection: DataSource,
     @InjectRepository(LegalPerson)
     private readonly legalPersonRepository: Repository<LegalPerson>,
+    @InjectRepository(Structure)
+    private readonly structureRepository: Repository<Structure>,
   ) {
     super(connection.getRepository(LegalPerson));
   }
@@ -141,48 +144,6 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     }
   }
 
-  // async updateLegalPerson(
-  //   updateLegalPerson: UpdateLegalPersonInput,
-  // ): Promise<LegalPersonDto> {
-  //   try {
-  //     let legalParent: LegalPerson = undefined;
-  //
-  //     if (updateLegalPerson.legalParent) {
-  //       legalParent = await this.connection
-  //         .getRepository(LegalPerson)
-  //         .findOneOrFail({
-  //           where: {
-  //             id: (updateLegalPerson.legalParent as { id: string }).id,
-  //           },
-  //         });
-  //     }
-  //     return await this.connection.transaction(async (transactionManager) => {
-  //       const legalPersonOnDB = await transactionManager
-  //         .getRepository(LegalPerson)
-  //         .findOne({
-  //           where: {
-  //             id: updateLegalPerson.id,
-  //           },
-  //         });
-  //
-  //       reasign(updateLegalPerson, legalPersonOnDB, ['id']);
-  //
-  //       if (legalParent) {
-  //         updateLegalPerson.legalParent = legalParent;
-  //       }
-  //
-  //       return await transactionManager
-  //         .getRepository(LegalPerson)
-  //         .save(legalPersonOnDB);
-  //     });
-  //   } catch (e) {
-  //     throw new HttpException(
-  //       'There was an error creating the legal person',
-  //       HttpStatus.BAD_REQUEST,
-  //     );
-  //   }
-  // }
-
   async remove(ids: string[]): Promise<void> {
     ValidatorsCustom.emptyArray(ids);
 
@@ -264,6 +225,62 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     return legalPersonBranch;
   }
 
+  async findLegalPersonInmediateChilds(
+    legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    const legalPersonBranch: LegalPerson[] = [];
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+      legalPersonId,
+    );
+
+    const legalPersonChildrens: Structure[] =
+      await this.structureRepository.find({
+        where: {
+          parentId: legalPersonData.structure.id,
+        },
+      });
+
+    for (let i = 0; i < legalPersonChildrens.length; i++) {
+      const legalPersonChild: LegalPerson = await this.findLegalPersonForSync(
+        legalPersonChildrens[i].legalPersonId,
+      );
+      legalPersonBranch.push(legalPersonChild);
+    }
+
+    return legalPersonBranch;
+  }
+
+  async findLegalPersonFullChildrens(
+    legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    let legalPersonBranch: LegalPerson[] = [];
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+      legalPersonId,
+    );
+    console.log('Estructura padre: ', legalPersonData.name);
+
+    const legalPersonChildrens: Structure[] =
+      await this.structureRepository.find({
+        where: {
+          parentId: legalPersonData.structure.id,
+        },
+      });
+
+    for (let i = 0; i < legalPersonChildrens.length; i++) {
+      const legalPersonChild: LegalPerson = await this.findLegalPersonForSync(
+        legalPersonChildrens[i].legalPersonId,
+      );
+      legalPersonBranch = legalPersonBranch.concat(
+        await this.findLegalPersonInmediateChilds(legalPersonChild.id),
+      );
+    }
+
+    if (!legalPersonChildrens) {
+      legalPersonBranch.push(legalPersonData);
+    }
+    return legalPersonBranch;
+  }
+
   async findLegalPersonForSync(legalPersonId: string): Promise<LegalPerson> {
     return await this.findOne({ id: legalPersonId }, [
       'structure',
@@ -311,9 +328,10 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   async findManyLegalPeopleNamesByIds(ids: string[]): Promise<string> {
     return await this.connection.transaction(async (transactionManager) => {
       const legalPeople = await transactionManager
-        .getRepository(LegalPerson)
-        .findByIds(ids);
+          .getRepository(LegalPerson)
+          .findByIds(ids);
       return legalPeople.map((legalPerson) => legalPerson.name).join(', ');
     });
   }
+
 }

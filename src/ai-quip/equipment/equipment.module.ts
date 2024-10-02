@@ -9,11 +9,20 @@ import { Equipment } from './entities/equipment.entity';
 import { EquipmentResolver } from './equipment.resolver';
 import { EquipmentService } from './equipment.service';
 import { EquipmentProfile } from './mapper/equipment-profile';
+import { LegalPersonService } from '../legal-person/legal-person.service';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { StructureService } from '../structure/structure.service';
+import { Structure } from '../structure/entities/structure.entity';
 
 @Module({
   imports: [
     DataSourceConnection,
-    TypeOrmModule.forFeature([Equipment, EquipmentBattery]),
+    TypeOrmModule.forFeature([
+      Equipment,
+      EquipmentBattery,
+      LegalPerson,
+      Structure,
+    ]),
   ],
   providers: [
     EquipmentResolver,
@@ -22,6 +31,8 @@ import { EquipmentProfile } from './mapper/equipment-profile';
     EquipmentBatteryService,
     EquipmentWheelService,
     EquipmentEngineService,
+    LegalPersonService,
+    StructureService,
   ],
 })
 export class EquipmentModule {}
