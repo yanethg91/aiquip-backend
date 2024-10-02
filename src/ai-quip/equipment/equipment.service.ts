@@ -23,6 +23,8 @@ import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
+import { isEmpty } from 'rxjs';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -74,6 +76,37 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     );
   }
 
+  async findAllEquipmentIdsByLegalPersonIds(
+    legalPersonIds?: string[],
+  ): Promise<string[]> {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('legalPerson.structure', 'structure');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('equipment.legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result: Equipment[] = await queryBuilder.getMany();
+
+      const ids: string[] = [];
+      for (let i = 0; i < result.length; i++) {
+        ids.push(result[i].id);
+      }
+      return ids;
+    } catch (e) {
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos con motor sin número de serie.',
+      );
+    }
+  }
+
   async findAllWithEmptyEngineSerialNumber(
     filter?: IEquipmentFilterInterface,
     legalPersonIds?: string[],
@@ -92,8 +125,10 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       .leftJoinAndSelect('equipment.province', 'province')
       .leftJoinAndSelect('province.country', 'country');
 
+    console.log('antes de entrar...');
     if (legalPersonIds && legalPersonIds.length > 0) {
-      queryBuilder.where('legal_person.id IN (:...ids)', {
+      console.log('entro aqui');
+      queryBuilder.where('equipment.legalPerson.id IN (:...ids)', {
         ids: legalPersonIds,
       });
     }
@@ -122,10 +157,8 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
 
     try {
       const result = await queryBuilder.getMany();
-      console.log('Result: ', result);
       return result;
     } catch (e) {
-      console.error('Error in findAllWithEmptyEngineSerialNumber:', e);
       throw new InternalServerErrorException(
         'Ha fallado el recuperar equipos con motor sin número de serie.',
       );

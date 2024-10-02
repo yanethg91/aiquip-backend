@@ -31,6 +31,7 @@ import { Structure } from './src/ai-quip/structure/entities/structure.entity';
 import { Email } from './src/ai-quip/email/entities/email.entity';
 import { PhoneNumber } from './src/ai-quip/phone-number/entities/phone-number.entity';
 import { Municipality } from './src/ai-quip/municipality/entities/municipality.entity';
+import { Favorite } from './src/ai-quip/favorite/entities/favorite.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -66,4 +67,5 @@ export const ENTITIES = [
   Email,
   PhoneNumber,
   Municipality,
+  Favorite,
 ];

@@ -16,11 +16,14 @@ import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { EquipmentService } from './equipment.service';
+import { LegalPersonService } from '../legal-person/legal-person.service';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Resolver(() => Equipment)
 export class EquipmentResolver {
   constructor(
     private readonly service: EquipmentService,
+    private readonly legalPersonService: LegalPersonService,
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
@@ -63,17 +66,38 @@ export class EquipmentResolver {
   async getEquipmentsByLegalPersons(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+    @Args('includeChilds') includeChilds?: boolean,
   ): Promise<EquipmentPaginationDtoOut> {
     if (legalPersonIds && legalPersonIds.length > 0) {
       if (!pagination.searchFields) {
         pagination.searchFields = [];
       }
 
-      pagination.searchFields.push({
-        field: 'equipment.legalPerson.id',
-        operation: AllowedOperation.IN,
-        values: legalPersonIds,
-      });
+      if (includeChilds == true) {
+        let legalPersons: LegalPerson[] = [];
+        for (let i = 0; i < legalPersonIds.length; i++) {
+          legalPersons = legalPersons.concat(
+            await this.legalPersonService.findLegalPersonFullChildrens(
+              legalPersonIds[i],
+            ),
+          );
+        }
+        const legalPersonChildIds: string[] = [];
+        for (const legalPerson of legalPersons) {
+          legalPersonChildIds.push(legalPerson.id);
+        }
+        pagination.searchFields.push({
+          field: 'equipment.legalPerson.id',
+          operation: AllowedOperation.IN,
+          values: legalPersonChildIds,
+        });
+      } else {
+        pagination.searchFields.push({
+          field: 'equipment.legalPerson.id',
+          operation: AllowedOperation.IN,
+          values: legalPersonIds,
+        });
+      }
     }
     const select: ISelect[] = [
       { key: 'equipment.classifier', alias: 'classifier' },
@@ -101,9 +125,32 @@ export class EquipmentResolver {
   @Query(() => [Equipment])
   async getEquipmentsEmptyEngineSerialNumber(
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+    @Args('includeChildrens') includeChildrens?: boolean,
   ): Promise<Equipment[]> {
-    const equipments: Equipment[] =
-      await this.service.findAllWithEmptyEngineSerialNumber(
+    let equipments: Equipment[] = [];
+    if (includeChildrens == true) {
+      let legalPersons: LegalPerson[] = [];
+      for (let i = 0; i < legalPersonIds.length; i++) {
+        legalPersons = legalPersons.concat(
+          await this.legalPersonService.findLegalPersonFullChildrens(
+            legalPersonIds[i],
+          ),
+        );
+      }
+      const legalPersonChildIds: string[] = [];
+      for (const legalPerson of legalPersons) {
+        legalPersonChildIds.push(legalPerson.id);
+      }
+      equipments = await this.service.findAllWithEmptyEngineSerialNumber(
+        {
+          equipmentEngine: {
+            serialNumber: null,
+          },
+        },
+        legalPersonChildIds,
+      );
+    } else {
+      equipments = await this.service.findAllWithEmptyEngineSerialNumber(
         {
           equipmentEngine: {
             serialNumber: null,
@@ -111,6 +158,8 @@ export class EquipmentResolver {
         },
         legalPersonIds,
       );
+    }
+
     return equipments;
   }
 
