@@ -11,7 +11,7 @@ export class EquipmentEngineRules {
   static brandModelNull = false;
   static powerNull = false;
   static engineTypeNull = false;
-  static uomNull = false;
+  static uomNull = true;
 
   // Digit Control
   static serialNumberDigits = 10;
