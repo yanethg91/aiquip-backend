@@ -225,6 +225,24 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     return legalPersonBranch;
   }
 
+  async findAmountEquipmentsByLegalPerson(
+    legalPersonId: string,
+  ): Promise<number> {
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+      legalPersonId,
+    );
+    return legalPersonData.equipments.length;
+  }
+
+  async findAmountEquipmentsByLegalPersons(ids: string[]): Promise<number> {
+    let amount = 0;
+    for (let i = 0; i < ids.length; i++) {
+      const legalPersonData = await this.findLegalPersonForSync(ids[i]);
+      amount += legalPersonData.equipments.length;
+    }
+    return amount;
+  }
+
   async findLegalPersonInmediateChilds(
     legalPersonId: string,
   ): Promise<LegalPerson[]> {
@@ -328,10 +346,9 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   async findManyLegalPeopleNamesByIds(ids: string[]): Promise<string> {
     return await this.connection.transaction(async (transactionManager) => {
       const legalPeople = await transactionManager
-          .getRepository(LegalPerson)
-          .findByIds(ids);
+        .getRepository(LegalPerson)
+        .findByIds(ids);
       return legalPeople.map((legalPerson) => legalPerson.name).join(', ');
     });
   }
-
 }

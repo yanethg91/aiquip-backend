@@ -48,6 +48,8 @@ export class EquipmentResolver {
       { key: 'legalPerson.municipality', alias: 'municipality' },
       { key: 'equipment.province', alias: 'province' },
       { key: 'legalPerson.structure', alias: 'structure' },
+      { key: 'structure.parent', alias: 'parent' },
+      { key: 'parent.legalPerson', alias: 'parentLegalPerson' },
       { key: 'classifier.country', alias: 'country' },
       { key: 'equipment.equipmentBattery', alias: 'equipmentBattery' },
       { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
