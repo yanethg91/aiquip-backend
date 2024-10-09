@@ -6,6 +6,8 @@ import { IsUUID, Validate, ValidateIf } from 'class-validator';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
 import { LegalPerson } from '../entities/legal-person.entity';
+import { JoinColumn, ManyToOne } from 'typeorm';
+import { Municipality } from '../../municipality/entities/municipality.entity';
 
 @InputType()
 export class CreateLegalPersonInput {
@@ -74,4 +76,20 @@ export class CreateLegalPersonInput {
   @IsNotEmpty()
   @ValidateIf((object, value) => value !== undefined || null)
   legalParent?: LegalPerson;
+
+  @Field({
+    description:
+      'Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.',
+    nullable: true,
+  })
+  registryCode?: string;
+
+  @Field({ description: 'Municipio de residencia.', nullable: true })
+  municipalityId?: string;
+
+  @Field(() => Municipality, {
+    description: 'Municipio de residencia.',
+    nullable: true,
+  })
+  municipality?: Municipality;
 }

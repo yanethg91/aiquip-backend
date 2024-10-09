@@ -1,8 +1,8 @@
 import { Validate } from '@nestjs/class-validator';
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsNotEmpty } from 'class-validator';
-import { CharactersValidators } from 'src/common/validators/ten-charasters.validator';
-import { EquipmentBatteryRules } from 'src/config/rules/equipment-battery.rules';
+import { CharactersValidators } from '../../../../common/validators/ten-charasters.validator';
+import { EquipmentBatteryRules } from '../../../../config/rules/equipment-battery.rules';
 
 @InputType()
 export class CreateEquipmentBatteryInput {

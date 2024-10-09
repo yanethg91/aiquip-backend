@@ -1,7 +1,7 @@
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateLegalPersonRegistryInput } from './create-legal-person-registry.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @InputType()
 export class UpdateLegalPersonRegistryInput extends PartialType(

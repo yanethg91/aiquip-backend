@@ -94,7 +94,7 @@ export class EquipmentClassifier extends CBaseEntity {
   @JoinColumn({ name: 'equipment_type_id' })
   @Field(() => EquipmentType, {
     description: 'Tipo de Equipo',
-    nullable: false,
+    nullable: true,
   })
   @AutoMap()
   equipmentType: EquipmentType;

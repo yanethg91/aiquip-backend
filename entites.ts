@@ -27,6 +27,11 @@ import { Operation } from './src/ai-quip/operation/entities/operation.entity';
 import { PersonPosition } from './src/ai-quip/person-position/entities/person-position.entity';
 import { TechnicalState } from './src/ai-quip/technical-state/entities/technical-state.entity';
 import { FuelType } from './src/ai-quip/fuel-type/entities/fuel-type.entity';
+import { Structure } from './src/ai-quip/structure/entities/structure.entity';
+import { Email } from './src/ai-quip/email/entities/email.entity';
+import { PhoneNumber } from './src/ai-quip/phone-number/entities/phone-number.entity';
+import { Municipality } from './src/ai-quip/municipality/entities/municipality.entity';
+import { Favorite } from './src/ai-quip/favorite/entities/favorite.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -58,4 +63,9 @@ export const ENTITIES = [
   EquipmentEngine,
   Model126254,
   FuelType,
+  Structure,
+  Email,
+  PhoneNumber,
+  Municipality,
+  Favorite,
 ];

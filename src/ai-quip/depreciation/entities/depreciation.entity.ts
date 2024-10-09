@@ -8,60 +8,89 @@ import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 @Entity({ name: 'depreciation' })
 export class Depreciation extends CBaseEntity {
   @Column({
-    type: 'varchar',
+    type: 'float',
+    default: 0,
     nullable: false,
+    name: 'initial_value',
   })
-  @Field(() => String, {
-    description: 'Mes de la depreciacion',
-    nullable: false,
-  })
-  @AutoMap()
-  month: string;
-
-  @Column({
-    type: 'varchar',
-    nullable: false,
-  })
-  @Field(() => String, {
-    description: 'Año de la depreciacion',
+  @Field(() => Number, {
+    description: 'Valor inicial',
     nullable: false,
   })
   @AutoMap()
-  year: string;
+  initialValue: number;
 
   @Column({
     type: 'float',
     default: 0,
     nullable: false,
+    name: 'book_value',
   })
   @Field(() => Number, {
-    description: 'Depreciacion',
+    description: 'Valor contable',
     nullable: false,
   })
   @AutoMap()
-  depreciation: number;
+  bookValue: number;
 
   @Column({
     type: 'float',
-    name: 'current_value',
+    default: 0,
     nullable: false,
+    name: 'rate_depreciation',
   })
   @Field(() => Number, {
-    description: 'Valor actual',
+    description: 'Tasa a depreciar',
     nullable: false,
   })
   @AutoMap()
-  currentValue: number;
+  rateDepreciation: number;
+
+  @Column({
+    type: 'float',
+    name: 'accumulated_depreciation',
+    nullable: false,
+  })
+  @Field(() => Number, {
+    description: 'Depreciación acumulada',
+    nullable: false,
+  })
+  @AutoMap()
+  accumulatedDepreciation: number;
+
+  @Column({
+    type: 'float',
+    name: 'residual_value',
+    nullable: false,
+  })
+  @Field(() => Number, {
+    description: 'Valor residual',
+    nullable: false,
+  })
+  @AutoMap()
+  residualValue: number;
 
   @ManyToOne(() => Equipment, (e) => e.depreciation, {
     onDelete: 'CASCADE',
     nullable: false,
   })
   @JoinColumn({ name: 'equipment_id' })
-  @Field(() => Equipment, {
-    description: 'Provincia del Equipo',
+  @Field(() => String, {
+    description: 'Equipo',
     nullable: false,
   })
   @AutoMap()
   equipment: Equipment;
+
+  @Column({
+    type: 'varchar',
+    name: 'id_equipment',
+    nullable: false,
+  })
+  @Field(() => String, {
+    description: 'Id del equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  equipmentId: string;
 }

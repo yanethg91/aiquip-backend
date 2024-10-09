@@ -1,28 +1,74 @@
 import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonInput } from './dto/create-legal-person.input';
-import { UpdateLegalPersonInput } from './dto/update-legal-person.input';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
-import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
-import { LegalPerson } from './entities/legal-person.entity';
-import { reasign } from 'src/config/util/algorithm/reasign';
-import { LegalPersonDto } from './dto/legal-person.dto';
 import {
+  DataSource,
+  FindManyOptions,
+  getRepository,
+  Repository,
+} from 'typeorm';
+import { LegalPerson } from './entities/legal-person.entity';
+import {
+  AllowedOperation,
   CrudServiceBase,
   PaginateDTO,
+  PaginateOutDTO,
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
+import { errorNotFoundElement } from '../config/errors/not-found-error';
+import { InjectRepository } from '@nestjs/typeorm';
+import { LegalPersonFindDto } from './dto/legal-person-find.dto';
+import { parseDTO } from '../config/utils/algorithms';
+import { LegalPersonForLicensesArgs } from './dto/legal-person-for-licenses.args';
+import { LegalPersonLicenseDto } from './dto/legal-person-license.dto';
+import { Structure } from '../structure/entities/structure.entity';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(
+    @Inject(DATA_CONNECTION)
+    private connection: DataSource,
+    @InjectRepository(LegalPerson)
+    private readonly legalPersonRepository: Repository<LegalPerson>,
+    @InjectRepository(Structure)
+    private readonly structureRepository: Repository<Structure>,
+  ) {
     super(connection.getRepository(LegalPerson));
   }
 
-  async findAllPagination(
-    paginate: PaginateDTO,
-  ): Promise<LegalPersonPaginationDtoOut> {
+  // async findAllPagination(
+  //   paginate: PaginateDTO,
+  // ): Promise<LegalPersonPaginationDtoOut> {
+  //   const {
+  //     skip,
+  //     take,
+  //     searchFields,
+  //     sortField,
+  //     orSearchFields,
+  //     select,
+  //     reports,
+  //   } = paginate;
+  //   return await Pagination.paginate(
+  //     skip,
+  //     take,
+  //     searchFields,
+  //     sortField,
+  //     this.connection
+  //       .getRepository(LegalPerson)
+  //       .createQueryBuilder('legalPerson'),
+  //     orSearchFields,
+  //     select,
+  //     reports,
+  //   );
+  // }
+
+  /**
+   * List all enabled Legal people
+   *
+   * @param pagination
+   */
+  async findAll(pagination: PaginateDTO): Promise<PaginateOutDTO<LegalPerson>> {
     const {
       skip,
       take,
@@ -31,19 +77,39 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       orSearchFields,
       select,
       reports,
-    } = paginate;
+    } = pagination;
+    const query = this.legalPersonRepository
+      .createQueryBuilder('legalPerson')
+      .select('legalPerson');
     return await Pagination.paginate(
       skip,
       take,
       searchFields,
       sortField,
-      this.connection
-        .getRepository(LegalPerson)
-        .createQueryBuilder('legalPerson'),
+      query,
       orSearchFields,
       select,
       reports,
     );
+  }
+
+  async find(filters: FindManyOptions<LegalPerson>) {
+    return await this.legalPersonRepository.findAndCount(filters);
+  }
+
+  async findOne(
+    legalPersonFindDto: LegalPersonFindDto,
+    relationships?: string[],
+  ): Promise<LegalPerson> {
+    const where = parseDTO(legalPersonFindDto);
+    const legalPerson = await this.legalPersonRepository.findOne({
+      where,
+      relations: relationships,
+    });
+    if (!legalPerson) {
+      errorNotFoundElement('legalPerson');
+    }
+    return legalPerson;
   }
 
   async createLegalPerson(
@@ -78,48 +144,6 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     }
   }
 
-  async updateLegalPerson(
-    updateLegalPerson: UpdateLegalPersonInput,
-  ): Promise<LegalPersonDto> {
-    try {
-      let legalParent: LegalPerson = undefined;
-
-      if (updateLegalPerson.legalParent) {
-        legalParent = await this.connection
-          .getRepository(LegalPerson)
-          .findOneOrFail({
-            where: {
-              id: (updateLegalPerson.legalParent as { id: string }).id,
-            },
-          });
-      }
-      return await this.connection.transaction(async (transactionManager) => {
-        const legalPersonOnDB = await transactionManager
-          .getRepository(LegalPerson)
-          .findOne({
-            where: {
-              id: updateLegalPerson.id,
-            },
-          });
-
-        reasign(updateLegalPerson, legalPersonOnDB, ['id']);
-
-        if (legalParent) {
-          updateLegalPerson.legalParent = legalParent;
-        }
-
-        return await transactionManager
-          .getRepository(LegalPerson)
-          .save(legalPersonOnDB);
-      });
-    } catch (e) {
-      throw new HttpException(
-        'There was an error creating the legal person',
-        HttpStatus.BAD_REQUEST,
-      );
-    }
-  }
-
   async remove(ids: string[]): Promise<void> {
     ValidatorsCustom.emptyArray(ids);
 
@@ -138,4 +162,176 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
   }
+
+  /**
+   * List all enabled and disabled Legal people
+   *
+   * @param pagination
+   */
+  async findAllWithDeleted(
+    pagination: PaginateDTO,
+  ): Promise<PaginateOutDTO<LegalPerson>> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = pagination;
+    const query = getRepository(LegalPerson)
+      .createQueryBuilder('legalPerson')
+      .select('legalPerson')
+      .withDeleted();
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      query,
+      orSearchFields,
+      select,
+      reports,
+    );
+  }
+
+  /**
+   * Find one legal person amount the active and deleted records on database.
+   *
+   * @param pagination filters
+   */
+  async findOneWithDeleted(pagination: PaginateDTO): Promise<LegalPerson> {
+    const { items, count } = await this.findAllWithDeleted(pagination);
+    const legalPerson = count > 0 ? items[0] : null;
+    if (!legalPerson) {
+      errorNotFoundElement('legalPerson');
+    }
+    return legalPerson;
+  }
+
+  async findLegalPersonBranch(legalPersonId: string): Promise<LegalPerson[]> {
+    const legalPersonBranch: LegalPerson[] = [];
+    let legalPersonData = await this.findLegalPersonForSync(legalPersonId);
+    while (legalPersonData && legalPersonData.structure.parent) {
+      legalPersonBranch.push(legalPersonData);
+      legalPersonData = await this.findLegalPersonForSync(
+        legalPersonData.structure.parent.legalPersonId,
+      );
+    }
+    if (legalPersonData.structure.parent == null) {
+      legalPersonBranch.push(legalPersonData);
+    }
+    return legalPersonBranch;
+  }
+
+  async findLegalPersonInmediateChilds(
+    legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    const legalPersonBranch: LegalPerson[] = [];
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+      legalPersonId,
+    );
+
+    const legalPersonChildrens: Structure[] =
+      await this.structureRepository.find({
+        where: {
+          parentId: legalPersonData.structure.id,
+        },
+      });
+
+    for (let i = 0; i < legalPersonChildrens.length; i++) {
+      const legalPersonChild: LegalPerson = await this.findLegalPersonForSync(
+        legalPersonChildrens[i].legalPersonId,
+      );
+      legalPersonBranch.push(legalPersonChild);
+    }
+
+    return legalPersonBranch;
+  }
+
+  async findLegalPersonFullChildrens(
+    legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    let legalPersonBranch: LegalPerson[] = [];
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+      legalPersonId,
+    );
+    console.log('Estructura padre: ', legalPersonData.name);
+
+    const legalPersonChildrens: Structure[] =
+      await this.structureRepository.find({
+        where: {
+          parentId: legalPersonData.structure.id,
+        },
+      });
+
+    for (let i = 0; i < legalPersonChildrens.length; i++) {
+      const legalPersonChild: LegalPerson = await this.findLegalPersonForSync(
+        legalPersonChildrens[i].legalPersonId,
+      );
+      legalPersonBranch = legalPersonBranch.concat(
+        await this.findLegalPersonInmediateChilds(legalPersonChild.id),
+      );
+    }
+
+    if (!legalPersonChildrens) {
+      legalPersonBranch.push(legalPersonData);
+    }
+    return legalPersonBranch;
+  }
+
+  async findLegalPersonForSync(legalPersonId: string): Promise<LegalPerson> {
+    return await this.findOne({ id: legalPersonId }, [
+      'structure',
+      'structure.parent',
+      'structure.parent.legalPerson',
+      'structure.parent.legalPerson.legalPersonType',
+      'structure.organization',
+      'structure.organization.legalPerson',
+      'structure.organization.legalPerson.legalPersonType',
+      'structure.attendedBy',
+      'structure.attendedBy.legalPerson',
+      'structure.attendedBy.legalPerson.legalPersonType',
+      'legalPersonType',
+      'municipality',
+    ]);
+  }
+
+  async findAllPersonForLicense(
+    legalPersonLicenseData: LegalPersonForLicensesArgs,
+  ): Promise<LegalPersonLicenseDto[]> {
+    const { legalPersonIds, legalPersonStructure } = legalPersonLicenseData;
+    const legalPersonStructureDetails: LegalPersonLicenseDto[] = [];
+    const { items: legalPersons } = await this.findAll({
+      searchFields: [
+        {
+          field: 'id',
+          operation: AllowedOperation.IN,
+          values: [legalPersonIds.toString()],
+        },
+      ],
+      reports: true,
+    });
+    for (const legalPerson of legalPersons) {
+      legalPersonStructureDetails.push({
+        legalPersonDetails: legalPerson,
+        structure: legalPersonStructure
+          ? await this.findLegalPersonBranch(legalPerson.id)
+          : [],
+      });
+    }
+    return legalPersonStructureDetails;
+  }
+
+  //Get many legal people names by ids
+  async findManyLegalPeopleNamesByIds(ids: string[]): Promise<string> {
+    return await this.connection.transaction(async (transactionManager) => {
+      const legalPeople = await transactionManager
+          .getRepository(LegalPerson)
+          .findByIds(ids);
+      return legalPeople.map((legalPerson) => legalPerson.name).join(', ');
+    });
+  }
+
 }

@@ -16,29 +16,77 @@ export class LegalPersonResolver {
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
-  @Query(() => LegalPersonPaginationDtoOut)
-  async getLegalPerson(
+  @Query(() => LegalPersonPaginationDtoOut, {
+    name: 'findAllPaginationLegalPerson',
+  })
+  async getAllLegalPersons(
     @Args('paginationDto')
-    pagination: PaginateDTO,
-  ): Promise<LegalPersonPaginationDtoOut> {
-    return await this.service.findAllPagination(pagination);
+    paginationDto: PaginateDTO,
+  ) {
+    return this.service.findAll(paginationDto);
   }
 
-  @Mutation(() => LegalPersonDto)
+  @Query(() => [LegalPerson], {
+    name: 'findLegalPersonParent',
+  })
+  findLegalPersonBranch(
+    @Args('legalPersonId') legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    return this.service.findLegalPersonBranch(legalPersonId);
+  }
+
+  @Query(() => [LegalPerson], {
+    name: 'findLegalPersonChildrens',
+  })
+  findLegalPersonChildrens(
+    @Args('legalPersonId') legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    return this.service.findLegalPersonFullChildrens(legalPersonId);
+  }
+
+  @Query(() => LegalPerson, {
+    name: 'findLegalPersonForSync',
+  })
+  findLegalPersonForSync(
+    @Args('legalPersonId') legalPersonId: string,
+  ): Promise<LegalPerson> {
+    return this.service.findLegalPersonForSync(legalPersonId);
+  }
+
+  //Get many legal people names by ids
+  @Query(() => String)
+  async getManyLegalPeopleNames(
+    @Args('ids', { type: () => [String] }) ids: string[],
+  ): Promise<string> {
+    const names = await this.service.findManyLegalPeopleNamesByIds(ids);
+    return names;
+  }
+
+  // @Query(() => LegalPersonPaginationDtoOut)
+  // async getLegalPerson(
+  //   @Args('paginationDto')
+  //   pagination: PaginateDTO,
+  // ): Promise<LegalPersonPaginationDtoOut> {
+  //   return await this.service.findAllPagination(pagination);
+  // }
+
+  /*
+  * @Mutation(() => LegalPersonDto)
   async createLegalPerson(
     @Args('createLegalPerson')
     legalPersonInput: CreateLegalPersonInput,
   ): Promise<LegalPersonDto> {
     return await this.service.createLegalPerson(legalPersonInput);
   }
+  * */
 
-  @Mutation(() => LegalPerson)
-  async updateLegalPerson(
-    @Args('updateLegalPerson')
-    legalPersonInput: UpdateLegalPersonInput,
-  ): Promise<LegalPersonDto> {
-    return await this.service.updateLegalPerson(legalPersonInput);
-  }
+  // @Mutation(() => LegalPerson)
+  // async updateLegalPerson(
+  //   @Args('updateLegalPerson')
+  //   legalPersonInput: UpdateLegalPersonInput,
+  // ): Promise<LegalPersonDto> {
+  //   return await this.service.updateLegalPerson(legalPersonInput);
+  // }
 
   @Mutation(() => Boolean)
   async removeLegalPerson(

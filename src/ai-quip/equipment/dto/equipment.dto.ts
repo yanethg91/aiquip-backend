@@ -9,6 +9,8 @@ import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
+import { Depreciation } from '../../depreciation/entities/depreciation.entity';
 
 @ObjectType()
 export class EquipmentDto {
@@ -180,4 +182,25 @@ export class EquipmentDto {
   })
   @AutoMap()
   equipmentWheel: EquipmentWheel[];
+
+  @Field({
+    description: 'Legal Person',
+    nullable: true,
+  })
+  @AutoMap()
+  legalPerson: LegalPerson;
+
+  @Field(() => [Depreciation], {
+    description: 'Depreciación',
+  })
+  @AutoMap()
+  depreciation?: Depreciation[];
+
+  @Field({
+    description:
+      'El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.',
+    nullable: true,
+  })
+  @AutoMap()
+  isBlocked: boolean;
 }

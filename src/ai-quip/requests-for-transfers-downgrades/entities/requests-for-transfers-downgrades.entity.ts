@@ -2,7 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity } from 'typeorm';
-import { RequestsForTransfersDowngradeRule } from 'src/config/rules/requests-for-transfers-downgrades.rule';
+import { RequestsForTransfersDowngradeRule } from '../../../config/rules/requests-for-transfers-downgrades.rule';
 
 @ObjectType()
 @Entity({ name: 'requests_for_transfers_downgrades' })

@@ -1,7 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ID, ObjectType } from '@nestjs/graphql';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
-import { PrimaryGeneratedColumn } from 'typeorm';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @ObjectType()
 export class OperationDto {

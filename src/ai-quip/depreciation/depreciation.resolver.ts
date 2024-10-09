@@ -2,20 +2,24 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { DepreciationService } from './depreciation.service';
 import { Depreciation } from './entities/depreciation.entity';
 import { CreateDepreciationInput } from './dto/create-depreciation.input';
-import { PaginateDTO } from '@ai-package/nest-common';
-import { DepreciationDto } from './dto/depreciation.dto';
+import { AllowedOperation, PaginateDTO } from '@ai-package/nest-common';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
+import { EquipmentService } from '../equipment/equipment.service';
+import { LegalPersonService } from '../legal-person/legal-person.service';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Resolver(() => Depreciation)
 export class DepreciationResolver {
   constructor(
     private readonly service: DepreciationService,
+    private readonly equipmentService: EquipmentService,
+    private readonly legalPersonService: LegalPersonService,
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
-  @Query(() => DepreciationPaginationDtoOut)
+  @Query(() => DepreciationPaginationDtoOut, { name: 'getDepreciation' })
   async getDepreciation(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -23,7 +27,51 @@ export class DepreciationResolver {
     return await this.service.findAllPagination(pagination);
   }
 
-  @Query(() => Depreciation)
+  @Query(() => DepreciationPaginationDtoOut, {
+    name: 'getDepreciationByLegalPersonIds',
+  })
+  async getDepreciationByLegalPersonIds(
+    @Args('paginationDto') pagination: PaginateDTO,
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+    @Args('includeChildrens') includeChildrens?: boolean,
+  ) {
+    let legalPersons: LegalPerson[] = [];
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      if (includeChildrens == true) {
+        for (let i = 0; i < legalPersonIds.length; i++) {
+          legalPersons = legalPersons.concat(
+            await this.legalPersonService.findLegalPersonFullChildrens(
+              legalPersonIds[i],
+            ),
+          );
+        }
+      } else {
+        for (let i = 0; i < legalPersonIds.length; i++) {
+          legalPersons = legalPersons.concat(
+            await this.legalPersonService.findLegalPersonForSync(
+              legalPersonIds[i],
+            ),
+          );
+        }
+      }
+    }
+    const legalPersonFullIds: string[] = [];
+    for (const legalPerson of legalPersons) {
+      legalPersonFullIds.push(legalPerson.id);
+    }
+    const equipments: string[] =
+      await this.equipmentService.findAllEquipmentIdsByLegalPersonIds(
+        legalPersonFullIds,
+      );
+    pagination.searchFields.push({
+      field: 'depreciation.equipmentId',
+      operation: AllowedOperation.IN,
+      values: equipments,
+    });
+    return this.service.findAllPagination(pagination);
+  }
+
+  @Query(() => Depreciation, { name: 'findOne' })
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -31,16 +79,28 @@ export class DepreciationResolver {
     return await this.service.findOne(id);
   }
 
-  @Mutation(() => DepreciationDto)
+  @Query(() => Depreciation)
+  // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
+  async findOneByEquipmentId(
+    @Args('equipmentId', { type: () => String }) equipmentId: string,
+  ) {
+    return await this.service.findByEquipmentId(equipmentId);
+  }
+
+  @Mutation(() => Boolean)
   async createDepreciation(
     @Args('createDepreciation')
-    depreciationInput: CreateDepreciationInput,
-  ): Promise<DepreciationDto> {
+    createDepreciation: CreateDepreciationInput,
+  ): Promise<boolean> {
+    /*
     return this.mapper.map(
-      await this.service.createDepreciation(depreciationInput),
+      await this.service.createDepreciation(createDepreciation),
       Depreciation,
       DepreciationDto,
     );
+    */
+    console.log(createDepreciation);
+    return await this.service.createDepreciation(createDepreciation);
   }
 
   @Mutation(() => Boolean)

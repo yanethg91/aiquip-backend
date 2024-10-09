@@ -3,8 +3,8 @@ import { OperationService } from './operation.service';
 import { OperationResolver } from './operation.resolver';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Operation } from './entities/operation.entity';
-import { DataSourceConnection } from 'src/config/type-orm/datasource.module';
 import { OperationProfile } from './mapper/operation-profile';
+import { DataSourceConnection } from '../../config/type-orm/datasource.module';
 
 @Module({
   imports: [DataSourceConnection, TypeOrmModule.forFeature([Operation])],

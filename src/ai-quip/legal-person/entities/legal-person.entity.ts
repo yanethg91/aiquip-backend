@@ -1,7 +1,7 @@
 import { CBaseEntity, NotNumberStringValidator } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, Validate } from '@nestjs/class-validator';
-import { Field, ObjectType } from '@nestjs/graphql';
+import { Field, Int, ObjectType } from '@nestjs/graphql';
 import {
   Column,
   Entity,
@@ -9,22 +9,30 @@ import {
   JoinColumn,
   ManyToOne,
   OneToMany,
-  Tree,
-  TreeChildren,
-  TreeParent,
+  OneToOne,
+  Unique,
 } from 'typeorm';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
+import { Equipment } from '../../equipment/entities/equipment.entity';
+import { Structure } from '../../structure/entities/structure.entity';
+import { PhoneNumber } from '../../phone-number/entities/phone-number.entity';
+import { Email } from '../../email/entities/email.entity';
+import { Municipality } from '../../municipality/entities/municipality.entity';
 
 @ObjectType()
-@Tree('closure-table', {
-  closureTableName: 'legal_person_hierarchical',
-  ancestorColumnName: () => 'parent_id',
-  descendantColumnName: () => 'child_id',
-})
 @Entity({ name: 'legal_person' })
+@Unique(['registryCode'])
 export class LegalPerson extends CBaseEntity {
   /** Base fields */
+  @Column({ type: 'varchar', name: 'registry_code', nullable: true })
+  @Field({
+    description:
+      'Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.',
+    nullable: true,
+  })
+  @AutoMap()
+  registryCode: string;
 
   @Column({ type: 'varchar', default: '-', nullable: false })
   @Index()
@@ -76,41 +84,41 @@ export class LegalPerson extends CBaseEntity {
   @AutoMap()
   legalPersonType: LegalPersonType;
 
-  @ManyToOne(() => LegalPerson, (l) => l.attendedByChildren, {
-    onDelete: 'CASCADE',
+  @OneToMany(() => Equipment, (e) => e.legalPerson, { cascade: true })
+  @Field(() => [Equipment], { nullable: true })
+  equipments: Equipment[];
+
+  @OneToOne(() => Structure, (s) => s.legalPerson)
+  @Field(() => Structure, {
+    description: 'Estructura organizativa a la cual pertenece.',
     nullable: true,
   })
-  @JoinColumn({ name: 'attended_by' })
-  @Field(() => LegalPersonType, {
-    description: 'Atendido Por',
+  structure?: Structure;
+
+  @OneToMany(() => PhoneNumber, (m) => m.legalPerson, {
+    cascade: true,
     nullable: true,
   })
-  @AutoMap()
-  attendedBy?: LegalPerson;
+  @Field(() => [PhoneNumber], { description: 'Teléfonos.' })
+  phoneNumbers?: PhoneNumber[];
 
-  @OneToMany(() => LegalPerson, (r) => r.attendedBy, { cascade: true })
-  @Field(() => [LegalPerson], {
-    nullable: true,
-    description: 'Resgistro público de personas jurídicas.',
-  })
-  @AutoMap()
-  attendedByChildren?: LegalPerson[];
-
-  /** Structure */
-
-  @TreeParent({ onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'legal_parent' })
-  @Field(() => LegalPerson, {
+  @OneToMany(() => Email, (m) => m.legalPerson, {
+    cascade: true,
     nullable: true,
   })
-  @AutoMap()
-  legalParent?: LegalPerson;
+  @Field(() => [Email], { description: 'Correos.' })
+  emails?: Email[];
 
-  @TreeChildren({ cascade: true })
-  @Field(() => [LegalPerson], {
-    nullable: 'itemsAndList',
-    description: 'Tree children',
+  @Column({ type: 'int', name: 'migration_id', nullable: true })
+  @Index()
+  @Field((type) => Int)
+  migrationId: number;
+
+  @ManyToOne(() => Municipality, (m) => m.legalPeople, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'municipality_id' })
+  @Field(() => Municipality, {
+    description: 'Municipio de residencia.',
+    nullable: true,
   })
-  @AutoMap()
-  legalChildren: LegalPerson[];
+  municipality?: Municipality;
 }

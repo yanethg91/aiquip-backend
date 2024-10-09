@@ -1,7 +1,7 @@
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsNotEmpty, Validate } from 'class-validator';
-import { CharactersValidators } from 'src/common/validators/ten-charasters.validator';
-import { EquipmentWheelRules } from 'src/config/rules/equipment-wheel.rules';
+import { CharactersValidators } from '../../../../common/validators/ten-charasters.validator';
+import { EquipmentWheelRules } from '../../../../config/rules/equipment-wheel.rules';
 
 @InputType()
 export class CreateEquipmentWheelInput {

@@ -2,7 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
-import { PersonPositionRules } from 'src/config/rules/person-position.rules';
+import { PersonPositionRules } from '../../../config/rules/person-position.rules';
 
 @InputType()
 export class CreatePersonPositionInput {

@@ -5,7 +5,11 @@ import {
   ValidatorsCustom,
   reasign,
 } from '@ai-package/nest-common';
-import { Inject, Injectable } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { CreateEquipmentBatteryInput } from '../equipment-content/equipment-battery/dto/create-equipment-battery.input';
@@ -18,6 +22,9 @@ import { CreateEquipmentInput } from './dto/create-equipment.input';
 import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
+import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
+import { isEmpty } from 'rxjs';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -69,6 +76,187 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     );
   }
 
+  async findAllEquipmentIdsByLegalPersonIds(
+    legalPersonIds?: string[],
+  ): Promise<string[]> {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('legalPerson.structure', 'structure');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('equipment.legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result: Equipment[] = await queryBuilder.getMany();
+
+      const ids: string[] = [];
+      for (let i = 0; i < result.length; i++) {
+        ids.push(result[i].id);
+      }
+      return ids;
+    } catch (e) {
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos con motor sin número de serie.',
+      );
+    }
+  }
+
+  async findAllWithEmptyEngineSerialNumber(
+    filter?: IEquipmentFilterInterface,
+    legalPersonIds?: string[],
+  ) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.province', 'province')
+      .leftJoinAndSelect('province.country', 'country');
+
+    console.log('antes de entrar...');
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      console.log('entro aqui');
+      queryBuilder.where('equipment.legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    if (
+      filter &&
+      filter.equipmentEngine &&
+      filter.equipmentEngine.serialNumber !== undefined
+    ) {
+      queryBuilder.leftJoinAndSelect('equipment.equipmentEngine', 'engine');
+
+      if (
+        filter.equipmentEngine.serialNumber === null ||
+        filter.equipmentEngine.serialNumber === ''
+      ) {
+        queryBuilder.where(
+          'engine.serialNumber IS NULL OR engine.serialNumber = :emptyString',
+          { emptyString: '' },
+        );
+      } else {
+        queryBuilder.where('engine.serialNumber = :serialNumber', {
+          serialNumber: filter.equipmentEngine.serialNumber,
+        });
+      }
+    }
+
+    try {
+      const result = await queryBuilder.getMany();
+      return result;
+    } catch (e) {
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos con motor sin número de serie.',
+      );
+    }
+  }
+
+  //Report406
+  async findAllByEquipmentType(legalPersonIds?: string[]) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result = await queryBuilder.getMany();
+      console.log('Result: ', result);
+      return result;
+    } catch (e) {
+      console.error('Error in findAllByEquipmentType:', e);
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos por su tipo de equipo.',
+      );
+    }
+  }
+
+  //Report-Equipments WithRepeated Inventary Number
+  async findAllEquipmentsWithRepeatedInventoryNumber(
+    legalPersonIds?: string[],
+  ) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result = await queryBuilder.getMany();
+      console.log('Result: ', result);
+      return result;
+    } catch (e) {
+      console.error('Error in findAllByEquipmentType:', e);
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos por su tipo de equipo.',
+      );
+    }
+  }
+
+  //Report415
+  async findAllEquipmentsReport415(legalPersonIds?: string[]) {
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson');
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      queryBuilder.where('legalPerson.id IN (:...ids)', {
+        ids: legalPersonIds,
+      });
+    }
+
+    try {
+      const result = await queryBuilder.getMany();
+      console.log('Result: ', result);
+      return result;
+    } catch (e) {
+      console.error('Error in findAllByEquipmentType:', e);
+      throw new InternalServerErrorException(
+        'Ha fallado el recuperar equipos por su tipo de equipo.',
+      );
+    }
+  }
+
   async findOne(id: string): Promise<Equipment> {
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager.getRepository(Equipment).findOneOrFail({
@@ -76,12 +264,40 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           id: id,
         },
         relations: [
-          'equipment-classifier',
-          'technical_state',
-          'current_situation',
+          'classifier',
+          'classifier.equipmentType',
+          'classifier.model',
+          'classifier.brand',
+          'classifier.machineryType',
+          'classifier.country',
+          'legalPerson',
+          'currentSituation',
+        ],
+      });
+    });
+  }
+
+  async findOneById(id: string) {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager.getRepository(Equipment).findOneOrFail({
+        where: {
+          id: id,
+        },
+        relations: [
+          'classifier',
+          'classifier.equipmentType',
+          'classifier.model',
+          'classifier.brand',
+          'classifier.country',
+          'classifier.machineryType',
+          'currentSituation',
+          'technicalState',
           'province',
-          'legal_person',
-          'uom',
+          'depreciation',
+          'legalPerson',
+          'equipmentEngine',
+          'equipmentWheel',
+          'equipmentBattery',
         ],
       });
     });
@@ -90,6 +306,9 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
   /**
    * Creates a Equipment Classifier entity
    * @param createEquipment
+   * @param equipmentWheel
+   * @param equipmentBattery
+   * @param equipmentEngine
    */
   async createEquipment(
     createEquipment: CreateEquipmentInput,

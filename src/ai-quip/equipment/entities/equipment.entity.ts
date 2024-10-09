@@ -12,6 +12,7 @@ import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-s
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -35,7 +36,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.originalNull,
     default: false,
   })
-  @Field({
+  @Field(() => Boolean, {
     description: 'Original',
     nullable: EquipmentRules.originalNull,
     defaultValue: true,
@@ -215,7 +216,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.weigthNull,
   })
   @Field(() => Number, {
-    description: 'Peso Gross',
+    description: 'Peso Bruto',
     nullable: EquipmentRules.weigthNull,
   })
   @AutoMap()
@@ -252,7 +253,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'equipment_classifier_id' })
   @Field(() => EquipmentClassifier, {
     description: 'Clasificador del equipo',
-    nullable: EquipmentRules.classifierNull,
+    nullable: true,
   })
   @AutoMap()
   classifier: EquipmentClassifier;
@@ -264,7 +265,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'current_situation_id' })
   @Field(() => CurrentSituation, {
     description: 'Situacion Actual del Equipo',
-    nullable: EquipmentRules.currentNull,
+    nullable: true,
   })
   @AutoMap()
   currentSituation: CurrentSituation;
@@ -276,7 +277,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'technical_state_id' })
   @Field(() => TechnicalState, {
     description: 'Estado Tecnico del Equipo',
-    nullable: EquipmentRules.technicalNull,
+    nullable: true,
   })
   @AutoMap()
   technicalState: TechnicalState;
@@ -288,7 +289,7 @@ export class Equipment extends CBaseEntity {
   @JoinColumn({ name: 'province_id' })
   @Field(() => Province, {
     description: 'Provincia del Equipo',
-    nullable: EquipmentRules.provinceNull,
+    nullable: true,
   })
   @AutoMap()
   province: Province;
@@ -323,4 +324,25 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   equipmentWheel: EquipmentWheel[];
+
+  @ManyToOne(() => LegalPerson, (b) => b.equipments, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'legal_person_id' })
+  @Field(() => LegalPerson, {
+    description: 'Entidad',
+    nullable: true,
+  })
+  @AutoMap()
+  legalPerson: LegalPerson;
+
+  @Column({ name: 'is_blocked', nullable: true })
+  @Field({
+    description:
+      'El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.',
+    nullable: true,
+  })
+  @AutoMap()
+  isBlocked: boolean;
 }

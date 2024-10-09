@@ -1,10 +1,10 @@
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
-import { DowngradeComponentRules } from 'src/config/rules/downgrade-component.rules';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateDowngradeComponentInput } from './create-downgrade-component.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
+import { DowngradeComponentRules } from '../../../config/rules/downgrade-component.rules';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @InputType()
 export class UpdateDowngradeComponentInput extends PartialType(

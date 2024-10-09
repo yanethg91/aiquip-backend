@@ -10,6 +10,10 @@ import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
+import { EquipmentService } from '../equipment/equipment.service';
+import { UpdateDepreciationInput } from './dto/update-depreciation.input';
+import { reasign } from '../../config/util/algorithm/reasign';
+import { Equipment } from '../equipment/entities/equipment.entity';
 
 @Injectable()
 export class DepreciationService extends CrudServiceBase<Depreciation> {
@@ -36,7 +40,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       sortField,
       this.connection
         .getRepository(Depreciation)
-        .createQueryBuilder('Depreciation'),
+        .createQueryBuilder('depreciation'),
       orSearchFields,
       select,
       reports,
@@ -62,11 +66,45 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
    */
   async createDepreciation(
     createDepreciation: CreateDepreciationInput,
-  ): Promise<Depreciation> {
+  ): Promise<boolean> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager
+      await transactionManager
         .getRepository(Depreciation)
         .save(createDepreciation);
+      return true;
+    });
+  }
+
+  async udpdateDepreciation(updateDepreciationInput: UpdateDepreciationInput) {
+    return await this.connection.transaction(async (transactionManager) => {
+      const depreciation = await transactionManager
+        .getRepository(Depreciation)
+        .findOneOrFail({
+          where: {
+            id: updateDepreciationInput.id,
+          },
+        });
+      if (depreciation.bookValue > 0) {
+        const equipment = await transactionManager
+          .getRepository(Equipment)
+          .findOneOrFail({
+            where: {
+              id: depreciation.equipmentId,
+            },
+          });
+        equipment.isBlocked = false;
+      }
+      reasign(updateDepreciationInput, depreciation, ['id']);
+    });
+  }
+
+  async findByEquipmentId(equipmentId: string) {
+    return await this.connection.transaction(async (transactionManager) => {
+      return transactionManager.getRepository(Depreciation).findOneOrFail({
+        where: {
+          equipmentId: equipmentId,
+        },
+      });
     });
   }
 

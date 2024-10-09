@@ -8,6 +8,8 @@ import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
 import { LegalPerson } from '../entities/legal-person.entity';
+import { JoinColumn, ManyToOne } from 'typeorm';
+import { Municipality } from '../../municipality/entities/municipality.entity';
 
 @InputType()
 export class UpdateLegalPersonInput extends PartialType(
@@ -92,4 +94,10 @@ export class UpdateLegalPersonInput extends PartialType(
   @IsNotEmpty()
   @ValidateIf((object, value) => value !== undefined || null)
   legalParent?: LegalPerson;
+
+  @Field(() => Municipality, {
+    description: 'Municipio de residencia.',
+    nullable: true,
+  })
+  municipality?: Municipality;
 }

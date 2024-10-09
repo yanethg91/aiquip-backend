@@ -10,36 +10,50 @@ export class DepreciationDto {
   @AutoMap()
   id: string;
 
-  @Field(() => String, {
-    description: 'Mes de la depreciacion',
+  @Field(() => Number, {
+    description: 'Valor inicial',
     nullable: false,
   })
   @AutoMap()
-  month: string;
-
-  @Field(() => String, {
-    description: 'Año de la depreciacion',
-    nullable: false,
-  })
-  @AutoMap()
-  year: string;
+  initialValue: number;
 
   @Field(() => Number, {
-    description: 'Depreciacion',
+    description: 'Valor contable',
     nullable: false,
   })
   @AutoMap()
-  depreciation: number;
+  bookValue: number;
 
   @Field(() => Number, {
-    description: 'Valor actual',
+    description: 'Tasa a depreciar',
     nullable: false,
   })
   @AutoMap()
-  currentValue: number;
+  rateDepreciation: number;
 
-  @Field(() => Equipment, {
-    description: 'Provincia del Equipo',
+  @Field(() => Number, {
+    description: 'Depreciación acumulada',
+    nullable: false,
+  })
+  @AutoMap()
+  accumulatedDepreciation: number;
+
+  @Field(() => Number, {
+    description: 'Valor residual',
+    nullable: false,
+  })
+  @AutoMap()
+  residualValue: number;
+
+  @Field(() => String, {
+    description: 'Equipo',
+    nullable: false,
+  })
+  @AutoMap()
+  equipmentId: string;
+
+  @Field({
+    description: 'Equipo',
     nullable: false,
   })
   @AutoMap()

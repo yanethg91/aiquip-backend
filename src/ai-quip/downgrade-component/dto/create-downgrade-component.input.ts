@@ -2,7 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
-import { DowngradeComponentRules } from 'src/config/rules/downgrade-component.rules';
+import { DowngradeComponentRules } from '../../../config/rules/downgrade-component.rules';
 
 @InputType()
 export class CreateDowngradeComponentInput {

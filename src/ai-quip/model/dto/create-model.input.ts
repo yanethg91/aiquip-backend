@@ -7,12 +7,9 @@ import {
   MaxLength,
   Validate,
 } from 'class-validator';
-import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
-import {
-  NotNumberStringValidator,
-  StringToNumberValidator,
-} from '@ai-package/nest-common';
+import { StringToNumberValidator } from '@ai-package/nest-common';
 import { ModelRules } from 'src/config/rules/model.rules';
+import { Brand } from '../../brand/entities/brand.entity';
 
 @InputType()
 export class CreateModelInput {
