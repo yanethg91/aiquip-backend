@@ -53,6 +53,15 @@ export class LegalPersonResolver {
     return this.service.findLegalPersonForSync(legalPersonId);
   }
 
+  @Query(() => [LegalPerson], {
+    name: 'findLegalPersonInmediateChilds',
+  })
+  findLegalPersonInmediateChilds(
+    @Args('legalPersonId') legalPersonId: string,
+  ): Promise<LegalPerson[]> {
+    return this.service.findLegalPersonInmediateChilds(legalPersonId);
+  }
+
   //Get many legal people names by ids
   @Query(() => String)
   async getManyLegalPeopleNames(
