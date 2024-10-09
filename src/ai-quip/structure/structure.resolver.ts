@@ -1,7 +1,4 @@
-import {
-  AllowedOperation,
-  PaginateDTO
-} from '@ai-package/nest-common';
+import { AllowedOperation, PaginateDTO } from '@ai-package/nest-common';
 import { forwardRef, Inject } from '@nestjs/common';
 import {
   Args,

@@ -30,7 +30,6 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   constructor(
     @Inject(DATA_CONNECTION)
     private connection: DataSource,
-    @InjectRepository(LegalPerson)
     @InjectRepository(Structure)
     private readonly structureRepository: Repository<Structure>,
   ) {
