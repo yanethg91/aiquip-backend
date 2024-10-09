@@ -26,15 +26,16 @@ import { LegalPerson } from './entities/legal-person.entity';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
+  private readonly _legalPersonRepository: Repository<LegalPerson>;
   constructor(
     @Inject(DATA_CONNECTION)
     private connection: DataSource,
     @InjectRepository(LegalPerson)
-    private readonly legalPersonRepository: Repository<LegalPerson>,
     @InjectRepository(Structure)
     private readonly structureRepository: Repository<Structure>,
   ) {
     super(connection.getRepository(LegalPerson));
+    this._legalPersonRepository = this.connection.getRepository(LegalPerson);
   }
 
   // async findAllPagination(
@@ -78,7 +79,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       select,
       reports,
     } = pagination;
-    const query = this.legalPersonRepository
+    const query = this._legalPersonRepository
       .createQueryBuilder('legalPerson')
       .select('legalPerson');
     return await Pagination.paginate(
@@ -94,7 +95,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   }
 
   async find(filters: FindManyOptions<LegalPerson>) {
-    return await this.legalPersonRepository.findAndCount(filters);
+    return await this._legalPersonRepository.findAndCount(filters);
   }
 
   async findOne(
@@ -102,7 +103,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     relationships?: string[],
   ): Promise<LegalPerson> {
     const where = parseDTO(legalPersonFindDto);
-    const legalPerson = await this.legalPersonRepository.findOne({
+    const legalPerson = await this._legalPersonRepository.findOne({
       where,
       relations: relationships,
     });

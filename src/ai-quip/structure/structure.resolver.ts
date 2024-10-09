@@ -1,4 +1,9 @@
 import {
+  AllowedOperation,
+  PaginateDTO
+} from '@ai-package/nest-common';
+import { forwardRef, Inject } from '@nestjs/common';
+import {
   Args,
   Mutation,
   Parent,
@@ -6,23 +11,15 @@ import {
   ResolveField,
   Resolver,
 } from '@nestjs/graphql';
-import { StructureService } from './structure.service';
-import { Structure } from './entities/structure.entity';
-import { CreateStructureInput } from './dto/create-structure.input';
-import { forwardRef, Inject } from '@nestjs/common';
-import { LegalPersonService } from '../legal-person/legal-person.service';
-import {
-  AllowedOperation,
-  PaginateDTO,
-  PaginateOutDTO,
-} from '@ai-package/nest-common';
-import { StructurePaginateDto } from './dto/structure-paginate.dto';
-import { StructureFindDto } from './dto/structure-find.dto';
-import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { PaginateArgs } from '../config/pagination/dto/paginate.args';
-import { SearchFilter } from '../config/pagination/dto/search-filter.dto';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { LegalPersonService } from '../legal-person/legal-person.service';
+import { CreateStructureInput } from './dto/create-structure.input';
 import { StructurePaginationDtoOut } from './dto/pagination-structure.dto';
+import { StructureFindDto } from './dto/structure-find.dto';
 import { StructureDto } from './dto/structure.dto';
+import { Structure } from './entities/structure.entity';
+import { StructureService } from './structure.service';
 
 @Resolver(() => Structure)
 export class StructureResolver {
