@@ -12,8 +12,7 @@ import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import {
   DataSource,
   FindManyOptions,
-  getRepository,
-  Repository,
+  Repository
 } from 'typeorm';
 import { errorNotFoundElement } from '../config/errors/not-found-error';
 import { parseDTO } from '../config/utils/algorithms';
@@ -180,7 +179,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       select,
       reports,
     } = pagination;
-    const query = getRepository(LegalPerson)
+    const query = this._legalPersonRepository
       .createQueryBuilder('legalPerson')
       .select('legalPerson')
       .withDeleted();
