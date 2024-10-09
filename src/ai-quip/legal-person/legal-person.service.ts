@@ -1,13 +1,3 @@
-import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
-import { CreateLegalPersonInput } from './dto/create-legal-person.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import {
-  DataSource,
-  FindManyOptions,
-  getRepository,
-  Repository,
-} from 'typeorm';
-import { LegalPerson } from './entities/legal-person.entity';
 import {
   AllowedOperation,
   CrudServiceBase,
@@ -16,13 +6,23 @@ import {
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { errorNotFoundElement } from '../config/errors/not-found-error';
+import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { LegalPersonFindDto } from './dto/legal-person-find.dto';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import {
+  DataSource,
+  FindManyOptions,
+  getRepository,
+  Repository,
+} from 'typeorm';
+import { errorNotFoundElement } from '../config/errors/not-found-error';
 import { parseDTO } from '../config/utils/algorithms';
+import { Structure } from '../structure/entities/structure.entity';
+import { CreateLegalPersonInput } from './dto/create-legal-person.input';
+import { LegalPersonFindDto } from './dto/legal-person-find.dto';
 import { LegalPersonForLicensesArgs } from './dto/legal-person-for-licenses.args';
 import { LegalPersonLicenseDto } from './dto/legal-person-license.dto';
-import { Structure } from '../structure/entities/structure.entity';
+import { LegalPerson } from './entities/legal-person.entity';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
@@ -328,10 +328,9 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   async findManyLegalPeopleNamesByIds(ids: string[]): Promise<string> {
     return await this.connection.transaction(async (transactionManager) => {
       const legalPeople = await transactionManager
-          .getRepository(LegalPerson)
-          .findByIds(ids);
+        .getRepository(LegalPerson)
+        .findByIds(ids);
       return legalPeople.map((legalPerson) => legalPerson.name).join(', ');
     });
   }
-
 }

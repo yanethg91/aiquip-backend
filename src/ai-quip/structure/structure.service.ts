@@ -1,31 +1,25 @@
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
-import { CreateStructureInput } from './dto/create-structure.input';
-import { UpdateStructureInput } from './dto/update-structure.input';
-import { ConfigService } from '@nestjs/config';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Structure } from './entities/structure.entity';
-import { FindManyOptions, getRepository, Repository } from 'typeorm';
-import { LegalPersonService } from '../legal-person/legal-person.service';
-import {
-  PaginateDTO,
-  PaginateOutDTO,
-  Pagination,
-} from '@ai-package/nest-common';
+import { PaginateDTO, Pagination } from '@ai-package/nest-common';
+import { Inject, Injectable } from '@nestjs/common';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DataSource, FindManyOptions, Repository } from 'typeorm';
 import { errorNotFoundElement } from '../config/errors/not-found-error';
 import { parseDTO } from '../config/utils/algorithms';
-import { StructureFindDto } from './dto/structure-find.dto';
+import { CreateStructureInput } from './dto/create-structure.input';
 import { StructurePaginationDtoOut } from './dto/pagination-structure.dto';
+import { StructureFindDto } from './dto/structure-find.dto';
 import { StructureDto } from './dto/structure.dto';
+import { Structure } from './entities/structure.entity';
 
 @Injectable()
 export class StructureService {
+  private readonly _structureRepository: Repository<Structure>;
+
   constructor(
-    private readonly configService: ConfigService,
-    @InjectRepository(Structure)
-    private readonly structureRepository: Repository<Structure>,
-    @Inject(forwardRef(() => LegalPersonService))
-    private readonly legalPersonService: LegalPersonService,
-  ) {}
+    @Inject(DATA_CONNECTION)
+    private connection: DataSource,
+  ) {
+    this._structureRepository = this.connection.getRepository(Structure);
+  }
 
   create(createStructureInput: CreateStructureInput) {
     return 'This action adds a new structure';
@@ -41,7 +35,7 @@ export class StructureService {
       select,
       reports,
     } = pagination;
-    const query = this.structureRepository
+    const query = this._structureRepository
       .createQueryBuilder('structure')
       .select('structure');
     return await Pagination.paginate(
@@ -73,7 +67,7 @@ export class StructureService {
       select,
       reports,
     } = pagination;
-    const query = this.structureRepository
+    const query = this._structureRepository
       .createQueryBuilder('structure')
       .select('structure')
       .withDeleted();
@@ -105,7 +99,7 @@ export class StructureService {
   }
 
   async find(filters: FindManyOptions<Structure>) {
-    return await this.structureRepository.findAndCount(filters);
+    return await this._structureRepository.findAndCount(filters);
   }
 
   async findOne(
@@ -113,7 +107,7 @@ export class StructureService {
     relationships?: string[],
   ): Promise<Structure> {
     const where = parseDTO(structureFindDto);
-    const structure = await this.structureRepository.findOne({
+    const structure = await this._structureRepository.findOne({
       where,
       relations: relationships,
     });
