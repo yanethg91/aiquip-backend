@@ -1,6 +1,5 @@
 import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource, FindManyOptions, Repository } from 'typeorm';
 import { errorNotFoundElement } from '../config/errors/not-found-error';
@@ -16,7 +15,6 @@ export class StructureService {
   private readonly _structureRepository: Repository<Structure>;
 
   constructor(
-    private readonly configService: ConfigService,
     @Inject(DATA_CONNECTION)
     private connection: DataSource,
   ) {
