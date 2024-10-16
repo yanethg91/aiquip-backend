@@ -668,6 +668,8 @@ type LegalPerson {
 
   """Municipio de residencia."""
   municipality: Municipality
+  equipmentCount: Int!
+  parentName: String!
 }
 
 type Equipment {
@@ -1141,6 +1143,63 @@ type DepreciationPaginationDtoOut {
   items: [DepreciationDto!]!
 }
 
+type LegalPersonEquipmentCountModel {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """
+  Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.
+  """
+  registryCode: String
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String!
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Registro Público al cual pertenece."""
+  legalPersonRegistry: LegalPersonRegistry!
+
+  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
+  legalPersonType: LegalPersonType!
+  equipments: [Equipment!]
+
+  """Estructura organizativa a la cual pertenece."""
+  structure: Structure
+
+  """Teléfonos."""
+  phoneNumbers: [PhoneNumber!]!
+
+  """Correos."""
+  emails: [Email!]!
+  migrationId: Int!
+
+  """Municipio de residencia."""
+  municipality: Municipality
+  equipmentCount: Int!
+  parentName: String!
+}
+
 type DowngradeComponentStateDto {
   """DowngradeComponentStateTest id database column. Type: string"""
   id: String!
@@ -1443,6 +1502,7 @@ type LegalPersonDto {
 
   """Municipio de residencia."""
   municipality: Municipality
+  equipmentCount: Int!
 }
 
 type LegalPersonPaginationDtoOut {
@@ -1722,10 +1782,12 @@ type Query {
   getOneUomSystem(id: String!): UomSystem!
   findAllPaginationLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
   findLegalPersonParent(legalPersonId: String!): [LegalPerson!]!
-  findLegalPersonChildrens(legalPersonId: String!): [LegalPerson!]!
+  findLegalPersonOrganismParent(legalPersonId: String!): LegalPerson!
+  findLegalPersonChildrens(ids: [String!]!): [LegalPerson!]!
   findLegalPersonForSync(legalPersonId: String!): LegalPerson!
   findLegalPersonInmediateChilds(legalPersonId: String!): [LegalPerson!]!
   getManyLegalPeopleNames(ids: [String!]!): String!
+  legalPersonsWithEquipmentCount(ids: [String!], includeChilds: Boolean): [LegalPersonEquipmentCountModel!]!
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
 

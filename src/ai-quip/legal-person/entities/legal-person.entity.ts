@@ -121,4 +121,10 @@ export class LegalPerson extends CBaseEntity {
     nullable: true,
   })
   municipality?: Municipality;
+
+  @Field(() => Int)
+  equipmentCount?: number; // Campo adicional para la cantidad de Equipment
+
+  @Field(() => String)
+  parentName?: string; // Campo adicional para obtener el padre
 }
