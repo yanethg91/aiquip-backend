@@ -1,13 +1,11 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { LegalPersonService } from './legal-person.service';
 import { LegalPerson } from './entities/legal-person.entity';
-import { CreateLegalPersonInput } from './dto/create-legal-person.input';
-import { UpdateLegalPersonInput } from './dto/update-legal-person.input';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
-import { LegalPersonDto } from './dto/legal-person.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
 
 @Resolver(() => LegalPerson)
 export class LegalPersonResolver {
@@ -35,13 +33,22 @@ export class LegalPersonResolver {
     return this.service.findLegalPersonBranch(legalPersonId);
   }
 
+  @Query(() => LegalPerson, {
+    name: 'findLegalPersonOrganismParent',
+  })
+  async findLegalPersonOrganismParent(
+    @Args('legalPersonId') legalPersonId: string,
+  ) {
+    return this.service.findLegalPersonOrganismParent(legalPersonId);
+  }
+
   @Query(() => [LegalPerson], {
     name: 'findLegalPersonChildrens',
   })
   findLegalPersonChildrens(
-    @Args('legalPersonId') legalPersonId: string,
+    @Args('ids', { type: () => [String] }) ids: string[],
   ): Promise<LegalPerson[]> {
-    return this.service.findLegalPersonFullChildrens(legalPersonId);
+    return this.service.findLegalPersonFullChildrens(ids);
   }
 
   @Query(() => LegalPerson, {
@@ -69,6 +76,18 @@ export class LegalPersonResolver {
   ): Promise<string> {
     const names = await this.service.findManyLegalPeopleNamesByIds(ids);
     return names;
+  }
+
+  @Query(() => [LegalPersonEquipmentCountModel])
+  async legalPersonsWithEquipmentCount(
+    @Args('ids', { type: () => [String], nullable: true }) ids?: string[],
+    @Args('includeChilds', { nullable: true }) includeChilds?: boolean,
+  ) {
+    const legalPersonIds: string[] = ids || [];
+    return this.service.getLegalPersonsWithEquipmentCount(
+      legalPersonIds,
+      includeChilds,
+    );
   }
 
   // @Query(() => LegalPersonPaginationDtoOut)

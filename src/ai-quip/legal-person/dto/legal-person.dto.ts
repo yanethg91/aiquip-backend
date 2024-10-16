@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, ObjectType } from '@nestjs/graphql';
+import {Field, Int, ObjectType} from '@nestjs/graphql';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { LegalPersonRegistryDto } from '../../legal-person-registry/dto/legal-person-registry.dto';
 import { LegalPersonTypeDto } from '../../legal-person-type/dto/legal-person-type.dto';
@@ -85,4 +85,7 @@ export class LegalPersonDto {
     nullable: true,
   })
   municipality?: Municipality;
+
+  @Field(() => Int)
+  equipmentCount?: number; // Campo adicional para la cantidad de Equipment
 }

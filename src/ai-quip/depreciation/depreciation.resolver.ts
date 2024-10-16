@@ -2,7 +2,11 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { DepreciationService } from './depreciation.service';
 import { Depreciation } from './entities/depreciation.entity';
 import { CreateDepreciationInput } from './dto/create-depreciation.input';
-import { AllowedOperation, PaginateDTO } from '@ai-package/nest-common';
+import {
+  AllowedOperation,
+  ISelect,
+  PaginateDTO,
+} from '@ai-package/nest-common';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
@@ -36,15 +40,14 @@ export class DepreciationResolver {
     @Args('includeChildrens') includeChildrens?: boolean,
   ) {
     let legalPersons: LegalPerson[] = [];
+    const legalPersonFullIds: string[] = [];
     if (legalPersonIds && legalPersonIds.length > 0) {
       if (includeChildrens == true) {
-        for (let i = 0; i < legalPersonIds.length; i++) {
-          legalPersons = legalPersons.concat(
-            await this.legalPersonService.findLegalPersonFullChildrens(
-              legalPersonIds[i],
-            ),
-          );
-        }
+        legalPersons = legalPersons.concat(
+          await this.legalPersonService.findLegalPersonFullChildrens(
+            legalPersonIds,
+          ),
+        );
       } else {
         for (let i = 0; i < legalPersonIds.length; i++) {
           legalPersons = legalPersons.concat(
@@ -54,20 +57,33 @@ export class DepreciationResolver {
           );
         }
       }
-    }
-    const legalPersonFullIds: string[] = [];
-    for (const legalPerson of legalPersons) {
-      legalPersonFullIds.push(legalPerson.id);
+      for (const legalPerson of legalPersons) {
+        legalPersonFullIds.push(legalPerson.id);
+      }
     }
     const equipments: string[] =
       await this.equipmentService.findAllEquipmentIdsByLegalPersonIds(
         legalPersonFullIds,
       );
+
+    if (!pagination.searchFields) {
+      pagination.searchFields = [];
+    }
     pagination.searchFields.push({
       field: 'depreciation.equipmentId',
       operation: AllowedOperation.IN,
       values: equipments,
     });
+
+    const select: ISelect[] = [
+      { key: 'depreciation.equipment', alias: 'equipment' },
+      { key: 'equipment.classifier', alias: 'classifier' },
+      { key: 'classifier.brand', alias: 'brand' },
+      { key: 'classifier.model', alias: 'model' },
+      { key: 'classifier.equipmentType', alias: 'equipmentType' },
+    ];
+    pagination.select = select;
+
     return this.service.findAllPagination(pagination);
   }
 

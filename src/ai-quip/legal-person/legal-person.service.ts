@@ -1,3 +1,13 @@
+import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { CreateLegalPersonInput } from './dto/create-legal-person.input';
+import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import {
+  DataSource,
+  FindManyOptions,
+  getRepository,
+  Repository,
+} from 'typeorm';
+import { LegalPerson } from './entities/legal-person.entity';
 import {
   AllowedOperation,
   CrudServiceBase,
@@ -6,34 +16,26 @@ import {
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import {
-  DataSource,
-  FindManyOptions,
-  Repository
-} from 'typeorm';
 import { errorNotFoundElement } from '../config/errors/not-found-error';
-import { parseDTO } from '../config/utils/algorithms';
-import { Structure } from '../structure/entities/structure.entity';
-import { CreateLegalPersonInput } from './dto/create-legal-person.input';
+import { InjectRepository } from '@nestjs/typeorm';
 import { LegalPersonFindDto } from './dto/legal-person-find.dto';
+import { parseDTO } from '../config/utils/algorithms';
 import { LegalPersonForLicensesArgs } from './dto/legal-person-for-licenses.args';
 import { LegalPersonLicenseDto } from './dto/legal-person-license.dto';
-import { LegalPerson } from './entities/legal-person.entity';
+import { Structure } from '../structure/entities/structure.entity';
+import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
-  private readonly _legalPersonRepository: Repository<LegalPerson>;
   constructor(
     @Inject(DATA_CONNECTION)
     private connection: DataSource,
+    @InjectRepository(LegalPerson)
+    private readonly legalPersonRepository: Repository<LegalPerson>,
     @InjectRepository(Structure)
     private readonly structureRepository: Repository<Structure>,
   ) {
     super(connection.getRepository(LegalPerson));
-    this._legalPersonRepository = this.connection.getRepository(LegalPerson);
   }
 
   // async findAllPagination(
@@ -77,7 +79,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       select,
       reports,
     } = pagination;
-    const query = this._legalPersonRepository
+    const query = this.legalPersonRepository
       .createQueryBuilder('legalPerson')
       .select('legalPerson');
     return await Pagination.paginate(
@@ -93,7 +95,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   }
 
   async find(filters: FindManyOptions<LegalPerson>) {
-    return await this._legalPersonRepository.findAndCount(filters);
+    return await this.legalPersonRepository.findAndCount(filters);
   }
 
   async findOne(
@@ -101,7 +103,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     relationships?: string[],
   ): Promise<LegalPerson> {
     const where = parseDTO(legalPersonFindDto);
-    const legalPerson = await this._legalPersonRepository.findOne({
+    const legalPerson = await this.legalPersonRepository.findOne({
       where,
       relations: relationships,
     });
@@ -179,7 +181,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       select,
       reports,
     } = pagination;
-    const query = this._legalPersonRepository
+    const query = getRepository(LegalPerson)
       .createQueryBuilder('legalPerson')
       .select('legalPerson')
       .withDeleted();
@@ -224,22 +226,128 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     return legalPersonBranch;
   }
 
-  async findAmountEquipmentsByLegalPerson(
+  async findLegalPersonOrganismParent(
     legalPersonId: string,
-  ): Promise<number> {
-    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
-      legalPersonId,
-    );
-    return legalPersonData.equipments.length;
+  ): Promise<LegalPerson> {
+    const legalPersonData = await this.findLegalPersonForSync(legalPersonId);
+    let parent = legalPersonData.structure?.parent?.legalPersonId
+      ? await this.findLegalPersonForSync(
+          legalPersonData.structure.parent.legalPersonId,
+        )
+      : null;
+
+    // Verifica si el padre inicial es el esperado y si existe
+    if (parent && parent.id === 'd8f05d50-f31d-401e-abc4-b8c4e572845e') {
+      return parent;
+    } else {
+      // Mantenemos un registro de las IDs visitadas para evitar bucles infinitos
+      const visitedIds = new Set<string>();
+      visitedIds.add(legalPersonId);
+
+      while (
+        parent &&
+        parent.structure.parent.legalPersonId !==
+          'd8f05d50-f31d-401e-abc4-b8c4e572845e'
+      ) {
+        if (visitedIds.has(parent.structure.parent.legalPersonId)) {
+          console.error(
+            'Detected a potential loop in the hierarchy',
+            parent.structure.parent.legalPersonId,
+          );
+          break;
+        }
+        visitedIds.add(parent.structure.parent.legalPersonId);
+
+        parent = await this.findLegalPersonForSync(
+          parent.structure.parent.legalPersonId,
+        );
+      }
+
+      return parent;
+    }
   }
 
-  async findAmountEquipmentsByLegalPersons(ids: string[]): Promise<number> {
-    let amount = 0;
-    for (let i = 0; i < ids.length; i++) {
-      const legalPersonData = await this.findLegalPersonForSync(ids[i]);
-      amount += legalPersonData.equipments.length;
+  async getLegalPersonsWithEquipmentCount(
+    ids?: string[],
+    includeChilds?: boolean,
+  ): Promise<LegalPersonEquipmentCountModel[]> {
+    let legalPersonIds: string[];
+    if (ids && ids.length > 0 && includeChilds) {
+      const legalPersons: LegalPerson[] =
+        await this.findLegalPersonFullChildrens(ids);
+      legalPersonIds = legalPersons.map((lp: LegalPerson) => lp.id);
+    } else {
+      legalPersonIds = ids;
     }
-    return amount;
+
+    let query = this.legalPersonRepository
+      .createQueryBuilder('legalPerson')
+      .leftJoinAndSelect('legalPerson.equipments', 'equipment');
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      query = query.where('legalPerson.id IN (:...legalPersonIds)', {
+        legalPersonIds,
+      });
+    }
+    const legalPersons: LegalPerson[] = await query.getMany();
+
+    const results: LegalPersonEquipmentCountModel[] = await Promise.all(
+      legalPersons.map(
+        async (
+          legalPerson: LegalPerson,
+        ): Promise<LegalPersonEquipmentCountModel> => {
+          if (!legalPerson || !legalPerson.id) {
+            console.error(
+              'legalPerson or legalPerson.id es null: ',
+              legalPerson,
+            );
+            return null; // Salta este legalPerson si id es null
+          }
+
+          try {
+            const legalPersonWithCount: LegalPersonEquipmentCountModel =
+              new LegalPersonEquipmentCountModel();
+            Object.assign(legalPersonWithCount, legalPerson);
+            legalPersonWithCount.equipmentCount = legalPerson.equipments.length;
+
+            // Verificar si legalPerson.structure y legalPerson.structure.parent existen
+            let parent: LegalPerson;
+            if (legalPerson.structure && legalPerson.structure.parent) {
+              parent = await this.findLegalPersonForSync(
+                legalPerson.structure.parent.legalPersonId,
+              );
+              if (parent.id === 'd8f05d50-f31d-401e-abc4-b8c4e572845e') {
+                // El padre de la entidad NACION es ella misma.
+                legalPersonWithCount.parentName = parent.name;
+              } else {
+                parent = await this.findLegalPersonOrganismParent(
+                  legalPerson.id,
+                );
+                legalPersonWithCount.parentName = parent?.name ?? 'Sin padre';
+              }
+            } else {
+              parent = await this.findLegalPersonOrganismParent(legalPerson.id);
+              legalPersonWithCount.parentName = parent?.name ?? 'Sin padre';
+            }
+
+            console.log('Legal persons con equipos: ', legalPersonWithCount);
+            return legalPersonWithCount;
+          } catch (error) {
+            console.error(
+              'Error al procesar legal person:',
+              legalPerson,
+              error,
+            );
+            return null; // Devuelve null si hay un error
+          }
+        },
+      ),
+    );
+
+    // Filtra cualquier resultado null y que no tenga equipos antes de devolver
+    return results.filter(
+      (result: LegalPersonEquipmentCountModel): boolean =>
+        result !== null && result.equipmentCount > 0,
+    );
   }
 
   async findLegalPersonInmediateChilds(
@@ -268,33 +376,33 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   }
 
   async findLegalPersonFullChildrens(
-    legalPersonId: string,
+    legalPersonIds: string[],
   ): Promise<LegalPerson[]> {
-    let legalPersonBranch: LegalPerson[] = [];
-    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
-      legalPersonId,
-    );
-    console.log('Estructura padre: ', legalPersonData.name);
+    const legalPersonBranch: LegalPerson[] = [];
 
-    const legalPersonChildrens: Structure[] =
-      await this.structureRepository.find({
-        where: {
-          parentId: legalPersonData.structure.id,
-        },
-      });
+    // Función recursiva para obtener hijos y sus descendientes.
+    const getChildrens = async (parentId: string): Promise<void> => {
+      const childrens: LegalPerson[] =
+        await this.findLegalPersonInmediateChilds(parentId);
 
-    for (let i = 0; i < legalPersonChildrens.length; i++) {
-      const legalPersonChild: LegalPerson = await this.findLegalPersonForSync(
-        legalPersonChildrens[i].legalPersonId,
+      if (childrens && childrens.length > 0) {
+        for (const child of childrens) {
+          legalPersonBranch.push(child);
+          await getChildrens(child.id); // Llama recursivamente para obtener los descendientes.
+        }
+      }
+    };
+
+    // Procesa cada ID en el arreglo de IDs.
+    for (const id of legalPersonIds) {
+      const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+        id,
       );
-      legalPersonBranch = legalPersonBranch.concat(
-        await this.findLegalPersonInmediateChilds(legalPersonChild.id),
-      );
-    }
-
-    if (!legalPersonChildrens) {
+      console.log('Estructura raíz: ', legalPersonData.name);
       legalPersonBranch.push(legalPersonData);
+      await getChildrens(id);
     }
+
     return legalPersonBranch;
   }
 
