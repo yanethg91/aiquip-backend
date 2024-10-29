@@ -329,7 +329,7 @@ type EquipmentEngine {
   engineType: EngineType!
 
   """Equipment Engine unit of measurement"""
-  uom: Uom!
+  uom: Uom
 }
 
 type EquipmentWheel {
@@ -635,7 +635,7 @@ type LegalPerson {
   """
   Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.
   """
-  registryCode: String!
+  registryCode: String
 
   """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
   initials: String!
@@ -668,6 +668,8 @@ type LegalPerson {
 
   """Municipio de residencia."""
   municipality: Municipality
+  equipmentCount: Int!
+  parentName: String!
 }
 
 type Equipment {
@@ -732,7 +734,7 @@ type Equipment {
   """Precio"""
   initialValue: Float!
 
-  """Peso Gross"""
+  """Peso Bruto"""
   weigthG: Float
 
   """Observaciones"""
@@ -767,6 +769,11 @@ type Equipment {
 
   """Entidad"""
   legalPerson: LegalPerson
+
+  """
+  El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.
+  """
+  isBlocked: Boolean
 }
 
 type Province {
@@ -1136,6 +1143,63 @@ type DepreciationPaginationDtoOut {
   items: [DepreciationDto!]!
 }
 
+type LegalPersonEquipmentCountModel {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """
+  Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.
+  """
+  registryCode: String
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String!
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Registro Público al cual pertenece."""
+  legalPersonRegistry: LegalPersonRegistry!
+
+  """Tipo de personas jurídicas. [OACE, OSDE, UEB, etc]."""
+  legalPersonType: LegalPersonType!
+  equipments: [Equipment!]
+
+  """Estructura organizativa a la cual pertenece."""
+  structure: Structure
+
+  """Teléfonos."""
+  phoneNumbers: [PhoneNumber!]!
+
+  """Correos."""
+  emails: [Email!]!
+  migrationId: Int!
+
+  """Municipio de residencia."""
+  municipality: Municipality
+  equipmentCount: Int!
+  parentName: String!
+}
+
 type DowngradeComponentStateDto {
   """DowngradeComponentStateTest id database column. Type: string"""
   id: String!
@@ -1347,6 +1411,14 @@ type EquipmentDto {
 
   """Legal Person"""
   legalPerson: LegalPerson
+
+  """Depreciación"""
+  depreciation: [Depreciation!]!
+
+  """
+  El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.
+  """
+  isBlocked: Boolean
 }
 
 type EquipmentPaginationDtoOut {
@@ -1387,6 +1459,55 @@ type LegalPersonTypeDto {
 type LegalPersonTypePaginationDtoOut {
   count: Float!
   items: [LegalPersonTypeDto!]!
+}
+
+type LegalPersonDto {
+  """LegalPerson id database column. Type: string"""
+  id: String!
+
+  """
+  Código de la persona jurídica. Depende del tipo de registro al cual pertenezca.
+  """
+  registryCode: String
+
+  """Iniciales de la persona jurídica. Ej. [ MINCONS, AICROS, etc ]"""
+  initials: String
+
+  """Nombre completo de la persona jurídica."""
+  name: String!
+
+  """Dirección donde está establecida."""
+  address: String
+
+  """Persona titular."""
+  titular: String
+
+  """Legal Person Registry"""
+  legalPersonRegistry: LegalPersonRegistryDto!
+
+  """Legal Person Registry"""
+  legalPersonType: LegalPersonTypeDto!
+
+  """Legal Person Registry"""
+  attendedBy: LegalPersonDto
+
+  """Legal Person Registry"""
+  attendedByChildren: [LegalPersonDto!]
+
+  """Legal Person"""
+  legalParent: LegalPersonDto!
+
+  """Legal Person Children"""
+  legalChildren: [LegalPersonDto!]!
+
+  """Municipio de residencia."""
+  municipality: Municipality
+  equipmentCount: Int!
+}
+
+type LegalPersonPaginationDtoOut {
+  count: Float!
+  items: [LegalPersonDto!]!
 }
 
 type StructureDto {
@@ -1613,6 +1734,15 @@ type FuelTypePaginationDtoOut {
   items: [FuelTypeDto!]!
 }
 
+type FavoriteDto {
+  id: String!
+  default: Boolean!
+  public: Boolean!
+  filterBy: String!
+  groupBy: String!
+  name: String!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -1631,7 +1761,11 @@ type Query {
   getEquipmentTypeCodeByName(name: String!): String
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
   getEquipment(paginationDto: PaginateDTO!): EquipmentPaginationDtoOut!
-  getEquipmentsEmptyEngineSerialNumber: [Equipment!]!
+  findAllEquipmentsByLegalPerson(paginationDto: PaginateDTO!, legalPersonIds: [String!]!, includeChilds: Boolean!): EquipmentPaginationDtoOut!
+  getEquipmentsEmptyEngineSerialNumber(legalPersonIds: [String!]!, includeChildrens: Boolean!): [Equipment!]!
+  getEquipmentsByEquipmentType(legalPersonIds: [String!]!): [Equipment!]!
+  getEquipmentsWithRepeatedInventoryNumber(legalPersonIds: [String!]!): [Equipment!]!
+  getEquipmentsReport415(legalPersonIds: [String!]!): [Equipment!]!
   findOne(id: String!): Depreciation!
   findEquipmentById(id: String!): Equipment!
   findEquipmentByIdWithRelationships(id: String!): Equipment!
@@ -1646,6 +1780,14 @@ type Query {
   getOneUomType(id: String!): UomType!
   getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
   getOneUomSystem(id: String!): UomSystem!
+  findAllPaginationLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  findLegalPersonParent(legalPersonId: String!): [LegalPerson!]!
+  findLegalPersonOrganismParent(legalPersonId: String!): LegalPerson!
+  findLegalPersonChildrens(ids: [String!]!): [LegalPerson!]!
+  findLegalPersonForSync(legalPersonId: String!): LegalPerson!
+  findLegalPersonInmediateChilds(legalPersonId: String!): [LegalPerson!]!
+  getManyLegalPeopleNames(ids: [String!]!): String!
+  legalPersonsWithEquipmentCount(ids: [String!], includeChilds: Boolean): [LegalPersonEquipmentCountModel!]!
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
 
@@ -1662,6 +1804,7 @@ type Query {
   findOneStructureWithDeleted(searchFields: StructureFindDto!): StructureDto!
   email(id: Int!): Email!
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
+  getDepreciationByLegalPersonIds(paginationDto: PaginateDTO!, legalPersonIds: [String!]!, includeChildrens: Boolean!): DepreciationPaginationDtoOut!
   findOneByEquipmentId(equipmentId: String!): Depreciation!
   getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
   getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDto!
@@ -1670,6 +1813,7 @@ type Query {
   getFuelType(paginateDto: PaginateDTO!): FuelTypePaginationDtoOut!
   findOneFuelType(id: String!): FuelType!
   municipality(id: Int!): Municipality!
+  findAllFavoriteDto: [FavoriteDto!]!
 }
 
 input PaginateDTO {
@@ -1866,6 +2010,9 @@ type Mutation {
   createMunicipality(createMunicipalityInput: CreateMunicipalityInput!): Municipality!
   updateMunicipality(updateMunicipalityInput: UpdateMunicipalityInput!): Municipality!
   removeMunicipality(id: Int!): Municipality!
+  createFavorite(createFavoriteInput: CreateFavoriteInput!): FavoriteDto!
+  updateFavorite(updateFavoriteInput: UpdateFavoriteInput!): FavoriteDto!
+  removeFavorite(id: String!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -2181,7 +2328,7 @@ input CreateEquipmentEngineInput {
   engineType: String!
 
   """Equipment Engine unit of measurement"""
-  uom: String!
+  uom: String
 }
 
 input UpdateEquipmentInput {
@@ -2511,4 +2658,21 @@ input UpdateMunicipalityInput {
   """Identidicador del país al cual pertenece."""
   provinceId: String
   id: Int!
+}
+
+input CreateFavoriteInput {
+  default: Boolean!
+  public: Boolean!
+  filterBy: String!
+  groupBy: String!
+  name: String!
+}
+
+input UpdateFavoriteInput {
+  default: Boolean
+  public: Boolean
+  filterBy: String
+  groupBy: String
+  name: String
+  id: String!
 }

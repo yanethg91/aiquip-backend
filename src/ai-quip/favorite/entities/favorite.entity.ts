@@ -16,22 +16,22 @@ export class Favorite extends CBaseEntity {
   @AutoMap()
   public: boolean;
 
-  @Column({ type: 'varchar', length: 1000, nullable: false })
+  @Column({ type: 'varchar', length: 5000, nullable: false })
   @Field()
   @AutoMap()
   filterBy: string;
 
-  @Column({ type: 'varchar', length: 1000, nullable: false })
+  @Column({ type: 'varchar', length: 5000, nullable: false })
   @Field()
   @AutoMap()
   groupBy: string;
 
-  @Column({ type: 'varchar', length: 50, nullable: false })
+  @Column({ type: 'varchar', length: 250, nullable: false })
   @Field()
   @AutoMap()
   name: string;
 
-  @Column({ type: 'varchar', length: 50, nullable: false, default: 'public' })
+  @Column({ type: 'varchar', length: 250, nullable: false, default: 'public' })
   @Field()
   @AutoMap()
   user: string;
