@@ -24,6 +24,15 @@ export class UomResolver {
     return await this.service.findAllPagination(pagination);
   }
 
+  @Query(() => UomPaginationDtoOut)
+  async getUomByType(
+    @Args('paginationDto') pagination: PaginateDTO,
+    @Args('uomTypeId', { nullable: true }) uomTypeId?: string,
+  ): Promise<UomPaginationDtoOut> {
+    console.log('Argumentos recibidos:', pagination, uomTypeId);
+    return await this.service.findAllPaginationByType(pagination, uomTypeId);
+  }
+
   @Query(() => UomDto)
   async getOneUom(
     @Args('id', { type: () => String })

@@ -238,9 +238,9 @@ export class Equipment extends CBaseEntity {
     onDelete: 'CASCADE',
     nullable: true,
   })
-  @JoinColumn({ name: 'power_uom_id' })
+  @JoinColumn({ name: 'gross_weigth_uom_id' })
   @Field(() => Uom, {
-    description: 'Unidad de Medida de la Potencia del Motor',
+    description: 'Unidad de Medida del Peso Bruto',
     nullable: true,
   })
   @AutoMap()
