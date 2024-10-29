@@ -42,6 +42,53 @@ export class UomService extends CrudServiceBase<Uom> {
     );
   }
 
+  async findAllPaginationByType(
+    paginate: PaginateDTO,
+    uomTypeId?: string,
+  ): Promise<UomPaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
+
+    const queryBuilder = this.connection
+      .getRepository(Uom)
+      .createQueryBuilder('uom');
+
+    // Realiza la unión con la tabla UomType y aplica el filtro
+    if (uomTypeId) {
+      console.log('Filtrando por uomTypeId:', uomTypeId);
+      queryBuilder
+        .leftJoinAndSelect('uom.uomType', 'uomType')
+        .andWhere('uomType.id = :uomTypeId', { uomTypeId });
+    }
+
+    // Solo una vez la unión con la tabla UomSystem
+    queryBuilder.leftJoinAndSelect('uom.uomSystem', 'uomSystem');
+
+    // Elimina duplicados
+    queryBuilder.addSelect(select.map((s) => `${s.key} AS ${s.alias}`));
+
+    const query = queryBuilder.getQueryAndParameters();
+    console.log('Consulta generada:', query);
+
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      queryBuilder,
+      orSearchFields,
+      select,
+      reports,
+    );
+  }
+
   async findOne(id: string): Promise<Uom> {
     return await this.connection.getRepository(Uom).findOneOrFail({
       where: {

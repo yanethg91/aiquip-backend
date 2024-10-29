@@ -129,8 +129,15 @@ export class CreateEquipmentInput {
   @ValidateIf((data) => data.weigth != null)
   uomW?: Uom;
 
+  @Field(() => Number, {
+    description: 'Peso Bruto',
+    nullable: EquipmentRules.weigthNull,
+  })
+  @AutoMap()
+  weigthG?: number;
+
   @Field(() => String, {
-    description: 'Unidad de Medida del Peso Neto',
+    description: 'Unidad de Medida del Peso Bruto',
     nullable: true,
   })
   @AutoMap()
@@ -152,13 +159,6 @@ export class CreateEquipmentInput {
   })
   @AutoMap()
   price?: number;
-
-  @Field(() => Number, {
-    description: 'Peso Gross',
-    nullable: EquipmentRules.weigthNull,
-  })
-  @AutoMap()
-  weigthG?: number;
 
   @Field(() => String, {
     description: 'Observaciones',
@@ -200,7 +200,7 @@ export class CreateEquipmentInput {
 
   @Field(() => String, {
     description: 'Provincia del Equipo',
-    nullable: true,
+    nullable: EquipmentRules.provinceNull,
   })
   @AutoMap()
   @IsNotEmpty()
@@ -208,8 +208,8 @@ export class CreateEquipmentInput {
   province: Province;
 
   @Field(() => String, {
-    description: 'Entidad',
-    nullable: true,
+    description: 'Entidad a la que pertenece',
+    nullable: EquipmentRules.legalpersonNull,
   })
   @AutoMap()
   @IsNotEmpty()

@@ -104,13 +104,6 @@ export class EquipmentDto {
   @AutoMap()
   uomW?: Uom;
 
-  @Field({
-    description: 'Unidad de Medida del Peso Neto',
-    nullable: true,
-  })
-  @AutoMap()
-  uomWG?: Uom;
-
   @Field(() => Int, {
     description: 'Vida Util',
     nullable: EquipmentRules.useLifeNull,
@@ -137,6 +130,13 @@ export class EquipmentDto {
   })
   @AutoMap()
   weigthG?: number;
+
+  @Field({
+    description: 'Unidad de Medida del Peso Bruto',
+    nullable: true,
+  })
+  @AutoMap()
+  uomWG?: Uom;
 
   @Field(() => String, {
     description: 'Observaciones',

@@ -16,6 +16,7 @@ import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEquipmentInput } from './create-equipment.input';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @InputType()
 export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
@@ -138,8 +139,15 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @ValidateIf((data) => data.weigth != null)
   uomW?: Uom;
 
+  @Field(() => Number, {
+    description: 'Peso Bruto',
+    nullable: EquipmentRules.weigthNull,
+  })
+  @AutoMap()
+  weigthG?: number;
+
   @Field(() => String, {
-    description: 'Unidad de Medida del Peso Neto',
+    description: 'Unidad de Medida del Peso Bruto',
     nullable: true,
   })
   @AutoMap()
@@ -161,13 +169,6 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   })
   @AutoMap()
   price?: number;
-
-  @Field(() => Number, {
-    description: 'Peso Gross',
-    nullable: EquipmentRules.weigthNull,
-  })
-  @AutoMap()
-  weigthG?: number;
 
   @Field(() => String, {
     description: 'Observaciones',
@@ -209,10 +210,19 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
 
   @Field(() => String, {
     description: 'Provincia del Equipo',
-    nullable: true,
+    nullable: EquipmentRules.provinceNull,
   })
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
   province: Province;
+
+  @Field(() => String, {
+    description: 'Entidad a la que pertenece',
+    nullable: EquipmentRules.legalpersonNull,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  legalPerson: LegalPerson;
 }
