@@ -14,6 +14,7 @@ import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @InputType()
 export class CreateEquipmentInput {
