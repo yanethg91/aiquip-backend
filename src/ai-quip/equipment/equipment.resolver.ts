@@ -55,13 +55,11 @@ export class EquipmentResolver {
 
       if (includeChilds == true) {
         let legalPersons: LegalPerson[] = [];
-        for (let i = 0; i < legalPersonIds.length; i++) {
-          legalPersons = legalPersons.concat(
-            await this.legalPersonService.findLegalPersonFullChildrens(
-              legalPersonIds[i],
-            ),
-          );
-        }
+        legalPersons = legalPersons.concat(
+          await this.legalPersonService.findLegalPersonFullChildrens(
+            legalPersonIds,
+          ),
+        );
         const legalPersonChildIds: string[] = [];
         for (const legalPerson of legalPersons) {
           legalPersonChildIds.push(legalPerson.id);
@@ -110,13 +108,11 @@ export class EquipmentResolver {
     let equipments: Equipment[] = [];
     if (includeChildrens == true) {
       let legalPersons: LegalPerson[] = [];
-      for (let i = 0; i < legalPersonIds.length; i++) {
-        legalPersons = legalPersons.concat(
-          await this.legalPersonService.findLegalPersonFullChildrens(
-            legalPersonIds[i],
-          ),
-        );
-      }
+      legalPersons = legalPersons.concat(
+        await this.legalPersonService.findLegalPersonFullChildrens(
+          legalPersonIds,
+        ),
+      );
       const legalPersonChildIds: string[] = [];
       for (const legalPerson of legalPersons) {
         legalPersonChildIds.push(legalPerson.id);
