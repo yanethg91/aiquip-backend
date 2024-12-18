@@ -1,6 +1,7 @@
 FROM node:18-alpine
 ENV TZ America/Havana
 ENV NODE_ENV prod
+ENV NODE_OPTIONS=--max-old-space-size=10240
 COPY .npmrc.example /home/node/.npmrc
 WORKDIR /home/node/app
 COPY --chown=node:node package.json .
