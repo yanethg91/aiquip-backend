@@ -2,71 +2,101 @@ import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity } from 'typeorm';
-import { RequestsForTransfersDowngradeRule } from '../../../config/rules/requests-for-transfers-downgrades.rule';
+import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
 
 @ObjectType()
 @Entity({ name: 'requests_for_transfers_downgrades' })
 export class RequestsForTransfersDowngrades extends CBaseEntity {
+  //RequestNumber
   @Column({
     type: 'varchar',
+    unique: RequestsForTransfersDowngradesRules.requestNumberUnique,
+    nullable: RequestsForTransfersDowngradesRules.requestNumberNull,
   })
   @Field({
-    description: RequestsForTransfersDowngradeRule.noSolicitudDescription,
+    description: RequestsForTransfersDowngradesRules.requestNumberDescription,
+    nullable: RequestsForTransfersDowngradesRules.requestNumberNull,
   })
   @AutoMap()
-  noSolicitud: string;
+  requestNumber: string;
 
+  //InventaryNumber
   @Column({
     type: 'varchar',
+    unique: RequestsForTransfersDowngradesRules.inventaryNumberUnique,
+    nullable: RequestsForTransfersDowngradesRules.inventaryNumberNull,
   })
   @Field({
-    description: RequestsForTransfersDowngradeRule.noInventarioDescription,
+    description: RequestsForTransfersDowngradesRules.inventaryNumberDescription,
+    nullable: RequestsForTransfersDowngradesRules.inventaryNumberNull,
   })
   @AutoMap()
-  noInventario: string;
+  inventaryNumber: string;
 
+  //IssuingLegalPerson
   @Column({
     type: 'varchar',
+    unique: RequestsForTransfersDowngradesRules.issuingLegalPersonUnique,
+    nullable: RequestsForTransfersDowngradesRules.issuingLegalPersonNull,
   })
   @Field({
-    description: RequestsForTransfersDowngradeRule.entidadEmisoraDescription,
+    description:
+      RequestsForTransfersDowngradesRules.issuingLegalPersonDescription,
+    nullable: RequestsForTransfersDowngradesRules.issuingLegalPersonNull,
   })
   @AutoMap()
-  entidadEmisora: string;
+  issuingLegalPerson: string;
 
+  //ReceivingLegalPerson
   @Column({
     type: 'varchar',
+    unique: RequestsForTransfersDowngradesRules.receivingLegalPersonUnique,
+    nullable: RequestsForTransfersDowngradesRules.receivingLegalPersonNull,
   })
   @Field({
-    description: RequestsForTransfersDowngradeRule.entidadReceptoraDescription,
+    description:
+      RequestsForTransfersDowngradesRules.receivingLegalPersonDescription,
+    nullable: RequestsForTransfersDowngradesRules.receivingLegalPersonNull,
   })
   @AutoMap()
-  entidadReceptora: string;
+  receivingLegalPerson: string;
 
+  //RequestDate
   @Column({
     type: 'varchar',
+    unique: RequestsForTransfersDowngradesRules.requestDateUnique,
+    nullable: RequestsForTransfersDowngradesRules.requestDateNull,
   })
   @Field({
-    description: RequestsForTransfersDowngradeRule.fechaDeSolicitudDescription,
+    description: RequestsForTransfersDowngradesRules.requestDateDescription,
+    nullable: RequestsForTransfersDowngradesRules.requestDateNull,
   })
   @AutoMap()
-  fechaDeSolicitud: string;
+  requestDate: string;
 
+  //State
   @Column({
     type: 'varchar',
+    unique: RequestsForTransfersDowngradesRules.stateUnique,
+    nullable: RequestsForTransfersDowngradesRules.stateNull,
   })
   @Field({
-    description: RequestsForTransfersDowngradeRule.estadoDesciption,
+    description: RequestsForTransfersDowngradesRules.stateDescription,
+    nullable: RequestsForTransfersDowngradesRules.stateNull,
   })
   @AutoMap()
-  estado: string;
+  state: string;
 
+  //TypeOfTranfer
   @Column({
     type: 'varchar',
+    unique: RequestsForTransfersDowngradesRules.typeOfTransferUnique,
+    nullable: RequestsForTransfersDowngradesRules.typeOfTransferNull,
   })
   @Field({
-    description: RequestsForTransfersDowngradeRule.tipoDeTrasladoDescription,
+    description: RequestsForTransfersDowngradesRules.typeOfTranferDescription,
+    nullable: RequestsForTransfersDowngradesRules.typeOfTransferNull,
   })
   @AutoMap()
-  tipoDeTraslado: string;
+  typeOfTranfer: string;
 }
