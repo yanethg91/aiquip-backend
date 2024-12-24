@@ -35,6 +35,16 @@ export class CreateRequestsForTechnicalDowngradesInput {
   @IsNotEmpty()
   legalPersonName: string;
 
+  //Province
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.provinceDescription,
+    nullable: RequestsForTechnicalDowngradesRules.provinceNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  province: string;
+
   //RequestDate
   @Field({
     description: RequestsForTechnicalDowngradesRules.requestDateDescription,

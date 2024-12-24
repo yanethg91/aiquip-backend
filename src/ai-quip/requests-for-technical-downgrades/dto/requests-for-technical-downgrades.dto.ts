@@ -35,6 +35,13 @@ export class RequestsForTechnicalDowngradesDto {
   @AutoMap()
   legalPersonName: string;
 
+  //Province
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.provinceDescription,
+  })
+  @AutoMap()
+  province: string;
+
   //RequestDate
   @Field({
     description: RequestsForTechnicalDowngradesRules.requestDateDescription,

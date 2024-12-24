@@ -46,6 +46,19 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   @AutoMap()
   legalPersonName: string;
 
+  //Province
+  @Column({
+    type: 'varchar',
+    unique: RequestsForTechnicalDowngradesRules.provinceUnique,
+    nullable: RequestsForTechnicalDowngradesRules.provinceNull,
+  })
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.provinceDescription,
+    nullable: RequestsForTechnicalDowngradesRules.provinceNull,
+  })
+  @AutoMap()
+  province: string;
+
   //RequestDate
   @Column({
     type: 'varchar',
