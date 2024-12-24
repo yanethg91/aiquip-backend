@@ -6,15 +6,16 @@ import { PaginateDTO } from '@ai-package/nest-common';
 import { RequestsForTransfersDowngradesPaginationDto } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
 import { RequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-downgrades.dto';
-import { CreateRequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-downgrades-create.dto';
+import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
 
-@Resolver(() => RequestsForTransfersDowngrades)
+@Resolver(() => RequestsForTransfersDowngradesDto)
 export class RequestsForTransfersDowngradesResolver {
   constructor(
     private readonly service: RequestsForTransfersDowngradesService,
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
+  //FindAll
   @Query(() => RequestsForTransfersDowngradesPaginationDto)
   async getRequestsForTransfersDowngrades(
     @Args('paginationDto')
@@ -23,17 +24,26 @@ export class RequestsForTransfersDowngradesResolver {
     return await this.service.findAllPagination(pagination);
   }
 
+  //Create
   @Mutation(() => RequestsForTransfersDowngradesDto)
-  async createRequestsForTransfersDowngrades(
-    @Args('requestsForTransfersDowngrades')
-    createRequestsForTransfersDowngradesInput: CreateRequestsForTransfersDowngradesDto,
+  async createRequestForTransferDowngrade(
+    @Args('createRequestForTransferDowngradeInput')
+    createRequestForTransferDowngradeInput: CreateRequestsForTransfersDowngradesInput,
   ): Promise<RequestsForTransfersDowngradesDto> {
-    return await this.service.createRequestsForTransfersDowngrades(
+    return await this.service.createRequestForTransferDowngrade(
       this.mapper.map(
-        createRequestsForTransfersDowngradesInput,
-        CreateRequestsForTransfersDowngradesDto,
+        createRequestForTransferDowngradeInput,
         RequestsForTransfersDowngrades,
       ),
     );
+  }
+
+  //Remove
+  @Mutation(() => Boolean)
+  async removeRequestsForTransfersDowngrades(
+    @Args('ids', { type: () => [String] })
+    input: string[],
+  ): Promise<boolean> {
+    return await this.service.removeRequestsForTransfersDowngrades(input);
   }
 }

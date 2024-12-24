@@ -43,6 +43,7 @@ import { EmailModule } from './ai-quip/email/email.module';
 import { PhoneNumberModule } from './ai-quip/phone-number/phone-number.module';
 import { MunicipalityModule } from './ai-quip/municipality/municipality.module';
 import { FavoriteModule } from './ai-quip/favorite/favorite.module';
+import { RequestsForTechnicalDowngradesModule } from './ai-quip/requests-for-technical-downgrades/requests-for-technical-downgrades.module';
 
 @Module({
   imports: [
@@ -91,6 +92,7 @@ import { FavoriteModule } from './ai-quip/favorite/favorite.module';
     DepreciationModule,
     OperationModule,
     RequestsForTransfersDowngradesModule,
+    RequestsForTechnicalDowngradesModule,
     EquipmentWheelModule,
     EquipmentBatteryModule,
     EquipmentEngineModule,

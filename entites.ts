@@ -32,6 +32,7 @@ import { Email } from './src/ai-quip/email/entities/email.entity';
 import { PhoneNumber } from './src/ai-quip/phone-number/entities/phone-number.entity';
 import { Municipality } from './src/ai-quip/municipality/entities/municipality.entity';
 import { Favorite } from './src/ai-quip/favorite/entities/favorite.entity';
+import { RequestsForTechnicalDowngrades } from './src/ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -58,6 +59,7 @@ export const ENTITIES = [
   Depreciation,
   Operation,
   RequestsForTransfersDowngrades,
+  RequestsForTechnicalDowngrades,
   EquipmentBattery,
   EquipmentWheel,
   EquipmentEngine,

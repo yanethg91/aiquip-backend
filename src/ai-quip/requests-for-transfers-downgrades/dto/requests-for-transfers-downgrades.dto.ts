@@ -1,33 +1,67 @@
 import { ObjectType, Field } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
+import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
 
 @ObjectType()
 export class RequestsForTransfersDowngradesDto {
-  @Field()
+  //ID
+  @Field(() => String, {
+    description: GeneralMessages.fieldDescription(
+      'requests_for_transfers_downgrades_id',
+    ),
+  })
   @AutoMap()
-  noSolicitud: string;
+  id: string;
 
-  @Field()
+  //RequestNumber
+  @Field({
+    description: RequestsForTransfersDowngradesRules.requestNumberDescription,
+  })
   @AutoMap()
-  noInventario: string;
+  requestNumber: string;
 
-  @Field()
+  //InventaryNumber
+  @Field({
+    description: RequestsForTransfersDowngradesRules.inventaryNumberDescription,
+  })
   @AutoMap()
-  entidadEmisora: string;
+  inventaryNumber: string;
 
-  @Field()
+  //IssuingLegalPerson
+  @Field({
+    description:
+      RequestsForTransfersDowngradesRules.issuingLegalPersonDescription,
+  })
   @AutoMap()
-  entidadReceptora: string;
+  issuingLegalPerson: string;
 
-  @Field()
+  //ReceivingLegalPerson
+  @Field({
+    description:
+      RequestsForTransfersDowngradesRules.receivingLegalPersonDescription,
+  })
   @AutoMap()
-  fechaDeSolicitud: string;
+  receivingLegalPerson: string;
 
-  @Field()
+  //RequestDate
+  @Field({
+    description: RequestsForTransfersDowngradesRules.requestDateDescription,
+  })
   @AutoMap()
-  estado: string;
+  requestDate: string;
 
-  @Field()
+  //State
+  @Field({
+    description: RequestsForTransfersDowngradesRules.stateDescription,
+  })
   @AutoMap()
-  tipoDeTraslado: string;
+  state: string;
+
+  //TypeOfTranfer
+  @Field({
+    description: RequestsForTransfersDowngradesRules.typeOfTranferDescription,
+  })
+  @AutoMap()
+  typeOfTransfer: string;
 }

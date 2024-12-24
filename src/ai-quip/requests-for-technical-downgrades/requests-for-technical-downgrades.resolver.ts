@@ -1,0 +1,49 @@
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { RequestsForTechnicalDowngradesDto } from './dto/requests-for-technical-downgrades.dto';
+import { RequestsForTechnicalDowngradesService } from './requests-for-technical-downgrades.service';
+import { InjectMapper } from '@automapper/nestjs';
+import { Mapper } from '@automapper/core';
+import { RequestsForTechnicalDowngradesPaginationDto } from './dto/requests-for-technical-downgrades-pagination.dto';
+import { PaginateDTO } from '@ai-package/nest-common';
+import { CreateRequestsForTechnicalDowngradesInput } from './dto/requests-for-technical-downgrades-create-input';
+import { RequestsForTechnicalDowngrades } from './entities/requests-for-technical-downgrades.entity';
+
+@Resolver(() => RequestsForTechnicalDowngradesDto)
+export class RequestsForTechnicalDowngradesResolver {
+  constructor(
+    private readonly service: RequestsForTechnicalDowngradesService,
+    @InjectMapper() private readonly mapper: Mapper,
+  ) {}
+
+  //FindAll
+  @Query(() => RequestsForTechnicalDowngradesPaginationDto)
+  async getRequestsForTechnicalDowngrades(
+    @Args('paginationDto')
+    pagination: PaginateDTO,
+  ): Promise<RequestsForTechnicalDowngradesPaginationDto> {
+    return await this.service.findAllPagination(pagination);
+  }
+
+  //Create
+  @Mutation(() => RequestsForTechnicalDowngradesDto)
+  async createRequestForTechnicalDowngrade(
+    @Args('createRequestForTechnicalDowngradeInput')
+    createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput,
+  ): Promise<RequestsForTechnicalDowngrades> {
+    return await this.service.createRequestForTechnicalDowngrade(
+      this.mapper.map(
+        createRequestForTechnicalDowngradeInput,
+        RequestsForTechnicalDowngrades,
+      ),
+    );
+  }
+
+  //Remove
+  @Mutation(() => Boolean)
+  async removeRequestsForTechnicalDowngrades(
+    @Args('ids', { type: () => [String] })
+    input: string[],
+  ): Promise<boolean> {
+    return await this.service.removeRequestsForTechnicalDowngrades(input);
+  }
+}
