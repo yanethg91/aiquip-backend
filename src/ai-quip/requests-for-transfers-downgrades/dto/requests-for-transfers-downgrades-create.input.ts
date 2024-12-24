@@ -1,7 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { InputType, Field } from '@nestjs/graphql';
 import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty } from 'class-validator';
 
 @InputType()
 export class CreateRequestsForTransfersDowngradesInput {
@@ -67,5 +67,5 @@ export class CreateRequestsForTransfersDowngradesInput {
   })
   @AutoMap()
   @IsNotEmpty()
-  typeOfTranfer: string;
+  typeOfTransfer: string;
 }

@@ -63,5 +63,5 @@ export class RequestsForTransfersDowngradesDto {
     description: RequestsForTransfersDowngradesRules.typeOfTranferDescription,
   })
   @AutoMap()
-  typeOfTranfer: string;
+  typeOfTransfer: string;
 }

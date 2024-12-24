@@ -17,7 +17,7 @@ export class RequestsForTechnicalDowngradesResolver {
 
   //FindAll
   @Query(() => RequestsForTechnicalDowngradesPaginationDto)
-  async getRequestsForTransfersDowngrades(
+  async getRequestsForTechnicalDowngrades(
     @Args('paginationDto')
     pagination: PaginateDTO,
   ): Promise<RequestsForTechnicalDowngradesPaginationDto> {
@@ -26,13 +26,13 @@ export class RequestsForTechnicalDowngradesResolver {
 
   //Create
   @Mutation(() => RequestsForTechnicalDowngradesDto)
-  async createRequestsForTransfersDowngrades(
-    @Args('createRequestsForTransfersDowngradesInput')
-    createRequestsForTechnicalDowngradesInput: CreateRequestsForTechnicalDowngradesInput,
-  ): Promise<RequestsForTechnicalDowngradesDto> {
-    return await this.service.createRequestsForTechnicalDowngrades(
+  async createRequestForTechnicalDowngrade(
+    @Args('createRequestForTechnicalDowngradeInput')
+    createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput,
+  ): Promise<RequestsForTechnicalDowngrades> {
+    return await this.service.createRequestForTechnicalDowngrade(
       this.mapper.map(
-        createRequestsForTechnicalDowngradesInput,
+        createRequestForTechnicalDowngradeInput,
         RequestsForTechnicalDowngrades,
       ),
     );

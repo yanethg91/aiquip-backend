@@ -6,6 +6,6 @@ export class RequestsForTransfersDowngradesPaginationDto {
   @Field()
   count: number;
 
-  @Field((type) => [RequestsForTransfersDowngradesDto])
+  @Field(() => [RequestsForTransfersDowngradesDto])
   items: RequestsForTransfersDowngradesDto[];
 }

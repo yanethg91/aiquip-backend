@@ -98,5 +98,5 @@ export class RequestsForTransfersDowngrades extends CBaseEntity {
     nullable: RequestsForTransfersDowngradesRules.typeOfTransferNull,
   })
   @AutoMap()
-  typeOfTranfer: string;
+  typeOfTransfer: string;
 }

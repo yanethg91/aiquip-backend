@@ -45,13 +45,13 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
   }
 
   //Create
-  async createRequestsForTechnicalDowngrades(
-    createRequestsForTechnicalDowngradesInput: CreateRequestsForTechnicalDowngradesInput,
+  async createRequestForTechnicalDowngrade(
+    createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput,
   ): Promise<RequestsForTechnicalDowngrades> {
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(RequestsForTechnicalDowngrades)
-        .save(createRequestsForTechnicalDowngradesInput);
+        .save(createRequestForTechnicalDowngradeInput);
     });
   }
 

@@ -45,13 +45,13 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
   }
 
   //Create
-  async createRequestsForTransfersDowngrades(
-    createRequestsForTransfersDowngrades: CreateRequestsForTransfersDowngradesInput,
+  async createRequestForTransferDowngrade(
+    createRequestForTransferDowngrade: CreateRequestsForTransfersDowngradesInput,
   ): Promise<RequestsForTransfersDowngrades> {
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(RequestsForTransfersDowngrades)
-        .save(createRequestsForTransfersDowngrades);
+        .save(createRequestForTransferDowngrade);
     });
   }
 

@@ -26,13 +26,13 @@ export class RequestsForTransfersDowngradesResolver {
 
   //Create
   @Mutation(() => RequestsForTransfersDowngradesDto)
-  async createRequestsForTransfersDowngrades(
-    @Args('createRequestsForTransfersDowngradesInput')
-    createRequestsForTransfersDowngradesInput: CreateRequestsForTransfersDowngradesInput,
+  async createRequestForTransferDowngrade(
+    @Args('createRequestForTransferDowngradeInput')
+    createRequestForTransferDowngradeInput: CreateRequestsForTransfersDowngradesInput,
   ): Promise<RequestsForTransfersDowngradesDto> {
-    return await this.service.createRequestsForTransfersDowngrades(
+    return await this.service.createRequestForTransferDowngrade(
       this.mapper.map(
-        createRequestsForTransfersDowngradesInput,
+        createRequestForTransferDowngradeInput,
         RequestsForTransfersDowngrades,
       ),
     );
