@@ -7,6 +7,7 @@ import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
 import { ProvinceRules } from 'src/config/rules/province.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { Municipality } from '../../municipality/entities/municipality.entity';
+import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @ObjectType()
 @Entity({ name: 'province' })
@@ -44,4 +45,17 @@ export class Province extends CBaseEntity {
   @OneToMany(() => Municipality, (m) => m.province, { cascade: true })
   @Field(() => [Municipality], { description: 'Municipios' })
   municipalities: Municipality[];
+
+  //RequestsForTransfersDowngrades
+  @OneToMany(
+    () => RequestsForTransfersDowngrades,
+    (requestsForTransfersDowngrades) => requestsForTransfersDowngrades.province,
+  )
+  @JoinColumn({ name: 'requestsForTransfersDowngrades' })
+  @Field(() => RequestsForTransfersDowngrades, {
+    description: 'Relación de ubicación.',
+    nullable: false,
+  })
+  @AutoMap()
+  requestsForTransfersDowngrades: RequestsForTransfersDowngrades[];
 }
