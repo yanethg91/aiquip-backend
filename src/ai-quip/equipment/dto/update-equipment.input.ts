@@ -17,6 +17,8 @@ import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEquipmentInput } from './create-equipment.input';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
+import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @InputType()
 export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
@@ -225,4 +227,24 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @IsNotEmpty()
   @IsUUID()
   legalPerson: LegalPerson;
+
+  //RequestForTechnicalDowngrade
+  @Field(() => String, {
+    description: 'Baja técnica asociada al equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  technicalDowngradeRequest: RequestsForTechnicalDowngrades;
+
+  //RequestForTransferDowngrade
+  @Field(() => String, {
+    description: 'Baja por traslado asociada al equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  transferDowngradeRequest: RequestsForTransfersDowngrades;
 }

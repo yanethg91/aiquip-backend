@@ -4,6 +4,7 @@ import { RequestsForTransfersDowngradesService } from './requests-for-transfers-
 import { RequestsForTransfersDowngradesResolver } from './requests-for-transfers-downgrades.resolver';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
 import { DataSourceConnection } from '../../config/type-orm/datasource.module';
+import { RequestsForTransfersDowngradesProfile } from './mapper/requests-for-transfers-downgrades.profile';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { DataSourceConnection } from '../../config/type-orm/datasource.module';
   providers: [
     RequestsForTransfersDowngradesService,
     RequestsForTransfersDowngradesResolver,
+    RequestsForTransfersDowngradesProfile,
   ],
 })
 export class RequestsForTransfersDowngradesModule {}

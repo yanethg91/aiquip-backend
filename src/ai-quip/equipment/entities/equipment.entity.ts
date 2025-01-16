@@ -11,8 +11,17 @@ import { Province } from 'src/ai-quip/province/entities/province.entity';
 import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  OneToOne,
+} from 'typeorm';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
+import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -345,4 +354,30 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   isBlocked: boolean;
+
+  //RequestForTechnicalDowngrade
+  @OneToOne(
+    () => RequestsForTechnicalDowngrades,
+    (technicalDowngradeRequest) => technicalDowngradeRequest.equipment,
+  )
+  @JoinColumn({ name: 'technicalDowngradeRequest_id' })
+  @Field(() => RequestsForTechnicalDowngrades, {
+    description: 'Baja técnica asociada al equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  technicalDowngradeRequest: RequestsForTechnicalDowngrades;
+
+  //RequestForTransferDowngrade
+  @OneToOne(
+    () => RequestsForTransfersDowngrades,
+    (transferDowngradeRequest) => transferDowngradeRequest.equipment,
+  )
+  @JoinColumn({ name: 'transferDowngradeRequest_id' })
+  @Field(() => RequestsForTechnicalDowngrades, {
+    description: 'Baja por traslado asociada al equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  transferDowngradeRequest: RequestsForTransfersDowngrades;
 }

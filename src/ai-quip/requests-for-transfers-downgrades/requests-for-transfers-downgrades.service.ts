@@ -6,7 +6,7 @@ import {
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { RequestsForTransfersDowngradesPaginationDto } from './dto/requests-for-transfers-downgrades-pagination.dto';
+import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
@@ -20,7 +20,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
   //FindAll
   async findAllPagination(
     paginate: PaginateDTO,
-  ): Promise<RequestsForTransfersDowngradesPaginationDto> {
+  ): Promise<RequestsForTransfersDowngradesPaginationDtoOut> {
     const {
       skip,
       take,
@@ -37,7 +37,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
       sortField,
       this.connection
         .getRepository(RequestsForTransfersDowngrades)
-        .createQueryBuilder('RequestsForTransfersDowngrades'),
+        .createQueryBuilder('requestsForTransfersDowngrades'),
       orSearchFields,
       select,
       reports,

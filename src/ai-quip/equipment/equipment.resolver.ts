@@ -252,6 +252,33 @@ export class EquipmentResolver {
     );
   }
 
+  //UpdateRequestForTransferID
+  @Mutation(() => EquipmentDto) async updateRequestForTransferDowngrade(
+    @Args('equipmentID', { type: () => String }) equipmentID: string,
+    @Args('downgradeRequestId', { type: () => String })
+    downgradeRequestId: string,
+  ): Promise<EquipmentDto> {
+    const updatedEquipment =
+      await this.service.updateRequestForTransferDowngrade(
+        equipmentID,
+        downgradeRequestId,
+      );
+    return this.mapper.map(updatedEquipment, Equipment, EquipmentDto);
+  }
+
+  //UpdateRequestTechnicalDowngradeID
+  @Mutation(() => EquipmentDto) async updateRequestTechnicalDowngrade(
+    @Args('equipmentID', { type: () => String }) equipmentID: string,
+    @Args('downgradeRequestId', { type: () => String })
+    downgradeRequestId: string,
+  ): Promise<EquipmentDto> {
+    const updatedEquipment = await this.service.updateRequestTechnicalDowngrade(
+      equipmentID,
+      downgradeRequestId,
+    );
+    return this.mapper.map(updatedEquipment, Equipment, EquipmentDto);
+  }
+
   @Mutation(() => Boolean)
   async removeEquipment(
     @Args('ids', { type: () => [String] })

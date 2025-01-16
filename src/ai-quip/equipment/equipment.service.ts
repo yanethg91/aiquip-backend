@@ -23,8 +23,10 @@ import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
-import { isEmpty } from 'rxjs';
-import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import {
+  RequestsForTechnicalDowngrades
+} from "../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity";
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -378,6 +380,50 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
         equipmentBattery: equipmentBattery,
         equipmentEngine: equipmentEngine,
       });
+    });
+  }
+
+  //UpdateRequestForTransferID
+  async updateRequestForTransferDowngrade(
+    equipmentID: string,
+    downgradeRequestId: string,
+  ): Promise<Equipment> {
+    return await this.connection.transaction(async (transactionManager) => {
+      //FindingTheEquipment
+      const equipmentOnDB = await transactionManager
+        .getRepository(Equipment)
+        .findOneOrFail({ where: { id: equipmentID }, loadRelationIds: true });
+
+      //FindingTheRequestForTransfer
+      const downgradeRequest = await transactionManager
+        .getRepository(RequestsForTransfersDowngrades)
+        .findOneOrFail({ where: { id: downgradeRequestId } });
+      equipmentOnDB.transferDowngradeRequest = downgradeRequest;
+      return await transactionManager
+        .getRepository(Equipment)
+        .save(equipmentOnDB);
+    });
+  }
+
+  //UpdateRequestTechnicalDowngradeID
+  async updateRequestTechnicalDowngrade(
+    equipmentID: string,
+    downgradeRequestId: string,
+  ): Promise<Equipment> {
+    return await this.connection.transaction(async (transactionManager) => {
+      //FindingTheEquipment
+      const equipmentOnDB = await transactionManager
+        .getRepository(Equipment)
+        .findOneOrFail({ where: { id: equipmentID }, loadRelationIds: true });
+
+      //FindingTheRequestForTransfer
+      const downgradeRequest = await transactionManager
+        .getRepository(RequestsForTechnicalDowngrades)
+        .findOneOrFail({ where: { id: downgradeRequestId } });
+      equipmentOnDB.technicalDowngradeRequest = downgradeRequest;
+      return await transactionManager
+        .getRepository(Equipment)
+        .save(equipmentOnDB);
     });
   }
 

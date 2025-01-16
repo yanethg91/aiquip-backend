@@ -11,6 +11,8 @@ import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { Depreciation } from '../../depreciation/entities/depreciation.entity';
+import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @ObjectType()
 export class EquipmentDto {
@@ -203,4 +205,20 @@ export class EquipmentDto {
   })
   @AutoMap()
   isBlocked: boolean;
+
+  //RequestForTechnicalDowngrade
+  @Field(() => RequestsForTechnicalDowngrades, {
+    description: 'Baja técnica asociada al equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  technicalDowngradeRequest: RequestsForTechnicalDowngrades;
+
+  //RequestForTransferDowngrade
+  @Field(() => RequestsForTransfersDowngrades, {
+    description: 'Baja por traslado asociada al equipo',
+    nullable: true,
+  })
+  @AutoMap()
+  transferDowngradeRequest: RequestsForTransfersDowngrades;
 }

@@ -33,6 +33,8 @@ import { PhoneNumber } from './src/ai-quip/phone-number/entities/phone-number.en
 import { Municipality } from './src/ai-quip/municipality/entities/municipality.entity';
 import { Favorite } from './src/ai-quip/favorite/entities/favorite.entity';
 import { RequestsForTechnicalDowngrades } from './src/ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { RequestForDowngradeState } from './src/ai-quip/request-for-downgrade-state/entities/request-for-downgrade-state.entity';
+import { TransferDowngradeType } from './src/ai-quip/transfer-downgrade-type/entities/transfer-downgrade-type.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -59,7 +61,6 @@ export const ENTITIES = [
   Depreciation,
   Operation,
   RequestsForTransfersDowngrades,
-  RequestsForTechnicalDowngrades,
   EquipmentBattery,
   EquipmentWheel,
   EquipmentEngine,
@@ -70,4 +71,7 @@ export const ENTITIES = [
   PhoneNumber,
   Municipality,
   Favorite,
+  RequestsForTechnicalDowngrades,
+  RequestForDowngradeState,
+  TransferDowngradeType,
 ];

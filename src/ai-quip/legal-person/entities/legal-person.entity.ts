@@ -19,6 +19,8 @@ import { Structure } from '../../structure/entities/structure.entity';
 import { PhoneNumber } from '../../phone-number/entities/phone-number.entity';
 import { Email } from '../../email/entities/email.entity';
 import { Municipality } from '../../municipality/entities/municipality.entity';
+import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
+import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @ObjectType()
 @Entity({ name: 'legal_person' })
@@ -127,4 +129,30 @@ export class LegalPerson extends CBaseEntity {
 
   @Field(() => String)
   parentName?: string; // Campo adicional para obtener el padre
+
+  //TransferRequestsIssued
+  @OneToMany(
+    () => RequestsForTransfersDowngrades,
+    (transferRequestsIssued) => transferRequestsIssued.receivingLegalPerson,
+  )
+  @JoinColumn({ name: 'transferRequestsIssued' })
+  @Field(() => RequestsForTransfersDowngrades, {
+    description: 'Relación de envío.',
+    nullable: false,
+  })
+  @AutoMap()
+  transferRequestsIssued: RequestsForTransfersDowngrades[];
+
+  //TransferRequestsReceived
+  @OneToMany(
+    () => RequestsForTransfersDowngrades,
+    (transferRequestsReceived) => transferRequestsReceived.receivingLegalPerson,
+  )
+  @JoinColumn({ name: 'transferRequestsReceived' })
+  @Field(() => RequestsForTransfersDowngrades, {
+    description: 'Relación de recepción.',
+    nullable: false,
+  })
+  @AutoMap()
+  transferRequestsReceived: RequestsForTransfersDowngrades[];
 }
