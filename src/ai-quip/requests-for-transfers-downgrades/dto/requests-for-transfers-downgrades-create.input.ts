@@ -1,7 +1,11 @@
 import { AutoMap } from '@automapper/classes';
 import { InputType, Field } from '@nestjs/graphql';
 import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
-import { IsNotEmpty } from 'class-validator';
+import { IsNotEmpty, IsUUID } from 'class-validator';
+import { Equipment } from '../../equipment/entities/equipment.entity';
+import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
+import { TransferDowngradeType } from '../../transfer-downgrade-type/entities/transfer-downgrade-type.entity';
+import { Province } from '../../province/entities/province.entity';
 
 @InputType()
 export class CreateRequestsForTransfersDowngradesInput {
@@ -14,34 +18,73 @@ export class CreateRequestsForTransfersDowngradesInput {
   @IsNotEmpty()
   requestNumber: string;
 
-  //InventaryNumber
+  //SaleValue
   @Field({
-    description: RequestsForTransfersDowngradesRules.inventaryNumberDescription,
-    nullable: RequestsForTransfersDowngradesRules.inventaryNumberNull,
+    description: RequestsForTransfersDowngradesRules.saleValueDescription,
+    nullable: RequestsForTransfersDowngradesRules.saleValueNull,
   })
   @AutoMap()
-  @IsNotEmpty()
-  inventaryNumber: string;
+  saleValue: number;
 
-  //IssuingLegalPerson
+  //Replacement
+  @Field({
+    description: RequestsForTransfersDowngradesRules.replacementDescription,
+    nullable: RequestsForTransfersDowngradesRules.replacementNull,
+  })
+  @AutoMap()
+  replacement: number;
+
+  //CapRepair
+  @Field({
+    description: RequestsForTransfersDowngradesRules.capRepairDescription,
+    nullable: RequestsForTransfersDowngradesRules.capRepairNull,
+  })
+  @AutoMap()
+  capRepair: number;
+
+  //Reason
+  @Field({
+    description: RequestsForTransfersDowngradesRules.reasonDescription,
+    nullable: RequestsForTransfersDowngradesRules.reasonNull,
+  })
+  @AutoMap()
+  reason: string;
+
+  //ApplicantDirectorRol
   @Field({
     description:
-      RequestsForTransfersDowngradesRules.issuingLegalPersonDescription,
-    nullable: RequestsForTransfersDowngradesRules.issuingLegalPersonNull,
+      RequestsForTransfersDowngradesRules.applicantDirectorRolDescription,
+    nullable: RequestsForTransfersDowngradesRules.applicantDirectorRolNull,
   })
   @AutoMap()
-  @IsNotEmpty()
-  issuingLegalPerson: string;
+  applicantDirectorRol: string;
 
-  //ReceivingLegalPerson
+  //ApplicantContRol
   @Field({
     description:
-      RequestsForTransfersDowngradesRules.receivingLegalPersonDescription,
-    nullable: RequestsForTransfersDowngradesRules.receivingLegalPersonNull,
+      RequestsForTransfersDowngradesRules.applicantContRolDescription,
+    nullable: RequestsForTransfersDowngradesRules.applicantContRolNull,
   })
   @AutoMap()
-  @IsNotEmpty()
-  receivingLegalPerson: string;
+  applicantContRol: string;
+
+  //InterestedDirectorRol
+  @Field({
+    description:
+      RequestsForTransfersDowngradesRules.interestedDirectorRolDescription,
+    nullable: RequestsForTransfersDowngradesRules.interestedDirectorRolNull,
+  })
+  @AutoMap()
+  interestedDirectorRol: string;
+
+  //InterestedContRol
+  @Field({
+    description:
+      RequestsForTransfersDowngradesRules.interestedContRolDescription,
+    nullable: RequestsForTransfersDowngradesRules.interestedContRolNull,
+  })
+  @AutoMap()
+  interestedContRol: string;
 
   //RequestDate
   @Field({
@@ -52,20 +95,59 @@ export class CreateRequestsForTransfersDowngradesInput {
   @IsNotEmpty()
   requestDate: string;
 
-  //State
-  @Field({
-    description: RequestsForTransfersDowngradesRules.stateDescription,
-    nullable: RequestsForTransfersDowngradesRules.stateNull,
+  //Relations
+  //IssuingLegalPerson
+  @Field(() => String, {
+    description:
+      RequestsForTransfersDowngradesRules.issuingLegalPersonDescription,
+    nullable: RequestsForTransfersDowngradesRules.issuingLegalPersonNull,
   })
   @AutoMap()
-  state: string;
+  @IsNotEmpty()
+  @IsUUID()
+  issuingLegalPerson: RequestForDowngradeState;
 
-  //TypeOfTranfer
-  @Field({
+  //ReceivingLegalPerson
+  @Field(() => String, {
+    description:
+      RequestsForTransfersDowngradesRules.receivingLegalPersonDescription,
+    nullable: RequestsForTransfersDowngradesRules.receivingLegalPersonNull,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  receivingLegalPerson: RequestForDowngradeState;
+
+  //TypeOfTransfer
+  @Field(() => String, {
     description: RequestsForTransfersDowngradesRules.typeOfTranferDescription,
     nullable: RequestsForTransfersDowngradesRules.typeOfTransferNull,
   })
   @AutoMap()
   @IsNotEmpty()
-  typeOfTransfer: string;
+  @IsUUID()
+  typeOfTransfer: TransferDowngradeType;
+
+  //State
+  @Field(() => String, {
+    description: RequestsForTransfersDowngradesRules.stateDescription,
+    nullable: RequestsForTransfersDowngradesRules.stateNull,
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  state: RequestForDowngradeState;
+
+  //Province
+  @Field(() => String, { description: 'Provincia', nullable: true })
+  @AutoMap()
+  @IsUUID()
+  province: Province;
+
+  //Equipment
+  @Field(() => String, { description: 'Equipo', nullable: false })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
+  equipment: Equipment;
 }

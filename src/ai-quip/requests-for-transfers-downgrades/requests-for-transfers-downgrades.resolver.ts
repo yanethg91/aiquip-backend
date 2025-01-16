@@ -3,10 +3,10 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { RequestsForTransfersDowngradesService } from './requests-for-transfers-downgrades.service';
 import { Mapper } from '@automapper/core';
 import { PaginateDTO } from '@ai-package/nest-common';
-import { RequestsForTransfersDowngradesPaginationDto } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
 import { RequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-downgrades.dto';
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
+import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 
 @Resolver(() => RequestsForTransfersDowngradesDto)
 export class RequestsForTransfersDowngradesResolver {
@@ -16,11 +16,11 @@ export class RequestsForTransfersDowngradesResolver {
   ) {}
 
   //FindAll
-  @Query(() => RequestsForTransfersDowngradesPaginationDto)
+  @Query(() => RequestsForTransfersDowngradesPaginationDtoOut)
   async getRequestsForTransfersDowngrades(
     @Args('paginationDto')
     pagination: PaginateDTO,
-  ): Promise<RequestsForTransfersDowngradesPaginationDto> {
+  ): Promise<RequestsForTransfersDowngradesPaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
@@ -30,11 +30,12 @@ export class RequestsForTransfersDowngradesResolver {
     @Args('createRequestForTransferDowngradeInput')
     createRequestForTransferDowngradeInput: CreateRequestsForTransfersDowngradesInput,
   ): Promise<RequestsForTransfersDowngradesDto> {
-    return await this.service.createRequestForTransferDowngrade(
-      this.mapper.map(
+    return this.mapper.map(
+      await this.service.createRequestForTransferDowngrade(
         createRequestForTransferDowngradeInput,
-        RequestsForTransfersDowngrades,
       ),
+      RequestsForTransfersDowngrades,
+      RequestsForTransfersDowngradesDto,
     );
   }
 
