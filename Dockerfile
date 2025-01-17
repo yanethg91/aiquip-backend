@@ -22,7 +22,7 @@ ENV NODE_ENV=${NODE_ENV}
 RUN yarn global add @nestjs/cli
 
 WORKDIR /home/node/app
-# COPY --chown=node:node .npmrc /home/node/.npmrc
+COPY --chown=node:node .npmrc.example /home/node/.npmrc
 RUN yarn global add @nestjs/cli
 
 #COPY --chown=node:node yarn.lock .
