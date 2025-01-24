@@ -3,7 +3,7 @@ import { RequestsForTechnicalDowngradesDto } from './dto/requests-for-technical-
 import { RequestsForTechnicalDowngradesService } from './requests-for-technical-downgrades.service';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
-import { RequestsForTechnicalDowngradesPaginationDto } from './dto/requests-for-technical-downgrades-pagination.dto';
+import { RequestsForTechnicalDowngradesPaginationDtoOut } from './dto/requests-for-technical-downgrades-pagination.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { CreateRequestsForTechnicalDowngradesInput } from './dto/requests-for-technical-downgrades-create-input';
 import { RequestsForTechnicalDowngrades } from './entities/requests-for-technical-downgrades.entity';
@@ -16,11 +16,11 @@ export class RequestsForTechnicalDowngradesResolver {
   ) {}
 
   //FindAll
-  @Query(() => RequestsForTechnicalDowngradesPaginationDto)
+  @Query(() => RequestsForTechnicalDowngradesPaginationDtoOut)
   async getRequestsForTechnicalDowngrades(
     @Args('paginationDto')
     pagination: PaginateDTO,
-  ): Promise<RequestsForTechnicalDowngradesPaginationDto> {
+  ): Promise<RequestsForTechnicalDowngradesPaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
@@ -29,12 +29,13 @@ export class RequestsForTechnicalDowngradesResolver {
   async createRequestForTechnicalDowngrade(
     @Args('createRequestForTechnicalDowngradeInput')
     createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput,
-  ): Promise<RequestsForTechnicalDowngrades> {
-    return await this.service.createRequestForTechnicalDowngrade(
-      this.mapper.map(
+  ): Promise<RequestsForTechnicalDowngradesDto> {
+    return this.mapper.map(
+      await this.service.createRequestForTechnicalDowngrade(
         createRequestForTechnicalDowngradeInput,
-        RequestsForTechnicalDowngrades,
       ),
+      RequestsForTechnicalDowngrades,
+      RequestsForTechnicalDowngradesDto,
     );
   }
 

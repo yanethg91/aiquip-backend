@@ -1,50 +1,12 @@
 import { Field, InputType } from '@nestjs/graphql';
 import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/requests-for-technical-downgrades.rules';
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsString, IsUUID } from 'class-validator';
+import { Equipment } from '../../equipment/entities/equipment.entity';
+import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 
 @InputType()
 export class CreateRequestsForTechnicalDowngradesInput {
-  //InventaryNumber
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.inventaryNumberDescription,
-    nullable: RequestsForTechnicalDowngradesRules.inventaryNumberNull,
-  })
-  @AutoMap()
-  @IsString()
-  @IsNotEmpty()
-  inventaryNumber: string;
-
-  //LegalPersonCode
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.legalPersonCodeDescription,
-    nullable: RequestsForTechnicalDowngradesRules.legalPersonCodeNull,
-  })
-  @AutoMap()
-  @IsString()
-  @IsNotEmpty()
-  legalPersonCode: string;
-
-  //LegalPersonName
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.legalPersonNameDescription,
-    nullable: RequestsForTechnicalDowngradesRules.legalPersonNameNull,
-  })
-  @AutoMap()
-  @IsString()
-  @IsNotEmpty()
-  legalPersonName: string;
-
-  //Province
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.provinceDescription,
-    nullable: RequestsForTechnicalDowngradesRules.provinceNull,
-  })
-  @AutoMap()
-  @IsString()
-  @IsNotEmpty()
-  province: string;
-
   //RequestDate
   @Field({
     description: RequestsForTechnicalDowngradesRules.requestDateDescription,
@@ -55,13 +17,285 @@ export class CreateRequestsForTechnicalDowngradesInput {
   @IsNotEmpty()
   requestDate: string;
 
-  //State
+  //ApprovalDate
   @Field({
-    description: RequestsForTechnicalDowngradesRules.stateDesciption,
-    nullable: RequestsForTechnicalDowngradesRules.stateNull,
+    description: RequestsForTechnicalDowngradesRules.approvalDateDescription,
+    nullable: RequestsForTechnicalDowngradesRules.approvalDateNull,
   })
   @AutoMap()
   @IsString()
   @IsNotEmpty()
-  state: string;
+  approvalDate: string;
+
+  //Description
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.descriptionDescription,
+    nullable: RequestsForTechnicalDowngradesRules.descriptionNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  description: string;
+
+  //TechParams
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.techParamsDescription,
+    nullable: RequestsForTechnicalDowngradesRules.techParamsNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  techParams: string;
+
+  //OtherBasicParams
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.otherBasicParamsDescription,
+    nullable: RequestsForTechnicalDowngradesRules.otherBasicParamsNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  otherBasicParams: string;
+
+  //AttBasicParams
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.attBasicParamsDescription,
+    nullable: RequestsForTechnicalDowngradesRules.attBasicParamsNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  attBasicParams: string;
+
+  //MadeBy
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.madeByDescription,
+    nullable: RequestsForTechnicalDowngradesRules.madeByNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  madeBy: string;
+
+  //ApprovedBy
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.approvedByDescription,
+    nullable: RequestsForTechnicalDowngradesRules.approvedByNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  approvedBy: string;
+
+  //UpdatedDate
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.updatedDateDescription,
+    nullable: RequestsForTechnicalDowngradesRules.updatedDateNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  updatedDate: string;
+
+  //RepairsNumber
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.repairsNumberDescription,
+    nullable: RequestsForTechnicalDowngradesRules.repairsNumberNull,
+  })
+  @AutoMap()
+  @IsNumber()
+  @IsNotEmpty()
+  repairsNumber: number;
+
+  //StoppageDate
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.stoppageDateDescription,
+    nullable: RequestsForTechnicalDowngradesRules.stoppageDateNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  stoppageDate: string;
+
+  //EstimatedRepairCost
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.estimatedRepairCostDescription,
+    nullable: RequestsForTechnicalDowngradesRules.estimatedRepairCostNull,
+  })
+  @AutoMap()
+  @IsNumber()
+  @IsNotEmpty()
+  estimatedRepairCost: number;
+
+  //TechEvaluation
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.techEvaluationDescription,
+    nullable: RequestsForTechnicalDowngradesRules.techEvaluationNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  techEvaluation: string;
+
+  //EconomicEvaluation
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.economicEvaluationDescription,
+    nullable: RequestsForTechnicalDowngradesRules.economicEvaluationNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  economicEvaluation: string;
+
+  //CommissionConclusionsFappo
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.commissionConclusionsDescription,
+    nullable: RequestsForTechnicalDowngradesRules.commissionConclusionsNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  commissionConclusions: string;
+
+  //Destination
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.destinationDescription,
+    nullable: RequestsForTechnicalDowngradesRules.destinationNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  destination: string;
+
+  //CommissionPresident
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.commissionPresidentDescription,
+    nullable: RequestsForTechnicalDowngradesRules.commissionPresidentNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  commissionPresident: string;
+
+  //CommissionPresidentDate
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.commissionPresidentDateDescription,
+    nullable: RequestsForTechnicalDowngradesRules.commissionPresidentDateNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  commissionPresidentDate: string;
+
+  //GeneralDirector
+  @Field({
+    description: RequestsForTechnicalDowngradesRules.generalDirectorDescription,
+    nullable: RequestsForTechnicalDowngradesRules.generalDirectorNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  generalDirector: string;
+
+  //GeneralDirectorDate
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.generalDirectorDateDescription,
+    nullable: RequestsForTechnicalDowngradesRules.generalDirectorDateNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  generalDirectorDate: string;
+
+  //EconomicDirector
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.economicDirectorDescription,
+    nullable: RequestsForTechnicalDowngradesRules.economicDirectorNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  economicDirector: string;
+
+  //EconomicDirectorDate
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.economicDirectorDateDescription,
+    nullable: RequestsForTechnicalDowngradesRules.economicDirectorDateNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  economicDirectorDate: string;
+
+  //EquipmentDirector
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.equipmentDirectorDescription,
+    nullable: RequestsForTechnicalDowngradesRules.equipmentDirectorNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  equipmentDirector: string;
+
+  //EquipmentDirectorDate
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.equipmentDirectorDateDescription,
+    nullable: RequestsForTechnicalDowngradesRules.equipmentDirectorDateNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  equipmentDirectorDate: string;
+
+  //ReparationEntityDirector
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.reparationEntityDirectorDescription,
+    nullable: RequestsForTechnicalDowngradesRules.reparationEntityDirectorNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  reparationEntityDirector: string;
+
+  //ReparationEntityDirectorDate
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.reparationEntityDirectorDateDescription,
+    nullable:
+      RequestsForTechnicalDowngradesRules.reparationEntityDirectorDateNull,
+  })
+  @AutoMap()
+  @IsString()
+  @IsNotEmpty()
+  reparationEntityDirectorDate: string;
+
+  //Relations
+  //Equipment
+  @Field(() => String, {
+    description: RequestsForTechnicalDowngradesRules.equipmentDescription,
+    nullable: false,
+  })
+  @AutoMap()
+  equipment: Equipment;
+
+  //State
+  @Field(() => String, {
+    description: RequestsForTechnicalDowngradesRules.stateDesciption,
+    nullable: false,
+  })
+  @AutoMap()
+  @IsUUID()
+  state: RequestForDowngradeState;
 }

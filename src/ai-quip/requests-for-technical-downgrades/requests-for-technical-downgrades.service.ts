@@ -8,7 +8,7 @@ import {
 import { RequestsForTechnicalDowngrades } from './entities/requests-for-technical-downgrades.entity';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import { RequestsForTechnicalDowngradesPaginationDto } from './dto/requests-for-technical-downgrades-pagination.dto';
+import { RequestsForTechnicalDowngradesPaginationDtoOut } from './dto/requests-for-technical-downgrades-pagination.dto';
 import { CreateRequestsForTechnicalDowngradesInput } from './dto/requests-for-technical-downgrades-create-input';
 
 @Injectable()
@@ -20,7 +20,7 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
   //FindAll
   async findAllPagination(
     paginate: PaginateDTO,
-  ): Promise<RequestsForTechnicalDowngradesPaginationDto> {
+  ): Promise<RequestsForTechnicalDowngradesPaginationDtoOut> {
     const {
       skip,
       take,
@@ -37,7 +37,7 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
       sortField,
       this.connection
         .getRepository(RequestsForTechnicalDowngrades)
-        .createQueryBuilder('RequestsForTechnicalDowngrades'),
+        .createQueryBuilder('requestsForTechnicalDowngrades'),
       orSearchFields,
       select,
       reports,
