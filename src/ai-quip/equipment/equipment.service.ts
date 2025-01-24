@@ -24,9 +24,7 @@ import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
 import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
-import {
-  RequestsForTechnicalDowngrades
-} from "../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity";
+import { RequestsForTechnicalDowngrades } from '../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {

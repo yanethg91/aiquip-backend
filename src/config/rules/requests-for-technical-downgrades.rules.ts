@@ -1,27 +1,105 @@
 export class RequestsForTechnicalDowngradesRules {
   // Unique
-  static inventaryNumberUnique = false;
-  static legalPersonCodeUnique = false;
-  static legalPersonNameUnique = false;
-  static provinceUnique = false;
   static requestDateUnique = false;
-  static stateUnique = false;
+  static approvalDateUnique = false;
+  static descriptionUnique = false;
+  static techParamsUnique = false;
+  static otherBasicParamsUnique = false;
+  static attBasicParamsUnique = false;
+  static madeByUnique = false;
+  static approvedByUnique = false;
+  static updatedDateUnique = false;
+  static repairsNumberUnique = false;
+  static stoppageDateUnique = false;
+  static estimatedRepairCostUnique = false;
+  static techEvaluationUnique = false;
+  static economicEvaluationUnique = false;
+  static commissionConclusionsUnique = false;
+  static destinationUnique = false;
+  static commissionPresidentUnique = false;
+  static commissionPresidentDateUnique = false;
+  static generalDirectorUnique = false;
+  static generalDirectorDateUnique = false;
+  static economicDirectorUnique = false;
+  static economicDirectorDateUnique = false;
+  static equipmentDirectorUnique = false;
+  static equipmentDirectorDateUnique = false;
+  static reparationEntityDirectorUnique = false;
+  static reparationEntityDirectorDateUnique = false;
   // Length
 
   // Null
-  static inventaryNumberNull = false;
-  static legalPersonCodeNull = false;
-  static legalPersonNameNull = false;
-  static provinceNull = false;
   static requestDateNull = false;
-  static stateNull = false;
+  static approvalDateNull = true;
+  static descriptionNull = false;
+  static techParamsNull = false;
+  static otherBasicParamsNull = false;
+  static attBasicParamsNull = false;
+  static madeByNull = false;
+  static approvedByNull = false;
+  static updatedDateNull = false;
+  static repairsNumberNull = false;
+  static stoppageDateNull = false;
+  static estimatedRepairCostNull = false;
+  static techEvaluationNull = false;
+  static economicEvaluationNull = false;
+  static commissionConclusionsNull = false;
+  static destinationNull = false;
+  static commissionPresidentNull = false;
+  static commissionPresidentDateNull = false;
+  static generalDirectorNull = false;
+  static generalDirectorDateNull = false;
+  static economicDirectorNull = false;
+  static economicDirectorDateNull = false;
+  static equipmentDirectorNull = false;
+  static equipmentDirectorDateNull = false;
+  static reparationEntityDirectorNull = false;
+  static reparationEntityDirectorDateNull = false;
 
   // Description
-  static inventaryNumberDescription = 'Número de inventario.';
-  static legalPersonCodeDescription = 'Código de la Entidad.';
-  static legalPersonNameDescription = 'Nombre de la Entidad.';
-  static provinceDescription = 'Provincia';
   static requestDateDescription = 'Fecha de solicitud.';
-  static stateDesciption = 'Estado.';
+  static approvalDateDescription = 'Fecha de aprobación.';
+  static descriptionDescription = 'Descripción.';
+  static techParamsDescription = 'Parámetros técnicos equipo base.';
+  static otherBasicParamsDescription = 'Otros parámetros básicos.';
+  static attBasicParamsDescription = 'Parámetros básicos-Aditamentos.';
+  static madeByDescription = 'Confeccionado por.';
+  static approvedByDescription = 'Confeccionado por.';
+  static updatedDateDescription = 'Fecha de actualización.';
+  static repairsNumberDescription =
+    'Cantidad de reparaciones generales efectudadas.';
+
+  static stoppageDateDescription = 'Fecha de paralización.';
+  static estimatedRepairCostDescription = 'Costo estimado de la reparación.';
+  static techEvaluationDescription = 'Evaluación técnica';
+  static economicEvaluationDescription = 'Evaluación económica.';
+  static commissionConclusionsDescription = 'Conclusiones de la comision.';
+  static destinationDescription = 'Destino.';
+  static commissionPresidentDescription =
+    'Presidente de la comisión empresarial.';
+
+  static commissionPresidentDateDescription =
+    'Fecha de aprobación por el Presidente de la comisión empresarial.';
+
+  static generalDirectorDescription = 'Director General de empresa.';
+  static generalDirectorDateDescription =
+    'Fecha de aprobación por el Director General de empresa.';
+
+  static economicDirectorDescription = 'Director Económico.';
+  static economicDirectorDateDescription =
+    'Fecha de aprobación por el Director Económico.';
+
+  static equipmentDirectorDescription = 'Director de Equipos.';
+  static equipmentDirectorDateDescription =
+    'Fecha de aprobación por el Director de Equipos.';
+
+  static reparationEntityDirectorDescription =
+    'Director de Entidad Reparadora.';
+
+  static reparationEntityDirectorDateDescription =
+    'Fecha de aprobación por el Director de Entidad Reparadora.';
+
+  static equipmentDescription = 'Equipo al que está asociada la baja ténica';
+  static stateDesciption = 'Estado de la solicitud de baja.';
   // DefaultValue
 }
