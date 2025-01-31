@@ -4,28 +4,43 @@ import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { Uom } from '../../uom/entities/uom.entity';
 import { CreateModel126254Input } from './create-model-126254.input';
+import { Model126254Rules } from '../../../config/rules/model-126254.rules';
 
 @InputType()
 export class UpdateModel126254Input extends PartialType(
   CreateModel126254Input,
 ) {
+  //ID
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('Model 126254 id'),
+    description: GeneralMessages.fieldDescription('Model126254_id'),
   })
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
   id: string;
 
+  //Item
   @Field({
-    description: 'Descripción',
-    nullable: true,
+    description: Model126254Rules.itemDescription,
+    nullable: Model126254Rules.itemNull,
   })
   @AutoMap()
-  @MaxLength(250)
-  descripption?: string;
+  item?: string;
 
-  @Field(() => String, { description: 'Um', nullable: true })
+  //Description
+  @Field({
+    description: Model126254Rules.descriptionDescription,
+    nullable: Model126254Rules.descriptionNull,
+  })
+  @AutoMap()
+  @MaxLength(Model126254Rules.descriptionLength)
+  description?: string;
+
+  //UM
+  @Field(() => String, {
+    description: Model126254Rules.umDescription,
+    nullable: Model126254Rules.umNull,
+  })
   @AutoMap()
   @IsUUID()
   uom?: Uom;

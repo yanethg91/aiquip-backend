@@ -61,7 +61,6 @@ export class Model126254Resolver {
     @Args('ids', { type: () => [String] })
     input: string[],
   ): Promise<boolean> {
-    await this.service.removeModel125254(input);
-    return true;
+    return await this.service.removeModel125254(input);
   }
 }

@@ -1,10 +1,10 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { ModelRules } from 'src/config/rules/model.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
-import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
 import { Brand } from '../../brand/entities/brand.entity';
+import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { ModelRules } from 'src/config/rules/model.rules';
 
 @ObjectType()
 @Entity({ name: 'model' })

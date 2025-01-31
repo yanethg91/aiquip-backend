@@ -11,7 +11,7 @@ import { DataSource } from 'typeorm';
 import { Model126254PaginationDtoOut } from './dto/pagination-model-126254.dto';
 import { CreateModel126254Input } from './dto/create-model-126254.input';
 import { UpdateModel126254Input } from './dto/update-model-126254.input';
-import { Uom } from '../uom/entities/uom.entity';
+import { reasign } from '../../config/util/algorithm/reasign';
 
 @Injectable()
 export class Model126254Service extends CrudServiceBase<Model126254> {
@@ -69,29 +69,19 @@ export class Model126254Service extends CrudServiceBase<Model126254> {
     updateModel126254: UpdateModel126254Input,
   ): Promise<Model126254> {
     return await this.connection.transaction(async (transactionManager) => {
-      const modelOnDb = await transactionManager
+      const model126254OnDb = await transactionManager
         .getRepository(Model126254)
-        .createQueryBuilder('model')
-        .leftJoinAndSelect('model.uom', 'uomId')
-        .where('model.id = :id', { id: updateModel126254.id })
-        .getOneOrFail();
+        .findOneOrFail({
+          where: {
+            id: updateModel126254.id,
+          },
+        });
 
-      if (updateModel126254.descripption !== undefined) {
-        modelOnDb.descripption = updateModel126254.descripption;
-      }
-
-      if (updateModel126254.uom !== undefined) {
-        const new_uom = await transactionManager
-          .getRepository(Uom)
-          .createQueryBuilder('uom')
-          .where('uom.id = :id', { id: updateModel126254.uom })
-          .getOneOrFail();
-        modelOnDb.uom = new_uom;
-      }
+      reasign(updateModel126254, model126254OnDb, ['id']);
 
       return await transactionManager
         .getRepository(Model126254)
-        .save(modelOnDb);
+        .save(model126254OnDb);
     });
   }
 
