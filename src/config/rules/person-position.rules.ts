@@ -1,6 +1,6 @@
 export class PersonPositionRules {
   // Unique
-  static nameUnique = true;
+  static nameUnique = false;
   static positionUnique = false;
 
   // Length
