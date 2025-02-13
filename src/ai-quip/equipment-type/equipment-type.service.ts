@@ -79,6 +79,7 @@ export class EquipmentTypeService extends CrudServiceBase<EquipmentType> {
           where: {
             id: updateEquipmentType.id,
           },
+          loadRelationIds: true,
         });
 
       reasign(updateEquipmentType, equipmenttypeOnDB, ['id']);
