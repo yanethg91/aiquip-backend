@@ -44,6 +44,29 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
     );
   }
 
+  //FindeOne
+  async findOneById(id: string): Promise<RequestsForTransfersDowngrades> {
+    const request = await this.connection
+      .getRepository(RequestsForTransfersDowngrades)
+      .findOne({
+        where: { id },
+        relations: [
+          'issuingLegalPerson',
+          'receivingLegalPerson',
+          'state',
+          'typeOfTransfer',
+          'equipment',
+        ],
+      });
+
+    if (!request) {
+      throw new Error('Request not found');
+    }
+    console.log('Request:', request); // Verifica el objeto completo
+
+    return request;
+  }
+
   //Create
   async createRequestForTransferDowngrade(
     createRequestForTransferDowngrade: CreateRequestsForTransfersDowngradesInput,

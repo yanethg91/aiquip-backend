@@ -24,6 +24,19 @@ export class RequestsForTransfersDowngradesResolver {
     return await this.service.findAllPagination(pagination);
   }
 
+  //FindeOne
+  @Query(() => RequestsForTransfersDowngradesDto)
+  async getRequestForTransferDowngradeById(
+    @Args('id', { type: () => String }) id: string,
+  ): Promise<RequestsForTransfersDowngradesDto> {
+    const request = await this.service.findOneById(id);
+    return this.mapper.map(
+      request,
+      RequestsForTransfersDowngrades,
+      RequestsForTransfersDowngradesDto,
+    );
+  }
+
   //Create
   @Mutation(() => RequestsForTransfersDowngradesDto)
   async createRequestForTransferDowngrade(
