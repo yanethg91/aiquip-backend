@@ -4,6 +4,7 @@ import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsNumber, IsString, IsUUID } from 'class-validator';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
+import { PersonPosition } from '../../person-position/entities/person-position.entity';
 
 @InputType()
 export class CreateRequestsForTechnicalDowngradesInput {
@@ -68,26 +69,6 @@ export class CreateRequestsForTechnicalDowngradesInput {
   @IsNotEmpty()
   attBasicParams: string;
 
-  //MadeBy
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.madeByDescription,
-    nullable: RequestsForTechnicalDowngradesRules.madeByNull,
-  })
-  @AutoMap()
-  @IsString()
-  @IsNotEmpty()
-  madeBy: string;
-
-  //ApprovedBy
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.approvedByDescription,
-    nullable: RequestsForTechnicalDowngradesRules.approvedByNull,
-  })
-  @AutoMap()
-  @IsString()
-  @IsNotEmpty()
-  approvedBy: string;
-
   //UpdatedDate
   @Field({
     description: RequestsForTechnicalDowngradesRules.updatedDateDescription,
@@ -150,7 +131,7 @@ export class CreateRequestsForTechnicalDowngradesInput {
   @IsNotEmpty()
   economicEvaluation: string;
 
-  //CommissionConclusionsFappo
+  //CommissionConclusions
   @Field({
     description:
       RequestsForTechnicalDowngradesRules.commissionConclusionsDescription,
@@ -282,6 +263,26 @@ export class CreateRequestsForTechnicalDowngradesInput {
   reparationEntityDirectorDate: string;
 
   //Relations
+  //MadeBy
+  @Field(() => String, {
+    description: RequestsForTechnicalDowngradesRules.madeByDescription,
+    nullable: RequestsForTechnicalDowngradesRules.madeByNull,
+  })
+  @AutoMap()
+  @IsUUID()
+  @IsNotEmpty()
+  madeBy: PersonPosition;
+
+  //ApprovedBy
+  @Field(() => String, {
+    description: RequestsForTechnicalDowngradesRules.approvedByDescription,
+    nullable: RequestsForTechnicalDowngradesRules.approvedByNull,
+  })
+  @AutoMap()
+  @IsUUID()
+  @IsNotEmpty()
+  approvedBy: PersonPosition;
+
   //Equipment
   @Field(() => String, {
     description: RequestsForTechnicalDowngradesRules.equipmentDescription,

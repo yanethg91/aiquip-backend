@@ -5,6 +5,7 @@ import { AutoMap } from '@automapper/classes';
 import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/requests-for-technical-downgrades.rules';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
+import { PersonPosition } from '../../person-position/entities/person-position.entity';
 
 @ObjectType()
 @Entity({ name: 'requests_for_technical_downgrades' })
@@ -87,32 +88,6 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   })
   @AutoMap()
   attBasicParams: string;
-
-  //MadeBy
-  @Column({
-    type: 'varchar',
-    unique: RequestsForTechnicalDowngradesRules.madeByUnique,
-    nullable: RequestsForTechnicalDowngradesRules.madeByNull,
-  })
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.madeByDescription,
-    nullable: RequestsForTechnicalDowngradesRules.madeByNull,
-  })
-  @AutoMap()
-  madeBy: string;
-
-  //ApprovedBy
-  @Column({
-    type: 'varchar',
-    unique: RequestsForTechnicalDowngradesRules.approvedByUnique,
-    nullable: RequestsForTechnicalDowngradesRules.approvedByNull,
-  })
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.approvedByDescription,
-    nullable: RequestsForTechnicalDowngradesRules.approvedByNull,
-  })
-  @AutoMap()
-  approvedBy: string;
 
   //UpdatedDate
   @Column({
@@ -364,6 +339,32 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   reparationEntityDirectorDate: string;
 
   //Realations
+  //MadeBy
+  @ManyToOne(
+    () => PersonPosition,
+    (madeBy) => madeBy.requestForTechnicalDowngradeMadeBy,
+  )
+  @JoinColumn({ name: 'madeBy_id' })
+  @Field(() => PersonPosition, {
+    description: RequestsForTechnicalDowngradesRules.madeByDescription,
+    nullable: RequestsForTechnicalDowngradesRules.madeByNull,
+  })
+  @AutoMap()
+  madeBy: PersonPosition;
+
+  //ApprovedBy
+  @ManyToOne(
+    () => PersonPosition,
+    (approvedBy) => approvedBy.requestForTechnicalDowngradeMadeBy,
+  )
+  @JoinColumn({ name: 'approvedBy_id' })
+  @Field(() => PersonPosition, {
+    description: RequestsForTechnicalDowngradesRules.approvedByDescription,
+    nullable: RequestsForTechnicalDowngradesRules.approvedByNull,
+  })
+  @AutoMap()
+  approvedBy: PersonPosition;
+
   //Equipment
   @OneToOne(() => Equipment, (equipment) => equipment.technicalDowngradeRequest)
   @JoinColumn({ name: 'equipment_id' })

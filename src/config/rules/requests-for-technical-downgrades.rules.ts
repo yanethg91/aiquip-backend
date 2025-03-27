@@ -64,7 +64,7 @@ export class RequestsForTechnicalDowngradesRules {
   static otherBasicParamsDescription = 'Otros parámetros básicos.';
   static attBasicParamsDescription = 'Parámetros básicos-Aditamentos.';
   static madeByDescription = 'Confeccionado por.';
-  static approvedByDescription = 'Confeccionado por.';
+  static approvedByDescription = 'Aprobado por.';
   static updatedDateDescription = 'Fecha de actualización.';
   static repairsNumberDescription =
     'Cantidad de reparaciones generales efectudadas.';
