@@ -4,6 +4,7 @@ import { AutoMap } from '@automapper/classes';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { EquipmentDto } from '../../equipment/dto/equipment.dto';
 import { RequestForDowngradeStateDto } from '../../request-for-downgrade-state/dto/request-for-downgrade-state.dto';
+import { PersonPositionDto } from '../../person-position/dto/person-position.dto';
 
 @ObjectType()
 export class RequestsForTechnicalDowngradesDto {
@@ -59,20 +60,6 @@ export class RequestsForTechnicalDowngradesDto {
   @AutoMap()
   attBasicParams: string;
 
-  //MadeBy
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.madeByDescription,
-  })
-  @AutoMap()
-  madeBy: string;
-
-  //ApprovedBy
-  @Field({
-    description: RequestsForTechnicalDowngradesRules.approvedByDescription,
-  })
-  @AutoMap()
-  approvedBy: string;
-
   //UpdatedDate
   @Field({
     description: RequestsForTechnicalDowngradesRules.updatedDateDescription,
@@ -108,6 +95,14 @@ export class RequestsForTechnicalDowngradesDto {
   })
   @AutoMap()
   techEvaluation: string;
+
+  //EconomicEvaluation
+  @Field({
+    description:
+      RequestsForTechnicalDowngradesRules.economicEvaluationDescription,
+  })
+  @AutoMap()
+  economicEvaluation: string;
 
   //CommissionConclusions
   @Field({
@@ -202,6 +197,22 @@ export class RequestsForTechnicalDowngradesDto {
   reparationEntityDirectorDate: string;
 
   //Realations
+  //MadeBy
+  @Field(() => PersonPositionDto, {
+    description: RequestsForTechnicalDowngradesRules.madeByDescription,
+    nullable: false,
+  })
+  @AutoMap()
+  madeBy: PersonPositionDto;
+
+  //ApprovedBy
+  @Field(() => PersonPositionDto, {
+    description: RequestsForTechnicalDowngradesRules.approvedByDescription,
+    nullable: false,
+  })
+  @AutoMap()
+  approvedBy: PersonPositionDto;
+
   //State
   @Field(() => RequestForDowngradeStateDto, {
     description: RequestsForTechnicalDowngradesRules.stateDesciption,
