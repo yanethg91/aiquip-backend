@@ -1,6 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
+import { RequestsForTechnicalDowngradesDto } from '../../requests-for-technical-downgrades/dto/requests-for-technical-downgrades.dto';
 
 @ObjectType()
 export class PersonPositionDto {
@@ -21,4 +22,19 @@ export class PersonPositionDto {
   })
   @AutoMap()
   position?: string;
+
+  //Request For Technical Downgrades Relations
+  //MadeBy
+  @Field(() => [RequestsForTechnicalDowngradesDto], {
+    description: 'Relación de confección.',
+    nullable: true,
+  })
+  requestForTechnicalDowngradeMadeBy: RequestsForTechnicalDowngradesDto[];
+
+  //ApprovedBy
+  @Field(() => [RequestsForTechnicalDowngradesDto], {
+    description: 'Relación de aprobación.',
+    nullable: true,
+  })
+  requestForTechnicalDowngradeApprovedBy: RequestsForTechnicalDowngradesDto[];
 }
