@@ -13,6 +13,7 @@ import { InjectMapper } from '@automapper/nestjs';
 import { EquipmentService } from '../equipment/equipment.service';
 import { LegalPersonService } from '../legal-person/legal-person.service';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { UpdateDepreciationInput } from './dto/update-depreciation.input';
 
 @Resolver(() => Depreciation)
 export class DepreciationResolver {
@@ -117,6 +118,14 @@ export class DepreciationResolver {
     */
     console.log(createDepreciation);
     return await this.service.createDepreciation(createDepreciation);
+  }
+
+  @Mutation(() => Boolean, { name: 'updateDepreciation' })
+  async updateDepreciation(
+    @Args('updateDepreciation')
+    updateDepreciation: UpdateDepreciationInput,
+  ): Promise<boolean> {
+    return await this.service.updateDepreciation(updateDepreciation);
   }
 
   @Mutation(() => Boolean)
