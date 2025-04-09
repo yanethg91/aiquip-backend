@@ -1050,6 +1050,27 @@ type FuelType {
   name: String!
 }
 
+type WorkflowStatus {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo del estado de flujo de trabajo"""
+  name: String!
+}
+
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -1743,6 +1764,36 @@ type FavoriteDto {
   name: String!
 }
 
+<<<<<<< Updated upstream
+=======
+type RequestsForTechnicalDowngradesPaginationDtoOut {
+  count: Float!
+  items: [RequestsForTechnicalDowngradesDto!]!
+}
+
+type RequestForDowngradeStatePaginationDtoOut {
+  count: Float!
+  items: [RequestForDowngradeStateDto!]!
+}
+
+type TransferDowngradeTypeDto {
+  """TransferDowngradeType id database column. Type: string"""
+  id: String!
+  name: String!
+  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
+}
+
+type TransferDowngradeTypePaginationDtoOut {
+  count: Float!
+  items: [TransferDowngradeTypeDto!]!
+}
+
+type PaginationWorkflowStatusDto {
+  count: Float!
+  items: [WorkflowStatus!]!
+}
+
+>>>>>>> Stashed changes
 """Date custom scalar type"""
 scalar Date
 
@@ -1814,6 +1865,18 @@ type Query {
   findOneFuelType(id: String!): FuelType!
   municipality(id: Int!): Municipality!
   findAllFavoriteDto: [FavoriteDto!]!
+<<<<<<< Updated upstream
+=======
+  getRequestForDowngradeState(paginationDto: PaginateDTO!): RequestForDowngradeStatePaginationDtoOut!
+  findRequestForDowngradeStateById(id: String!): RequestForDowngradeState!
+  findRequestForDowngradeStateByName(name: String!): RequestForDowngradeState!
+  getTransferDowngradeType(paginationDto: PaginateDTO!): TransferDowngradeTypePaginationDtoOut!
+  findTransferDowngradeTypeById(id: String!): TransferDowngradeType!
+  findTransferDowngradeTypeByName(name: String!): TransferDowngradeType!
+  findAllWorkflowStatus: [WorkflowStatus!]!
+  findAllPaginatedWorkflowStatus(paginationDto: PaginateDTO!): PaginationWorkflowStatusDto!
+  findOneWorkflowStatus(id: String!): WorkflowStatus!
+>>>>>>> Stashed changes
 }
 
 input PaginateDTO {
@@ -2013,6 +2076,18 @@ type Mutation {
   createFavorite(createFavoriteInput: CreateFavoriteInput!): FavoriteDto!
   updateFavorite(updateFavoriteInput: UpdateFavoriteInput!): FavoriteDto!
   removeFavorite(id: String!): Boolean!
+<<<<<<< Updated upstream
+=======
+  createRequestForDowngradeState(createRequestForDowngradeState: CreateRequestForDowngradeStateInput!): RequestForDowngradeStateDto!
+  updateRequestForDowngradeState(updateRequestForDowngradeState: UpdateRequestForDowngradeStateInput!): RequestForDowngradeStateDto!
+  removeRequestForDowngradeState(ids: [String!]!): Boolean!
+  createTransferDowngradeType(createTransferDowngradeType: CreateTransferDowngradeTypeInput!): TransferDowngradeTypeDto!
+  updateTransferDowngradeType(updateTransferDowngradeType: UpdateTransferDowngradeTypeInput!): TransferDowngradeTypeDto!
+  removeTransferDowngradeType(ids: [String!]!): Boolean!
+  createWorkflowStatus(createWorkflowStatusInput: CreateWorkflowStatusInput!): Boolean!
+  updateWorkflowStatus(updateWorkflowStatusInput: UpdateWorkflowStatusInput!): Boolean!
+  removeWorkflowStatus(ids: [String!]!): Boolean!
+>>>>>>> Stashed changes
 }
 
 input CreateMachineryTypeInput {
@@ -2675,4 +2750,42 @@ input UpdateFavoriteInput {
   groupBy: String
   name: String
   id: String!
+<<<<<<< Updated upstream
+=======
+}
+
+input CreateRequestForDowngradeStateInput {
+  name: String!
+}
+
+input UpdateRequestForDowngradeStateInput {
+  name: String!
+
+  """RequestForDowngradeState id database column. Type: string"""
+  id: String!
+}
+
+input CreateTransferDowngradeTypeInput {
+  name: String!
+}
+
+input UpdateTransferDowngradeTypeInput {
+  name: String!
+
+  """TransferDowngradeType id database column. Type: string"""
+  id: String!
+}
+
+input CreateWorkflowStatusInput {
+  """Nombre del estado de flujo de trabajo"""
+  name: String!
+}
+
+input UpdateWorkflowStatusInput {
+  """Nombre completo del estado técnico"""
+  name: String
+
+  """TechnicalState id database column. Type: string"""
+  id: String!
+>>>>>>> Stashed changes
 }
