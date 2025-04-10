@@ -30,7 +30,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
   @Cron(CronExpression.EVERY_DAY_AT_10AM, { name: 'daily-depreciation' })
   async handleDailyCronTask(): Promise<boolean> {
     console.log(
-      'Ejecutando depreciación diaria. Este mensaje debe diariamente a las 10 AM...',
+      'Ejecutando depreciación diaria. Este mensaje debe salir diariamente a las 10 AM...',
     );
     await this.automaticEquipmentDepreciation();
     return true;
@@ -112,6 +112,9 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
           equipment.depreciation = [];
         }
         depreciation.equipment = equipment;
+        (depreciation.residualValue <= 0) 
+          ? equipment.isBlocked = true 
+          : equipment.isBlocked = false;
         equipment.depreciation.push(depreciation);
 
         await this.equipmentRepository.save(equipment);
@@ -150,6 +153,16 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       result.initialValue = initialValue;
       result.residualValue = residualValue;
       result.bookValue = bookValue;
+
+      const equipment: Equipment = await this.equipmentRepository.findOne({ 
+        where: { id: result.equipmentId }, 
+        relations: ['depreciation'] 
+      });
+
+      (result.residualValue <= 0) 
+        ? equipment.isBlocked = true 
+        : equipment.isBlocked = false;
+      this.equipmentRepository.save(equipment);
     }
     return await this.connection.transaction(async (transactionManager) => {
       await transactionManager.getRepository(Depreciation).save(result);
@@ -228,16 +241,11 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
 
           depreciation.residualValue = residualValue;
           if (equipment) {
-            if (residualValue == 0) {
+            if (residualValue <= 0) {
               equipment.isBlocked = true;
-              await this.equipmentRepository.save(equipment);
+              this.equipmentRepository.save(equipment);
             }
           }
-          await this.connection.transaction(async (transactionManager) => {
-            await transactionManager
-              .getRepository(Depreciation)
-              .save(depreciation);
-          });
         }
       }
     }

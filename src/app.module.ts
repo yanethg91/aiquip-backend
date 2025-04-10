@@ -47,6 +47,7 @@ import { RequestsForTechnicalDowngradesModule } from './ai-quip/requests-for-tec
 import { RequestForDowngradeStateModule } from './ai-quip/request-for-downgrade-state/request-for-downgrade-state.module';
 import { TransferDowngradeTypeModule } from './ai-quip/transfer-downgrade-type/transfer-downgrade-type.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { WorkflowStatusModule } from './ai-quip/workflow-status/workflow-status.module';
 
 @Module({
   imports: [
@@ -110,6 +111,7 @@ import { ScheduleModule } from '@nestjs/schedule';
     FavoriteModule,
     RequestForDowngradeStateModule,
     TransferDowngradeTypeModule,
+    WorkflowStatusModule,
   ],
   providers: [DateScalar],
 })
