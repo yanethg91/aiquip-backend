@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateDepreciationInput } from '../dto/create-depreciation.input';
 import { DepreciationDto } from '../dto/depreciation.dto';
 import { Depreciation } from '../entities/depreciation.entity';
+import { UpdateDepreciationInput } from '../dto/update-depreciation.input';
 
 @Injectable()
 export class DepreciationProfile extends AutomapperProfile {
@@ -16,6 +17,7 @@ export class DepreciationProfile extends AutomapperProfile {
       createMap(mapper, Depreciation, DepreciationDto);
       createMap(mapper, DepreciationDto, Depreciation);
       createMap(mapper, CreateDepreciationInput, Depreciation);
+      createMap(mapper, UpdateDepreciationInput, Depreciation);
     };
   }
 }

@@ -216,10 +216,13 @@ type Model126254 {
   """Entity Mutable"""
   is_mutable: Boolean!
 
-  """Descripción"""
-  descripption: String!
+  """Número identificativo"""
+  item: String!
 
-  """UM"""
+  """Descripción"""
+  description: String!
+
+  """Unidad de medida utilizada"""
   uom: Uom!
 }
 
@@ -615,6 +618,245 @@ type Municipality {
   updatedAt: Date!
 }
 
+type PersonPosition {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo de la persona."""
+  name: String!
+
+  """Cargo que ocupa la persona."""
+  position: String!
+
+  """Relación de confección."""
+  requestForTechnicalDowngradeMadeBy: RequestsForTechnicalDowngrades
+
+  """Relación de aprobación."""
+  requestForTechnicalDowngradeApprovedBy: RequestsForTechnicalDowngrades
+}
+
+type RequestsForTechnicalDowngrades {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Fecha de solicitud."""
+  requestDate: String!
+
+  """Fecha de aprobación."""
+  approvalDate: String
+
+  """Descripción."""
+  description: String!
+
+  """Parámetros técnicos equipo base."""
+  techParams: String!
+
+  """Otros parámetros básicos."""
+  otherBasicParams: String!
+
+  """Parámetros básicos-Aditamentos."""
+  attBasicParams: String!
+
+  """Fecha de actualización."""
+  updatedDate: String!
+
+  """Cantidad de reparaciones generales efectudadas."""
+  repairsNumber: Float!
+
+  """Fecha de paralización."""
+  stoppageDate: String!
+
+  """Costo estimado de la reparación."""
+  estimatedRepairCost: Float!
+
+  """Evaluación técnica"""
+  techEvaluation: String!
+
+  """Evaluación económica."""
+  economicEvaluation: String!
+
+  """Conclusiones de la comision."""
+  commissionConclusions: String!
+
+  """Destino."""
+  destination: String!
+
+  """Presidente de la comisión empresarial."""
+  commissionPresident: String!
+
+  """Fecha de aprobación por el Presidente de la comisión empresarial."""
+  commissionPresidentDate: String!
+
+  """Director General de empresa."""
+  generalDirector: String!
+
+  """Fecha de aprobación por el Director General de empresa."""
+  generalDirectorDate: String!
+
+  """Director Económico."""
+  economicDirector: String!
+
+  """Fecha de aprobación por el Director Económico."""
+  economicDirectorDate: String!
+
+  """Director de Equipos."""
+  equipmentDirector: String!
+
+  """Fecha de aprobación por el Director de Equipos."""
+  equipmentDirectorDate: String!
+
+  """Director de Entidad Reparadora."""
+  reparationEntityDirector: String!
+
+  """Fecha de aprobación por el Director de Entidad Reparadora."""
+  reparationEntityDirectorDate: String!
+
+  """Confeccionado por."""
+  madeBy: PersonPosition!
+
+  """Aprobado por."""
+  approvedBy: PersonPosition!
+
+  """Equipo al que está asociada la baja ténica"""
+  equipment: Equipment!
+
+  """Estado de la solicitud de baja."""
+  state: RequestForDowngradeState!
+}
+
+type RequestForDowngradeState {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  name: String!
+  requestsForTechnicalDowngrades: [RequestsForTechnicalDowngrades!]!
+  requestsForTransfersDowngrades: [RequestsForTransfersDowngrades!]!
+}
+
+type TransferDowngradeType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  name: String!
+  requestsForTransfersDowngrades: [RequestsForTransfersDowngrades!]!
+}
+
+type RequestsForTransfersDowngrades {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Número de solicitud."""
+  requestNumber: String!
+
+  """Valor de venta."""
+  saleValue: Float
+
+  """Reposición."""
+  replacement: Float
+
+  """Reparación capazitable."""
+  capRepair: Float
+
+  """Razón por la cual se propone la venta."""
+  reason: String
+
+  """Nombre del solicitante con cargo Director."""
+  applicantDirectorRol: String
+
+  """Nombre del solicitante con cargo Contador."""
+  applicantContRol: String
+
+  """Nombre del interesado con cargo Director."""
+  interestedDirectorRol: String
+
+  """Nombre del interesado con cargo Contador."""
+  interestedContRol: String
+
+  """Fecha de solicitud."""
+  requestDate: String!
+
+  """Entidad emisora."""
+  issuingLegalPerson: LegalPerson
+
+  """Entidad receptora."""
+  receivingLegalPerson: LegalPerson
+
+  """Equipo al que está asociada la baja por trasldado"""
+  equipment: Equipment
+
+  """Provincia de la entidad receptora"""
+  province: Province!
+
+  """Tipo de baja de traslado"""
+  typeOfTransfer: TransferDowngradeType!
+
+  """Estado de la solicitud de baja"""
+  state: RequestForDowngradeState!
+}
+
 type LegalPerson {
   """id column"""
   id: String!
@@ -670,6 +912,12 @@ type LegalPerson {
   municipality: Municipality
   equipmentCount: Int!
   parentName: String!
+
+  """Relación de envío."""
+  transferRequestsIssued: RequestsForTransfersDowngrades!
+
+  """Relación de recepción."""
+  transferRequestsReceived: RequestsForTransfersDowngrades!
 }
 
 type Equipment {
@@ -740,7 +988,7 @@ type Equipment {
   """Observaciones"""
   observation: String
 
-  """Unidad de Medida de la Potencia del Motor"""
+  """Unidad de Medida del Peso Bruto"""
   uomWG: Uom
 
   """Clasificador del equipo"""
@@ -756,7 +1004,7 @@ type Equipment {
   province: Province
 
   """Depreciacion del Equipo"""
-  depreciation: [Depreciation!]!
+  depreciation: [Depreciation!]
 
   """Equipment Batteries"""
   equipmentBattery: [EquipmentBattery!]!
@@ -774,6 +1022,12 @@ type Equipment {
   El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.
   """
   isBlocked: Boolean
+
+  """Baja técnica asociada al equipo"""
+  technicalDowngradeRequest: RequestsForTechnicalDowngrades
+
+  """Baja por traslado asociada al equipo"""
+  transferDowngradeRequest: RequestsForTechnicalDowngrades
 }
 
 type Province {
@@ -802,6 +1056,9 @@ type Province {
 
   """Municipios"""
   municipalities: [Municipality!]!
+
+  """Relación de ubicación."""
+  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
 }
 
 type Country {
@@ -1198,6 +1455,12 @@ type LegalPersonEquipmentCountModel {
   municipality: Municipality
   equipmentCount: Int!
   parentName: String!
+
+  """Relación de envío."""
+  transferRequestsIssued: RequestsForTransfersDowngrades!
+
+  """Relación de recepción."""
+  transferRequestsReceived: RequestsForTransfersDowngrades!
 }
 
 type DowngradeComponentStateDto {
@@ -1373,9 +1636,6 @@ type EquipmentDto {
   """Unidad de Medida del Peso Neto"""
   uomW: Uom
 
-  """Unidad de Medida del Peso Neto"""
-  uomWG: Uom
-
   """Vida Util"""
   useLife: Int
 
@@ -1387,6 +1647,9 @@ type EquipmentDto {
 
   """Peso Bruto"""
   weigthG: Float
+
+  """Unidad de Medida del Peso Bruto"""
+  uomWG: Uom
 
   """Observaciones"""
   observation: String!
@@ -1419,6 +1682,12 @@ type EquipmentDto {
   El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.
   """
   isBlocked: Boolean
+
+  """Baja técnica asociada al equipo"""
+  technicalDowngradeRequest: RequestsForTechnicalDowngrades
+
+  """Baja por traslado asociada al equipo"""
+  transferDowngradeRequest: RequestsForTransfersDowngrades
 }
 
 type EquipmentPaginationDtoOut {
@@ -1609,10 +1878,13 @@ type Model126254Dto {
   """Model-126254 id database column. Type: string"""
   id: String!
 
-  """Descripción"""
-  descripption: String!
+  """Número identificativo"""
+  item: String!
 
-  """UM"""
+  """Descripción"""
+  description: String!
+
+  """Unidad de medida utilizada"""
   uom: UomDto!
 }
 
@@ -1639,6 +1911,101 @@ type OperationPaginationDtoOut {
   items: [OperationDto!]!
 }
 
+type RequestForDowngradeStateDto {
+  """RequestForDowngradeState id database column. Type: string"""
+  id: String!
+  name: String!
+  requestsForTechnicalDowngrades: RequestsForTechnicalDowngrades!
+  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
+}
+
+type RequestsForTechnicalDowngradesDto {
+  """requests_for_technical_downgrades_id database column. Type: string"""
+  id: String!
+
+  """Fecha de solicitud."""
+  requestDate: String!
+
+  """Fecha de aprobación."""
+  approvalDate: String!
+
+  """Descripción."""
+  description: String!
+
+  """Parámetros técnicos equipo base."""
+  techParams: String!
+
+  """Otros parámetros básicos."""
+  otherBasicParams: String!
+
+  """Parámetros básicos-Aditamentos."""
+  attBasicParams: String!
+
+  """Fecha de actualización."""
+  updatedDate: String!
+
+  """Cantidad de reparaciones generales efectudadas."""
+  repairsNumber: Float!
+
+  """Fecha de paralización."""
+  stoppageDate: String!
+
+  """Costo estimado de la reparación."""
+  estimatedRepairCost: Float!
+
+  """Evaluación técnica"""
+  techEvaluation: String!
+
+  """Evaluación económica."""
+  economicEvaluation: String!
+
+  """Conclusiones de la comision."""
+  commissionConclusions: String!
+
+  """Destino."""
+  destination: String!
+
+  """Presidente de la comisión empresarial."""
+  commissionPresident: String!
+
+  """Fecha de aprobación por el Presidente de la comisión empresarial."""
+  commissionPresidentDate: String!
+
+  """Director General de empresa."""
+  generalDirector: String!
+
+  """Fecha de aprobación por el Director General de empresa."""
+  generalDirectorDate: String!
+
+  """Director Económico."""
+  economicDirector: String!
+
+  """Fecha de aprobación por el Director Económico."""
+  economicDirectorDate: String!
+
+  """Director de Equipos."""
+  equipmentDirector: String!
+
+  """Fecha de aprobación por el Director de Equipos."""
+  equipmentDirectorDate: String!
+
+  """Director de Entidad Reparadora."""
+  reparationEntityDirector: String!
+
+  """Fecha de aprobación por el Director de Entidad Reparadora."""
+  reparationEntityDirectorDate: String!
+
+  """Confeccionado por."""
+  madeBy: PersonPositionDto!
+
+  """Aprobado por."""
+  approvedBy: PersonPositionDto!
+
+  """Estado de la solicitud de baja."""
+  state: RequestForDowngradeStateDto!
+  equipment: EquipmentDto!
+}
+
 type PersonPositionDto {
   """PersonPosition id database column. Type: string"""
   id: String!
@@ -1648,6 +2015,12 @@ type PersonPositionDto {
 
   """Cargo que ocupa la persona."""
   position: String!
+
+  """Relación de confección."""
+  requestForTechnicalDowngradeMadeBy: [RequestsForTechnicalDowngradesDto!]
+
+  """Relación de aprobación."""
+  requestForTechnicalDowngradeApprovedBy: [RequestsForTechnicalDowngradesDto!]
 }
 
 type PersonPositionPaginationDtoOut {
@@ -1661,16 +2034,55 @@ type ProvincePaginationDtoOut {
 }
 
 type RequestsForTransfersDowngradesDto {
-  noSolicitud: String!
-  noInventario: String!
-  entidadEmisora: String!
-  entidadReceptora: String!
-  fechaDeSolicitud: String!
-  estado: String!
-  tipoDeTraslado: String!
+  """requests_for_transfers_downgrades_id database column. Type: string"""
+  id: String!
+
+  """Número de solicitud."""
+  requestNumber: String!
+
+  """Valor de venta."""
+  saleValue: Float
+
+  """Reposición."""
+  replacement: Float
+
+  """Reparación capazitable."""
+  capRepair: Float
+
+  """Razón por la cual se propone la venta."""
+  reason: String
+
+  """Nombre del solicitante con cargo Director."""
+  applicantDirectorRol: String
+
+  """Nombre del solicitante con cargo Contador."""
+  applicantContRol: String
+
+  """Nombre del interesado con cargo Director."""
+  interestedDirectorRol: String
+
+  """Nombre del interesado con cargo Contador."""
+  interestedContRol: String
+
+  """Fecha de solicitud."""
+  requestDate: String!
+
+  """Entidad emisora."""
+  issuingLegalPerson: LegalPerson
+
+  """Entidad receptora."""
+  receivingLegalPerson: LegalPerson
+
+  """Tipo de traslado."""
+  typeOfTransfer: TransferDowngradeType!
+
+  """Estado."""
+  state: RequestForDowngradeState!
+  province: Province
+  equipment: Equipment
 }
 
-type RequestsForTransfersDowngradesPaginationDto {
+type RequestsForTransfersDowngradesPaginationDtoOut {
   count: Float!
   items: [RequestsForTransfersDowngradesDto!]!
 }
@@ -1743,6 +2155,28 @@ type FavoriteDto {
   name: String!
 }
 
+type RequestsForTechnicalDowngradesPaginationDtoOut {
+  count: Float!
+  items: [RequestsForTechnicalDowngradesDto!]!
+}
+
+type RequestForDowngradeStatePaginationDtoOut {
+  count: Float!
+  items: [RequestForDowngradeStateDto!]!
+}
+
+type TransferDowngradeTypeDto {
+  """TransferDowngradeType id database column. Type: string"""
+  id: String!
+  name: String!
+  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
+}
+
+type TransferDowngradeTypePaginationDtoOut {
+  count: Float!
+  items: [TransferDowngradeTypeDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -1774,6 +2208,7 @@ type Query {
   getCountryCodeByName(name: String!): String
   getProvince(paginationDto: PaginateDTO!): ProvincePaginationDtoOut!
   getUom(paginationDto: PaginateDTO!): UomPaginationDtoOut!
+  getUomByType(paginationDto: PaginateDTO!, uomTypeId: String): UomPaginationDtoOut!
   getOneUom(id: String!): UomDto!
   convertTest(coeficient: Float!, uomSource: ConverterUomInput!, uomTarget: ConverterUomInput!, dimension: ConverterDimensionInput!): Float!
   getUomType(paginationDto: PaginateDTO!): UomTypePaginationDtoOut!
@@ -1807,13 +2242,21 @@ type Query {
   getDepreciationByLegalPersonIds(paginationDto: PaginateDTO!, legalPersonIds: [String!]!, includeChildrens: Boolean!): DepreciationPaginationDtoOut!
   findOneByEquipmentId(equipmentId: String!): Depreciation!
   getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
-  getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDto!
+  getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDtoOut!
+  getRequestForTransferDowngradeById(id: String!): RequestsForTransfersDowngradesDto!
+  getRequestsForTechnicalDowngrades(paginationDto: PaginateDTO!): RequestsForTechnicalDowngradesPaginationDtoOut!
   getModel126254(paginateDto: PaginateDTO!): Model126254PaginationDtoOut!
   findOneModel126254(id: String!): Model126254!
   getFuelType(paginateDto: PaginateDTO!): FuelTypePaginationDtoOut!
   findOneFuelType(id: String!): FuelType!
   municipality(id: Int!): Municipality!
   findAllFavoriteDto: [FavoriteDto!]!
+  getRequestForDowngradeState(paginationDto: PaginateDTO!): RequestForDowngradeStatePaginationDtoOut!
+  findRequestForDowngradeStateById(id: String!): RequestForDowngradeState!
+  findRequestForDowngradeStateByName(name: String!): RequestForDowngradeState!
+  getTransferDowngradeType(paginationDto: PaginateDTO!): TransferDowngradeTypePaginationDtoOut!
+  findTransferDowngradeTypeById(id: String!): TransferDowngradeType!
+  findTransferDowngradeTypeByName(name: String!): TransferDowngradeType!
 }
 
 input PaginateDTO {
@@ -1979,6 +2422,8 @@ type Mutation {
   removeEquipmentGroup(ids: [String!]!): Boolean!
   createEquipment(createEquipment: CreateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
   updateEquipment(updateEquipment: UpdateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
+  updateRequestForTransferDowngrade(equipmentID: String!, downgradeRequestId: String!): EquipmentDto!
+  updateRequestTechnicalDowngrade(equipmentID: String!, downgradeRequestId: String!): EquipmentDto!
   removeEquipment(ids: [String!]!): Boolean!
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
   updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
@@ -1996,11 +2441,15 @@ type Mutation {
   removeEmail(id: Int!): Email!
   createPhoneNumber(createPhoneNumberInput: CreatePhoneNumberInput!): PhoneNumber!
   createDepreciation(createDepreciation: CreateDepreciationInput!): Boolean!
+  updateDepreciation(updateDepreciation: UpdateDepreciationInput!): Boolean!
   removeDepreciation(ids: [String!]!): Boolean!
   createOperation(createOperationInput: CreateOperationInput!): OperationDto!
   updateOperation(updateOperationInput: UpdateOperationInput!): OperationDto!
   removeOperation(ids: [String!]!): Boolean!
-  createRequestsForTransfersDowngrades(requestsForTransfersDowngrades: CreateRequestsForTransfersDowngradesDto!): RequestsForTransfersDowngradesDto!
+  createRequestForTransferDowngrade(createRequestForTransferDowngradeInput: CreateRequestsForTransfersDowngradesInput!): RequestsForTransfersDowngradesDto!
+  removeRequestsForTransfersDowngrades(ids: [String!]!): Boolean!
+  createRequestForTechnicalDowngrade(createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput!): RequestsForTechnicalDowngradesDto!
+  removeRequestsForTechnicalDowngrades(ids: [String!]!): Boolean!
   createModel126254(createModel126254: CreateModel126254Input!): Model126254Dto!
   updateModel126254(updateModel126254: UpdateModel126254Input!): Model126254Dto!
   removeModel126254(ids: [String!]!): Boolean!
@@ -2013,6 +2462,12 @@ type Mutation {
   createFavorite(createFavoriteInput: CreateFavoriteInput!): FavoriteDto!
   updateFavorite(updateFavoriteInput: UpdateFavoriteInput!): FavoriteDto!
   removeFavorite(id: String!): Boolean!
+  createRequestForDowngradeState(createRequestForDowngradeState: CreateRequestForDowngradeStateInput!): RequestForDowngradeStateDto!
+  updateRequestForDowngradeState(updateRequestForDowngradeState: UpdateRequestForDowngradeStateInput!): RequestForDowngradeStateDto!
+  removeRequestForDowngradeState(ids: [String!]!): Boolean!
+  createTransferDowngradeType(createTransferDowngradeType: CreateTransferDowngradeTypeInput!): TransferDowngradeTypeDto!
+  updateTransferDowngradeType(updateTransferDowngradeType: UpdateTransferDowngradeTypeInput!): TransferDowngradeTypeDto!
+  removeTransferDowngradeType(ids: [String!]!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -2264,7 +2719,10 @@ input CreateEquipmentInput {
   """Unidad de Medida del Peso Neto"""
   uomW: String
 
-  """Unidad de Medida del Peso Neto"""
+  """Peso Bruto"""
+  weigthG: Float
+
+  """Unidad de Medida del Peso Bruto"""
   uomWG: String
 
   """Vida Util"""
@@ -2272,9 +2730,6 @@ input CreateEquipmentInput {
 
   """Precio"""
   price: Float
-
-  """Peso Gross"""
-  weigthG: Float
 
   """Observaciones"""
   observation: String
@@ -2289,7 +2744,10 @@ input CreateEquipmentInput {
   technicalState: String!
 
   """Provincia del Equipo"""
-  province: String
+  province: String!
+
+  """Entidad a la que pertenece"""
+  legalPerson: String
 }
 
 input CreateEquipmentWheelInput {
@@ -2371,7 +2829,10 @@ input UpdateEquipmentInput {
   """Unidad de Medida del Peso Neto"""
   uomW: String
 
-  """Unidad de Medida del Peso Neto"""
+  """Peso Bruto"""
+  weigthG: Float
+
+  """Unidad de Medida del Peso Bruto"""
   uomWG: String
 
   """Vida Util"""
@@ -2379,9 +2840,6 @@ input UpdateEquipmentInput {
 
   """Precio"""
   price: Float
-
-  """Peso Gross"""
-  weigthG: Float
 
   """Observaciones"""
   observation: String
@@ -2396,10 +2854,19 @@ input UpdateEquipmentInput {
   technicalState: String!
 
   """Provincia del Equipo"""
-  province: String
+  province: String!
+
+  """Entidad a la que pertenece"""
+  legalPerson: String
 
   """Documento del mincon id database column. Type: string"""
   id: String!
+
+  """Baja técnica asociada al equipo"""
+  technicalDowngradeRequest: String
+
+  """Baja por traslado asociada al equipo"""
+  transferDowngradeRequest: String
 }
 
 input CreateEquipmentClassifierInput {
@@ -2576,6 +3043,32 @@ input CreateDepreciationInput {
   equipmentId: String!
 }
 
+input UpdateDepreciationInput {
+  """Valor inicial"""
+  initialValue: Float!
+
+  """Valor contable"""
+  bookValue: Float!
+
+  """Tasa a depreciar"""
+  rateDepreciation: Float!
+
+  """Depreciación acumulada"""
+  accumulatedDepreciation: Float!
+
+  """Valor residual"""
+  residualValue: Float!
+
+  """Equipo"""
+  equipment: String!
+
+  """ID del equipo"""
+  equipmentId: String!
+
+  """EngineType id database column. Type: string"""
+  id: String!
+}
+
 input CreateOperationInput {
   """Nombre completo la Operación."""
   name: String!
@@ -2589,32 +3082,164 @@ input UpdateOperationInput {
   name: String
 }
 
-input CreateRequestsForTransfersDowngradesDto {
-  noSolicitud: String!
-  noInventario: String!
-  entidadEmisora: String!
-  entidadReceptora: String!
-  fechaDeSolicitud: String!
-  estado: String!
-  tipoDeTraslado: String!
+input CreateRequestsForTransfersDowngradesInput {
+  """Número de solicitud."""
+  requestNumber: String!
+
+  """Valor de venta."""
+  saleValue: Float
+
+  """Reposición."""
+  replacement: Float
+
+  """Reparación capazitable."""
+  capRepair: Float
+
+  """Razón por la cual se propone la venta."""
+  reason: String
+
+  """Nombre del solicitante con cargo Director."""
+  applicantDirectorRol: String
+
+  """Nombre del solicitante con cargo Contador."""
+  applicantContRol: String
+
+  """Nombre del interesado con cargo Director."""
+  interestedDirectorRol: String
+
+  """Nombre del interesado con cargo Contador."""
+  interestedContRol: String
+
+  """Fecha de solicitud."""
+  requestDate: String!
+
+  """Entidad emisora."""
+  issuingLegalPerson: String
+
+  """Entidad receptora."""
+  receivingLegalPerson: String
+
+  """Tipo de traslado."""
+  typeOfTransfer: String!
+
+  """Estado."""
+  state: String!
+
+  """Provincia"""
+  province: String
+
+  """Equipo"""
+  equipment: String!
+}
+
+input CreateRequestsForTechnicalDowngradesInput {
+  """Fecha de solicitud."""
+  requestDate: String!
+
+  """Fecha de aprobación."""
+  approvalDate: String
+
+  """Descripción."""
+  description: String!
+
+  """Parámetros técnicos equipo base."""
+  techParams: String!
+
+  """Otros parámetros básicos."""
+  otherBasicParams: String!
+
+  """Parámetros básicos-Aditamentos."""
+  attBasicParams: String!
+
+  """Fecha de actualización."""
+  updatedDate: String!
+
+  """Cantidad de reparaciones generales efectudadas."""
+  repairsNumber: Float!
+
+  """Fecha de paralización."""
+  stoppageDate: String!
+
+  """Costo estimado de la reparación."""
+  estimatedRepairCost: Float!
+
+  """Evaluación técnica"""
+  techEvaluation: String!
+
+  """Evaluación económica."""
+  economicEvaluation: String!
+
+  """Conclusiones de la comision."""
+  commissionConclusions: String!
+
+  """Destino."""
+  destination: String!
+
+  """Presidente de la comisión empresarial."""
+  commissionPresident: String!
+
+  """Fecha de aprobación por el Presidente de la comisión empresarial."""
+  commissionPresidentDate: String!
+
+  """Director General de empresa."""
+  generalDirector: String!
+
+  """Fecha de aprobación por el Director General de empresa."""
+  generalDirectorDate: String!
+
+  """Director Económico."""
+  economicDirector: String!
+
+  """Fecha de aprobación por el Director Económico."""
+  economicDirectorDate: String!
+
+  """Director de Equipos."""
+  equipmentDirector: String!
+
+  """Fecha de aprobación por el Director de Equipos."""
+  equipmentDirectorDate: String!
+
+  """Director de Entidad Reparadora."""
+  reparationEntityDirector: String!
+
+  """Fecha de aprobación por el Director de Entidad Reparadora."""
+  reparationEntityDirectorDate: String!
+
+  """Confeccionado por."""
+  madeBy: String!
+
+  """Aprobado por."""
+  approvedBy: String!
+
+  """Equipo al que está asociada la baja ténica"""
+  equipment: String!
+
+  """Estado de la solicitud de baja."""
+  state: String!
 }
 
 input CreateModel126254Input {
-  """Descripción"""
-  descripption: String!
+  """Número identificativo"""
+  item: String!
 
-  """UM"""
+  """Descripción"""
+  description: String!
+
+  """Unidad de medida utilizada"""
   uom: String!
 }
 
 input UpdateModel126254Input {
+  """Número identificativo"""
+  item: String!
+
   """Descripción"""
-  descripption: String
+  description: String!
 
-  """Um"""
-  uom: String
+  """Unidad de medida utilizada"""
+  uom: String!
 
-  """Model 126254 id database column. Type: string"""
+  """Model126254_id database column. Type: string"""
   id: String!
 }
 
@@ -2674,5 +3299,27 @@ input UpdateFavoriteInput {
   filterBy: String
   groupBy: String
   name: String
+  id: String!
+}
+
+input CreateRequestForDowngradeStateInput {
+  name: String!
+}
+
+input UpdateRequestForDowngradeStateInput {
+  name: String!
+
+  """RequestForDowngradeState id database column. Type: string"""
+  id: String!
+}
+
+input CreateTransferDowngradeTypeInput {
+  name: String!
+}
+
+input UpdateTransferDowngradeTypeInput {
+  name: String!
+
+  """TransferDowngradeType id database column. Type: string"""
   id: String!
 }

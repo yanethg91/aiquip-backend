@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { CreateDepreciationInput } from './dto/create-depreciation.input';
 import {
   CrudServiceBase,
@@ -7,18 +7,38 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
-import { EquipmentService } from '../equipment/equipment.service';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
 import { reasign } from '../../config/util/algorithm/reasign';
 import { Equipment } from '../equipment/entities/equipment.entity';
+import { Cron, CronExpression } from '@nestjs/schedule';
 
 @Injectable()
 export class DepreciationService extends CrudServiceBase<Depreciation> {
+  public equipmentRepository: Repository<Equipment>;
+
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
     super(connection.getRepository(Depreciation));
+    this.equipmentRepository = connection.getRepository(Equipment);
+  }
+
+  // @Cron('*/10 * * * * *', {
+  //   name: 'daily-depreciation',
+  // })
+  @Cron(CronExpression.EVERY_DAY_AT_10AM, { name: 'daily-depreciation' })
+  async handleDailyCronTask(): Promise<boolean> {
+    console.log(
+      'Ejecutando depreciación diaria. Este mensaje debe diariamente a las 10 AM...',
+    );
+    await this.automaticEquipmentDepreciation();
+    return true;
+  }
+
+  @Cron('0 0 0 1 1 *', { name: 'annual-depreciation' })
+  async handleAnnualDepreciations() {
+    await this.automaticEquipmentDepreciation();
   }
 
   async findAllPagination(
@@ -67,35 +87,95 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
   async createDepreciation(
     createDepreciation: CreateDepreciationInput,
   ): Promise<boolean> {
+    const {
+      bookValue,
+      residualValue,
+      equipmentId,
+      initialValue,
+      rateDepreciation,
+      accumulatedDepreciation,
+    } = createDepreciation;
+    const depreciation: Depreciation = new Depreciation();
+    depreciation.accumulatedDepreciation = accumulatedDepreciation;
+    depreciation.rateDepreciation = rateDepreciation;
+    depreciation.initialValue = initialValue;
+    depreciation.residualValue = residualValue;
+    depreciation.bookValue = bookValue;
+
+    if (equipmentId) {
+      depreciation.equipmentId = equipmentId;
+      const equipment: Equipment = await this.equipmentRepository.findOne({
+        where: { id: equipmentId },
+      });
+      if (equipment) {
+        if (!equipment.depreciation) {
+          equipment.depreciation = [];
+        }
+        depreciation.equipment = equipment;
+        equipment.depreciation.push(depreciation);
+
+        await this.equipmentRepository.save(equipment);
+      }
+    }
+
     return await this.connection.transaction(async (transactionManager) => {
-      await transactionManager
-        .getRepository(Depreciation)
-        .save(createDepreciation);
+      await transactionManager.getRepository(Depreciation).save(depreciation);
       return true;
     });
   }
 
-  async udpdateDepreciation(updateDepreciationInput: UpdateDepreciationInput) {
+  async updateDepreciation(
+    updateDepreciationInput: UpdateDepreciationInput,
+  ): Promise<boolean> {
+    const {
+      id,
+      rateDepreciation,
+      accumulatedDepreciation,
+      equipmentId,
+      initialValue,
+      residualValue,
+      bookValue,
+    } = updateDepreciationInput;
+    const result: Depreciation = await this.connection.transaction(
+      async (transactionManager) => {
+        return await transactionManager
+          .getRepository(Depreciation)
+          .findOneOrFail({ where: { id: id } });
+      },
+    );
+
+    if (result) {
+      result.rateDepreciation = rateDepreciation;
+      result.accumulatedDepreciation = accumulatedDepreciation;
+      result.initialValue = initialValue;
+      result.residualValue = residualValue;
+      result.bookValue = bookValue;
+    }
     return await this.connection.transaction(async (transactionManager) => {
-      const depreciation = await transactionManager
-        .getRepository(Depreciation)
-        .findOneOrFail({
-          where: {
-            id: updateDepreciationInput.id,
-          },
-        });
-      if (depreciation.bookValue > 0) {
-        const equipment = await transactionManager
-          .getRepository(Equipment)
-          .findOneOrFail({
-            where: {
-              id: depreciation.equipmentId,
-            },
-          });
-        equipment.isBlocked = false;
-      }
-      reasign(updateDepreciationInput, depreciation, ['id']);
+      await transactionManager.getRepository(Depreciation).save(result);
+      return true;
     });
+
+    // return await this.connection.transaction(async (transactionManager) => {
+    //   const depreciation = await transactionManager
+    //     .getRepository(Depreciation)
+    //     .findOneOrFail({
+    //       where: {
+    //         id: updateDepreciationInput.id,
+    //       },
+    //     });
+    //   if (depreciation.residualValue > 0) {
+    //     const equipment = await transactionManager
+    //       .getRepository(Equipment)
+    //       .findOneOrFail({
+    //         where: {
+    //           id: depreciation.equipmentId,
+    //         },
+    //       });
+    //     equipment.isBlocked = false;
+    //   }
+    //   reasign(updateDepreciationInput, depreciation, ['id']);
+    // });
   }
 
   async findByEquipmentId(equipmentId: string) {
@@ -122,5 +202,44 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
     return true;
+  }
+
+  private async automaticEquipmentDepreciation(): Promise<void> {
+    const depreciations: Depreciation[] = await this.connection.transaction(
+      async (transactionManager) => {
+        return transactionManager.getRepository(Depreciation).find({
+          relations: ['equipment'],
+        });
+      },
+    );
+
+    if (depreciations || depreciations.length > 0) {
+      for (const depreciation of depreciations) {
+        const equipment: Equipment = await this.equipmentRepository.findOne({
+          where: { id: depreciation.equipmentId },
+        });
+        if (depreciation.residualValue != 0) {
+          const depreciationRate = depreciation.rateDepreciation / 12;
+          const accumulatedDepreciation =
+            depreciation.accumulatedDepreciation +
+            (depreciation.bookValue + depreciationRate);
+          const residualValue =
+            depreciation.bookValue - accumulatedDepreciation;
+
+          depreciation.residualValue = residualValue;
+          if (equipment) {
+            if (residualValue == 0) {
+              equipment.isBlocked = true;
+              await this.equipmentRepository.save(equipment);
+            }
+          }
+          await this.connection.transaction(async (transactionManager) => {
+            await transactionManager
+              .getRepository(Depreciation)
+              .save(depreciation);
+          });
+        }
+      }
+    }
   }
 }
