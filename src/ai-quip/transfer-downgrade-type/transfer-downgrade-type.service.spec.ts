@@ -9,9 +9,7 @@ describe('TransferDowngradeTypeService', () => {
       providers: [TransferDowngradeTypeService],
     }).compile();
 
-    service = module.get<TransferDowngradeTypeService>(
-      TransferDowngradeTypeService,
-    );
+    service = module.get<TransferDowngradeTypeService>(TransferDowngradeTypeService);
   });
 
   it('should be defined', () => {

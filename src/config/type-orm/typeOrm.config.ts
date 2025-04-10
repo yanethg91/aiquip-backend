@@ -7,7 +7,7 @@ export class TypeOrmConfig {
   public static base = (configService: ConfigService) => {
     return {
       host: configService.get('TYPEORM_HOST') ?? 'host.docker.internal',
-      port: parseInt(configService.get('TYPEORM_PORT') || '5432', 10) ?? 5432,
+      port: parseInt(configService.get('TYPEORM_PORT') || '5434', 10) ?? 5434,
       username: configService.get('TYPEORM_USERNAME') ?? 'postgres',
       password: configService.get('TYPEORM_PASSWORD') ?? '210701Bb',
       database: configService.get('TYPEORM_DATABASE') ?? 'ai-quip',

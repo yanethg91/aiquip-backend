@@ -308,6 +308,7 @@ export class Equipment extends CBaseEntity {
   })
   @Field(() => [Depreciation], {
     description: 'Depreciacion del Equipo',
+    nullable: true,
   })
   @AutoMap()
   depreciation?: Depreciation[];

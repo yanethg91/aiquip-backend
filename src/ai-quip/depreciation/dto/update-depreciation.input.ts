@@ -1,10 +1,11 @@
-import { Field, PartialType } from '@nestjs/graphql';
+import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { CreateDepreciationInput } from './create-depreciation.input';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID } from 'class-validator';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
+@InputType()
 export class UpdateDepreciationInput extends PartialType(
   CreateDepreciationInput,
 ) {
