@@ -168,6 +168,27 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       await transactionManager.getRepository(Depreciation).save(result);
       return true;
     });
+
+    // return await this.connection.transaction(async (transactionManager) => {
+    //   const depreciation = await transactionManager
+    //     .getRepository(Depreciation)
+    //     .findOneOrFail({
+    //       where: {
+    //         id: updateDepreciationInput.id,
+    //       },
+    //     });
+    //   if (depreciation.residualValue > 0) {
+    //     const equipment = await transactionManager
+    //       .getRepository(Equipment)
+    //       .findOneOrFail({
+    //         where: {
+    //           id: depreciation.equipmentId,
+    //         },
+    //       });
+    //     equipment.isBlocked = false;
+    //   }
+    //   reasign(updateDepreciationInput, depreciation, ['id']);
+    // });
   }
 
   async findByEquipmentId(equipmentId: string) {
