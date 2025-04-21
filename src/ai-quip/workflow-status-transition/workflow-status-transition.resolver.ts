@@ -41,7 +41,9 @@ export class WorkflowStatusTransitionResolver {
   }
 
   @Mutation(() => WorkflowStatusTransition)
-  removeWorkflowStatusTransition(@Args('id', { type: () => String }) id: string) {
+  removeWorkflowStatusTransition(
+    @Args('id', { type: () => String }) id: string,
+  ) {
     return this.workflowStatusTransitionService.remove(id);
   }
 }

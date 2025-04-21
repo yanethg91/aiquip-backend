@@ -9,7 +9,9 @@ describe('WorkflowStatusTransitionService', () => {
       providers: [WorkflowStatusTransitionService],
     }).compile();
 
-    service = module.get<WorkflowStatusTransitionService>(WorkflowStatusTransitionService);
+    service = module.get<WorkflowStatusTransitionService>(
+      WorkflowStatusTransitionService,
+    );
   });
 
   it('should be defined', () => {

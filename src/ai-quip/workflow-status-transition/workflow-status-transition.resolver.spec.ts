@@ -7,10 +7,15 @@ describe('WorkflowStatusTransitionResolver', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [WorkflowStatusTransitionResolver, WorkflowStatusTransitionService],
+      providers: [
+        WorkflowStatusTransitionResolver,
+        WorkflowStatusTransitionService,
+      ],
     }).compile();
 
-    resolver = module.get<WorkflowStatusTransitionResolver>(WorkflowStatusTransitionResolver);
+    resolver = module.get<WorkflowStatusTransitionResolver>(
+      WorkflowStatusTransitionResolver,
+    );
   });
 
   it('should be defined', () => {

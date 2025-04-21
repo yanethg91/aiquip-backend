@@ -4,23 +4,27 @@ import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-statu
 
 @Injectable()
 export class WorkflowStatusTransitionService {
-  async create(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput) {
+  create(
+    createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
+  ) {
     return 'This action adds a new workflowStatusTransition';
   }
 
-  async findAll() {
+  findAll() {
     return `This action returns all workflowStatusTransition`;
   }
 
-  async findOne(id: string) {
+  findOne(id: string) {
     return `This action returns a #${id} workflowStatusTransition`;
   }
 
-  async update(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput) {
+  update(
+    updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
+  ) {
     return true;
   }
 
-  async remove(id: string) {
+  remove(id: string) {
     return `This action removes a #${id} workflowStatusTransition`;
   }
 }
