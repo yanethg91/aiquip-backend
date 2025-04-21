@@ -1,11 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
-import {
-  IsNotEmpty,
-  IsString,
-  IsUUID,
-  MaxLength,
-} from 'class-validator';
+import { IsNotEmpty, IsString, IsUUID, MaxLength } from 'class-validator';
 import { Uom } from '../../uom/entities/uom.entity';
 import { Model126254Rules } from '../../../config/rules/model-126254.rules';
 

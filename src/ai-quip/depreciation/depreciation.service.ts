@@ -112,9 +112,9 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
           equipment.depreciation = [];
         }
         depreciation.equipment = equipment;
-        (depreciation.residualValue <= 0) 
-          ? equipment.isBlocked = true 
-          : equipment.isBlocked = false;
+        depreciation.residualValue <= 0
+          ? (equipment.isBlocked = true)
+          : (equipment.isBlocked = false);
         equipment.depreciation.push(depreciation);
 
         await this.equipmentRepository.save(equipment);
@@ -154,14 +154,14 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       result.residualValue = residualValue;
       result.bookValue = bookValue;
 
-      const equipment: Equipment = await this.equipmentRepository.findOne({ 
-        where: { id: result.equipmentId }, 
-        relations: ['depreciation'] 
+      const equipment: Equipment = await this.equipmentRepository.findOne({
+        where: { id: result.equipmentId },
+        relations: ['depreciation'],
       });
 
-      (result.residualValue <= 0) 
-        ? equipment.isBlocked = true 
-        : equipment.isBlocked = false;
+      result.residualValue <= 0
+        ? (equipment.isBlocked = true)
+        : (equipment.isBlocked = false);
       this.equipmentRepository.save(equipment);
     }
     return await this.connection.transaction(async (transactionManager) => {
@@ -239,7 +239,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
           const residualValue =
             depreciation.bookValue - accumulatedDepreciation;
 
-          depreciation.residualValue = residualValue;
+          depreciation.residualValue = residualValue > 0 ? residualValue : 0;
           if (equipment) {
             if (residualValue <= 0) {
               equipment.isBlocked = true;

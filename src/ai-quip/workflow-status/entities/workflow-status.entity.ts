@@ -1,8 +1,9 @@
-import { ObjectType, Field, Int } from '@nestjs/graphql';
+import { ObjectType, Field } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { Column, Entity } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
 import { WorkflowStatusRules } from '../../../config/rules/workflow-status.rules';
 import { AutoMap } from '@automapper/classes';
+import { WorkflowStatusTransition } from '../../workflow-status-transition/entities/workflow-status-transition.entity';
 
 @ObjectType()
 @Entity({ name: 'workflow-status' })
@@ -19,4 +20,24 @@ export class WorkflowStatus extends CBaseEntity {
   })
   @AutoMap()
   name: string;
+
+  @OneToMany(
+    () => WorkflowStatusTransition,
+    (wfSTrans: WorkflowStatusTransition) => wfSTrans.initialWorkflowStatus,
+    {
+      nullable: true,
+    },
+  )
+  @Field(() => [WorkflowStatusTransition], { nullable: true })
+  initialWorkflowStatusTransitions?: WorkflowStatusTransition[];
+
+  @OneToMany(
+    () => WorkflowStatusTransition,
+    (wfSTrans: WorkflowStatusTransition) => wfSTrans.finalWorkflowStatus,
+    {
+      nullable: true,
+    },
+  )
+  @Field(() => [WorkflowStatusTransition], { nullable: true })
+  finalWorkflowStatusTransitions?: WorkflowStatusTransition[];
 }
