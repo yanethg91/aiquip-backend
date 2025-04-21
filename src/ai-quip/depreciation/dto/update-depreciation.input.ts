@@ -10,11 +10,10 @@ export class UpdateDepreciationInput extends PartialType(
   CreateDepreciationInput,
 ) {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('EngineType id'),
+    description: GeneralMessages.fieldDescription('Depreciation id'),
   })
   @AutoMap()
   @IsNotEmpty()
-  @IsUUID()
   id: string;
 
   @Field(() => Number, {

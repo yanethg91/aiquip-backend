@@ -1307,6 +1307,45 @@ type FuelType {
   name: String!
 }
 
+type WorkflowStatusTransition {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Baja técnica"""
+  techDischarge: Boolean
+
+  """Traslado a empresa externa"""
+  transfExtStructure: Boolean
+
+  """Traslado a otro OSDE"""
+  transfAnotherOsde: Boolean
+
+  """Traslado a empresa del mismo OSDE"""
+  transfStructureSameOsde: Boolean
+
+  """Traslado a UEB de la misma empresa"""
+  transfUebSameStructure: Boolean
+
+  """Estado de flujo de trabajo inicial"""
+  initialWorkflowStatus: WorkflowStatus!
+
+  """Estado de flujo de trabajo final"""
+  finalWorkflowStatus: WorkflowStatus!
+}
+
 type WorkflowStatus {
   """id column"""
   id: String!
@@ -1326,6 +1365,8 @@ type WorkflowStatus {
 
   """Nombre completo del estado de flujo de trabajo"""
   name: String!
+  initialWorkflowStatusTransitions: [WorkflowStatusTransition!]
+  finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
 }
 
 type ModelDto {
@@ -2286,6 +2327,7 @@ type Query {
   findAllWorkflowStatus: [WorkflowStatus!]!
   findAllPaginatedWorkflowStatus(paginationDto: PaginateDTO!): PaginationWorkflowStatusDto!
   findOneWorkflowStatus(id: String!): WorkflowStatus!
+  workflowStatusTransition(id: String!): WorkflowStatusTransition!
 }
 
 input PaginateDTO {
@@ -2500,6 +2542,9 @@ type Mutation {
   createWorkflowStatus(createWorkflowStatusInput: CreateWorkflowStatusInput!): Boolean!
   updateWorkflowStatus(updateWorkflowStatusInput: UpdateWorkflowStatusInput!): Boolean!
   removeWorkflowStatus(ids: [String!]!): Boolean!
+  createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
+  updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
+  removeWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
 }
 
 input CreateMachineryTypeInput {
@@ -3053,6 +3098,9 @@ input CreatePhoneNumberInput {
 }
 
 input CreateDepreciationInput {
+  """Depreciation id database column. Type: string"""
+  id: String
+
   """Valor inicial"""
   initialValue: Float!
 
@@ -3076,6 +3124,9 @@ input CreateDepreciationInput {
 }
 
 input UpdateDepreciationInput {
+  """Depreciation id database column. Type: string"""
+  id: String!
+
   """Valor inicial"""
   initialValue: Float!
 
@@ -3096,9 +3147,6 @@ input UpdateDepreciationInput {
 
   """ID del equipo"""
   equipmentId: String!
-
-  """EngineType id database column. Type: string"""
-  id: String!
 }
 
 input CreateOperationInput {
@@ -3367,4 +3415,39 @@ input UpdateWorkflowStatusInput {
 
   """TechnicalState id database column. Type: string"""
   id: String!
+}
+
+input CreateWorkflowStatusTransitionInput {
+  """Traslado a otro OSDE"""
+  transfAnotherOsde: Boolean
+
+  """Traslado a empresa del mismo OSDE"""
+  transfStructureSameOsde: Boolean
+
+  """Traslado a UEB de la misma empresa"""
+  transfUebSameStructure: Boolean
+
+  """Estado de flujo de trabajo inicial"""
+  initialWorkflowStatusId: String!
+
+  """Estado de flujo de trabajo final"""
+  finalWorkflowStatusId: String!
+}
+
+input UpdateWorkflowStatusTransitionInput {
+  """Traslado a otro OSDE"""
+  transfAnotherOsde: Boolean
+
+  """Traslado a empresa del mismo OSDE"""
+  transfStructureSameOsde: Boolean
+
+  """Traslado a UEB de la misma empresa"""
+  transfUebSameStructure: Boolean
+
+  """Estado de flujo de trabajo inicial"""
+  initialWorkflowStatusId: String!
+
+  """Estado de flujo de trabajo final"""
+  finalWorkflowStatusId: String!
+  id: Int!
 }

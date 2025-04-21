@@ -36,6 +36,7 @@ import { RequestsForTechnicalDowngrades } from './src/ai-quip/requests-for-techn
 import { RequestForDowngradeState } from './src/ai-quip/request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 import { TransferDowngradeType } from './src/ai-quip/transfer-downgrade-type/entities/transfer-downgrade-type.entity';
 import { WorkflowStatus } from './src/ai-quip/workflow-status/entities/workflow-status.entity';
+import { WorkflowStatusTransition } from './src/ai-quip/workflow-status-transition/entities/workflow-status-transition.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -76,4 +77,5 @@ export const ENTITIES = [
   RequestForDowngradeState,
   TransferDowngradeType,
   WorkflowStatus,
+  WorkflowStatusTransition,
 ];

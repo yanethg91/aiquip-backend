@@ -2,9 +2,17 @@ import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsUUID } from 'class-validator';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @InputType()
 export class CreateDepreciationInput {
+  @Field(() => String, {
+    description: GeneralMessages.fieldDescription('Depreciation id'),
+    nullable: true,
+  })
+  @AutoMap()
+  id?: string;
+
   @Field(() => Number, {
     description: 'Valor inicial',
     nullable: false,

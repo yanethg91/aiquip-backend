@@ -10,7 +10,9 @@ describe('TransferDowngradeTypeResolver', () => {
       providers: [TransferDowngradeTypeResolver, TransferDowngradeTypeService],
     }).compile();
 
-    resolver = module.get<TransferDowngradeTypeResolver>(TransferDowngradeTypeResolver);
+    resolver = module.get<TransferDowngradeTypeResolver>(
+      TransferDowngradeTypeResolver,
+    );
   });
 
   it('should be defined', () => {
