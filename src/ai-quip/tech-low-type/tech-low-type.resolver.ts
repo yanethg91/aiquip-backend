@@ -9,7 +9,10 @@ export class TechLowTypeResolver {
   constructor(private readonly techLowTypeService: TechLowTypeService) {}
 
   @Mutation(() => Boolean)
-  createTechLowType(@Args('createTechLowTypeInput') createTechLowTypeInput: CreateTechLowTypeInput) {
+  createTechLowType(
+    @Args('createTechLowTypeInput')
+    createTechLowTypeInput: CreateTechLowTypeInput,
+  ) {
     return this.techLowTypeService.create(createTechLowTypeInput);
   }
 
@@ -24,7 +27,10 @@ export class TechLowTypeResolver {
   }
 
   @Mutation(() => TechLowType)
-  updateTechLowType(@Args('updateTechLowTypeInput') updateTechLowTypeInput: UpdateTechLowTypeInput) {
+  updateTechLowType(
+    @Args('updateTechLowTypeInput')
+    updateTechLowTypeInput: UpdateTechLowTypeInput,
+  ) {
     return this.techLowTypeService.update(updateTechLowTypeInput);
   }
 

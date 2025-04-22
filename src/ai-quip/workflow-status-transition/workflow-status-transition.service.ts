@@ -1,7 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateWorkflowStatusTransitionInput } from './dto/create-workflow-status-transition.input';
 import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-status-transition.input';
-import { CrudServiceBase, PaginateDTO, Pagination } from '@ai-package/nest-common';
+import {
+  CrudServiceBase,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nest-common';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
 import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
@@ -23,7 +27,9 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
     return `This action returns all workflowStatusTransition`;
   }
 
-  async findAllPagination(paginate: PaginateDTO): Promise<PaginationWorkflowStatusTransitionDto> {
+  async findAllPagination(
+    paginate: PaginateDTO,
+  ): Promise<PaginationWorkflowStatusTransitionDto> {
     const {
       skip,
       take,
@@ -39,7 +45,9 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
       take,
       searchFields,
       sortField,
-      this.connection.getRepository(WorkflowStatusTransition).createQueryBuilder('workflowStatusTransition'),
+      this.connection
+        .getRepository(WorkflowStatusTransition)
+        .createQueryBuilder('workflowStatusTransition'),
       orSearchFields,
       select,
       reports,

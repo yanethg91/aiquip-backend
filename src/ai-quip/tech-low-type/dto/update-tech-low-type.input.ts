@@ -5,7 +5,9 @@ import { CreateTechLowTypeInput } from './create-tech-low-type.input';
 import { InputType, Field, Int, PartialType } from '@nestjs/graphql';
 
 @InputType()
-export class UpdateTechLowTypeInput extends PartialType(CreateTechLowTypeInput) {
+export class UpdateTechLowTypeInput extends PartialType(
+  CreateTechLowTypeInput,
+) {
   @IsNotEmpty()
   @Field(() => String)
   id: string;

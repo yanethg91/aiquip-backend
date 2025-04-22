@@ -7,12 +7,12 @@ import { DeleteResult, Repository } from 'typeorm';
 
 @Injectable()
 export class TechLowTypeService {
-constructor(
-  @InjectRepository(TechLowType)
-  private readonly techLowTypeRepository: Repository<TechLowType>,
-){}
+  constructor(
+    @InjectRepository(TechLowType)
+    private readonly techLowTypeRepository: Repository<TechLowType>,
+  ) {}
 
-  async create(createTechLowTypeInput: CreateTechLowTypeInput) {
+  create(createTechLowTypeInput: CreateTechLowTypeInput) {
     return true;
   }
 
@@ -24,7 +24,7 @@ constructor(
     return await this.techLowTypeRepository.findOne({ where: { id: id } });
   }
 
-  async update(updateTechLowTypeInput: UpdateTechLowTypeInput) {
+  update(updateTechLowTypeInput: UpdateTechLowTypeInput) {
     return true;
   }
 
