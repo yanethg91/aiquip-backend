@@ -4,6 +4,7 @@ import { WorkflowStatusTransitionResolver } from './workflow-status-transition.r
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
 import { WorkflowStatus } from '../workflow-status/entities/workflow-status.entity';
+import { DataSourceConnection } from 'src/config/type-orm/datasource.module';
 
 @Module({
   providers: [
@@ -11,6 +12,7 @@ import { WorkflowStatus } from '../workflow-status/entities/workflow-status.enti
     WorkflowStatusTransitionService,
   ],
   imports: [
+    DataSourceConnection,
     TypeOrmModule.forFeature([WorkflowStatusTransition, WorkflowStatus]),
   ],
 })

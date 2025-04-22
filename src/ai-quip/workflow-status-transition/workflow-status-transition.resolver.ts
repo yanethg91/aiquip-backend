@@ -3,6 +3,8 @@ import { WorkflowStatusTransitionService } from './workflow-status-transition.se
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
 import { CreateWorkflowStatusTransitionInput } from './dto/create-workflow-status-transition.input';
 import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-status-transition.input';
+import { ISelect, PaginateDTO } from '@ai-package/nest-common';
+import { PaginationWorkflowStatusTransitionDto } from './dto/pagination-workflow-status-transition.dto';
 
 @Resolver(() => WorkflowStatusTransition)
 export class WorkflowStatusTransitionResolver {
@@ -20,12 +22,34 @@ export class WorkflowStatusTransitionResolver {
     );
   }
 
-  @Query(() => [WorkflowStatusTransition], { name: 'workflowStatusTransition' })
+  @Query(() => [WorkflowStatusTransition], {
+    name: 'findAllWorkflowStatusTransitions',
+  })
   findAll() {
     return this.workflowStatusTransitionService.findAll();
   }
 
-  @Query(() => WorkflowStatusTransition, { name: 'workflowStatusTransition' })
+  @Query(() => PaginationWorkflowStatusTransitionDto, {
+    name: 'findAllPaginatedWorkflowStatusTransitions',
+  })
+  findAllPagination(@Args('paginationDto') pagination: PaginateDTO) {
+    const select: ISelect[] = [
+      {
+        key: 'workflowStatusTransition.initialWorkflowStatus',
+        alias: 'initialWorkflowStatus',
+      },
+      {
+        key: 'workflowStatusTransition.finalWorkflowStatus',
+        alias: 'finalWorkflowStatus',
+      },
+    ];
+    pagination.select = select;
+    return this.workflowStatusTransitionService.findAllPagination(pagination);
+  }
+
+  @Query(() => WorkflowStatusTransition, {
+    name: 'findOneWorkflowStatusTransition',
+  })
   findOne(@Args('id', { type: () => String }) id: string) {
     return this.workflowStatusTransitionService.findOne(id);
   }
