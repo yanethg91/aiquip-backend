@@ -4,7 +4,7 @@ export class WorkflowStatusRules {
   static initialsUnique = false;
 
   // Length
-  static nameLength = 100;
+  static nameLength = 200;
   static initialsLength = 50;
 
   // Null

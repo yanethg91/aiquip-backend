@@ -1369,6 +1369,25 @@ type WorkflowStatus {
   finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
 }
 
+type TechLowType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  name: String!
+}
+
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -2244,6 +2263,11 @@ type PaginationWorkflowStatusDto {
   items: [WorkflowStatus!]!
 }
 
+type PaginationWorkflowStatusTransitionDto {
+  count: Int!
+  items: [WorkflowStatusTransition!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -2327,7 +2351,11 @@ type Query {
   findAllWorkflowStatus: [WorkflowStatus!]!
   findAllPaginatedWorkflowStatus(paginationDto: PaginateDTO!): PaginationWorkflowStatusDto!
   findOneWorkflowStatus(id: String!): WorkflowStatus!
-  workflowStatusTransition(id: String!): WorkflowStatusTransition!
+  findAllWorkflowStatusTransitions: [WorkflowStatusTransition!]!
+  findAllPaginatedWorkflowStatusTransitions(paginationDto: PaginateDTO!): PaginationWorkflowStatusTransitionDto!
+  findOneWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
+  findAllTechLowType: [TechLowType!]!
+  findOneTechLowType(id: String!): TechLowType!
 }
 
 input PaginateDTO {
@@ -2545,6 +2573,9 @@ type Mutation {
   createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
   updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
   removeWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
+  createTechLowType(createTechLowTypeInput: CreateTechLowTypeInput!): Boolean!
+  updateTechLowType(updateTechLowTypeInput: UpdateTechLowTypeInput!): TechLowType!
+  removeTechLowType(id: String!): TechLowType!
 }
 
 input CreateMachineryTypeInput {
@@ -3450,4 +3481,13 @@ input UpdateWorkflowStatusTransitionInput {
   """Estado de flujo de trabajo final"""
   finalWorkflowStatusId: String!
   id: Int!
+}
+
+input CreateTechLowTypeInput {
+  name: String!
+}
+
+input UpdateTechLowTypeInput {
+  name: String!
+  id: String!
 }

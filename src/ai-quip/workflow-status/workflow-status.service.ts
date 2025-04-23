@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { CreateWorkflowStatusInput } from './dto/create-workflow-status.input';
 import { UpdateWorkflowStatusInput } from './dto/update-workflow-status.input';
 import { WorkflowStatus } from './entities/workflow-status.entity';
@@ -23,6 +23,13 @@ export class WorkflowStatusService extends CrudServiceBase<WorkflowStatus> {
   ): Promise<boolean> {
     return await this.connection.transaction(async (transactionManager) => {
       try {
+        if (
+          !createWorkflowStatusInput.name ||
+          createWorkflowStatusInput.name.trim() == ''
+        ) {
+          throw new BadRequestException('El nombre no puede estar vacío.');
+        }
+
         await transactionManager
           .getRepository(WorkflowStatus)
           .save(createWorkflowStatusInput);
