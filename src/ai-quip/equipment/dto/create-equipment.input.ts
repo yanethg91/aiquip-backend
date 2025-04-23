@@ -49,7 +49,6 @@ export class CreateEquipmentInput {
   })
   @AutoMap()
   @MaxLength(EquipmentRules.vinLength)
-  @IsNotEmpty()
   @IsString()
   vin: string;
 

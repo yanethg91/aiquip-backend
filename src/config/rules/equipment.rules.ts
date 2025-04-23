@@ -54,7 +54,7 @@ export class EquipmentRules {
   static quantityNull = true;
   static noInventaryNull = false;
   static originalNull = false;
-  static vinNull = false;
+  static vinNull = true;
   static tuitionNull = true;
   static sNumberNull = true;
   static fundamentalNull = false;
