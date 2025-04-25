@@ -3,6 +3,8 @@ import { TechLowTypeService } from './tech-low-type.service';
 import { TechLowType } from './entities/tech-low-type.entity';
 import { CreateTechLowTypeInput } from './dto/create-tech-low-type.input';
 import { UpdateTechLowTypeInput } from './dto/update-tech-low-type.input';
+import { PaginateDTO } from '@ai-package/nest-common';
+import { PaginationTechLowTypeDto } from './dto/pagination-tech-low-type.dto';
 
 @Resolver(() => TechLowType)
 export class TechLowTypeResolver {
@@ -19,6 +21,13 @@ export class TechLowTypeResolver {
   @Query(() => [TechLowType], { name: 'findAllTechLowType' })
   findAll() {
     return this.techLowTypeService.findAll();
+  }
+
+  @Query(() => PaginationTechLowTypeDto, {
+    name: 'findAllPaginatedTechLowTypes',
+  })
+  findAllPagination(@Args('paginationDto') pagination: PaginateDTO) {
+    return this.techLowTypeService.findAllPagination(pagination);
   }
 
   @Query(() => TechLowType, { name: 'findOneTechLowType' })

@@ -32,4 +32,7 @@ export class UpdateWorkflowStatusTransitionInput extends PartialType(
     description: 'Estado de flujo de trabajo final',
   })
   finalWorkflowStatusId: string;
+
+  @Field(() => [String], { nullable: true })
+  techLowTypeIds?: string[];
 }

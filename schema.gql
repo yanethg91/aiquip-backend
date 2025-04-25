@@ -944,7 +944,7 @@ type Equipment {
   original: Boolean!
 
   """VIN"""
-  vin: String!
+  vin: String
 
   """Matricula"""
   tuition: String
@@ -1307,6 +1307,26 @@ type FuelType {
   name: String!
 }
 
+type TechLowType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  name: String!
+  workflowStatusTransitions: [WorkflowStatusTransition!]
+}
+
 type WorkflowStatusTransition {
   """id column"""
   id: String!
@@ -1344,6 +1364,7 @@ type WorkflowStatusTransition {
 
   """Estado de flujo de trabajo final"""
   finalWorkflowStatus: WorkflowStatus!
+  techLowTypes: [TechLowType!]
 }
 
 type WorkflowStatus {
@@ -1367,25 +1388,6 @@ type WorkflowStatus {
   name: String!
   initialWorkflowStatusTransitions: [WorkflowStatusTransition!]
   finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
-}
-
-type TechLowType {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-  name: String!
 }
 
 type ModelDto {
@@ -2268,6 +2270,11 @@ type PaginationWorkflowStatusTransitionDto {
   items: [WorkflowStatusTransition!]!
 }
 
+type PaginationTechLowTypeDto {
+  count: Float!
+  items: [TechLowType!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -2355,6 +2362,7 @@ type Query {
   findAllPaginatedWorkflowStatusTransitions(paginationDto: PaginateDTO!): PaginationWorkflowStatusTransitionDto!
   findOneWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
   findAllTechLowType: [TechLowType!]!
+  findAllPaginatedTechLowTypes(paginationDto: PaginateDTO!): PaginationTechLowTypeDto!
   findOneTechLowType(id: String!): TechLowType!
 }
 
@@ -2798,7 +2806,7 @@ input CreateEquipmentInput {
   original: Boolean!
 
   """VIN"""
-  vin: String!
+  vin: String
 
   """Matricula"""
   tuition: String
@@ -2908,7 +2916,7 @@ input UpdateEquipmentInput {
   original: Boolean!
 
   """VIN"""
-  vin: String!
+  vin: String
 
   """Matricula"""
   tuition: String
@@ -3463,6 +3471,7 @@ input CreateWorkflowStatusTransitionInput {
 
   """Estado de flujo de trabajo final"""
   finalWorkflowStatusId: String!
+  techLowTypeIds: [String!]
 }
 
 input UpdateWorkflowStatusTransitionInput {
@@ -3480,6 +3489,7 @@ input UpdateWorkflowStatusTransitionInput {
 
   """Estado de flujo de trabajo final"""
   finalWorkflowStatusId: String!
+  techLowTypeIds: [String!]
   id: Int!
 }
 

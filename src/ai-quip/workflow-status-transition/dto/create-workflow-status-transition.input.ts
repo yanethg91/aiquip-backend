@@ -26,4 +26,7 @@ export class CreateWorkflowStatusTransitionInput {
     description: 'Estado de flujo de trabajo final',
   })
   finalWorkflowStatusId: string;
+
+  @Field(() => [String], { nullable: true })
+  techLowTypeIds?: string[];
 }
