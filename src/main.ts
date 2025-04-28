@@ -18,25 +18,12 @@ async function bootstrap(): Promise<void> {
         format.timestamp(),
         format.splat(),
         format.printf((info) => {
-          return `${info.timestamp as string} ${info.level}: ${
+          return `${info['timestamp'] as string} ${info.level}: ${
             info.message as string
           }`;
         }),
       ),
       transports: [
-        // new transports.File({
-        //   filename: 'logs/error.log',
-        //   level: 'error',
-        //   format: format.combine(
-        //     format.timestamp(),
-        //     format.splat(),
-        //     format.printf((info) => {
-        //       return `${info.timestamp as string} ${info.level}: ${
-        //         info.message as string
-        //       }`;
-        //     }),
-        //   ),
-        // }),
         new DailyRotateFile({
           dirname: process.env.LOGS_DIR || 'logs',
           filename: `%DATE%-${process.env.LOGS_FILE_NAME || 'errors'}.log`,
@@ -51,7 +38,7 @@ async function bootstrap(): Promise<void> {
             format.timestamp(),
             format.splat(),
             format.printf((info) => {
-              return `${info.timestamp as string} ${info.level}: ${
+              return `${info['timestamp'] as string} ${info.level}: ${
                 info.message as string
               }`;
             }),
@@ -65,7 +52,7 @@ async function bootstrap(): Promise<void> {
             format.splat(),
             format.timestamp(),
             format.printf((info) => {
-              return `${info.timestamp as string} ${info.level}: ${
+              return `${info['timestamp'] as string} ${info.level}: ${
                 info.message as string
               }`;
             }),
