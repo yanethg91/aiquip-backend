@@ -1,7 +1,9 @@
 import { ObjectType, Field } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { Column, Entity, ManyToOne } from 'typeorm';
+import { Column, Entity, ManyToMany, ManyToOne } from 'typeorm';
 import { WorkflowStatus } from '../../workflow-status/entities/workflow-status.entity';
+import { TechLowType } from '../../tech-low-type/entities/tech-low-type.entity';
+import { JoinTable } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'workflow-status-transition' })
@@ -54,4 +56,22 @@ export class WorkflowStatusTransition extends CBaseEntity {
     description: 'Estado de flujo de trabajo final',
   })
   finalWorkflowStatus: WorkflowStatus;
+
+  @ManyToMany(
+    () => TechLowType,
+    (tech: TechLowType) => tech.workflowStatusTransitions,
+  )
+  @JoinTable({
+    name: 'workflow-status-transitions_tech-low-types',
+    joinColumn: {
+      name: 'workflow_status_transitions_id',
+      referencedColumnName: 'id',
+    },
+    inverseJoinColumn: {
+      name: 'tech_low_type_id',
+      referencedColumnName: 'id',
+    },
+  })
+  @Field(() => [TechLowType], { nullable: true })
+  techLowTypes?: TechLowType[];
 }

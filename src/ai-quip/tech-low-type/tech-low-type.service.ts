@@ -4,6 +4,7 @@ import { UpdateTechLowTypeInput } from './dto/update-tech-low-type.input';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TechLowType } from './entities/tech-low-type.entity';
 import { DeleteResult, Repository } from 'typeorm';
+import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 
 @Injectable()
 export class TechLowTypeService {
@@ -18,6 +19,28 @@ export class TechLowTypeService {
 
   async findAll() {
     return await this.techLowTypeRepository.find();
+  }
+
+  async findAllPagination(paginate: PaginateDTO) {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      this.techLowTypeRepository.createQueryBuilder('techLowType'),
+      orSearchFields,
+      select,
+      reports,
+    );
   }
 
   async findOne(id: string) {

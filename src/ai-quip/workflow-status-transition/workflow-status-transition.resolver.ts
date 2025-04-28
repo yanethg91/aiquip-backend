@@ -42,6 +42,10 @@ export class WorkflowStatusTransitionResolver {
         key: 'workflowStatusTransition.finalWorkflowStatus',
         alias: 'finalWorkflowStatus',
       },
+      {
+        key: 'workflowStatusTransition.techLowTypes',
+        alias: 'techLowTypes',
+      },
     ];
     pagination.select = select;
     return this.workflowStatusTransitionService.findAllPagination(pagination);
