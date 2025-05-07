@@ -60,7 +60,7 @@ export class EquipmentEngine extends CBaseEntity {
   })
   equipment: Equipment;
 
-  @ManyToOne(() => EngineType, (e) => e.id, {
+  @ManyToOne(() => EngineType, (engineType) => engineType.engines, {
     onDelete: 'CASCADE',
     nullable: true,
   })

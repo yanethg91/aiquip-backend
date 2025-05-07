@@ -1,6 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
+import { EquipmentEngineDto } from 'src/ai-quip/equipment-content/equipment-engine/dto/equipment-engine.dto';
 
 @ObjectType()
 export class EngineTypeDto {
@@ -21,4 +22,8 @@ export class EngineTypeDto {
   })
   @AutoMap()
   initials: string;
+
+  @Field(() => [EquipmentEngineDto], { description: 'Motores asociados' })
+  @AutoMap()
+  engines: EquipmentEngineDto[];
 }
