@@ -39,7 +39,7 @@ export class RequestsForTechnicalDowngradesRules {
   static approvedByNull = false;
   static updatedDateNull = false;
   static repairsNumberNull = false;
-  static stoppageDateNull = false;
+  static stoppageDateNull = true;
   static estimatedRepairCostNull = false;
   static techEvaluationNull = false;
   static economicEvaluationNull = false;
