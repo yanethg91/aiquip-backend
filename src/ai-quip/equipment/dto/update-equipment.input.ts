@@ -3,6 +3,7 @@ import { Field, InputType, Int, PartialType } from '@nestjs/graphql';
 import {
   IsNotEmpty,
   IsNumber,
+  IsOptional,
   IsString,
   IsUUID,
   MaxLength,
@@ -63,7 +64,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @MaxLength(EquipmentRules.vinLength)
   @IsNotEmpty()
   @IsString()
-  vin: string;
+  vin?: string;
 
   @Field(() => String, {
     description: 'Matricula',
@@ -183,6 +184,14 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @ValidateIf((data) => data.observation != '')
   observation?: string;
 
+  @Field(() => Number, {
+    description: 'Capacidad del tanque',
+    nullable: EquipmentRules.tankCapacityNull,
+  })
+  @AutoMap()
+  @IsNumber()
+  tankCapacity?: number;
+
   @Field(() => String, {
     description: 'Clasificador del Equipo',
     nullable: EquipmentRules.classifierNull,
@@ -234,9 +243,9 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
     nullable: true,
   })
   @AutoMap()
-  @IsNotEmpty()
   @IsUUID()
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades;
+  @IsOptional()
+  technicalDowngradeRequest?: RequestsForTechnicalDowngrades;
 
   //RequestForTransferDowngrade
   @Field(() => String, {
@@ -244,7 +253,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
     nullable: true,
   })
   @AutoMap()
-  @IsNotEmpty()
   @IsUUID()
-  transferDowngradeRequest: RequestsForTransfersDowngrades;
+  @IsOptional()
+  transferDowngradeRequest?: RequestsForTransfersDowngrades;
 }

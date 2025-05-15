@@ -63,7 +63,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.vinNull,
   })
   @AutoMap()
-  vin: string;
+  vin?: string;
 
   @Column({
     type: 'varchar',
@@ -242,6 +242,18 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   observation?: string;
+
+  @Column({
+    type: 'varchar',
+    unique: EquipmentRules.tankCapacityUnique,
+    nullable: EquipmentRules.tankCapacityNull,
+  })
+  @Field(() => String, {
+    description: 'Capacidad del tanque',
+    nullable: EquipmentRules.tankCapacityNull,
+  })
+  @AutoMap()
+  tankCapacity?: number;
 
   @ManyToOne(() => Uom, (u) => u.uomWG, {
     onDelete: 'CASCADE',

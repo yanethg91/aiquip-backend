@@ -50,7 +50,7 @@ export class CreateEquipmentInput {
   @AutoMap()
   @MaxLength(EquipmentRules.vinLength)
   @IsString()
-  vin: string;
+  vin?: string;
 
   @Field(() => String, {
     description: 'Matricula',
@@ -169,6 +169,14 @@ export class CreateEquipmentInput {
   @IsString()
   @ValidateIf((data) => data.observation != '')
   observation?: string;
+
+  @Field(() => Number, {
+    description: 'Capacidad del tanque',
+    nullable: EquipmentRules.tankCapacityNull,
+  })
+  @AutoMap()
+  @IsNumber()
+  tankCapacity?: number;
 
   @Field(() => String, {
     description: 'Clasificador del Equipo',
