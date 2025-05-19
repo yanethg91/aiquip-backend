@@ -32,6 +32,7 @@ export class EquipmentRules {
   static equipmentTypeUnique = false;
   static countryUnique = false;
   static machinaryTypeUnique = false;
+  static tankCapacityUnique = false;
 
   // Length
   static numberLength = 10;
@@ -81,6 +82,7 @@ export class EquipmentRules {
   static countryNull = false;
   static machinaryTypeNull = false;
   static initialValueNull = false;
+  static tankCapacityNull = true;
 
   // Description
 

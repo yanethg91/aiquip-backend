@@ -38,7 +38,7 @@ export class EquipmentDto {
     description: 'VIN',
   })
   @AutoMap()
-  vin: string;
+  vin?: string;
 
   @Field(() => String, {
     description: 'Matricula',
@@ -146,6 +146,12 @@ export class EquipmentDto {
   @AutoMap()
   observation?: string;
 
+  @Field(() => String, {
+    description: 'Capacidad del tanque',
+  })
+  @AutoMap()
+  tankCapacity?: number;
+
   @Field({
     description: 'Clasificacion del Equipo',
     nullable: false,
@@ -212,7 +218,7 @@ export class EquipmentDto {
     nullable: true,
   })
   @AutoMap()
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades;
+  technicalDowngradeRequest?: RequestsForTechnicalDowngrades;
 
   //RequestForTransferDowngrade
   @Field(() => RequestsForTransfersDowngrades, {
@@ -220,5 +226,5 @@ export class EquipmentDto {
     nullable: true,
   })
   @AutoMap()
-  transferDowngradeRequest: RequestsForTransfersDowngrades;
+  transferDowngradeRequest?: RequestsForTransfersDowngrades;
 }
