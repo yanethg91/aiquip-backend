@@ -120,6 +120,9 @@ type EngineType {
 
   """Iniciales del motor."""
   initials: String!
+
+  """Motores"""
+  engines: [EquipmentEngine!]!
 }
 
 type UomSystem {
@@ -690,7 +693,7 @@ type RequestsForTechnicalDowngrades {
   repairsNumber: Float!
 
   """Fecha de paralización."""
-  stoppageDate: String!
+  stoppageDate: String
 
   """Costo estimado de la reparación."""
   estimatedRepairCost: Float!
@@ -987,6 +990,9 @@ type Equipment {
 
   """Observaciones"""
   observation: String
+
+  """Capacidad del tanque"""
+  tankCapacity: String
 
   """Unidad de Medida del Peso Bruto"""
   uomWG: Uom
@@ -1575,6 +1581,23 @@ type DowngradeComponentPaginationDtoOut {
   items: [DowngradeComponentDto!]!
 }
 
+type EquipmentEngineDto {
+  """Equipment Engine serial number"""
+  serialNumber: String!
+
+  """Equipment Engine voltaje"""
+  brandModel: String!
+
+  """Equipment Engine cantidad"""
+  power: Int!
+
+  """Equipment Engine unit of measurement"""
+  uom: String!
+
+  """Equipment Engine engine type"""
+  engineType: EngineTypeDto!
+}
+
 type EngineTypeDto {
   """EngineType id database column. Type: string"""
   id: String!
@@ -1584,6 +1607,9 @@ type EngineTypeDto {
 
   """Iniciales del motor."""
   initials: String!
+
+  """Motores asociados"""
+  engines: [EquipmentEngineDto!]!
 }
 
 type EngineTypePaginationDtoOut {
@@ -1736,6 +1762,9 @@ type EquipmentDto {
 
   """Observaciones"""
   observation: String!
+
+  """Capacidad del tanque"""
+  tankCapacity: String!
 
   """Clasificacion del Equipo"""
   classifier: EquipmentClassifier!
@@ -2850,6 +2879,9 @@ input CreateEquipmentInput {
   """Observaciones"""
   observation: String
 
+  """Capacidad del tanque"""
+  tankCapacity: Float
+
   """Clasificador del Equipo"""
   classifier: String!
 
@@ -2959,6 +2991,9 @@ input UpdateEquipmentInput {
 
   """Observaciones"""
   observation: String
+
+  """Capacidad del tanque"""
+  tankCapacity: Float
 
   """Clasificador del Equipo"""
   classifier: String!
@@ -3277,7 +3312,7 @@ input CreateRequestsForTechnicalDowngradesInput {
   repairsNumber: Float!
 
   """Fecha de paralización."""
-  stoppageDate: String!
+  stoppageDate: String
 
   """Costo estimado de la reparación."""
   estimatedRepairCost: Float!
