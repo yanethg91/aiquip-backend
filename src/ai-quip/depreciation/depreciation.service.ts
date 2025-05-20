@@ -24,9 +24,6 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     this.equipmentRepository = connection.getRepository(Equipment);
   }
 
-  // @Cron('*/13 * * * * *', {
-  //   name: 'daily-depreciation',
-  // })
   @Cron(CronExpression.EVERY_10_MINUTES, { name: 'daily-depreciation' })
   async handleDailyCronTask(): Promise<boolean> {
     console.log('Ejecutando depreciación cada 10 minutos ...');
@@ -246,7 +243,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
           if (equipment) {
             if (residualValue <= 0) {
               equipment.isBlocked = true;
-              this.equipmentRepository.save(equipment);
+              await this.equipmentRepository.save(equipment);
             }
           }
         }

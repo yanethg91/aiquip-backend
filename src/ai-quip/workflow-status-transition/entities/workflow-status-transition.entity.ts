@@ -4,39 +4,11 @@ import { Column, Entity, ManyToMany, ManyToOne } from 'typeorm';
 import { WorkflowStatus } from '../../workflow-status/entities/workflow-status.entity';
 import { TechLowType } from '../../tech-low-type/entities/tech-low-type.entity';
 import { JoinTable } from 'typeorm';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()
 @Entity({ name: 'workflow-status-transition' })
 export class WorkflowStatusTransition extends CBaseEntity {
-  @Column({ type: 'boolean', nullable: true })
-  @Field(() => Boolean, { description: 'Baja técnica', nullable: true })
-  techDischarge: boolean;
-
-  @Column({ type: 'boolean', nullable: true })
-  @Field(() => Boolean, {
-    description: 'Traslado a empresa externa',
-    nullable: true,
-  })
-  transfExtStructure: boolean;
-
-  @Column({ type: 'boolean', nullable: true })
-  @Field(() => Boolean, { description: 'Traslado a otro OSDE', nullable: true })
-  transfAnotherOsde: boolean;
-
-  @Column({ type: 'boolean', nullable: true })
-  @Field(() => Boolean, {
-    description: 'Traslado a empresa del mismo OSDE',
-    nullable: true,
-  })
-  transfStructureSameOsde: boolean;
-
-  @Column({ type: 'boolean', nullable: true })
-  @Field(() => Boolean, {
-    description: 'Traslado a UEB de la misma empresa',
-    nullable: true,
-  })
-  transfUebSameStructure: boolean;
-
   @ManyToOne(
     () => WorkflowStatus,
     (wfs: WorkflowStatus) => wfs.initialWorkflowStatusTransitions,
@@ -74,4 +46,22 @@ export class WorkflowStatusTransition extends CBaseEntity {
   })
   @Field(() => [TechLowType], { nullable: true })
   techLowTypes?: TechLowType[];
+
+  @ManyToMany(
+    () => LegalPerson,
+    (legalPerson: LegalPerson) => legalPerson.workflowStatusTransitions,
+  )
+  @JoinTable({
+    name: 'workflow-status-transitions_legal-persons',
+    joinColumn: {
+      name: 'workflow_status_transition_id',
+      referencedColumnName: 'id',
+    },
+    inverseJoinColumn: {
+      name: 'legal_person_id',
+      referencedColumnName: 'id',
+    },
+  })
+  @Field(() => [LegalPerson], { nullable: true })
+  legalPersons?: LegalPerson[];
 }
