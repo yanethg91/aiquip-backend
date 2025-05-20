@@ -860,6 +860,75 @@ type RequestsForTransfersDowngrades {
   state: RequestForDowngradeState!
 }
 
+type WorkflowStatus {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre completo del estado de flujo de trabajo"""
+  name: String!
+  initialWorkflowStatusTransitions: [WorkflowStatusTransition!]
+  finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
+}
+
+type TechLowType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+  name: String!
+  workflowStatusTransitions: [WorkflowStatusTransition!]
+}
+
+type WorkflowStatusTransition {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Estado de flujo de trabajo inicial"""
+  initialWorkflowStatus: WorkflowStatus!
+
+  """Estado de flujo de trabajo final"""
+  finalWorkflowStatus: WorkflowStatus!
+  techLowTypes: [TechLowType!]
+  legalPersons: [LegalPerson!]
+}
+
 type LegalPerson {
   """id column"""
   id: String!
@@ -921,6 +990,7 @@ type LegalPerson {
 
   """Relación de recepción."""
   transferRequestsReceived: RequestsForTransfersDowngrades!
+  workflowStatusTransitions: [WorkflowStatusTransition!]
 }
 
 type Equipment {
@@ -1313,89 +1383,6 @@ type FuelType {
   name: String!
 }
 
-type TechLowType {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-  name: String!
-  workflowStatusTransitions: [WorkflowStatusTransition!]
-}
-
-type WorkflowStatusTransition {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Baja técnica"""
-  techDischarge: Boolean
-
-  """Traslado a empresa externa"""
-  transfExtStructure: Boolean
-
-  """Traslado a otro OSDE"""
-  transfAnotherOsde: Boolean
-
-  """Traslado a empresa del mismo OSDE"""
-  transfStructureSameOsde: Boolean
-
-  """Traslado a UEB de la misma empresa"""
-  transfUebSameStructure: Boolean
-
-  """Estado de flujo de trabajo inicial"""
-  initialWorkflowStatus: WorkflowStatus!
-
-  """Estado de flujo de trabajo final"""
-  finalWorkflowStatus: WorkflowStatus!
-  techLowTypes: [TechLowType!]
-}
-
-type WorkflowStatus {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre completo del estado de flujo de trabajo"""
-  name: String!
-  initialWorkflowStatusTransitions: [WorkflowStatusTransition!]
-  finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
-}
-
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -1550,6 +1537,7 @@ type LegalPersonEquipmentCountModel {
 
   """Relación de recepción."""
   transferRequestsReceived: RequestsForTransfersDowngrades!
+  workflowStatusTransitions: [WorkflowStatusTransition!]
 }
 
 type DowngradeComponentStateDto {
@@ -2343,6 +2331,7 @@ type Query {
   getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
   getOneUomSystem(id: String!): UomSystem!
   findAllPaginationLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  findOneLegalPersonById(id: String!): LegalPerson!
   findLegalPersonParent(legalPersonId: String!): [LegalPerson!]!
   findLegalPersonOrganismParent(legalPersonId: String!): LegalPerson!
   findLegalPersonChildrens(ids: [String!]!): [LegalPerson!]!
@@ -2607,9 +2596,9 @@ type Mutation {
   createWorkflowStatus(createWorkflowStatusInput: CreateWorkflowStatusInput!): Boolean!
   updateWorkflowStatus(updateWorkflowStatusInput: UpdateWorkflowStatusInput!): Boolean!
   removeWorkflowStatus(ids: [String!]!): Boolean!
-  createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
-  updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
-  removeWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
+  createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): Boolean!
+  updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): Boolean!
+  removeWorkflowStatusTransition(id: String!): Boolean!
   createTechLowType(createTechLowTypeInput: CreateTechLowTypeInput!): Boolean!
   updateTechLowType(updateTechLowTypeInput: UpdateTechLowTypeInput!): TechLowType!
   removeTechLowType(id: String!): TechLowType!
@@ -3492,39 +3481,23 @@ input UpdateWorkflowStatusInput {
 }
 
 input CreateWorkflowStatusTransitionInput {
-  """Traslado a otro OSDE"""
-  transfAnotherOsde: Boolean
-
-  """Traslado a empresa del mismo OSDE"""
-  transfStructureSameOsde: Boolean
-
-  """Traslado a UEB de la misma empresa"""
-  transfUebSameStructure: Boolean
-
   """Estado de flujo de trabajo inicial"""
   initialWorkflowStatusId: String!
 
   """Estado de flujo de trabajo final"""
   finalWorkflowStatusId: String!
   techLowTypeIds: [String!]
+  legalPersonIds: [String!]
 }
 
 input UpdateWorkflowStatusTransitionInput {
-  """Traslado a otro OSDE"""
-  transfAnotherOsde: Boolean
-
-  """Traslado a empresa del mismo OSDE"""
-  transfStructureSameOsde: Boolean
-
-  """Traslado a UEB de la misma empresa"""
-  transfUebSameStructure: Boolean
-
   """Estado de flujo de trabajo inicial"""
   initialWorkflowStatusId: String!
 
   """Estado de flujo de trabajo final"""
   finalWorkflowStatusId: String!
   techLowTypeIds: [String!]
+  legalPersonIds: [String!]
   id: Int!
 }
 

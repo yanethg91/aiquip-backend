@@ -24,6 +24,11 @@ export class LegalPersonResolver {
     return this.service.findAll(paginationDto);
   }
 
+  @Query(() => LegalPerson, { name: 'findOneLegalPersonById' })
+  findOneById(@Args('id') id: string): Promise<LegalPerson> {
+    return this.service.findOneById(id);
+  }
+
   @Query(() => [LegalPerson], {
     name: 'findLegalPersonParent',
   })

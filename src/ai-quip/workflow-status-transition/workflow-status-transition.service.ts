@@ -1,30 +1,132 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { CreateWorkflowStatusTransitionInput } from './dto/create-workflow-status-transition.input';
 import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-status-transition.input';
-import {
-  CrudServiceBase,
-  PaginateDTO,
-  Pagination,
-} from '@ai-package/nest-common';
+import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+import { DeleteResult, Repository } from 'typeorm';
 import { PaginationWorkflowStatusTransitionDto } from './dto/pagination-workflow-status-transition.dto';
+import { WorkflowStatus } from '../workflow-status/entities/workflow-status.entity';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
-export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowStatusTransition> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
-    super(connection.getRepository(WorkflowStatusTransition));
-  }
+export class WorkflowStatusTransitionService {
+  constructor(
+    @InjectRepository(WorkflowStatusTransition)
+    private readonly workflowStatusTransitionRepository: Repository<WorkflowStatusTransition>,
+    @InjectRepository(WorkflowStatus)
+    private readonly workflowStatusRepository: Repository<WorkflowStatus>,
+    @InjectRepository(LegalPerson)
+    private readonly legalPersonRepository: Repository<LegalPerson>,
+    @InjectRepository(TechLowType)
+    private readonly techLowTypeRepository: Repository<TechLowType>,
+  ) {}
 
-  create(
+  async create(
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
-  ) {
-    return 'This action adds a new workflowStatusTransition';
+  ): Promise<boolean> {
+    const {
+      initialWorkflowStatusId,
+      finalWorkflowStatusId,
+      legalPersonIds,
+      techLowTypeIds,
+    } = createWorkflowStatusTransitionInput;
+    const workflowStatusTransition: WorkflowStatusTransition =
+      new WorkflowStatusTransition();
+
+    if (techLowTypeIds) {
+      for (const techLowTypeId of techLowTypeIds) {
+        const techEntity: TechLowType =
+          await this.techLowTypeRepository.findOne({
+            where: { id: techLowTypeId },
+          });
+        if (techEntity) {
+          workflowStatusTransition.techLowTypes.push(techEntity);
+          if (
+            !techEntity.workflowStatusTransitions ||
+            techEntity.workflowStatusTransitions.length == 0
+          ) {
+            techEntity.workflowStatusTransitions = [];
+          }
+          techEntity.workflowStatusTransitions.push(workflowStatusTransition);
+          await this.techLowTypeRepository.save(techEntity);
+        }
+      }
+    }
+
+    if (legalPersonIds) {
+      for (const legalPersonId of legalPersonIds) {
+        const legalPersonEntity: LegalPerson =
+          await this.legalPersonRepository.findOne({
+            where: { id: legalPersonId },
+          });
+        if (legalPersonEntity) {
+          workflowStatusTransition.legalPersons.push(legalPersonEntity);
+          if (
+            !legalPersonEntity.workflowStatusTransitions ||
+            legalPersonEntity.workflowStatusTransitions.length == 0
+          ) {
+            legalPersonEntity.workflowStatusTransitions = [];
+          }
+          legalPersonEntity.workflowStatusTransitions.push(
+            workflowStatusTransition,
+          );
+          await this.legalPersonRepository.save(legalPersonEntity);
+        }
+      }
+    }
+
+    if (initialWorkflowStatusId) {
+      const initWFStatus: WorkflowStatus =
+        await this.workflowStatusRepository.findOne({
+          where: { id: initialWorkflowStatusId },
+        });
+      if (initWFStatus) {
+        workflowStatusTransition.initialWorkflowStatus = initWFStatus;
+        if (
+          !initWFStatus.initialWorkflowStatusTransitions ||
+          initWFStatus.initialWorkflowStatusTransitions.length == 0
+        ) {
+          initWFStatus.initialWorkflowStatusTransitions = [];
+        }
+        initWFStatus.initialWorkflowStatusTransitions.push(
+          workflowStatusTransition,
+        );
+        await this.workflowStatusRepository.save(initWFStatus);
+      }
+    }
+
+    if (finalWorkflowStatusId) {
+      const finalWFStatus: WorkflowStatus =
+        await this.workflowStatusRepository.findOne({
+          where: { id: finalWorkflowStatusId },
+        });
+      if (finalWFStatus) {
+        workflowStatusTransition.finalWorkflowStatus = finalWFStatus;
+        if (
+          !finalWFStatus.finalWorkflowStatusTransitions ||
+          finalWFStatus.finalWorkflowStatusTransitions.length == 0
+        ) {
+          finalWFStatus.finalWorkflowStatusTransitions = [];
+        }
+        finalWFStatus.finalWorkflowStatusTransitions.push(
+          workflowStatusTransition,
+        );
+
+        await this.workflowStatusRepository.save(finalWFStatus);
+      }
+    }
+
+    await this.workflowStatusTransitionRepository.save(
+      workflowStatusTransition,
+    );
+
+    return true;
   }
 
-  findAll() {
-    return `This action returns all workflowStatusTransition`;
+  async findAll(): Promise<WorkflowStatusTransition[]> {
+    return await this.workflowStatusTransitionRepository.find();
   }
 
   async findAllPagination(
@@ -45,26 +147,129 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
       take,
       searchFields,
       sortField,
-      this.connection
-        .getRepository(WorkflowStatusTransition)
-        .createQueryBuilder('workflowStatusTransition'),
+      this.workflowStatusTransitionRepository.createQueryBuilder(
+        'workflowStatusTransition',
+      ),
       orSearchFields,
       select,
       reports,
     );
   }
 
-  findOne(id: string) {
-    return `This action returns a #${id} workflowStatusTransition`;
+  async findOne(id: string): Promise<WorkflowStatusTransition> {
+    return await this.workflowStatusTransitionRepository.findOne({
+      where: { id: id },
+    });
   }
 
-  update(
+  async update(
     updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
   ) {
+    const {
+      id,
+      techLowTypeIds,
+      initialWorkflowStatusId,
+      finalWorkflowStatusId,
+      legalPersonIds,
+    } = updateWorkflowStatusTransitionInput;
+    const workflowStatusTransition: WorkflowStatusTransition =
+      await this.workflowStatusTransitionRepository.findOne({
+        where: { id: id },
+      });
+
+    if (techLowTypeIds) {
+      for (const techLowTypeId of techLowTypeIds) {
+        const techEntity: TechLowType =
+          await this.techLowTypeRepository.findOne({
+            where: { id: techLowTypeId },
+          });
+        if (techEntity) {
+          workflowStatusTransition.techLowTypes.push(techEntity);
+          if (
+            !techEntity.workflowStatusTransitions ||
+            techEntity.workflowStatusTransitions.length == 0
+          ) {
+            techEntity.workflowStatusTransitions = [];
+          }
+          techEntity.workflowStatusTransitions.push(workflowStatusTransition);
+          await this.techLowTypeRepository.save(techEntity);
+        }
+      }
+    }
+
+    if (legalPersonIds) {
+      for (const legalPersonId of legalPersonIds) {
+        const legalPersonEntity: LegalPerson =
+          await this.legalPersonRepository.findOne({
+            where: { id: legalPersonId },
+          });
+        if (legalPersonEntity) {
+          workflowStatusTransition.legalPersons.push(legalPersonEntity);
+          if (
+            !legalPersonEntity.workflowStatusTransitions ||
+            legalPersonEntity.workflowStatusTransitions.length == 0
+          ) {
+            legalPersonEntity.workflowStatusTransitions = [];
+          }
+          legalPersonEntity.workflowStatusTransitions.push(
+            workflowStatusTransition,
+          );
+          await this.legalPersonRepository.save(legalPersonEntity);
+        }
+      }
+    }
+
+    if (initialWorkflowStatusId) {
+      const initWFStatus: WorkflowStatus =
+        await this.workflowStatusRepository.findOne({
+          where: { id: initialWorkflowStatusId },
+        });
+      if (initWFStatus) {
+        workflowStatusTransition.initialWorkflowStatus = initWFStatus;
+        if (
+          !initWFStatus.initialWorkflowStatusTransitions ||
+          initWFStatus.initialWorkflowStatusTransitions.length == 0
+        ) {
+          initWFStatus.initialWorkflowStatusTransitions = [];
+        }
+        initWFStatus.initialWorkflowStatusTransitions.push(
+          workflowStatusTransition,
+        );
+        await this.workflowStatusRepository.save(initWFStatus);
+      }
+    }
+
+    if (finalWorkflowStatusId) {
+      const finalWFStatus: WorkflowStatus =
+        await this.workflowStatusRepository.findOne({
+          where: { id: finalWorkflowStatusId },
+        });
+      if (finalWFStatus) {
+        workflowStatusTransition.finalWorkflowStatus = finalWFStatus;
+        if (
+          !finalWFStatus.finalWorkflowStatusTransitions ||
+          finalWFStatus.finalWorkflowStatusTransitions.length == 0
+        ) {
+          finalWFStatus.finalWorkflowStatusTransitions = [];
+        }
+        finalWFStatus.finalWorkflowStatusTransitions.push(
+          workflowStatusTransition,
+        );
+
+        await this.workflowStatusRepository.save(finalWFStatus);
+      }
+    }
+
+    await this.workflowStatusTransitionRepository.save(
+      workflowStatusTransition,
+    );
+
     return true;
   }
 
-  remove(id: string) {
-    return `This action removes a #${id} workflowStatusTransition`;
+  async remove(id: string): Promise<boolean> {
+    const result: DeleteResult =
+      await this.workflowStatusTransitionRepository.delete(id);
+    return result.affected > 0;
   }
 }
