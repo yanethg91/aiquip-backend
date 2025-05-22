@@ -3498,7 +3498,7 @@ input UpdateWorkflowStatusTransitionInput {
   finalWorkflowStatusId: String!
   techLowTypeIds: [String!]
   legalPersonIds: [String!]
-  id: Int!
+  id: String!
 }
 
 input CreateTechLowTypeInput {
