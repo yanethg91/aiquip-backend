@@ -36,6 +36,7 @@ export class WorkflowStatusTransitionService {
       new WorkflowStatusTransition();
 
     if (techLowTypeIds) {
+      workflowStatusTransition.techLowTypes = [];
       for (const techLowTypeId of techLowTypeIds) {
         const techEntity: TechLowType =
           await this.techLowTypeRepository.findOne({
@@ -56,6 +57,7 @@ export class WorkflowStatusTransitionService {
     }
 
     if (legalPersonIds) {
+      workflowStatusTransition.legalPersons = [];
       for (const legalPersonId of legalPersonIds) {
         const legalPersonEntity: LegalPerson =
           await this.legalPersonRepository.findOne({
@@ -118,6 +120,11 @@ export class WorkflowStatusTransitionService {
       }
     }
 
+    console.log(
+      'WorkflowStatusTransition a guardar en BD...',
+      workflowStatusTransition,
+    );
+
     await this.workflowStatusTransitionRepository.save(
       workflowStatusTransition,
     );
@@ -175,15 +182,24 @@ export class WorkflowStatusTransitionService {
     const workflowStatusTransition: WorkflowStatusTransition =
       await this.workflowStatusTransitionRepository.findOne({
         where: { id: id },
+        relations: ['techLowTypes', 'legalPersons'],
       });
 
     if (techLowTypeIds) {
+      if (
+        !workflowStatusTransition.techLowTypes ||
+        workflowStatusTransition.techLowTypes.length == 0
+      ) {
+        workflowStatusTransition.techLowTypes = [];
+      }
+
       for (const techLowTypeId of techLowTypeIds) {
         const techEntity: TechLowType =
           await this.techLowTypeRepository.findOne({
             where: { id: techLowTypeId },
           });
         if (techEntity) {
+          workflowStatusTransition.techLowTypes = [];
           workflowStatusTransition.techLowTypes.push(techEntity);
           if (
             !techEntity.workflowStatusTransitions ||
@@ -198,6 +214,13 @@ export class WorkflowStatusTransitionService {
     }
 
     if (legalPersonIds) {
+      if (
+        !workflowStatusTransition.legalPersons ||
+        workflowStatusTransition.legalPersons.length == 0
+      ) {
+        workflowStatusTransition.legalPersons = [];
+      }
+
       for (const legalPersonId of legalPersonIds) {
         const legalPersonEntity: LegalPerson =
           await this.legalPersonRepository.findOne({

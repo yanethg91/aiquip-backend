@@ -5,7 +5,7 @@ import { InputType, Field, Int, PartialType } from '@nestjs/graphql';
 export class UpdateWorkflowStatusTransitionInput extends PartialType(
   CreateWorkflowStatusTransitionInput,
 ) {
-  @Field(() => Int)
+  @Field(() => String)
   id: string;
 
   @Field(() => String, {
