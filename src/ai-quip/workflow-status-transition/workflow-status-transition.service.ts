@@ -1,18 +1,26 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { CreateWorkflowStatusTransitionInput } from './dto/create-workflow-status-transition.input';
 import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-status-transition.input';
-import { PaginateDTO, Pagination } from '@ai-package/nest-common';
+import {
+  CrudServiceBase,
+  PaginateDTO,
+  Pagination,
+  ValidatorsCustom,
+} from '@ai-package/nest-common';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
-import { DeleteResult, Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { PaginationWorkflowStatusTransitionDto } from './dto/pagination-workflow-status-transition.dto';
 import { WorkflowStatus } from '../workflow-status/entities/workflow-status.entity';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 import { InjectRepository } from '@nestjs/typeorm';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 
 @Injectable()
-export class WorkflowStatusTransitionService {
+export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowStatusTransition> {
   constructor(
+    @Inject(DATA_CONNECTION)
+    private connection: DataSource,
     @InjectRepository(WorkflowStatusTransition)
     private readonly workflowStatusTransitionRepository: Repository<WorkflowStatusTransition>,
     @InjectRepository(WorkflowStatus)
@@ -21,7 +29,9 @@ export class WorkflowStatusTransitionService {
     private readonly legalPersonRepository: Repository<LegalPerson>,
     @InjectRepository(TechLowType)
     private readonly techLowTypeRepository: Repository<TechLowType>,
-  ) {}
+  ) {
+    super(connection.getRepository(WorkflowStatusTransition));
+  }
 
   async create(
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
@@ -290,9 +300,24 @@ export class WorkflowStatusTransitionService {
     return true;
   }
 
-  async remove(id: string): Promise<boolean> {
-    const result: DeleteResult =
-      await this.workflowStatusTransitionRepository.delete(id);
-    return result.affected > 0;
+  async remove(ids: string[]): Promise<boolean> {
+    ValidatorsCustom.emptyArray(ids);
+
+    let leftId: WorkflowStatusTransition[] = await this.findByIds(ids, true);
+    leftId = this.excludeWithRelations(leftId, [
+      'initialWorkflowStatus',
+      'finalWorkflowStatus',
+      'techLowTypes',
+      'legalPersons',
+    ]);
+
+    ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+
+    await this.connection
+      .getRepository(WorkflowStatusTransition)
+      .delete(leftId.map((data) => data.id));
+
+    ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+    return true;
   }
 }

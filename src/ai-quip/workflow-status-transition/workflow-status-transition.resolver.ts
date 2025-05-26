@@ -70,10 +70,10 @@ export class WorkflowStatusTransitionResolver {
     );
   }
 
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, { name: 'deleteWorkflowStatusTransitions' })
   removeWorkflowStatusTransition(
-    @Args('id', { type: () => String }) id: string,
+    @Args('ids', { type: () => [String] }) ids: string[],
   ): Promise<boolean> {
-    return this.workflowStatusTransitionService.remove(id);
+    return this.workflowStatusTransitionService.remove(ids);
   }
 }

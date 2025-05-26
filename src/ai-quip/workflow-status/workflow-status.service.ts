@@ -99,7 +99,13 @@ export class WorkflowStatusService extends CrudServiceBase<WorkflowStatus> {
 
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-    const leftId: WorkflowStatus[] = await this.findByIds(ids, true);
+    let leftId: WorkflowStatus[] = await this.findByIds(ids, true);
+
+    leftId = this.excludeWithRelations(leftId, [
+      'initialWorkflowStatusTransitions',
+      'finalWorkflowStatusTransitions',
+    ]);
+
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
     await this.connection
