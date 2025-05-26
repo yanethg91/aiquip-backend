@@ -2382,6 +2382,7 @@ type Query {
   findAllTechLowType: [TechLowType!]!
   findAllPaginatedTechLowTypes(paginationDto: PaginateDTO!): PaginationTechLowTypeDto!
   findOneTechLowType(id: String!): TechLowType!
+  findOneTechLowTypeByName(name: String!): TechLowType!
 }
 
 input PaginateDTO {
