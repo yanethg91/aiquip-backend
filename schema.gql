@@ -2598,7 +2598,7 @@ type Mutation {
   removeWorkflowStatus(ids: [String!]!): Boolean!
   createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): Boolean!
   updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): Boolean!
-  removeWorkflowStatusTransition(id: String!): Boolean!
+  deleteWorkflowStatusTransitions(ids: [String!]!): Boolean!
   createTechLowType(createTechLowTypeInput: CreateTechLowTypeInput!): Boolean!
   updateTechLowType(updateTechLowTypeInput: UpdateTechLowTypeInput!): TechLowType!
   removeTechLowType(id: String!): TechLowType!
