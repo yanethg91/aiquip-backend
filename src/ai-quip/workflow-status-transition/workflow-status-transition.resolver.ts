@@ -48,6 +48,10 @@ export class WorkflowStatusTransitionResolver {
         key: 'workflowStatusTransition.techLowTypes',
         alias: 'techLowTypes',
       },
+      {
+        key: 'workflowStatusTransition.legalPersons',
+        alias: 'legalPersons',
+      },
     ];
     pagination.select = select;
     return this.workflowStatusTransitionService.findAllPagination(pagination);
