@@ -5,6 +5,7 @@ import { GeneralMessages } from '../../../config/util/messages/general.messages'
 import { EquipmentDto } from '../../equipment/dto/equipment.dto';
 import { RequestForDowngradeStateDto } from '../../request-for-downgrade-state/dto/request-for-downgrade-state.dto';
 import { PersonPositionDto } from '../../person-position/dto/person-position.dto';
+import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
 
 @ObjectType()
 export class RequestsForTechnicalDowngradesDto {
@@ -212,6 +213,14 @@ export class RequestsForTechnicalDowngradesDto {
   })
   @AutoMap()
   approvedBy: PersonPositionDto;
+
+  //DowngradeType
+  @Field(() => TechLowType, {
+    description: RequestsForTechnicalDowngradesRules.downgradeTypeDesciption,
+    nullable: false,
+  })
+  @AutoMap()
+  downgradeType: TechLowType;
 
   //State
   @Field(() => RequestForDowngradeStateDto, {

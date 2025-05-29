@@ -4,8 +4,8 @@ import { RequestsForTransfersDowngradesRules } from '../../../config/rules/reque
 import { IsNotEmpty, IsUUID } from 'class-validator';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
-import { TransferDowngradeType } from '../../transfer-downgrade-type/entities/transfer-downgrade-type.entity';
 import { Province } from '../../province/entities/province.entity';
+import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
 
 @InputType()
 export class CreateRequestsForTransfersDowngradesInput {
@@ -118,7 +118,7 @@ export class CreateRequestsForTransfersDowngradesInput {
   @IsUUID()
   receivingLegalPerson: RequestForDowngradeState;
 
-  //TypeOfTransfer
+  //DowngradeType
   @Field(() => String, {
     description: RequestsForTransfersDowngradesRules.typeOfTranferDescription,
     nullable: RequestsForTransfersDowngradesRules.typeOfTransferNull,
@@ -126,7 +126,7 @@ export class CreateRequestsForTransfersDowngradesInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  typeOfTransfer: TransferDowngradeType;
+  downgradeType: TechLowType;
 
   //State
   @Field(() => String, {

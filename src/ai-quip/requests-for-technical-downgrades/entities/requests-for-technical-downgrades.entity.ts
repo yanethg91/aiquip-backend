@@ -6,6 +6,7 @@ import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/reque
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 import { PersonPosition } from '../../person-position/entities/person-position.entity';
+import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
 
 @ObjectType()
 @Entity({ name: 'requests_for_technical_downgrades' })
@@ -387,4 +388,16 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   })
   @AutoMap()
   state: RequestForDowngradeState;
+
+  //DowngradeType
+  @ManyToOne(
+    () => TechLowType,
+    (downgradeType) => downgradeType.requestForTechnicalDowngrades,
+  )
+  @JoinColumn({ name: 'lowType_id' })
+  @Field(() => TechLowType, {
+    description: 'Tipo de baja',
+  })
+  @AutoMap()
+  downgradeType: TechLowType;
 }

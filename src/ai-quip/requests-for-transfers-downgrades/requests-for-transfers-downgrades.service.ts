@@ -54,7 +54,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
           'issuingLegalPerson',
           'receivingLegalPerson',
           'state',
-          'typeOfTransfer',
+          'downgradeType',
           'equipment',
         ],
       });
