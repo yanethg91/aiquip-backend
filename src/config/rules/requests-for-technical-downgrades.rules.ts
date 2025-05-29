@@ -101,5 +101,6 @@ export class RequestsForTechnicalDowngradesRules {
 
   static equipmentDescription = 'Equipo al que está asociada la baja ténica';
   static stateDesciption = 'Estado de la solicitud de baja.';
+  static downgradeTypeDesciption = 'Tipo de baja.';
   // DefaultValue
 }
