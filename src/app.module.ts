@@ -45,7 +45,6 @@ import { MunicipalityModule } from './ai-quip/municipality/municipality.module';
 import { FavoriteModule } from './ai-quip/favorite/favorite.module';
 import { RequestsForTechnicalDowngradesModule } from './ai-quip/requests-for-technical-downgrades/requests-for-technical-downgrades.module';
 import { RequestForDowngradeStateModule } from './ai-quip/request-for-downgrade-state/request-for-downgrade-state.module';
-import { TransferDowngradeTypeModule } from './ai-quip/transfer-downgrade-type/transfer-downgrade-type.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { WorkflowStatusModule } from './ai-quip/workflow-status/workflow-status.module';
 import { WorkflowStatusTransitionModule } from './ai-quip/workflow-status-transition/workflow-status-transition.module';
@@ -112,7 +111,6 @@ import { TechLowTypeModule } from './ai-quip/tech-low-type/tech-low-type.module'
     MunicipalityModule,
     FavoriteModule,
     RequestForDowngradeStateModule,
-    TransferDowngradeTypeModule,
     WorkflowStatusModule,
     WorkflowStatusTransitionModule,
     TechLowTypeModule,
