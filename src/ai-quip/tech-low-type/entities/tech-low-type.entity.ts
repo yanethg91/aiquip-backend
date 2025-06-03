@@ -52,7 +52,7 @@ export class TechLowType extends CBaseEntity {
   @AutoMap()
   requestForTechnicalDowngrades: RequestsForTechnicalDowngrades[];
 
-  @Column({ type: 'int', nullable: true })
+  @Column({ type: 'int', nullable: true, name: 'type_id' })
   @Field(() => Int, { nullable: true })
   @AutoMap()
   typeId?: number;
