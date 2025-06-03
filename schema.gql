@@ -672,6 +672,7 @@ type WorkflowStatus {
   name: String!
   initialWorkflowStatusTransitions: [WorkflowStatusTransition!]
   finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
+  typeId: Int
 }
 
 type WorkflowStatusTransition {
@@ -2350,6 +2351,7 @@ type Query {
   findAllWorkflowStatus: [WorkflowStatus!]!
   findAllPaginatedWorkflowStatus(paginationDto: PaginateDTO!): PaginationWorkflowStatusDto!
   findOneWorkflowStatus(id: String!): WorkflowStatus!
+  findOneWorkflowStatusByTypeId(typeId: Float!): WorkflowStatus!
   findAllWorkflowStatusTransitions: [WorkflowStatusTransition!]!
   findAllPaginatedWorkflowStatusTransitions(paginationDto: PaginateDTO!): PaginationWorkflowStatusTransitionDto!
   findOneWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
@@ -3432,11 +3434,13 @@ input UpdateRequestForDowngradeStateInput {
 input CreateWorkflowStatusInput {
   """Nombre del estado de flujo de trabajo"""
   name: String!
+  typeId: Int
 }
 
 input UpdateWorkflowStatusInput {
   """Nombre completo del estado técnico"""
   name: String
+  typeId: Int
 
   """TechnicalState id database column. Type: string"""
   id: String!
