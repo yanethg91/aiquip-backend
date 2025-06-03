@@ -4,10 +4,10 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity, JoinColumn, ManyToOne, OneToOne } from 'typeorm';
 import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
 import { Equipment } from '../../equipment/entities/equipment.entity';
-import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { Province } from '../../province/entities/province.entity';
 import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
 
 @ObjectType()
 @Entity({ name: 'requests_for_transfers_downgrades' })
@@ -211,13 +211,13 @@ export class RequestsForTransfersDowngrades extends CBaseEntity {
 
   //State
   @ManyToOne(
-    () => RequestForDowngradeState,
+    () => WorkflowStatus,
     (state) => state.requestsForTransfersDowngrades,
   )
   @JoinColumn({ name: 'state_id' })
-  @Field(() => RequestForDowngradeState, {
+  @Field(() => WorkflowStatus, {
     description: 'Estado de la solicitud de baja',
   })
   @AutoMap()
-  state: RequestForDowngradeState;
+  state: WorkflowStatus;
 }
