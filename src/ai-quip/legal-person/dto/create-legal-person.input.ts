@@ -3,11 +3,11 @@ import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsString } from '@nestjs/class-validator';
 import { Field, InputType } from '@nestjs/graphql';
 import { IsUUID, Validate, ValidateIf } from 'class-validator';
-import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
 import { LegalPerson } from '../entities/legal-person.entity';
 import { JoinColumn, ManyToOne } from 'typeorm';
 import { Municipality } from '../../municipality/entities/municipality.entity';
+import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 
 @InputType()
 export class CreateLegalPersonInput {

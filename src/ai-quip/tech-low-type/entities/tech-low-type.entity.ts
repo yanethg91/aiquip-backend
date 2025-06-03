@@ -1,4 +1,4 @@
-import { ObjectType, Field } from '@nestjs/graphql';
+import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { Column, Entity, ManyToMany, OneToMany } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { TechLowTypeRules } from '../../../config/rules/tech-low-type.rules';
@@ -51,4 +51,9 @@ export class TechLowType extends CBaseEntity {
   })
   @AutoMap()
   requestForTechnicalDowngrades: RequestsForTechnicalDowngrades[];
+
+  @Column({ type: 'int', nullable: true })
+  @Field(() => Int, { nullable: true })
+  @AutoMap()
+  typeId?: number;
 }
