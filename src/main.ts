@@ -22,7 +22,7 @@ async function bootstrap(): Promise<void> {
             info.message as string
           }`;
         }),
-      ), 
+      ),
       transports: [
         // new transports.File({
         //   filename: 'logs/error.log',

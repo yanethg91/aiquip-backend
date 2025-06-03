@@ -1,4 +1,4 @@
-import { ObjectType, Field } from '@nestjs/graphql';
+import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { WorkflowStatusRules } from '../../../config/rules/workflow-status.rules';
@@ -40,4 +40,9 @@ export class WorkflowStatus extends CBaseEntity {
   )
   @Field(() => [WorkflowStatusTransition], { nullable: true })
   finalWorkflowStatusTransitions?: WorkflowStatusTransition[];
+
+  @Column({ type: 'int', nullable: true })
+  @Field(() => Int, { nullable: true })
+  @AutoMap()
+  typeId?: number;
 }

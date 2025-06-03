@@ -1,5 +1,5 @@
 import { CreateWorkflowStatusInput } from './create-workflow-status.input';
-import { InputType, Field, PartialType } from '@nestjs/graphql';
+import {InputType, Field, PartialType, Int} from '@nestjs/graphql';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
@@ -26,4 +26,8 @@ export class UpdateWorkflowStatusInput extends PartialType(
   @MaxLength(WorkflowStatusRules.nameLength)
   @Validate(NotNumberStringValidator)
   name: string;
+
+  @AutoMap()
+  @Field(() => Int, { nullable: true })
+  typeId?: number;
 }
