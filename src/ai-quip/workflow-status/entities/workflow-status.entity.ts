@@ -44,7 +44,7 @@ export class WorkflowStatus extends CBaseEntity {
   @Field(() => [WorkflowStatusTransition], { nullable: true })
   finalWorkflowStatusTransitions?: WorkflowStatusTransition[];
 
-  @Column({ type: 'int', nullable: true })
+  @Column({ type: 'int', nullable: true, name: 'type_id' })
   @Field(() => Int, { nullable: true })
   @AutoMap()
   typeId?: number;
