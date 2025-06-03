@@ -3,9 +3,9 @@ import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/reque
 import { AutoMap } from '@automapper/classes';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { EquipmentDto } from '../../equipment/dto/equipment.dto';
-import { RequestForDowngradeStateDto } from '../../request-for-downgrade-state/dto/request-for-downgrade-state.dto';
 import { PersonPositionDto } from '../../person-position/dto/person-position.dto';
 import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
 
 @ObjectType()
 export class RequestsForTechnicalDowngradesDto {
@@ -223,11 +223,11 @@ export class RequestsForTechnicalDowngradesDto {
   downgradeType: TechLowType;
 
   //State
-  @Field(() => RequestForDowngradeStateDto, {
+  @Field(() => WorkflowStatus, {
     description: RequestsForTechnicalDowngradesRules.stateDesciption,
   })
   @AutoMap()
-  state: RequestForDowngradeStateDto;
+  state: WorkflowStatus;
 
   //Equipment
   @Field(() => EquipmentDto, { nullable: false })
