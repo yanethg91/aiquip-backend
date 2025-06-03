@@ -3,8 +3,8 @@ import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/reque
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsNumber, IsString, IsUUID } from 'class-validator';
 import { Equipment } from '../../equipment/entities/equipment.entity';
-import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 import { PersonPosition } from '../../person-position/entities/person-position.entity';
+import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
 
 @InputType()
 export class CreateRequestsForTechnicalDowngradesInput {
@@ -298,5 +298,5 @@ export class CreateRequestsForTechnicalDowngradesInput {
   })
   @AutoMap()
   @IsUUID()
-  state: RequestForDowngradeState;
+  state: WorkflowStatus;
 }

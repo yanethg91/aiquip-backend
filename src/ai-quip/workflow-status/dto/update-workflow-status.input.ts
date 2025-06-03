@@ -1,5 +1,5 @@
 import { CreateWorkflowStatusInput } from './create-workflow-status.input';
-import {InputType, Field, PartialType, Int} from '@nestjs/graphql';
+import { InputType, Field, PartialType, Int } from '@nestjs/graphql';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';

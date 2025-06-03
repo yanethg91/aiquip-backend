@@ -3,9 +3,10 @@ import { InputType, Field } from '@nestjs/graphql';
 import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
 import { IsNotEmpty, IsUUID } from 'class-validator';
 import { Equipment } from '../../equipment/entities/equipment.entity';
-import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 import { Province } from '../../province/entities/province.entity';
 import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatusDto } from 'src/ai-quip/workflow-status/dto/workflow-status.dto';
+import { LegalPersonDto } from 'src/ai-quip/legal-person/dto/legal-person.dto';
 
 @InputType()
 export class CreateRequestsForTransfersDowngradesInput {
@@ -105,7 +106,7 @@ export class CreateRequestsForTransfersDowngradesInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  issuingLegalPerson: RequestForDowngradeState;
+  issuingLegalPerson: LegalPersonDto;
 
   //ReceivingLegalPerson
   @Field(() => String, {
@@ -116,7 +117,7 @@ export class CreateRequestsForTransfersDowngradesInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  receivingLegalPerson: RequestForDowngradeState;
+  receivingLegalPerson: LegalPersonDto;
 
   //DowngradeType
   @Field(() => String, {
@@ -136,7 +137,7 @@ export class CreateRequestsForTransfersDowngradesInput {
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()
-  state: RequestForDowngradeState;
+  state: WorkflowStatusDto;
 
   //Province
   @Field(() => String, { description: 'Provincia', nullable: true })

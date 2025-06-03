@@ -1,4 +1,4 @@
-import {InputType, Field, Int} from '@nestjs/graphql';
+import { InputType, Field, Int } from '@nestjs/graphql';
 import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { WorkflowStatusRules } from '../../../config/rules/workflow-status.rules';
