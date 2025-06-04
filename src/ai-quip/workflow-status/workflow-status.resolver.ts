@@ -38,7 +38,9 @@ export class WorkflowStatusResolver {
   }
 
   @Query(() => WorkflowStatus, { name: 'findOneWorkflowStatusByTypeId' })
-  findOneByTypeid(@Args('typeId') typeId: number): Promise<WorkflowStatus> {
+  findOneByTypeid(
+    @Args('typeId', { type: () => Int }) typeId: number,
+  ): Promise<WorkflowStatus> {
     return this.workflowStatusService.findOneByTypeId(typeId);
   }
 
