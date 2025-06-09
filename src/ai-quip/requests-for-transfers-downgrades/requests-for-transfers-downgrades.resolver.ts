@@ -7,6 +7,7 @@ import { RequestsForTransfersDowngrades } from './entities/requests-for-transfer
 import { RequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-downgrades.dto';
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
+import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 
 @Resolver(() => RequestsForTransfersDowngradesDto)
 export class RequestsForTransfersDowngradesResolver {
@@ -35,6 +36,27 @@ export class RequestsForTransfersDowngradesResolver {
       RequestsForTransfersDowngrades,
       RequestsForTransfersDowngradesDto,
     );
+  }
+
+  @Query(() => RequestsForTransfersDowngrades, {
+    name: 'findRequestForDowngradeStateById',
+  })
+  async findRequestForDowngradeStateById(
+    @Args('id', { type: () => String }) id: string,
+  ) {
+    const request = await this.service.findOneById(id);
+    return this.mapper.map(
+      request,
+      RequestsForTransfersDowngrades,
+      RequestsForTransfersDowngradesDto,
+    );
+  }
+
+  @Query(() => TechLowType, { name: 'findOneByTechLowName' })
+  async findOneByTechLowName(
+    @Args('name', { type: () => String }) name: string,
+  ) {
+    return await this.service.findOneByTechLowName(name);
   }
 
   //Create

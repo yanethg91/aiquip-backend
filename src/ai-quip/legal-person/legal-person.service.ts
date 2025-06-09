@@ -271,6 +271,26 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     }
   }
 
+  async checkDirectChildNacionById(id: string): Promise<boolean> {
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(id);
+    const parent: LegalPerson = legalPersonData.structure?.parent?.legalPersonId
+      ? await this.findLegalPersonForSync(
+          legalPersonData.structure.parent.legalPersonId,
+        )
+      : null;
+    if (parent) {
+      if (parent.id === 'd8f05d50-f31d-401e-abc4-b8c4e572845e') {
+        return true;
+      } else if (parent.id === '3427afd4-b290-4601-b765-0832458673f3') {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return true;
+    }
+  }
+
   async getLegalPersonsWithEquipmentCount(
     ids?: string[],
     includeChilds?: boolean,
