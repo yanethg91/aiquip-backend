@@ -47,6 +47,13 @@ export class LegalPersonResolver {
     return this.service.findLegalPersonOrganismParent(legalPersonId);
   }
 
+  @Query(() => Boolean, { name: 'checkDirectChildNacionById' })
+  async checkDirectChildNacionById(
+    @Args('id', { type: () => String }) id: string,
+  ) {
+    return this.service.checkDirectChildNacionById(id);
+  }
+
   @Query(() => [LegalPerson], {
     name: 'findLegalPersonChildrens',
   })

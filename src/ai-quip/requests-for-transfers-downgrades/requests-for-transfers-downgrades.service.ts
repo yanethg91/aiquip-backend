@@ -10,6 +10,7 @@ import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-f
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
+import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 
 @Injectable()
 export class RequestsForTransfersDowngradesService extends CrudServiceBase<RequestsForTransfersDowngrades> {
@@ -67,6 +68,20 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
     return request;
   }
 
+  async findOneByTechLowName(name: string): Promise<TechLowType> {
+    console.log('Nombre del parametro: ', name);
+    const techLowType: TechLowType = await this.connection
+      .getRepository(TechLowType)
+      .findOne({ where: { name: name } });
+    console.log('TechLowType: ', techLowType);
+    if (techLowType) {
+      return techLowType;
+    } else {
+      console.log('Error: Tipo de baja no encontrado.');
+      throw new Error('Tipo de baja no encontrado.');
+    }
+  }
+
   //Create
   async createRequestForTransferDowngrade(
     createRequestForTransferDowngrade: CreateRequestsForTransfersDowngradesInput,
@@ -91,5 +106,15 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
       .delete(leftId.map((data) => data.id));
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
     return true;
+  }
+
+  async findRequestForDowngradeStateById(
+    id: string,
+  ): Promise<RequestsForTransfersDowngrades> {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager
+        .getRepository(RequestsForTransfersDowngrades)
+        .findOne({ where: { id: id } });
+    });
   }
 }
