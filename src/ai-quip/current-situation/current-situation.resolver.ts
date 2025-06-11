@@ -24,7 +24,7 @@ export class CurrentSituationResolver {
     return await this.service.findAllPagination(pagination);
   }
 
-  //@Query(() => CurrentSituation, { name: 'currentsituation' })
+  //@Query(() => CurrentSituationEntity, { name: 'currentsituation' })
   //findOne(@Args('id', { type: () => Int }) id: number) {
   //  return this.currentsituationService.findOne(id);
   //}

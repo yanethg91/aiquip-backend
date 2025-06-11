@@ -48,6 +48,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { WorkflowStatusModule } from './ai-quip/workflow-status/workflow-status.module';
 import { WorkflowStatusTransitionModule } from './ai-quip/workflow-status-transition/workflow-status-transition.module';
 import { TechLowTypeModule } from './ai-quip/tech-low-type/tech-low-type.module';
+import { CurrentSituationTempModule } from './ai-quip/current-situation-temp/current-situation-temp.module';
 
 @Module({
   imports: [
@@ -112,6 +113,7 @@ import { TechLowTypeModule } from './ai-quip/tech-low-type/tech-low-type.module'
     WorkflowStatusModule,
     WorkflowStatusTransitionModule,
     TechLowTypeModule,
+    CurrentSituationTempModule,
   ],
   providers: [DateScalar],
 })

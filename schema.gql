@@ -2,6 +2,30 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type CurrentSituationTemp {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Situación actual"""
+  currentSituation: CurrentSituation!
+
+  """Equipo"""
+  equipments: [Equipment!]
+}
+
 type CurrentSituation {
   """id column"""
   id: String!
@@ -27,6 +51,9 @@ type CurrentSituation {
 
   """Equipos"""
   equipment: [Equipment!]!
+
+  """Situaciones actuales temporales"""
+  currentSituationTemp: [CurrentSituationTemp!]!
 }
 
 type Depreciation {
@@ -1041,6 +1068,9 @@ type Equipment {
   """Situacion Actual del Equipo"""
   currentSituation: CurrentSituation
 
+  """Situación actual temporal"""
+  currentSituationTemp: CurrentSituationTemp
+
   """Estado Tecnico del Equipo"""
   technicalState: TechnicalState
 
@@ -1398,7 +1428,7 @@ type CountryPaginationDtoOut {
 }
 
 type CurrentSituationDto {
-  """CurrentSituation id database column. Type: string"""
+  """CurrentSituationEntity id database column. Type: string"""
   id: String!
 
   """Nombre completo de la situación."""
@@ -2339,6 +2369,7 @@ type Query {
   findOneTechLowType(id: String!): TechLowType!
   findOneTechLowTypeByName(name: String!): TechLowType!
   findOneTechLowTypeByTypeId(typeId: Int!): TechLowType!
+  currentSituationTemp(id: Int!): CurrentSituationTemp!
 }
 
 input PaginateDTO {
@@ -2529,6 +2560,7 @@ type Mutation {
   updateOperation(updateOperationInput: UpdateOperationInput!): OperationDto!
   removeOperation(ids: [String!]!): Boolean!
   createRequestForTransferDowngrade(createRequestForTransferDowngradeInput: CreateRequestsForTransfersDowngradesInput!): RequestsForTransfersDowngradesDto!
+  approveRequestForTransfersDowngrades(requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!): Boolean!
   removeRequestsForTransfersDowngrades(ids: [String!]!): Boolean!
   createRequestForTechnicalDowngrade(createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput!): RequestsForTechnicalDowngradesDto!
   removeRequestsForTechnicalDowngrades(ids: [String!]!): Boolean!
@@ -2553,6 +2585,9 @@ type Mutation {
   createTechLowType(createTechLowTypeInput: CreateTechLowTypeInput!): Boolean!
   updateTechLowType(updateTechLowTypeInput: UpdateTechLowTypeInput!): TechLowType!
   removeTechLowType(id: String!): TechLowType!
+  createCurrentSituationTemp(createCurrentSituationTempInput: CreateCurrentSituationTempInput!): CurrentSituationTemp!
+  updateCurrentSituationTemp(updateCurrentSituationTempInput: UpdateCurrentSituationTempInput!): CurrentSituationTemp!
+  removeCurrentSituationTemp(id: Int!): CurrentSituationTemp!
 }
 
 input CreateMachineryTypeInput {
@@ -2653,7 +2688,7 @@ input UpdateCurrentSituationInput {
   """Siglas de la situación."""
   initials: String
 
-  """CurrentSituation id database column. Type: string"""
+  """CurrentSituationEntity id database column. Type: string"""
   id: String!
 }
 
@@ -3226,6 +3261,11 @@ input CreateRequestsForTransfersDowngradesInput {
   equipment: String!
 }
 
+input ApproveRequestForTransfersDowngradesInput {
+  """IDs de las solicitudes a aprobar"""
+  ids: [String!]!
+}
+
 input CreateRequestsForTechnicalDowngradesInput {
   """Fecha de solicitud."""
   requestDate: String!
@@ -3444,4 +3484,15 @@ input UpdateTechLowTypeInput {
   name: String!
   typeId: Int
   id: String!
+}
+
+input CreateCurrentSituationTempInput {
+  """Example field (placeholder)"""
+  exampleField: Int!
+}
+
+input UpdateCurrentSituationTempInput {
+  """Example field (placeholder)"""
+  exampleField: Int
+  id: Int!
 }

@@ -8,6 +8,7 @@ import { RequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
+import { ApproveRequestForTransfersDowngradesInput } from './dto/approve-request-for-transfers-downgrades.input';
 
 @Resolver(() => RequestsForTransfersDowngradesDto)
 export class RequestsForTransfersDowngradesResolver {
@@ -72,6 +73,16 @@ export class RequestsForTransfersDowngradesResolver {
       RequestsForTransfersDowngrades,
       RequestsForTransfersDowngradesDto,
     );
+  }
+
+  @Mutation(() => Boolean, { name: 'approveRequestForTransfersDowngrades' })
+  async approveRequestForTransfersDowngrades(
+    @Args('requestForTransfersDowngrades', {
+      type: () => ApproveRequestForTransfersDowngradesInput,
+    })
+    requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput,
+  ) {
+    return this.service.approve(requestForTransfersDowngrades);
   }
 
   //Remove

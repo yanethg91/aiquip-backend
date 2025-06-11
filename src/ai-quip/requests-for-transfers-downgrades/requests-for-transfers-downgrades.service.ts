@@ -11,6 +11,7 @@ import { RequestsForTransfersDowngrades } from './entities/requests-for-transfer
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
+import { ApproveRequestForTransfersDowngradesInput } from './dto/approve-request-for-transfers-downgrades.input';
 
 @Injectable()
 export class RequestsForTransfersDowngradesService extends CrudServiceBase<RequestsForTransfersDowngrades> {
@@ -116,5 +117,29 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
         .getRepository(RequestsForTransfersDowngrades)
         .findOne({ where: { id: id } });
     });
+  }
+
+  async approve(
+    requestForTransfersDowngrdesInput: ApproveRequestForTransfersDowngradesInput,
+  ): Promise<boolean> {
+    console.log(
+      'ID a aprobar en el backend...',
+      requestForTransfersDowngrdesInput,
+    );
+    for (const id of requestForTransfersDowngrdesInput.ids) {
+      const requestForTransferDowngrade = await this.connection.transaction(
+        async (transactionManager) => {
+          return await transactionManager
+            .getRepository(RequestsForTransfersDowngrades)
+            .findOne({ where: { id: id }, relations: ['equipment'] });
+        },
+      );
+
+      console.log(
+        'RequestForTransferDowngrades object: ',
+        requestForTransferDowngrade,
+      );
+    }
+    return true;
   }
 }
