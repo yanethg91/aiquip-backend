@@ -41,7 +41,9 @@ export class TechLowTypeResolver {
   }
 
   @Query(() => TechLowType, { name: 'findOneTechLowTypeByTypeId' })
-  findOneByTypeId(@Args('typeId', { type: () => Int }) typeId: number) {
+  findOneByTypeId(
+    @Args('typeId', { type: () => Int }) typeId: number,
+  ): Promise<TechLowType> {
     return this.techLowTypeService.findOneByTypeId(typeId);
   }
 
