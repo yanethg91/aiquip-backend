@@ -144,7 +144,7 @@ export class RequestsForTransfersDowngradesDto {
   province: Province;
 
   //Equipment
-  @Field(() => Equipment, { nullable: true })
+  @Field(() => Equipment, { description: 'Equipo', nullable: false })
   @AutoMap()
   equipment: Equipment;
 }

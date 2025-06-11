@@ -381,50 +381,6 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     });
   }
 
-  //UpdateRequestForTransferID
-  async updateRequestForTransferDowngrade(
-    equipmentID: string,
-    downgradeRequestId: string,
-  ): Promise<Equipment> {
-    return await this.connection.transaction(async (transactionManager) => {
-      //FindingTheEquipment
-      const equipmentOnDB = await transactionManager
-        .getRepository(Equipment)
-        .findOneOrFail({ where: { id: equipmentID }, loadRelationIds: true });
-
-      //FindingTheRequestForTransfer
-      const downgradeRequest = await transactionManager
-        .getRepository(RequestsForTransfersDowngrades)
-        .findOneOrFail({ where: { id: downgradeRequestId } });
-      equipmentOnDB.transferDowngradeRequest = downgradeRequest;
-      return await transactionManager
-        .getRepository(Equipment)
-        .save(equipmentOnDB);
-    });
-  }
-
-  //UpdateRequestTechnicalDowngradeID
-  async updateRequestTechnicalDowngrade(
-    equipmentID: string,
-    downgradeRequestId: string,
-  ): Promise<Equipment> {
-    return await this.connection.transaction(async (transactionManager) => {
-      //FindingTheEquipment
-      const equipmentOnDB = await transactionManager
-        .getRepository(Equipment)
-        .findOneOrFail({ where: { id: equipmentID }, loadRelationIds: true });
-
-      //FindingTheRequestForTransfer
-      const downgradeRequest = await transactionManager
-        .getRepository(RequestsForTechnicalDowngrades)
-        .findOneOrFail({ where: { id: downgradeRequestId } });
-      equipmentOnDB.technicalDowngradeRequest = downgradeRequest;
-      return await transactionManager
-        .getRepository(Equipment)
-        .save(equipmentOnDB);
-    });
-  }
-
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 

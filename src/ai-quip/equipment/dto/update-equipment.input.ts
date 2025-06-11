@@ -3,7 +3,6 @@ import { Field, InputType, Int, PartialType } from '@nestjs/graphql';
 import {
   IsNotEmpty,
   IsNumber,
-  IsOptional,
   IsString,
   IsUUID,
   MaxLength,
@@ -18,8 +17,6 @@ import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { GeneralMessages } from 'src/config/util/messages/general.messages';
 import { CreateEquipmentInput } from './create-equipment.input';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
-import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
-import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @InputType()
 export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
@@ -192,6 +189,29 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @IsNumber()
   tankCapacity?: number;
 
+  //Bajas
+  //isDecommissioned
+  @Field(() => Boolean, {
+    description: EquipmentRules.isDecommissionedDescription,
+  })
+  @AutoMap()
+  isDecommissioned?: boolean; //para saber si el equipo es baja o no
+
+  //downgradeDate
+  @Field(() => String, {
+    description: EquipmentRules.downgradeDateDescription,
+  })
+  @AutoMap()
+  downgradeDate?: string; //fecha en que fue dado en baja
+
+  //downgradeType
+  @Field(() => String, {
+    description: EquipmentRules.downgradeTypeDescription,
+  })
+  @AutoMap()
+  downgradeType?: string; //tipo de baja que se le dió
+
+  //Realations
   @Field(() => String, {
     description: 'Clasificador del Equipo',
     nullable: EquipmentRules.classifierNull,
@@ -236,24 +256,4 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @IsNotEmpty()
   @IsUUID()
   legalPerson: LegalPerson;
-
-  //RequestForTechnicalDowngrade
-  @Field(() => String, {
-    description: 'Baja técnica asociada al equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  @IsUUID()
-  @IsOptional()
-  technicalDowngradeRequest?: RequestsForTechnicalDowngrades;
-
-  //RequestForTransferDowngrade
-  @Field(() => String, {
-    description: 'Baja por traslado asociada al equipo',
-    nullable: true,
-  })
-  @AutoMap()
-  @IsUUID()
-  @IsOptional()
-  transferDowngradeRequest?: RequestsForTransfersDowngrades;
 }

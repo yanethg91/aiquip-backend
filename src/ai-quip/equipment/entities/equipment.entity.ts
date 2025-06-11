@@ -368,29 +368,44 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   isBlocked: boolean;
 
-  //RequestForTechnicalDowngrade
-  @OneToOne(
-    () => RequestsForTechnicalDowngrades,
-    (technicalDowngradeRequest) => technicalDowngradeRequest.equipment,
-  )
-  @JoinColumn({ name: 'technicalDowngradeRequest_id' })
-  @Field(() => RequestsForTechnicalDowngrades, {
-    description: 'Baja técnica asociada al equipo',
-    nullable: true,
+  //Bajas
+  //isDecommissioned
+  @Column({
+    type: 'boolean',
+    unique: EquipmentRules.isDecommissionedUnique,
+    nullable: EquipmentRules.isDecommissionedNull,
+    default: EquipmentRules.isDecommissionedDefaultValue,
+  })
+  @Field(() => Boolean, {
+    description: EquipmentRules.isDecommissionedDescription,
+    nullable: EquipmentRules.isDecommissionedNull,
   })
   @AutoMap()
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades;
+  isDecommissioned: boolean; //para saber si el equipo es baja o no
 
-  //RequestForTransferDowngrade
-  @OneToOne(
-    () => RequestsForTransfersDowngrades,
-    (transferDowngradeRequest) => transferDowngradeRequest.equipment,
-  )
-  @JoinColumn({ name: 'transferDowngradeRequest_id' })
-  @Field(() => RequestsForTechnicalDowngrades, {
-    description: 'Baja por traslado asociada al equipo',
-    nullable: true,
+  //downgradeDate
+  @Column({
+    type: 'varchar',
+    unique: EquipmentRules.downgradeDateUnique,
+    nullable: EquipmentRules.downgradeDateNull,
+  })
+  @Field(() => String, {
+    description: EquipmentRules.downgradeDateDescription,
+    nullable: EquipmentRules.downgradeDateNull,
   })
   @AutoMap()
-  transferDowngradeRequest: RequestsForTransfersDowngrades;
+  downgradeDate: string; //fecha en que fue dado en baja
+
+  //downgradeType
+  @Column({
+    type: 'varchar',
+    unique: EquipmentRules.downgradeTypeUnique,
+    nullable: EquipmentRules.downgradeTypeNull,
+  })
+  @Field(() => String, {
+    description: EquipmentRules.downgradeTypeDescription,
+    nullable: EquipmentRules.downgradeTypeNull,
+  })
+  @AutoMap()
+  downgradeType: string; //tipo de baja que se le dió
 }

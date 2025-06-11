@@ -176,10 +176,10 @@ export class RequestsForTransfersDowngrades extends CBaseEntity {
   receivingLegalPerson: LegalPerson;
 
   //Equipment
-  @OneToOne(() => Equipment, (equipment) => equipment.transferDowngradeRequest)
+  @ManyToOne(() => Equipment)
   @JoinColumn({ name: 'equipment_id' })
   @Field(() => Equipment, {
-    description: 'Equipo al que está asociada la baja por trasldado',
+    description: 'Equipo al que está asociada la baja por traslado',
     nullable: true,
   })
   @AutoMap()

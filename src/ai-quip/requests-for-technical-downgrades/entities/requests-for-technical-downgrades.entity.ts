@@ -367,7 +367,7 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   approvedBy: PersonPosition;
 
   //Equipment
-  @OneToOne(() => Equipment, (equipment) => equipment.technicalDowngradeRequest)
+  @ManyToOne(() => Equipment)
   @JoinColumn({ name: 'equipment_id' })
   @Field(() => Equipment, {
     description: RequestsForTechnicalDowngradesRules.equipmentDescription,
