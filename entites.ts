@@ -36,9 +36,11 @@ import { RequestsForTechnicalDowngrades } from './src/ai-quip/requests-for-techn
 import { WorkflowStatus } from './src/ai-quip/workflow-status/entities/workflow-status.entity';
 import { WorkflowStatusTransition } from './src/ai-quip/workflow-status-transition/entities/workflow-status-transition.entity';
 import { TechLowType } from './src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { CurrentSituationTemp } from './src/ai-quip/current-situation-temp/entities/current-situation-temp.entity';
 
 export const ENTITIES = [
   CurrentSituation,
+  CurrentSituationTemp,
   EngineType,
   PersonPosition,
   TechnicalState,

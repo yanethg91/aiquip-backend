@@ -11,7 +11,7 @@ export class UpdateCurrentSituationInput extends PartialType(
   CreateCurrentSituationInput,
 ) {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('CurrentSituation id'),
+    description: GeneralMessages.fieldDescription('CurrentSituationEntity id'),
   })
   @AutoMap()
   @IsNotEmpty()

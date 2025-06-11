@@ -240,6 +240,13 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
             depreciation.bookValue - accumulatedDepreciation;
 
           depreciation.residualValue = residualValue > 0 ? residualValue : 0;
+
+          await this.connection.transaction(async (transactionManager) => {
+            await transactionManager
+              .getRepository(Depreciation)
+              .save(depreciation);
+          });
+
           if (equipment) {
             if (residualValue <= 0) {
               equipment.isBlocked = true;

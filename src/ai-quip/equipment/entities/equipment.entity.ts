@@ -22,6 +22,7 @@ import {
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { CurrentSituationTemp } from '../../current-situation-temp/entities/current-situation-temp.entity';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -290,6 +291,21 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   currentSituation: CurrentSituation;
+
+  @ManyToOne(
+    () => CurrentSituationTemp,
+    (cst: CurrentSituationTemp) => cst.equipments,
+    {
+      onDelete: 'CASCADE',
+      nullable: true,
+    },
+  )
+  @Field(() => CurrentSituationTemp, {
+    description: 'Situación actual temporal',
+    nullable: true,
+  })
+  @AutoMap()
+  currentSituationTemp: CurrentSituationTemp;
 
   @ManyToOne(() => TechnicalState, (t) => t.equipment, {
     onDelete: 'CASCADE',
