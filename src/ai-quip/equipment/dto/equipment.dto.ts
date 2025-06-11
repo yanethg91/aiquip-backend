@@ -11,8 +11,6 @@ import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from 'src/config/rules/equipment.rules';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { Depreciation } from '../../depreciation/entities/depreciation.entity';
-import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
-import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @ObjectType()
 export class EquipmentDto {
@@ -212,19 +210,27 @@ export class EquipmentDto {
   @AutoMap()
   isBlocked: boolean;
 
-  //RequestForTechnicalDowngrade
-  @Field(() => RequestsForTechnicalDowngrades, {
-    description: 'Baja técnica asociada al equipo',
-    nullable: true,
+  //Bajas
+  //isDecommissioned
+  @Field(() => Boolean, {
+    description: EquipmentRules.isDecommissionedDescription,
   })
   @AutoMap()
-  technicalDowngradeRequest?: RequestsForTechnicalDowngrades;
+  isDecommissioned: boolean; //para saber si el equipo es baja o no
 
-  //RequestForTransferDowngrade
-  @Field(() => RequestsForTransfersDowngrades, {
-    description: 'Baja por traslado asociada al equipo',
-    nullable: true,
+  //downgradeDate
+  @Field(() => String, {
+    description: EquipmentRules.downgradeDateDescription,
+    nullable: EquipmentRules.downgradeDateNull,
   })
   @AutoMap()
-  transferDowngradeRequest?: RequestsForTransfersDowngrades;
+  downgradeDate: string; //fecha en que fue dado en baja
+
+  //downgradeType
+  @Field(() => String, {
+    description: EquipmentRules.downgradeTypeDescription,
+    nullable: EquipmentRules.downgradeTypeNull,
+  })
+  @AutoMap()
+  downgradeType: string; //tipo de baja que se le dió
 }
