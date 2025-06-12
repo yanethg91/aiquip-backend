@@ -17,7 +17,7 @@ export class CurrentSituationTemp extends CBaseEntity {
   currentSituation: CurrentSituation;
 
   @OneToMany(() => Equipment, (e: Equipment) => e.currentSituationTemp)
-  @Field(() => [Equipment], { description: 'Equipo', nullable: true })
+  @Field(() => [Equipment], { description: 'Equipos', nullable: true })
   @AutoMap()
   equipments?: Equipment[];
 }

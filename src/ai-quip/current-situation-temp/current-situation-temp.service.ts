@@ -16,7 +16,10 @@ export class CurrentSituationTempService {
     return `This action returns a #${id} currentSituationTemp`;
   }
 
-  update(id: number, updateCurrentSituationTempInput: UpdateCurrentSituationTempInput) {
+  update(
+    id: number,
+    updateCurrentSituationTempInput: UpdateCurrentSituationTempInput,
+  ) {
     return `This action updates a #${id} currentSituationTemp`;
   }
 
