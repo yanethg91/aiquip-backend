@@ -123,7 +123,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
     requestForTransfersDowngrdesInput: ApproveRequestForTransfersDowngradesInput,
   ): Promise<boolean> {
     console.log(
-      'ID a aprobar en el backend...',
+      'Información proveniente del frontend...',
       requestForTransfersDowngrdesInput,
     );
     for (const id of requestForTransfersDowngrdesInput.ids) {
@@ -131,7 +131,10 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
         async (transactionManager) => {
           return await transactionManager
             .getRepository(RequestsForTransfersDowngrades)
-            .findOne({ where: { id: id }, relations: ['equipment'] });
+            .findOne({
+              where: { id: id },
+              relations: ['equipment', 'downgradeType', 'state'],
+            });
         },
       );
 

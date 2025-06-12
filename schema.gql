@@ -22,7 +22,7 @@ type CurrentSituationTemp {
   """Situación actual"""
   currentSituation: CurrentSituation!
 
-  """Equipo"""
+  """Equipos"""
   equipments: [Equipment!]
 }
 
@@ -911,7 +911,7 @@ type RequestsForTransfersDowngrades {
   """Entidad receptora."""
   receivingLegalPerson: LegalPerson
 
-  """Equipo al que está asociada la baja por trasldado"""
+  """Equipo al que está asociada la baja por traslado"""
   equipment: Equipment
 
   """Provincia de la entidad receptora"""
@@ -1097,11 +1097,14 @@ type Equipment {
   """
   isBlocked: Boolean
 
-  """Baja técnica asociada al equipo"""
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades
+  """Es baja"""
+  isDecommissioned: Boolean!
 
-  """Baja por traslado asociada al equipo"""
-  transferDowngradeRequest: RequestsForTechnicalDowngrades
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String
 }
 
 type Province {
@@ -1781,11 +1784,14 @@ type EquipmentDto {
   """
   isBlocked: Boolean
 
-  """Baja técnica asociada al equipo"""
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades
+  """Es baja"""
+  isDecommissioned: Boolean!
 
-  """Baja por traslado asociada al equipo"""
-  transferDowngradeRequest: RequestsForTransfersDowngrades
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String
 }
 
 type EquipmentPaginationDtoOut {
@@ -2183,7 +2189,9 @@ type RequestsForTransfersDowngradesDto {
   """Estado."""
   state: WorkflowStatusDto!
   province: Province
-  equipment: Equipment
+
+  """Equipo"""
+  equipment: Equipment!
 }
 
 type RequestsForTransfersDowngradesPaginationDtoOut {
@@ -2535,8 +2543,6 @@ type Mutation {
   removeEquipmentGroup(ids: [String!]!): Boolean!
   createEquipment(createEquipment: CreateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
   updateEquipment(updateEquipment: UpdateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
-  updateRequestForTransferDowngrade(equipmentID: String!, downgradeRequestId: String!): EquipmentDto!
-  updateRequestTechnicalDowngrade(equipmentID: String!, downgradeRequestId: String!): EquipmentDto!
   removeEquipment(ids: [String!]!): Boolean!
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
   updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
@@ -2988,11 +2994,14 @@ input UpdateEquipmentInput {
   """Documento del mincon id database column. Type: string"""
   id: String!
 
-  """Baja técnica asociada al equipo"""
-  technicalDowngradeRequest: String
+  """Es baja"""
+  isDecommissioned: Boolean!
 
-  """Baja por traslado asociada al equipo"""
-  transferDowngradeRequest: String
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String!
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String!
 }
 
 input CreateEquipmentClassifierInput {
@@ -3264,6 +3273,50 @@ input CreateRequestsForTransfersDowngradesInput {
 input ApproveRequestForTransfersDowngradesInput {
   """IDs de las solicitudes a aprobar"""
   ids: [String!]!
+  securityUserData: SecurityUserDataInput
+}
+
+input SecurityUserDataInput {
+  """ID"""
+  id: String!
+
+  """Nombre completo"""
+  fullName: String!
+
+  """Email"""
+  email: String!
+
+  """Nombre"""
+  firstName: String!
+
+  """Apellidos"""
+  lastName: String!
+
+  """Contraseña"""
+  password: String!
+  active: Boolean!
+
+  """Tipo de usuario"""
+  userType: String!
+
+  """Detalles de la persona legal"""
+  legalPersonDetails: LegalPersonDetailsInput!
+
+  """Arreglo de roles del usuario"""
+  roles: [SecurityRoleInput!]!
+}
+
+input LegalPersonDetailsInput {
+  """ID"""
+  id: String!
+
+  """Nombre"""
+  name: String!
+}
+
+input SecurityRoleInput {
+  """Nombre"""
+  name: String!
 }
 
 input CreateRequestsForTechnicalDowngradesInput {

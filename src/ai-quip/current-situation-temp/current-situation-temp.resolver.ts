@@ -6,11 +6,18 @@ import { UpdateCurrentSituationTempInput } from './dto/update-current-situation-
 
 @Resolver(() => CurrentSituationTemp)
 export class CurrentSituationTempResolver {
-  constructor(private readonly currentSituationTempService: CurrentSituationTempService) {}
+  constructor(
+    private readonly currentSituationTempService: CurrentSituationTempService,
+  ) {}
 
   @Mutation(() => CurrentSituationTemp)
-  createCurrentSituationTemp(@Args('createCurrentSituationTempInput') createCurrentSituationTempInput: CreateCurrentSituationTempInput) {
-    return this.currentSituationTempService.create(createCurrentSituationTempInput);
+  createCurrentSituationTemp(
+    @Args('createCurrentSituationTempInput')
+    createCurrentSituationTempInput: CreateCurrentSituationTempInput,
+  ) {
+    return this.currentSituationTempService.create(
+      createCurrentSituationTempInput,
+    );
   }
 
   @Query(() => [CurrentSituationTemp], { name: 'currentSituationTemp' })
@@ -24,8 +31,14 @@ export class CurrentSituationTempResolver {
   }
 
   @Mutation(() => CurrentSituationTemp)
-  updateCurrentSituationTemp(@Args('updateCurrentSituationTempInput') updateCurrentSituationTempInput: UpdateCurrentSituationTempInput) {
-    return this.currentSituationTempService.update(updateCurrentSituationTempInput.id, updateCurrentSituationTempInput);
+  updateCurrentSituationTemp(
+    @Args('updateCurrentSituationTempInput')
+    updateCurrentSituationTempInput: UpdateCurrentSituationTempInput,
+  ) {
+    return this.currentSituationTempService.update(
+      updateCurrentSituationTempInput.id,
+      updateCurrentSituationTempInput,
+    );
   }
 
   @Mutation(() => CurrentSituationTemp)

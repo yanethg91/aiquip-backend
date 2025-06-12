@@ -1,5 +1,6 @@
 import { Field, InputType } from '@nestjs/graphql';
 import { IsArray, IsNotEmpty } from 'class-validator';
+import { SecurityUserDataInput } from './security-user-data.input';
 
 @InputType()
 export class ApproveRequestForTransfersDowngradesInput {
@@ -7,4 +8,7 @@ export class ApproveRequestForTransfersDowngradesInput {
   @IsNotEmpty()
   @IsArray()
   ids: string[];
+
+  @Field(() => SecurityUserDataInput, { nullable: true })
+  securityUserData?: SecurityUserDataInput | null;
 }
