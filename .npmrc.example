@@ -1,0 +1,19 @@
+# Set URL for your scoped packages.
+# For example package with name `@my-org/my-package` will use this URL for download
+# @package6903718:registry=https://gitlab.com/api/v4/packages/npm/
+ @ai-package:registry=https://git.netcons.com.cu/api/v4/packages/npm/
+
+registry=http://10.20.10.194:8081/repository/npm/
+strict-ssl=false
+
+# Add the token for the scoped packages URL. This will allow you to download
+# `@my-org/` packages from private projects.
+# '//gitlab.com/api/v4/packages/npm/:_authToken'="yJ2MWwE-Lr_nPbNyg1Vh"
+ '//git.netcons.com.cu/api/v4/packages/npm/:_authToken'="glpat-dciTrS6cuba9wDiLCbUu"
+ # '//gitlab.netcons.com.cu/api/v4/packages/npm/:_authToken'="fo5T6wqVc7io6-pbbNZm"
+
+# Add token for uploading to the registry. Replace <your-project-id>
+# with the project you want your package to be uploaded to.
+# '//gitlab.com/api/v4/projects/45693824/packages/npm/:_authToken'="yJ2MWwE-Lr_nPbNyg1Vh"
+ '//git.netcons.com.cu/api/v4/projects/45/packages/npm/:_authToken'="glpat-yRYzJgLo3cF3GXh6M8pQ"
+# '//gitlab.netcons.com.cu/api/v4/projects/137/packages/npm/:_authToken'="fo5T6wqVc7io6-pbbNZm"
