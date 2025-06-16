@@ -24,8 +24,8 @@ export class LegalPersonResolver {
     return this.service.findAll(paginationDto);
   }
 
-  @Query(() => LegalPerson, { name: 'findOneLegalPersonById' })
-  findOneById(@Args('id') id: string): Promise<LegalPerson> {
+  @Query(() => LegalPerson, { name: 'findOneLegalPersonById', nullable: true })
+  async findOneById(@Args('id') id: string): Promise<LegalPerson | null> {
     return this.service.findOneById(id);
   }
 
