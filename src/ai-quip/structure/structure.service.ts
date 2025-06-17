@@ -169,4 +169,16 @@ export class StructureService {
         return await this.findOne({ id: currentNode?.attendedBy?.id });
     }
   }
+
+  //GetOrganizationIdByLegalPersonId
+  async getOrganizationIdByLegalPersonId(
+    legalPersonId: string,
+  ): Promise<string | null> {
+    const structure = await this._structureRepository.findOne({
+      where: { legalPersonId },
+      select: ['organizationId'], // Solo obtenemos organizationId para eficiencia
+    });
+
+    return structure?.organizationId || null;
+  }
 }

@@ -113,8 +113,13 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     return legalPerson;
   }
 
-  async findOneById(id: string) {
-    return await this.legalPersonRepository.findOne({ where: { id: id } });
+  async findOneById(id: string): Promise<LegalPerson | null> {
+    return (
+      (await this.legalPersonRepository.findOne({
+        where: { id },
+        relations: ['municipality', 'municipality.province'], // Asegura que se cargue la relación
+      })) ?? null
+    );
   }
 
   async createLegalPerson(
