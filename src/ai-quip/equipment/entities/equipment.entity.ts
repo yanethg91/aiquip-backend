@@ -292,20 +292,20 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   currentSituation: CurrentSituation;
 
-  @ManyToOne(
+  @OneToMany(
     () => CurrentSituationTemp,
-    (cst: CurrentSituationTemp) => cst.equipments,
+    (cst: CurrentSituationTemp) => cst.equipment,
     {
       onDelete: 'CASCADE',
       nullable: true,
     },
   )
-  @Field(() => CurrentSituationTemp, {
-    description: 'Situación actual temporal',
+  @Field(() => [CurrentSituationTemp], {
+    description: 'Situaciones actuales temporales',
     nullable: true,
   })
   @AutoMap()
-  currentSituationTemp: CurrentSituationTemp;
+  currentSituationTemps: CurrentSituationTemp[];
 
   @ManyToOne(() => TechnicalState, (t) => t.equipment, {
     onDelete: 'CASCADE',
