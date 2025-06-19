@@ -75,14 +75,16 @@ export class RequestsForTransfersDowngradesResolver {
     );
   }
 
-  @Mutation(() => Boolean, { name: 'approveRequestForTransfersDowngrades' })
-  async approveRequestForTransfersDowngrades(
+  @Mutation(() => Boolean, {
+    name: 'approveTransfersRequestForTransfersDowngrades',
+  })
+  async approveTransfersRequestForTransfersDowngrades(
     @Args('requestForTransfersDowngrades', {
       type: () => ApproveRequestForTransfersDowngradesInput,
     })
     requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput,
   ) {
-    return this.service.approve(requestForTransfersDowngrades);
+    return this.service.approveTransfers(requestForTransfersDowngrades);
   }
 
   //Remove
