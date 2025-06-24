@@ -205,4 +205,52 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
 
     return true;
   }
+
+  async denyTechnicalDowngrades(
+    requestForTechnicalDowngradeInput: ApproveRequestForTechnicalDowngradesInput,
+  ): Promise<boolean> {
+    const legalPerson: LegalPerson = await this.connection.transaction(
+      async (transactionManager) => {
+        return await transactionManager.getRepository(LegalPerson).findOne({
+          where: {
+            id: requestForTechnicalDowngradeInput.securityUserData
+              .legalPersonDetails.id,
+          },
+        });
+      },
+    );
+
+    for (const id of requestForTechnicalDowngradeInput.ids) {
+      const requestForTechnicalDowngrade = await this.connection.transaction(
+        async (transactionManager) => {
+          return await transactionManager
+            .getRepository(RequestsForTechnicalDowngrades)
+            .findOne({
+              where: { id: id },
+              relations: [
+                'equipment',
+                'downgradeType',
+                'state',
+                'equipment.currentSituation',
+              ],
+            });
+        },
+      );
+
+      console.log('Solicitud de baja técnica: ', requestForTechnicalDowngrade);
+
+      const initialWorkflowStatus: WorkflowStatus =
+        requestForTechnicalDowngrade.state;
+
+      const techLowType: TechLowType =
+        requestForTechnicalDowngrade.downgradeType;
+
+      const result = await this.isFinal(
+        initialWorkflowStatus.id,
+        techLowType.id,
+      );
+    }
+
+    return true;
+  }
 }

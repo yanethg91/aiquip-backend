@@ -81,7 +81,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
   }
 
   /**
-   * Creates a Doc Mincon entity
+   * Creates a Doc Mincon entities
    * @param createDepreciation
    */
   async createDepreciation(

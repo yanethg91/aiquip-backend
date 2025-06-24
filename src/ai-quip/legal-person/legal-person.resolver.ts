@@ -24,6 +24,19 @@ export class LegalPersonResolver {
     return this.service.findAll(paginationDto);
   }
 
+  @Query(() => LegalPersonPaginationDtoOut, {
+    name: 'findAllPaginateLPBranchRequestsTransferTechnicalDowngrades',
+  })
+  async findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
+    @Args('id') id: string,
+    @Args('paginationDto') paginationDto: PaginateDTO,
+  ) {
+    return this.service.findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
+      id,
+      paginationDto,
+    );
+  }
+
   @Query(() => LegalPerson, { name: 'findOneLegalPersonById', nullable: true })
   async findOneById(@Args('id') id: string): Promise<LegalPerson | null> {
     return this.service.findOneById(id);

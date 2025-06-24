@@ -276,4 +276,65 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
     }
     return true;
   }
+
+  async denyTransfers(
+    requestForTransfersDowngrdesInput: ApproveRequestForTransfersDowngradesInput,
+  ): Promise<boolean> {
+    const legalPerson: LegalPerson = await this.connection.transaction(
+      async (transactionManager) => {
+        return await transactionManager.getRepository(LegalPerson).findOne({
+          where: {
+            id: requestForTransfersDowngrdesInput.securityUserData
+              .legalPersonDetails.id,
+          },
+        });
+      },
+    );
+
+    for (const id of requestForTransfersDowngrdesInput.ids) {
+      const requestForTransferDowngrade = await this.connection.transaction(
+        async (transactionManager) => {
+          return await transactionManager
+            .getRepository(RequestsForTransfersDowngrades)
+            .findOne({
+              where: { id: id },
+              relations: [
+                'equipment',
+                'downgradeType',
+                'state',
+                'equipment.currentSituation',
+              ],
+            });
+        },
+      );
+
+      const initialWorkflowStatus: WorkflowStatus =
+        requestForTransferDowngrade.state;
+
+      const techLowType: TechLowType =
+        requestForTransferDowngrade.downgradeType;
+
+      console.log(
+        'RequestForTransferDowngrades object: ',
+        requestForTransferDowngrade,
+      );
+
+      const result = await this.isFinal(
+        initialWorkflowStatus.id,
+        techLowType.id,
+      );
+
+      console.log('Resultados: ', result);
+
+      requestForTransferDowngrade.state =
+        result.workflowStatusTransition.finalWorkflowStatus;
+      await this.connection.transaction(async (transactionManager) => {
+        return transactionManager
+          .getRepository(RequestsForTransfersDowngrades)
+          .save(requestForTransferDowngrade);
+      });
+    }
+
+    return true;
+  }
 }
