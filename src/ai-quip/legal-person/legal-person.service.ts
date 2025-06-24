@@ -24,6 +24,8 @@ import { LegalPersonForLicensesArgs } from './dto/legal-person-for-licenses.args
 import { LegalPersonLicenseDto } from './dto/legal-person-license.dto';
 import { Structure } from '../structure/entities/structure.entity';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
+import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { RequestsForTechnicalDowngrades } from '../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
@@ -233,6 +235,84 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       legalPersonBranch.push(legalPersonData);
     }
     return legalPersonBranch;
+  }
+
+  // async findLegalPersonBranchRequestsForTransferTechnicalDowngrades(
+  //   legalPersonId: string,
+  // ) {
+  //   const branch: LegalPerson[] = await this.findLegalPersonBranch(
+  //     legalPersonId,
+  //   );
+  //
+  //   const transfersRequests: RequestsForTransfersDowngrades[] = [];
+  //   const technicalRequests: RequestsForTechnicalDowngrades[] = [];
+  //
+  //   if (branch && branch.length > 0) {
+  //     for (const legalPerson of branch) {
+  //       const tempTransferRequests: RequestsForTransfersDowngrades[] =
+  //         legalPerson.transferRequestsIssued;
+  //       const tempTechnicalRequests: RequestsForTechnicalDowngrades[] =
+  //         legalPerson.technicalRequestsIssued;
+  //
+  //       transfersRequests.push(...tempTransferRequests);
+  //       technicalRequests.push(...tempTechnicalRequests);
+  //     }
+  //   }
+  //
+  //   return {
+  //     transferRequests: transfersRequests,
+  //     technicalRequests: technicalRequests,
+  //   };
+  // }
+
+  async findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
+    legalPersonId: string,
+    pagination: PaginateDTO,
+  ) {
+    const branch: LegalPerson[] = await this.findLegalPersonBranch(
+      legalPersonId,
+    );
+
+    console.log('Rama: ', branch);
+
+    const branchIds: string[] = [];
+    for (const item of branch) {
+      branchIds.push(item.id);
+    }
+
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = pagination;
+
+    const query = this.legalPersonRepository
+      .createQueryBuilder('legalPerson')
+      .select('legalPerson')
+      .innerJoinAndSelect(
+        'legalPerson.transferRequestsIssued',
+        'transferRequests',
+      )
+      .innerJoinAndSelect(
+        'legalPerson.technicalRequestsIssued',
+        'technicalRequests',
+      )
+      .where('legalPerson.id IN (:...ids)', { ids: branchIds });
+
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      query,
+      orSearchFields,
+      select,
+      reports,
+    );
   }
 
   async findLegalPersonOrganismParent(

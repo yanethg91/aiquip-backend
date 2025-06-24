@@ -9,6 +9,7 @@ import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-tr
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 import { ApproveRequestForTransfersDowngradesInput } from './dto/approve-request-for-transfers-downgrades.input';
+import {DenyRequestForTransfersDowngradesInput} from "./dto/deny-request-for-transfers-downgrades.input";
 
 @Resolver(() => RequestsForTransfersDowngradesDto)
 export class RequestsForTransfersDowngradesResolver {
@@ -87,8 +88,18 @@ export class RequestsForTransfersDowngradesResolver {
     return this.service.approveTransfers(requestForTransfersDowngrades);
   }
 
+  @Mutation(() => Boolean, { name: 'denyRequestForTransferDowngrades' })
+  async denyRequestForTransferDowngrades(
+    @Args('requestForTransfersDowngrades', {
+      type: () => DenyRequestForTransfersDowngradesInput,
+    })
+    requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput,
+  ) {
+    return this.service.denyTransfers(requestForTransfersDowngrades);
+  }
+
   //Remove
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, { name: 'removeRequestsForTransfersDowngrades' })
   async removeRequestsForTransfersDowngrades(
     @Args('ids', { type: () => [String] })
     input: string[],

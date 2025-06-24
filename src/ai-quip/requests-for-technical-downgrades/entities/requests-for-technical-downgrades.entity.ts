@@ -7,6 +7,7 @@ import { Equipment } from '../../equipment/entities/equipment.entity';
 import { PersonPosition } from '../../person-position/entities/person-position.entity';
 import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
 import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()
 @Entity({ name: 'requests_for_technical_downgrades' })
@@ -400,4 +401,16 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   })
   @AutoMap()
   downgradeType: TechLowType;
+
+  @ManyToOne(
+    () => LegalPerson,
+    (issuingLegalPerson: LegalPerson) =>
+      issuingLegalPerson.technicalRequestsIssued,
+  )
+  @Field(() => LegalPerson, {
+    description: 'Relación con LegalPerson',
+    nullable: true,
+  })
+  @AutoMap()
+  issuingLegalPerson: LegalPerson;
 }

@@ -304,7 +304,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
   }
 
   /**
-   * Creates a Equipment Classifier entity
+   * Creates a Equipment Classifier entities
    * @param createEquipment
    * @param equipmentWheel
    * @param equipmentBattery
