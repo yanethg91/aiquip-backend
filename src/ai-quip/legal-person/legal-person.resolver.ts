@@ -149,4 +149,12 @@ export class LegalPersonResolver {
     await this.service.remove(input);
     return true;
   }
+
+  //Retorna el hijo directo de Nacion desde la entidad dada.
+  @Query(() => LegalPerson, { name: 'findDirectChildNacionFromBranch' })
+  findDirectChildNacionFromBranch(
+    @Args('id') id: string,
+  ): Promise<LegalPerson> {
+    return this.service.findDirectChildNacionFromBranch(id);
+  }
 }

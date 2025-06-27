@@ -567,4 +567,30 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       return legalPeople.map((legalPerson) => legalPerson.name).join(', ');
     });
   }
+
+  //Recorre hacia arriba y retorna el primer hijo directo de Nacion encontrado
+  async findDirectChildNacionFromBranch(id: string): Promise<LegalPerson> {
+    let legalPersonData = await this.findLegalPersonForSync(id);
+
+    while (legalPersonData.structure?.parent?.legalPersonId) {
+      const isDirectChild = await this.checkDirectChildNacionById(
+        legalPersonData.id,
+      );
+      if (isDirectChild) {
+        return legalPersonData;
+      }
+
+      // Sube a su padre
+      legalPersonData = await this.findLegalPersonForSync(
+        legalPersonData.structure.parent.legalPersonId,
+      );
+    }
+
+    // Si es raíz sin padre, y es directamente de Nación, lo retorna
+    if (await this.checkDirectChildNacionById(legalPersonData.id)) {
+      return legalPersonData;
+    }
+
+    throw new Error('No se encontró un hijo directo de Nación en la rama.');
+  }
 }
