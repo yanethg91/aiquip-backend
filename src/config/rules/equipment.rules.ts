@@ -5,7 +5,7 @@ export class EquipmentRules {
   static vinUnique = false;
   static tuitionUnique = true;
   static sNumberUnique = true;
-  static fundamentalUnique = true;
+  static fundamentalUnique = false;
   static uomUnique = false;
   static yearUnique = false;
   static currentUnique = false;
