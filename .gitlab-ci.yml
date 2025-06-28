@@ -1,0 +1,176 @@
+# Pipeline for Node backend
+stages:
+  # Lista de etapas para los jobs, por orden de ejecución.
+  - image-build-and-push-to-develop
+  - image-build-and-push-to-production
+  - test
+  - trigger-deploy-to-develop
+  - trigger-deploy-to-production
+
+image:
+  # Usando la imagen de Kaniko.
+  name: kaniko-project/executor:debug
+  entrypoint: [ "" ]
+
+variables:
+  # Lista de variables globales
+  KANIKO_CACHE_ARGS: "--cache=true --cache-copy-layers=true --cache-ttl=24h --cache-repo=$HARBOR_HOST/$HARBOR_PROJECT/$CI_COMMIT_REF_SLUG"
+  ARTIFACT_COMPRESSION_LEVEL: 'fast'
+  CACHE_COMPRESSION_LEVEL: 'fast'
+
+Build_Image_With_Kaniko_and_Push_to_Develop_Job:
+  # Usando Kaniko para construir la imagen y luego publicarla en el Registry especificado.
+  stage: image-build-and-push-to-develop
+  variables:
+    PROJECT_IMAGE_NAME: $HARBOR_HOST/$HARBOR_PROJECT/$LOCAL_DEV_IMAGE_NAME
+  script:
+    - echo "DETERMINANDO LA FECHA DE CONSTRUCCIÓN DE LA IMAGEN ..."
+    - BUILDDATE="$(date '+%Y%m%d')"
+    - echo "CONFORMANDO EL TAG DE LA IMÁGEN CON LA FECHA Y EL ÚLTIMO COMMIT ..."
+    - PROJECT_IMAGE_TAG=$BUILDDATE-$CI_COMMIT_SHORT_SHA
+    - echo "CONFORMANDO EL NOMBRE COMPLETO DE LA IMAGEN ..."
+    - PROJECT_IMAGE=$PROJECT_IMAGE_NAME:$PROJECT_IMAGE_TAG
+    - echo "CONSTRUYENDO Y PUBLICANDO LA IMAGEN [$PROJECT_IMAGE] ..."
+    - echo "{\"auths\":{\"$HARBOR_HOST\":{\"username\":\"$HARBOR_USERNAME\",\"password\":\"$HARBOR_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - |
+      if [ "$LOCAL_PROXY" == "true" ]; then
+        /kaniko/executor \
+          $KANIKO_CACHE_ARGS \
+          --registry-mirror 10.20.160.3 \
+          --context "$CI_PROJECT_DIR" \
+          --dockerfile "$CI_PROJECT_DIR/Dockerfile.example" \
+          --build-arg LOCAL_PROXY="$LOCAL_PROXY" \
+          --build-arg HTTP_PROXY="$GLOBAL_HTTP_PROXY" \
+          --build-arg HTTP_NOPROXY="$GLOBAL_HTTP_NOPROXY" \
+          --build-arg LOCAL_REPO="$LOCAL_REPO" \
+          --build-arg APP_URL="$LOCAL_DEV_APP_URL" \
+          --build-arg BACKEND_URL="$LOCAL_DEV_BACKEND_URL" \
+          --insecure \
+          --skip-tls-verify \
+          --skip-tls-verify-pull \
+          --destination "$PROJECT_IMAGE"
+      else
+        /kaniko/executor \
+          $KANIKO_CACHE_ARGS \
+          --registry-mirror 10.20.160.3 \
+          --context "$CI_PROJECT_DIR" \
+          --dockerfile "$CI_PROJECT_DIR/Dockerfile.example" \
+          --build-arg LOCAL_REPO="$LOCAL_REPO" \
+          --build-arg APP_URL="$LOCAL_DEV_APP_URL" \
+          --build-arg BACKEND_URL="$LOCAL_DEV_BACKEND_URL" \
+          --insecure \
+          --skip-tls-verify \
+          --skip-tls-verify-pull \
+          --destination "$PROJECT_IMAGE"
+      fi
+    - echo "EXPORTANDO EL NOMBRE COMPLETO DE LA IMÁGEN PARA EL DESPLIEGUE ..."
+    - PROJECT_IMAGE=${LOCAL_DEV_REGISTRY_DNS}/${LOCAL_DEV_IMAGE_NAME}:$PROJECT_IMAGE_TAG
+    - echo "PROJECT_IMAGE=$PROJECT_IMAGE" >> build.env
+  rules:
+    - exists:
+        - $CI_COMMIT_SHORT_SHA
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+  artifacts:
+    reports:
+      dotenv: build.env
+      
+Build_Image_With_Kaniko_and_Push_to_Production_Job:
+  # Usando Kaniko para construir la imagen y luego publicarla en el Registry especificado.
+  stage: image-build-and-push-to-production
+  variables:
+    PROJECT_IMAGE_NAME: $HARBOR_HOST/$HARBOR_PROJECT/$LOCAL_PROD_IMAGE_NAME
+  script:
+    - echo "DETERMINANDO LA FECHA DE CONSTRUCCIÓN DE LA IMAGEN ..."
+    - BUILDDATE="$(date '+%Y%m%d')"
+    - echo "CONFORMANDO EL TAG DE LA IMÁGEN CON LA FECHA Y EL ÚLTIMO COMMIT ..."
+    - PROJECT_IMAGE_TAG=$BUILDDATE-$CI_COMMIT_SHORT_SHA
+    - echo "CONFORMANDO EL NOMBRE COMPLETO DE LA IMAGEN ..."
+    - PROJECT_IMAGE=$PROJECT_IMAGE_NAME:$PROJECT_IMAGE_TAG
+    - echo "CONSTRUYENDO Y PUBLICANDO LA IMAGEN [$PROJECT_IMAGE] ..."
+    - echo "{\"auths\":{\"$HARBOR_HOST\":{\"username\":\"$HARBOR_USERNAME\",\"password\":\"$HARBOR_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - |
+      if [ "$LOCAL_PROXY" == "true" ]; then
+        /kaniko/executor \
+          $KANIKO_CACHE_ARGS \
+          --registry-mirror 10.20.160.3 \
+          --context "$CI_PROJECT_DIR" \
+          --dockerfile "$CI_PROJECT_DIR/Dockerfile.example" \
+          --build-arg LOCAL_PROXY="$LOCAL_PROXY" \
+          --build-arg HTTP_PROXY="$GLOBAL_HTTP_PROXY" \
+          --build-arg HTTP_NOPROXY="$GLOBAL_HTTP_NOPROXY" \
+          --build-arg LOCAL_REPO="$LOCAL_REPO" \
+          --build-arg APP_URL="$LOCAL_PROD_APP_URL" \
+          --build-arg BACKEND_URL="$LOCAL_PROD_BACKEND_URL" \
+          --insecure \
+          --skip-tls-verify \
+          --skip-tls-verify-pull \
+          --destination "$PROJECT_IMAGE" \
+          --destination "$PROJECT_IMAGE_NAME:stable"
+      else
+        /kaniko/executor \
+          $KANIKO_CACHE_ARGS \
+          --registry-mirror 10.20.160.3 \
+          --context "$CI_PROJECT_DIR" \
+          --dockerfile "$CI_PROJECT_DIR/Dockerfile.example" \
+          --build-arg LOCAL_REPO="$LOCAL_REPO" \
+          --build-arg APP_URL="$LOCAL_PROD_APP_URL" \
+          --build-arg BACKEND_URL="$LOCAL_PROD_BACKEND_URL" \
+          --insecure \
+          --skip-tls-verify \
+          --skip-tls-verify-pull \
+          --destination "$PROJECT_IMAGE" \
+          --destination "$PROJECT_IMAGE_NAME:stable"
+      fi
+    - echo "EXPORTANDO EL NOMBRE COMPLETO DE LA IMÁGEN PARA EL DESPLIEGUE ..."
+    - PROJECT_IMAGE=${LOCAL_PROD_REGISTRY_DNS}/${LOCAL_PROD_IMAGE_NAME}:$PROJECT_IMAGE_TAG
+    - echo "PROJECT_IMAGE=$PROJECT_IMAGE" >> build.env
+  rules:
+    - exists:
+        - $CI_COMMIT_SHORT_SHA
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  artifacts:
+    reports:
+      dotenv: build.env
+
+Test_Job:
+  # Ejecutando las pruebas necesarias, aún se encuentra en implementación
+  stage: test
+  script:
+    - echo "EJECUTANDO LAS PRUEBAS..."
+    - echo "MOSTRANDO VALORES DE LAS VARIABLES !!!"
+    - echo "[ LOCAL_PROXY = $LOCAL_PROXY ]"
+    - echo "[ LOCAL_REPO = $LOCAL_REPO ]"
+    - echo "[ PROXY = $GLOBAL_HTTP_PROXY ]"
+    - echo "[ NOPROXY = $GLOBAL_HTTP_NOPROXY ]"
+    - echo "[ CI_COMMIT_REF_SLUG = $CI_COMMIT_REF_SLUG ]"
+    - echo "[ CI_COMMIT_SHORT_SHA = $CI_COMMIT_SHORT_SHA ]"
+    - echo "[ PROJECT_IMAGE = $PROJECT_IMAGE ]"
+    - echo "[ PROJECT_IMAGE_NAME = ${LOCAL_DEV_REGISTRY_DNS}/${LOCAL_DEV_IMAGE_NAME} ]"
+    - echo "EJECUCIÓN DE LAS PRUEBAS TERMINADA..."
+
+Trigger_Deploy_to_Develop_Job:
+  stage: trigger-deploy-to-develop
+  only:
+    # Garantizar que este pipeline solo se ejecute en la rama específica definida del Repo
+    - dev
+  variables:
+    # Lista de variables.
+    PROJECT_PATH: ${LOCAL_DEV_REGISTRY_DNS}/
+    PROJECT_IMAGE_NAME: ${LOCAL_DEV_REGISTRY_DNS}/${LOCAL_DEV_IMAGE_NAME}
+    PROJECT_IMAGE: $PROJECT_IMAGE
+  trigger:
+    project: $LOCAL_DEV_DEPLOYMENT_PATH
+    branch: main
+    
+Trigger_Deploy_to_Production_Job:
+  stage: trigger-deploy-to-production
+  only:
+    # Garantizar que este pipeline solo se ejecute en la rama específica definida del Repo
+    - master
+  variables:
+    # Lista de variables.
+    PROJECT_PATH: ${LOCAL_DEV_REGISTRY_DNS}/
+    PROJECT_IMAGE_NAME: ${LOCAL_DEV_REGISTRY_DNS}/${LOCAL_DEV_IMAGE_NAME}
+    PROJECT_IMAGE: $PROJECT_IMAGE
+  script:
+    - echo "EL DESPLIEGUE EN PRODUCCIÓN DEBE SER MANUAL, ES DECIR, ACTUALIZANDO EL TAG DE LA IMÁGEN EN CUESTIÓN, CON EL GENERADO EN ESTE PROCESO..."
