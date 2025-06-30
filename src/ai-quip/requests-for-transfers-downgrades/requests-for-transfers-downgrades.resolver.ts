@@ -9,7 +9,7 @@ import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-tr
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 import { ApproveRequestForTransfersDowngradesInput } from './dto/approve-request-for-transfers-downgrades.input';
-import {DenyRequestForTransfersDowngradesInput} from "./dto/deny-request-for-transfers-downgrades.input";
+import { DenyRequestForTransfersDowngradesInput } from './dto/deny-request-for-transfers-downgrades.input';
 
 @Resolver(() => RequestsForTransfersDowngradesDto)
 export class RequestsForTransfersDowngradesResolver {
