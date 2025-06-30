@@ -6,6 +6,7 @@ import { Mapper } from '@automapper/core';
 import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
+import { LegalPersonPaginationRequestsDto } from './dto/legal-person-pagination-requests.dto';
 
 @Resolver(() => LegalPerson)
 export class LegalPersonResolver {
@@ -24,15 +25,17 @@ export class LegalPersonResolver {
     return this.service.findAll(paginationDto);
   }
 
-  @Query(() => LegalPersonPaginationDtoOut, {
+  @Query(() => LegalPersonPaginationRequestsDto, {
     name: 'findAllPaginateLPBranchRequestsTransferTechnicalDowngrades',
   })
   async findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
     @Args('id') id: string,
+    @Args('requestType') requestType: string,
     @Args('paginationDto') paginationDto: PaginateDTO,
   ) {
     return this.service.findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
       id,
+      requestType,
       paginationDto,
     );
   }
