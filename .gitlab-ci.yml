@@ -158,19 +158,22 @@ Trigger_Deploy_to_Develop_Job:
     PROJECT_PATH: ${LOCAL_DEV_REGISTRY_DNS}/
     PROJECT_IMAGE_NAME: ${LOCAL_DEV_REGISTRY_DNS}/${LOCAL_DEV_IMAGE_NAME}
     PROJECT_IMAGE: $PROJECT_IMAGE
+    SOURCE_BRANCH: dev
   trigger:
     project: $LOCAL_DEV_DEPLOYMENT_PATH
-    branch: main
+    branch: dev
     
 Trigger_Deploy_to_Production_Job:
   stage: trigger-deploy-to-production
   only:
     # Garantizar que este pipeline solo se ejecute en la rama específica definida del Repo
-    - master
+    - main
   variables:
     # Lista de variables.
-    PROJECT_PATH: ${LOCAL_DEV_REGISTRY_DNS}/
-    PROJECT_IMAGE_NAME: ${LOCAL_DEV_REGISTRY_DNS}/${LOCAL_DEV_IMAGE_NAME}
+    PROJECT_PATH: ${LOCAL_PROD_REGISTRY_DNS}/
+    PROJECT_IMAGE_NAME: ${LOCAL_PROD_REGISTRY_DNS}/${LOCAL_PROD_IMAGE_NAME}
     PROJECT_IMAGE: $PROJECT_IMAGE
-  script:
-    - echo "EL DESPLIEGUE EN PRODUCCIÓN DEBE SER MANUAL, ES DECIR, ACTUALIZANDO EL TAG DE LA IMÁGEN EN CUESTIÓN, CON EL GENERADO EN ESTE PROCESO..."
+    SOURCE_BRANCH: main
+  trigger:
+    project: $LOCAL_PROD_DEPLOYMENT_PATH
+    branch: main
