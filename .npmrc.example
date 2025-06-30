@@ -3,7 +3,7 @@
 # @package6903718:registry=https://gitlab.com/api/v4/packages/npm/
  @ai-package:registry=https://git.netcons.com.cu/api/v4/packages/npm/
 
-registry=http://10.20.10.194:8081/repository/npm/
+registry=http://10.20.160.3:8081/repository/npm/
 strict-ssl=false
 
 # Add the token for the scoped packages URL. This will allow you to download

@@ -12,11 +12,13 @@ export class WorkflowStatusTransitionResolver {
     private readonly workflowStatusTransitionService: WorkflowStatusTransitionService,
   ) {}
 
-  @Mutation(() => WorkflowStatusTransition)
+  @Mutation(() => Boolean, {
+    name: 'createWorkflowStatusTransition',
+  })
   createWorkflowStatusTransition(
     @Args('createWorkflowStatusTransitionInput')
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
-  ) {
+  ): Promise<boolean> {
     return this.workflowStatusTransitionService.create(
       createWorkflowStatusTransitionInput,
     );
@@ -46,6 +48,10 @@ export class WorkflowStatusTransitionResolver {
         key: 'workflowStatusTransition.techLowTypes',
         alias: 'techLowTypes',
       },
+      {
+        key: 'workflowStatusTransition.legalPersons',
+        alias: 'legalPersons',
+      },
     ];
     pagination.select = select;
     return this.workflowStatusTransitionService.findAllPagination(pagination);
@@ -58,7 +64,7 @@ export class WorkflowStatusTransitionResolver {
     return this.workflowStatusTransitionService.findOne(id);
   }
 
-  @Mutation(() => WorkflowStatusTransition)
+  @Mutation(() => Boolean)
   updateWorkflowStatusTransition(
     @Args('updateWorkflowStatusTransitionInput')
     updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
@@ -68,10 +74,10 @@ export class WorkflowStatusTransitionResolver {
     );
   }
 
-  @Mutation(() => WorkflowStatusTransition)
+  @Mutation(() => Boolean, { name: 'deleteWorkflowStatusTransitions' })
   removeWorkflowStatusTransition(
-    @Args('id', { type: () => String }) id: string,
-  ) {
-    return this.workflowStatusTransitionService.remove(id);
+    @Args('ids', { type: () => [String] }) ids: string[],
+  ): Promise<boolean> {
+    return this.workflowStatusTransitionService.remove(ids);
   }
 }

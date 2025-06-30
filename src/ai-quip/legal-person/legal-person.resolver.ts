@@ -24,6 +24,24 @@ export class LegalPersonResolver {
     return this.service.findAll(paginationDto);
   }
 
+  @Query(() => LegalPersonPaginationDtoOut, {
+    name: 'findAllPaginateLPBranchRequestsTransferTechnicalDowngrades',
+  })
+  async findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
+    @Args('id') id: string,
+    @Args('paginationDto') paginationDto: PaginateDTO,
+  ) {
+    return this.service.findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
+      id,
+      paginationDto,
+    );
+  }
+
+  @Query(() => LegalPerson, { name: 'findOneLegalPersonById', nullable: true })
+  async findOneById(@Args('id') id: string): Promise<LegalPerson | null> {
+    return this.service.findOneById(id);
+  }
+
   @Query(() => [LegalPerson], {
     name: 'findLegalPersonParent',
   })
@@ -40,6 +58,13 @@ export class LegalPersonResolver {
     @Args('legalPersonId') legalPersonId: string,
   ) {
     return this.service.findLegalPersonOrganismParent(legalPersonId);
+  }
+
+  @Query(() => Boolean, { name: 'checkDirectChildNacionById' })
+  async checkDirectChildNacionById(
+    @Args('id', { type: () => String }) id: string,
+  ) {
+    return this.service.checkDirectChildNacionById(id);
   }
 
   @Query(() => [LegalPerson], {
@@ -123,5 +148,13 @@ export class LegalPersonResolver {
   ): Promise<boolean> {
     await this.service.remove(input);
     return true;
+  }
+
+  //Retorna el hijo directo de Nacion desde la entidad dada.
+  @Query(() => LegalPerson, { name: 'findDirectChildNacionFromBranch' })
+  findDirectChildNacionFromBranch(
+    @Args('id') id: string,
+  ): Promise<LegalPerson> {
+    return this.service.findDirectChildNacionFromBranch(id);
   }
 }

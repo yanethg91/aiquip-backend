@@ -7,6 +7,7 @@ import {
   Entity,
   Index,
   JoinColumn,
+  ManyToMany,
   ManyToOne,
   OneToMany,
   OneToOne,
@@ -21,6 +22,8 @@ import { Email } from '../../email/entities/email.entity';
 import { Municipality } from '../../municipality/entities/municipality.entity';
 import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
 import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { WorkflowStatusTransition } from '../../workflow-status-transition/entities/workflow-status-transition.entity';
+import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 @ObjectType()
 @Entity({ name: 'legal_person' })
@@ -143,6 +146,19 @@ export class LegalPerson extends CBaseEntity {
   @AutoMap()
   transferRequestsIssued: RequestsForTransfersDowngrades[];
 
+  @OneToMany(
+    () => RequestsForTechnicalDowngrades,
+    (technicalRequestsIssued: RequestsForTechnicalDowngrades) =>
+      technicalRequestsIssued.issuingLegalPerson,
+  )
+  @JoinColumn({ name: 'technicalRequestsIssued' })
+  @Field(() => [RequestsForTechnicalDowngrades], {
+    description: 'Relación con bajas téc',
+    nullable: true,
+  })
+  @AutoMap()
+  technicalRequestsIssued: RequestsForTechnicalDowngrades[];
+
   //TransferRequestsReceived
   @OneToMany(
     () => RequestsForTransfersDowngrades,
@@ -155,4 +171,11 @@ export class LegalPerson extends CBaseEntity {
   })
   @AutoMap()
   transferRequestsReceived: RequestsForTransfersDowngrades[];
+
+  @ManyToMany(
+    () => WorkflowStatusTransition,
+    (trans: WorkflowStatusTransition) => trans.legalPersons,
+  )
+  @Field(() => [WorkflowStatusTransition], { nullable: true })
+  workflowStatusTransitions?: WorkflowStatusTransition[];
 }

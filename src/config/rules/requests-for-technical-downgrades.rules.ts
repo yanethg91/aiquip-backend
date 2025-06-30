@@ -39,7 +39,7 @@ export class RequestsForTechnicalDowngradesRules {
   static approvedByNull = false;
   static updatedDateNull = false;
   static repairsNumberNull = false;
-  static stoppageDateNull = false;
+  static stoppageDateNull = true;
   static estimatedRepairCostNull = false;
   static techEvaluationNull = false;
   static economicEvaluationNull = false;
@@ -101,5 +101,6 @@ export class RequestsForTechnicalDowngradesRules {
 
   static equipmentDescription = 'Equipo al que está asociada la baja ténica';
   static stateDesciption = 'Estado de la solicitud de baja.';
+  static downgradeTypeDesciption = 'Tipo de baja.';
   // DefaultValue
 }

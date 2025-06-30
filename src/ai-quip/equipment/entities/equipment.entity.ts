@@ -22,6 +22,7 @@ import {
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { CurrentSituationTemp } from '../../current-situation-temp/entities/current-situation-temp.entity';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -63,7 +64,7 @@ export class Equipment extends CBaseEntity {
     nullable: EquipmentRules.vinNull,
   })
   @AutoMap()
-  vin: string;
+  vin?: string;
 
   @Column({
     type: 'varchar',
@@ -243,6 +244,18 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   observation?: string;
 
+  @Column({
+    type: 'varchar',
+    unique: EquipmentRules.tankCapacityUnique,
+    nullable: EquipmentRules.tankCapacityNull,
+  })
+  @Field(() => String, {
+    description: 'Capacidad del tanque',
+    nullable: EquipmentRules.tankCapacityNull,
+  })
+  @AutoMap()
+  tankCapacity?: number;
+
   @ManyToOne(() => Uom, (u) => u.uomWG, {
     onDelete: 'CASCADE',
     nullable: true,
@@ -278,6 +291,21 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   currentSituation: CurrentSituation;
+
+  @OneToMany(
+    () => CurrentSituationTemp,
+    (cst: CurrentSituationTemp) => cst.equipment,
+    {
+      onDelete: 'CASCADE',
+      nullable: true,
+    },
+  )
+  @Field(() => [CurrentSituationTemp], {
+    description: 'Situaciones actuales temporales',
+    nullable: true,
+  })
+  @AutoMap()
+  currentSituationTemps: CurrentSituationTemp[];
 
   @ManyToOne(() => TechnicalState, (t) => t.equipment, {
     onDelete: 'CASCADE',
@@ -356,29 +384,44 @@ export class Equipment extends CBaseEntity {
   @AutoMap()
   isBlocked: boolean;
 
-  //RequestForTechnicalDowngrade
-  @OneToOne(
-    () => RequestsForTechnicalDowngrades,
-    (technicalDowngradeRequest) => technicalDowngradeRequest.equipment,
-  )
-  @JoinColumn({ name: 'technicalDowngradeRequest_id' })
-  @Field(() => RequestsForTechnicalDowngrades, {
-    description: 'Baja técnica asociada al equipo',
-    nullable: true,
+  //Bajas
+  //isDecommissioned
+  @Column({
+    type: 'boolean',
+    unique: EquipmentRules.isDecommissionedUnique,
+    nullable: EquipmentRules.isDecommissionedNull,
+    default: EquipmentRules.isDecommissionedDefaultValue,
+  })
+  @Field(() => Boolean, {
+    description: EquipmentRules.isDecommissionedDescription,
+    nullable: EquipmentRules.isDecommissionedNull,
   })
   @AutoMap()
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades;
+  isDecommissioned: boolean; //para saber si el equipo es baja o no
 
-  //RequestForTransferDowngrade
-  @OneToOne(
-    () => RequestsForTransfersDowngrades,
-    (transferDowngradeRequest) => transferDowngradeRequest.equipment,
-  )
-  @JoinColumn({ name: 'transferDowngradeRequest_id' })
-  @Field(() => RequestsForTechnicalDowngrades, {
-    description: 'Baja por traslado asociada al equipo',
-    nullable: true,
+  //downgradeDate
+  @Column({
+    type: 'varchar',
+    unique: EquipmentRules.downgradeDateUnique,
+    nullable: EquipmentRules.downgradeDateNull,
+  })
+  @Field(() => String, {
+    description: EquipmentRules.downgradeDateDescription,
+    nullable: EquipmentRules.downgradeDateNull,
   })
   @AutoMap()
-  transferDowngradeRequest: RequestsForTransfersDowngrades;
+  downgradeDate: string; //fecha en que fue dado en baja
+
+  //downgradeType
+  @Column({
+    type: 'varchar',
+    unique: EquipmentRules.downgradeTypeUnique,
+    nullable: EquipmentRules.downgradeTypeNull,
+  })
+  @Field(() => String, {
+    description: EquipmentRules.downgradeTypeDescription,
+    nullable: EquipmentRules.downgradeTypeNull,
+  })
+  @AutoMap()
+  downgradeType: string; //tipo de baja que se le dió
 }

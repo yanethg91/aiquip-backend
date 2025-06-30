@@ -2,6 +2,30 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type CurrentSituationTemp {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Situación actual"""
+  currentSituation: CurrentSituation!
+
+  """Equipo"""
+  equipment: Equipment
+}
+
 type CurrentSituation {
   """id column"""
   id: String!
@@ -27,6 +51,9 @@ type CurrentSituation {
 
   """Equipos"""
   equipment: [Equipment!]!
+
+  """Situaciones actuales temporales"""
+  currentSituationTemp: [CurrentSituationTemp!]!
 }
 
 type Depreciation {
@@ -120,6 +147,9 @@ type EngineType {
 
   """Iniciales del motor."""
   initials: String!
+
+  """Motores"""
+  engines: [EquipmentEngine!]!
 }
 
 type UomSystem {
@@ -690,7 +720,7 @@ type RequestsForTechnicalDowngrades {
   repairsNumber: Float!
 
   """Fecha de paralización."""
-  stoppageDate: String!
+  stoppageDate: String
 
   """Costo estimado de la reparación."""
   estimatedRepairCost: Float!
@@ -747,10 +777,16 @@ type RequestsForTechnicalDowngrades {
   equipment: Equipment!
 
   """Estado de la solicitud de baja."""
-  state: RequestForDowngradeState!
+  state: WorkflowStatus!
+
+  """Tipo de baja"""
+  downgradeType: TechLowType!
+
+  """Relación con LegalPerson"""
+  issuingLegalPerson: LegalPerson
 }
 
-type RequestForDowngradeState {
+type WorkflowStatus {
   """id column"""
   id: String!
 
@@ -766,12 +802,43 @@ type RequestForDowngradeState {
 
   """Entity Mutable"""
   is_mutable: Boolean!
+
+  """Nombre completo del estado de flujo de trabajo"""
   name: String!
+  initialWorkflowStatusTransitions: [WorkflowStatusTransition!]
+  finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
+  typeId: Int
   requestsForTechnicalDowngrades: [RequestsForTechnicalDowngrades!]!
   requestsForTransfersDowngrades: [RequestsForTransfersDowngrades!]!
 }
 
-type TransferDowngradeType {
+type WorkflowStatusTransition {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Estado de flujo de trabajo inicial"""
+  initialWorkflowStatus: WorkflowStatus!
+
+  """Estado de flujo de trabajo final"""
+  finalWorkflowStatus: WorkflowStatus!
+  techLowTypes: [TechLowType!]
+  legalPersons: [LegalPerson!]
+}
+
+type TechLowType {
   """id column"""
   id: String!
 
@@ -788,7 +855,10 @@ type TransferDowngradeType {
   """Entity Mutable"""
   is_mutable: Boolean!
   name: String!
+  workflowStatusTransitions: [WorkflowStatusTransition!]
   requestsForTransfersDowngrades: [RequestsForTransfersDowngrades!]!
+  requestForTechnicalDowngrades: [RequestsForTechnicalDowngrades!]!
+  typeId: Int
 }
 
 type RequestsForTransfersDowngrades {
@@ -844,17 +914,17 @@ type RequestsForTransfersDowngrades {
   """Entidad receptora."""
   receivingLegalPerson: LegalPerson
 
-  """Equipo al que está asociada la baja por trasldado"""
+  """Equipo al que está asociada la baja por traslado"""
   equipment: Equipment
 
   """Provincia de la entidad receptora"""
   province: Province!
 
-  """Tipo de baja de traslado"""
-  typeOfTransfer: TransferDowngradeType!
+  """Tipo de baja"""
+  downgradeType: TechLowType!
 
   """Estado de la solicitud de baja"""
-  state: RequestForDowngradeState!
+  state: WorkflowStatus!
 }
 
 type LegalPerson {
@@ -916,8 +986,12 @@ type LegalPerson {
   """Relación de envío."""
   transferRequestsIssued: RequestsForTransfersDowngrades!
 
+  """Relación con bajas téc"""
+  technicalRequestsIssued: [RequestsForTechnicalDowngrades!]
+
   """Relación de recepción."""
   transferRequestsReceived: RequestsForTransfersDowngrades!
+  workflowStatusTransitions: [WorkflowStatusTransition!]
 }
 
 type Equipment {
@@ -988,6 +1062,9 @@ type Equipment {
   """Observaciones"""
   observation: String
 
+  """Capacidad del tanque"""
+  tankCapacity: String
+
   """Unidad de Medida del Peso Bruto"""
   uomWG: Uom
 
@@ -996,6 +1073,9 @@ type Equipment {
 
   """Situacion Actual del Equipo"""
   currentSituation: CurrentSituation
+
+  """Situaciones actuales temporales"""
+  currentSituationTemps: [CurrentSituationTemp!]
 
   """Estado Tecnico del Equipo"""
   technicalState: TechnicalState
@@ -1023,11 +1103,14 @@ type Equipment {
   """
   isBlocked: Boolean
 
-  """Baja técnica asociada al equipo"""
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades
+  """Es baja"""
+  isDecommissioned: Boolean!
 
-  """Baja por traslado asociada al equipo"""
-  transferDowngradeRequest: RequestsForTechnicalDowngrades
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String
 }
 
 type Province {
@@ -1307,89 +1390,6 @@ type FuelType {
   name: String!
 }
 
-type TechLowType {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-  name: String!
-  workflowStatusTransitions: [WorkflowStatusTransition!]
-}
-
-type WorkflowStatusTransition {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Baja técnica"""
-  techDischarge: Boolean
-
-  """Traslado a empresa externa"""
-  transfExtStructure: Boolean
-
-  """Traslado a otro OSDE"""
-  transfAnotherOsde: Boolean
-
-  """Traslado a empresa del mismo OSDE"""
-  transfStructureSameOsde: Boolean
-
-  """Traslado a UEB de la misma empresa"""
-  transfUebSameStructure: Boolean
-
-  """Estado de flujo de trabajo inicial"""
-  initialWorkflowStatus: WorkflowStatus!
-
-  """Estado de flujo de trabajo final"""
-  finalWorkflowStatus: WorkflowStatus!
-  techLowTypes: [TechLowType!]
-}
-
-type WorkflowStatus {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre completo del estado de flujo de trabajo"""
-  name: String!
-  initialWorkflowStatusTransitions: [WorkflowStatusTransition!]
-  finalWorkflowStatusTransitions: [WorkflowStatusTransition!]
-}
-
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -1437,7 +1437,7 @@ type CountryPaginationDtoOut {
 }
 
 type CurrentSituationDto {
-  """CurrentSituation id database column. Type: string"""
+  """CurrentSituationEntity id database column. Type: string"""
   id: String!
 
   """Nombre completo de la situación."""
@@ -1542,8 +1542,12 @@ type LegalPersonEquipmentCountModel {
   """Relación de envío."""
   transferRequestsIssued: RequestsForTransfersDowngrades!
 
+  """Relación con bajas téc"""
+  technicalRequestsIssued: [RequestsForTechnicalDowngrades!]
+
   """Relación de recepción."""
   transferRequestsReceived: RequestsForTransfersDowngrades!
+  workflowStatusTransitions: [WorkflowStatusTransition!]
 }
 
 type DowngradeComponentStateDto {
@@ -1575,6 +1579,23 @@ type DowngradeComponentPaginationDtoOut {
   items: [DowngradeComponentDto!]!
 }
 
+type EquipmentEngineDto {
+  """Equipment Engine serial number"""
+  serialNumber: String!
+
+  """Equipment Engine voltaje"""
+  brandModel: String!
+
+  """Equipment Engine cantidad"""
+  power: Int!
+
+  """Equipment Engine unit of measurement"""
+  uom: String!
+
+  """Equipment Engine engine type"""
+  engineType: EngineTypeDto!
+}
+
 type EngineTypeDto {
   """EngineType id database column. Type: string"""
   id: String!
@@ -1584,6 +1605,9 @@ type EngineTypeDto {
 
   """Iniciales del motor."""
   initials: String!
+
+  """Motores asociados"""
+  engines: [EquipmentEngineDto!]!
 }
 
 type EngineTypePaginationDtoOut {
@@ -1737,6 +1761,9 @@ type EquipmentDto {
   """Observaciones"""
   observation: String!
 
+  """Capacidad del tanque"""
+  tankCapacity: String!
+
   """Clasificacion del Equipo"""
   classifier: EquipmentClassifier!
 
@@ -1766,11 +1793,14 @@ type EquipmentDto {
   """
   isBlocked: Boolean
 
-  """Baja técnica asociada al equipo"""
-  technicalDowngradeRequest: RequestsForTechnicalDowngrades
+  """Es baja"""
+  isDecommissioned: Boolean!
 
-  """Baja por traslado asociada al equipo"""
-  transferDowngradeRequest: RequestsForTransfersDowngrades
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String
 }
 
 type EquipmentPaginationDtoOut {
@@ -1994,14 +2024,6 @@ type OperationPaginationDtoOut {
   items: [OperationDto!]!
 }
 
-type RequestForDowngradeStateDto {
-  """RequestForDowngradeState id database column. Type: string"""
-  id: String!
-  name: String!
-  requestsForTechnicalDowngrades: RequestsForTechnicalDowngrades!
-  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
-}
-
 type RequestsForTechnicalDowngradesDto {
   """requests_for_technical_downgrades_id database column. Type: string"""
   id: String!
@@ -2084,8 +2106,11 @@ type RequestsForTechnicalDowngradesDto {
   """Aprobado por."""
   approvedBy: PersonPositionDto!
 
+  """Tipo de baja."""
+  downgradeType: TechLowType!
+
   """Estado de la solicitud de baja."""
-  state: RequestForDowngradeStateDto!
+  state: WorkflowStatus!
   equipment: EquipmentDto!
 }
 
@@ -2114,6 +2139,17 @@ type PersonPositionPaginationDtoOut {
 type ProvincePaginationDtoOut {
   count: Float!
   items: [Province!]!
+}
+
+type WorkflowStatusDto {
+  """WorkflowStatus id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del estado de flujo de trabajo"""
+  name: String!
+  typeId: Int
+  requestsForTechnicalDowngrades: RequestsForTechnicalDowngrades!
+  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
 }
 
 type RequestsForTransfersDowngradesDto {
@@ -2157,12 +2193,14 @@ type RequestsForTransfersDowngradesDto {
   receivingLegalPerson: LegalPerson
 
   """Tipo de traslado."""
-  typeOfTransfer: TransferDowngradeType!
+  downgradeType: TechLowType!
 
   """Estado."""
-  state: RequestForDowngradeState!
+  state: WorkflowStatusDto!
   province: Province
-  equipment: Equipment
+
+  """Equipo"""
+  equipment: Equipment!
 }
 
 type RequestsForTransfersDowngradesPaginationDtoOut {
@@ -2243,23 +2281,6 @@ type RequestsForTechnicalDowngradesPaginationDtoOut {
   items: [RequestsForTechnicalDowngradesDto!]!
 }
 
-type RequestForDowngradeStatePaginationDtoOut {
-  count: Float!
-  items: [RequestForDowngradeStateDto!]!
-}
-
-type TransferDowngradeTypeDto {
-  """TransferDowngradeType id database column. Type: string"""
-  id: String!
-  name: String!
-  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
-}
-
-type TransferDowngradeTypePaginationDtoOut {
-  count: Float!
-  items: [TransferDowngradeTypeDto!]!
-}
-
 type PaginationWorkflowStatusDto {
   count: Float!
   items: [WorkflowStatus!]!
@@ -2314,8 +2335,11 @@ type Query {
   getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
   getOneUomSystem(id: String!): UomSystem!
   findAllPaginationLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(id: String!, paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  findOneLegalPersonById(id: String!): LegalPerson
   findLegalPersonParent(legalPersonId: String!): [LegalPerson!]!
   findLegalPersonOrganismParent(legalPersonId: String!): LegalPerson!
+  checkDirectChildNacionById(id: String!): Boolean!
   findLegalPersonChildrens(ids: [String!]!): [LegalPerson!]!
   findLegalPersonForSync(legalPersonId: String!): LegalPerson!
   findLegalPersonInmediateChilds(legalPersonId: String!): [LegalPerson!]!
@@ -2335,6 +2359,7 @@ type Query {
 
   """Filtrar por el identificador único."""
   findOneStructureWithDeleted(searchFields: StructureFindDto!): StructureDto!
+  organizationIdByLegalPerson(legalPersonId: String!): String
   email(id: Int!): Email!
   getDepreciation(paginationDto: PaginateDTO!): DepreciationPaginationDtoOut!
   getDepreciationByLegalPersonIds(paginationDto: PaginateDTO!, legalPersonIds: [String!]!, includeChildrens: Boolean!): DepreciationPaginationDtoOut!
@@ -2342,6 +2367,8 @@ type Query {
   getOperations(paginationDto: PaginateDTO!): OperationPaginationDtoOut!
   getRequestsForTransfersDowngrades(paginationDto: PaginateDTO!): RequestsForTransfersDowngradesPaginationDtoOut!
   getRequestForTransferDowngradeById(id: String!): RequestsForTransfersDowngradesDto!
+  findRequestForDowngradeStateById(id: String!): RequestsForTransfersDowngrades!
+  findOneByTechLowName(name: String!): TechLowType!
   getRequestsForTechnicalDowngrades(paginationDto: PaginateDTO!): RequestsForTechnicalDowngradesPaginationDtoOut!
   getModel126254(paginateDto: PaginateDTO!): Model126254PaginationDtoOut!
   findOneModel126254(id: String!): Model126254!
@@ -2349,21 +2376,19 @@ type Query {
   findOneFuelType(id: String!): FuelType!
   municipality(id: Int!): Municipality!
   findAllFavoriteDto: [FavoriteDto!]!
-  getRequestForDowngradeState(paginationDto: PaginateDTO!): RequestForDowngradeStatePaginationDtoOut!
-  findRequestForDowngradeStateById(id: String!): RequestForDowngradeState!
-  findRequestForDowngradeStateByName(name: String!): RequestForDowngradeState!
-  getTransferDowngradeType(paginationDto: PaginateDTO!): TransferDowngradeTypePaginationDtoOut!
-  findTransferDowngradeTypeById(id: String!): TransferDowngradeType!
-  findTransferDowngradeTypeByName(name: String!): TransferDowngradeType!
   findAllWorkflowStatus: [WorkflowStatus!]!
   findAllPaginatedWorkflowStatus(paginationDto: PaginateDTO!): PaginationWorkflowStatusDto!
   findOneWorkflowStatus(id: String!): WorkflowStatus!
+  findOneWorkflowStatusByTypeId(typeId: Int!): WorkflowStatus!
   findAllWorkflowStatusTransitions: [WorkflowStatusTransition!]!
   findAllPaginatedWorkflowStatusTransitions(paginationDto: PaginateDTO!): PaginationWorkflowStatusTransitionDto!
   findOneWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
   findAllTechLowType: [TechLowType!]!
   findAllPaginatedTechLowTypes(paginationDto: PaginateDTO!): PaginationTechLowTypeDto!
   findOneTechLowType(id: String!): TechLowType!
+  findOneTechLowTypeByName(name: String!): TechLowType!
+  findOneTechLowTypeByTypeId(typeId: Int!): TechLowType!
+  currentSituationTemp(id: Int!): CurrentSituationTemp!
 }
 
 input PaginateDTO {
@@ -2529,8 +2554,6 @@ type Mutation {
   removeEquipmentGroup(ids: [String!]!): Boolean!
   createEquipment(createEquipment: CreateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
   updateEquipment(updateEquipment: UpdateEquipmentInput!, equipmentWheel: [CreateEquipmentWheelInput!]!, equipmentBattery: [CreateEquipmentBatteryInput!]!, equipmentEngine: [CreateEquipmentEngineInput!]!): EquipmentDto!
-  updateRequestForTransferDowngrade(equipmentID: String!, downgradeRequestId: String!): EquipmentDto!
-  updateRequestTechnicalDowngrade(equipmentID: String!, downgradeRequestId: String!): EquipmentDto!
   removeEquipment(ids: [String!]!): Boolean!
   createEquipmentClassifier(createEquipmentClassifier: CreateEquipmentClassifierInput!): EquipmentClassifierDto!
   updateEquipmentClassifier(updateEquipmentClassifier: UpdateEquipmentClassifierInput!): EquipmentClassifierDto!
@@ -2554,9 +2577,13 @@ type Mutation {
   updateOperation(updateOperationInput: UpdateOperationInput!): OperationDto!
   removeOperation(ids: [String!]!): Boolean!
   createRequestForTransferDowngrade(createRequestForTransferDowngradeInput: CreateRequestsForTransfersDowngradesInput!): RequestsForTransfersDowngradesDto!
+  approveTransfersRequestForTransfersDowngrades(requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!): Boolean!
+  denyRequestForTransferDowngrades(requestForTransfersDowngrades: DenyRequestForTransfersDowngradesInput!): Boolean!
   removeRequestsForTransfersDowngrades(ids: [String!]!): Boolean!
   createRequestForTechnicalDowngrade(createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput!): RequestsForTechnicalDowngradesDto!
   removeRequestsForTechnicalDowngrades(ids: [String!]!): Boolean!
+  approveRequestForTechnicalDowngrades(requestForTechnicalDowngrades: ApproveRequestForTechnicalDowngradesInput!): Boolean!
+  denyRequestForTechnicalDowngrades(requestForTechnicalDowngrades: DenyRequestForTechnicalDowngradesInput!): Boolean!
   createModel126254(createModel126254: CreateModel126254Input!): Model126254Dto!
   updateModel126254(updateModel126254: UpdateModel126254Input!): Model126254Dto!
   removeModel126254(ids: [String!]!): Boolean!
@@ -2569,21 +2596,18 @@ type Mutation {
   createFavorite(createFavoriteInput: CreateFavoriteInput!): FavoriteDto!
   updateFavorite(updateFavoriteInput: UpdateFavoriteInput!): FavoriteDto!
   removeFavorite(id: String!): Boolean!
-  createRequestForDowngradeState(createRequestForDowngradeState: CreateRequestForDowngradeStateInput!): RequestForDowngradeStateDto!
-  updateRequestForDowngradeState(updateRequestForDowngradeState: UpdateRequestForDowngradeStateInput!): RequestForDowngradeStateDto!
-  removeRequestForDowngradeState(ids: [String!]!): Boolean!
-  createTransferDowngradeType(createTransferDowngradeType: CreateTransferDowngradeTypeInput!): TransferDowngradeTypeDto!
-  updateTransferDowngradeType(updateTransferDowngradeType: UpdateTransferDowngradeTypeInput!): TransferDowngradeTypeDto!
-  removeTransferDowngradeType(ids: [String!]!): Boolean!
   createWorkflowStatus(createWorkflowStatusInput: CreateWorkflowStatusInput!): Boolean!
   updateWorkflowStatus(updateWorkflowStatusInput: UpdateWorkflowStatusInput!): Boolean!
   removeWorkflowStatus(ids: [String!]!): Boolean!
-  createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
-  updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): WorkflowStatusTransition!
-  removeWorkflowStatusTransition(id: String!): WorkflowStatusTransition!
+  createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): Boolean!
+  updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): Boolean!
+  deleteWorkflowStatusTransitions(ids: [String!]!): Boolean!
   createTechLowType(createTechLowTypeInput: CreateTechLowTypeInput!): Boolean!
   updateTechLowType(updateTechLowTypeInput: UpdateTechLowTypeInput!): TechLowType!
   removeTechLowType(id: String!): TechLowType!
+  createCurrentSituationTemp(createCurrentSituationTempInput: CreateCurrentSituationTempInput!): CurrentSituationTemp!
+  updateCurrentSituationTemp(updateCurrentSituationTempInput: UpdateCurrentSituationTempInput!): CurrentSituationTemp!
+  removeCurrentSituationTemp(id: Int!): CurrentSituationTemp!
 }
 
 input CreateMachineryTypeInput {
@@ -2684,7 +2708,7 @@ input UpdateCurrentSituationInput {
   """Siglas de la situación."""
   initials: String
 
-  """CurrentSituation id database column. Type: string"""
+  """CurrentSituationEntity id database column. Type: string"""
   id: String!
 }
 
@@ -2850,6 +2874,9 @@ input CreateEquipmentInput {
   """Observaciones"""
   observation: String
 
+  """Capacidad del tanque"""
+  tankCapacity: Float
+
   """Clasificador del Equipo"""
   classifier: String!
 
@@ -2960,6 +2987,9 @@ input UpdateEquipmentInput {
   """Observaciones"""
   observation: String
 
+  """Capacidad del tanque"""
+  tankCapacity: Float
+
   """Clasificador del Equipo"""
   classifier: String!
 
@@ -2978,11 +3008,14 @@ input UpdateEquipmentInput {
   """Documento del mincon id database column. Type: string"""
   id: String!
 
-  """Baja técnica asociada al equipo"""
-  technicalDowngradeRequest: String
+  """Es baja"""
+  isDecommissioned: Boolean!
 
-  """Baja por traslado asociada al equipo"""
-  transferDowngradeRequest: String
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String!
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String!
 }
 
 input CreateEquipmentClassifierInput {
@@ -3239,7 +3272,7 @@ input CreateRequestsForTransfersDowngradesInput {
   receivingLegalPerson: String
 
   """Tipo de traslado."""
-  typeOfTransfer: String!
+  downgradeType: String!
 
   """Estado."""
   state: String!
@@ -3249,6 +3282,61 @@ input CreateRequestsForTransfersDowngradesInput {
 
   """Equipo"""
   equipment: String!
+}
+
+input ApproveRequestForTransfersDowngradesInput {
+  """IDs de las solicitudes a aprobar"""
+  ids: [String!]!
+  securityUserData: SecurityUserDataInput
+}
+
+input SecurityUserDataInput {
+  """ID"""
+  id: String!
+
+  """Nombre completo"""
+  fullName: String!
+
+  """Email"""
+  email: String!
+
+  """Nombre"""
+  firstName: String!
+
+  """Apellidos"""
+  lastName: String!
+
+  """Contraseña"""
+  password: String!
+  active: Boolean!
+
+  """Tipo de usuario"""
+  userType: String!
+
+  """Detalles de la persona legal"""
+  legalPersonDetails: LegalPersonDetailsInput!
+
+  """Arreglo de roles del usuario"""
+  roles: [SecurityRoleInput!]!
+}
+
+input LegalPersonDetailsInput {
+  """ID"""
+  id: String!
+
+  """Nombre"""
+  name: String!
+}
+
+input SecurityRoleInput {
+  """Nombre"""
+  name: String!
+}
+
+input DenyRequestForTransfersDowngradesInput {
+  """IDs de las solicitudes a aprobar"""
+  ids: [String!]!
+  securityUserData: SecurityUserDataInput
 }
 
 input CreateRequestsForTechnicalDowngradesInput {
@@ -3277,7 +3365,7 @@ input CreateRequestsForTechnicalDowngradesInput {
   repairsNumber: Float!
 
   """Fecha de paralización."""
-  stoppageDate: String!
+  stoppageDate: String
 
   """Costo estimado de la reparación."""
   estimatedRepairCost: Float!
@@ -3333,8 +3421,66 @@ input CreateRequestsForTechnicalDowngradesInput {
   """Equipo al que está asociada la baja ténica"""
   equipment: String!
 
+  """Tipo de baja."""
+  downgradeType: String!
+
   """Estado de la solicitud de baja."""
   state: String!
+}
+
+input ApproveRequestForTechnicalDowngradesInput {
+  """IDs de las solicitudes a aprobar"""
+  ids: [String!]!
+  securityUserData: SecurityUserDataTechnicalDowngradeInput
+}
+
+input SecurityUserDataTechnicalDowngradeInput {
+  """ID"""
+  id: String!
+
+  """Nombre completo"""
+  fullName: String!
+
+  """Email"""
+  email: String!
+
+  """Nombre"""
+  firstName: String!
+
+  """Apellidos"""
+  lastName: String!
+
+  """Contraseña"""
+  password: String!
+  active: Boolean!
+
+  """Tipo de usuario"""
+  userType: String!
+
+  """Detalles de la persona legal"""
+  legalPersonDetails: LegalPersonDetailsTechnicalDowngradeInput!
+
+  """Arreglo de roles del usuario"""
+  roles: [SecurityRoleTechnicalDowngradeInput!]!
+}
+
+input LegalPersonDetailsTechnicalDowngradeInput {
+  """ID"""
+  id: String!
+
+  """Nombre"""
+  name: String!
+}
+
+input SecurityRoleTechnicalDowngradeInput {
+  """Nombre"""
+  name: String!
+}
+
+input DenyRequestForTechnicalDowngradesInput {
+  """IDs de las solicitudes a aprobar"""
+  ids: [String!]!
+  securityUserData: SecurityUserDataTechnicalDowngradeInput
 }
 
 input CreateModel126254Input {
@@ -3421,83 +3567,60 @@ input UpdateFavoriteInput {
   id: String!
 }
 
-input CreateRequestForDowngradeStateInput {
-  name: String!
-}
-
-input UpdateRequestForDowngradeStateInput {
-  name: String!
-
-  """RequestForDowngradeState id database column. Type: string"""
-  id: String!
-}
-
-input CreateTransferDowngradeTypeInput {
-  name: String!
-}
-
-input UpdateTransferDowngradeTypeInput {
-  name: String!
-
-  """TransferDowngradeType id database column. Type: string"""
-  id: String!
-}
-
 input CreateWorkflowStatusInput {
   """Nombre del estado de flujo de trabajo"""
   name: String!
+  typeId: Int
 }
 
 input UpdateWorkflowStatusInput {
   """Nombre completo del estado técnico"""
   name: String
+  typeId: Int
 
   """TechnicalState id database column. Type: string"""
   id: String!
 }
 
 input CreateWorkflowStatusTransitionInput {
-  """Traslado a otro OSDE"""
-  transfAnotherOsde: Boolean
-
-  """Traslado a empresa del mismo OSDE"""
-  transfStructureSameOsde: Boolean
-
-  """Traslado a UEB de la misma empresa"""
-  transfUebSameStructure: Boolean
-
   """Estado de flujo de trabajo inicial"""
   initialWorkflowStatusId: String!
 
   """Estado de flujo de trabajo final"""
   finalWorkflowStatusId: String!
   techLowTypeIds: [String!]
+  legalPersonIds: [String!]
 }
 
 input UpdateWorkflowStatusTransitionInput {
-  """Traslado a otro OSDE"""
-  transfAnotherOsde: Boolean
-
-  """Traslado a empresa del mismo OSDE"""
-  transfStructureSameOsde: Boolean
-
-  """Traslado a UEB de la misma empresa"""
-  transfUebSameStructure: Boolean
-
   """Estado de flujo de trabajo inicial"""
   initialWorkflowStatusId: String!
 
   """Estado de flujo de trabajo final"""
   finalWorkflowStatusId: String!
   techLowTypeIds: [String!]
-  id: Int!
+  legalPersonIds: [String!]
+  id: String!
 }
 
 input CreateTechLowTypeInput {
   name: String!
+  typeId: Int
 }
 
 input UpdateTechLowTypeInput {
   name: String!
+  typeId: Int
   id: String!
+}
+
+input CreateCurrentSituationTempInput {
+  """Example field (placeholder)"""
+  exampleField: Int!
+}
+
+input UpdateCurrentSituationTempInput {
+  """Example field (placeholder)"""
+  exampleField: Int
+  id: Int!
 }

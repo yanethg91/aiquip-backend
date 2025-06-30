@@ -4,8 +4,10 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/requests-for-technical-downgrades.rules';
 import { Equipment } from '../../equipment/entities/equipment.entity';
-import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 import { PersonPosition } from '../../person-position/entities/person-position.entity';
+import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()
 @Entity({ name: 'requests_for_technical_downgrades' })
@@ -366,7 +368,7 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   approvedBy: PersonPosition;
 
   //Equipment
-  @OneToOne(() => Equipment, (equipment) => equipment.technicalDowngradeRequest)
+  @ManyToOne(() => Equipment)
   @JoinColumn({ name: 'equipment_id' })
   @Field(() => Equipment, {
     description: RequestsForTechnicalDowngradesRules.equipmentDescription,
@@ -377,14 +379,38 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
 
   //State
   @ManyToOne(
-    () => RequestForDowngradeState,
+    () => WorkflowStatus,
     (state) => state.requestsForTransfersDowngrades,
   )
   @JoinColumn({ name: 'state_id' })
-  @Field(() => RequestForDowngradeState, {
+  @Field(() => WorkflowStatus, {
     description: RequestsForTechnicalDowngradesRules.stateDesciption,
     nullable: false,
   })
   @AutoMap()
-  state: RequestForDowngradeState;
+  state: WorkflowStatus;
+
+  //DowngradeType
+  @ManyToOne(
+    () => TechLowType,
+    (downgradeType) => downgradeType.requestForTechnicalDowngrades,
+  )
+  @JoinColumn({ name: 'lowType_id' })
+  @Field(() => TechLowType, {
+    description: 'Tipo de baja',
+  })
+  @AutoMap()
+  downgradeType: TechLowType;
+
+  @ManyToOne(
+    () => LegalPerson,
+    (issuingLegalPerson: LegalPerson) =>
+      issuingLegalPerson.technicalRequestsIssued,
+  )
+  @Field(() => LegalPerson, {
+    description: 'Relación con LegalPerson',
+    nullable: true,
+  })
+  @AutoMap()
+  issuingLegalPerson: LegalPerson;
 }

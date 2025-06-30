@@ -5,7 +5,7 @@ export class EquipmentRules {
   static vinUnique = false;
   static tuitionUnique = true;
   static sNumberUnique = true;
-  static fundamentalUnique = true;
+  static fundamentalUnique = false;
   static uomUnique = false;
   static yearUnique = false;
   static currentUnique = false;
@@ -32,6 +32,10 @@ export class EquipmentRules {
   static equipmentTypeUnique = false;
   static countryUnique = false;
   static machinaryTypeUnique = false;
+  static tankCapacityUnique = false;
+  static isDecommissionedUnique = false;
+  static downgradeDateUnique = false;
+  static downgradeTypeUnique = false;
 
   // Length
   static numberLength = 10;
@@ -48,6 +52,7 @@ export class EquipmentRules {
   static useLifeLength = 3;
   static observationLength = 255;
   static brandModelLength = 50;
+
   // Null
   static amperageNull = true;
   static voltageNull = true;
@@ -81,8 +86,16 @@ export class EquipmentRules {
   static countryNull = false;
   static machinaryTypeNull = false;
   static initialValueNull = false;
+  static tankCapacityNull = true;
+  static isDecommissionedNull = false;
+  static downgradeDateNull = true;
+  static downgradeTypeNull = true;
 
   // Description
+  static isDecommissionedDescription = 'Es baja';
+  static downgradeDateDescription = 'Fecha en que fue dado en baja';
+  static downgradeTypeDescription = 'Tipo de baja que se le dió';
 
   // DefaultValue
+  static isDecommissionedDefaultValue = false;
 }

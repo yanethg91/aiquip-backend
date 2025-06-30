@@ -7,6 +7,9 @@ import { RequestsForTransfersDowngrades } from './entities/requests-for-transfer
 import { RequestsForTransfersDowngradesDto } from './dto/requests-for-transfers-downgrades.dto';
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
+import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
+import { ApproveRequestForTransfersDowngradesInput } from './dto/approve-request-for-transfers-downgrades.input';
+import {DenyRequestForTransfersDowngradesInput} from "./dto/deny-request-for-transfers-downgrades.input";
 
 @Resolver(() => RequestsForTransfersDowngradesDto)
 export class RequestsForTransfersDowngradesResolver {
@@ -37,6 +40,27 @@ export class RequestsForTransfersDowngradesResolver {
     );
   }
 
+  @Query(() => RequestsForTransfersDowngrades, {
+    name: 'findRequestForDowngradeStateById',
+  })
+  async findRequestForDowngradeStateById(
+    @Args('id', { type: () => String }) id: string,
+  ) {
+    const request = await this.service.findOneById(id);
+    return this.mapper.map(
+      request,
+      RequestsForTransfersDowngrades,
+      RequestsForTransfersDowngradesDto,
+    );
+  }
+
+  @Query(() => TechLowType, { name: 'findOneByTechLowName' })
+  async findOneByTechLowName(
+    @Args('name', { type: () => String }) name: string,
+  ) {
+    return await this.service.findOneByTechLowName(name);
+  }
+
   //Create
   @Mutation(() => RequestsForTransfersDowngradesDto)
   async createRequestForTransferDowngrade(
@@ -52,8 +76,30 @@ export class RequestsForTransfersDowngradesResolver {
     );
   }
 
+  @Mutation(() => Boolean, {
+    name: 'approveTransfersRequestForTransfersDowngrades',
+  })
+  async approveTransfersRequestForTransfersDowngrades(
+    @Args('requestForTransfersDowngrades', {
+      type: () => ApproveRequestForTransfersDowngradesInput,
+    })
+    requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput,
+  ) {
+    return this.service.approveTransfers(requestForTransfersDowngrades);
+  }
+
+  @Mutation(() => Boolean, { name: 'denyRequestForTransferDowngrades' })
+  async denyRequestForTransferDowngrades(
+    @Args('requestForTransfersDowngrades', {
+      type: () => DenyRequestForTransfersDowngradesInput,
+    })
+    requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput,
+  ) {
+    return this.service.denyTransfers(requestForTransfersDowngrades);
+  }
+
   //Remove
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, { name: 'removeRequestsForTransfersDowngrades' })
   async removeRequestsForTransfersDowngrades(
     @Args('ids', { type: () => [String] })
     input: string[],

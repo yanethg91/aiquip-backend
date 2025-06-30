@@ -5,7 +5,7 @@ import { GeneralMessages } from '../../../config/util/messages/general.messages'
 @ObjectType()
 export class CurrentSituationDto {
   @Field(() => String, {
-    description: GeneralMessages.fieldDescription('CurrentSituation id'),
+    description: GeneralMessages.fieldDescription('CurrentSituationEntity id'),
   })
   @AutoMap()
   id: string;

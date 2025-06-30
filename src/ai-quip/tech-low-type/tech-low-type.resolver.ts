@@ -35,6 +35,18 @@ export class TechLowTypeResolver {
     return this.techLowTypeService.findOne(id);
   }
 
+  @Query(() => TechLowType, { name: 'findOneTechLowTypeByName' })
+  findOneByName(@Args('name', { type: () => String }) name: string) {
+    return this.techLowTypeService.findOneByName(name);
+  }
+
+  @Query(() => TechLowType, { name: 'findOneTechLowTypeByTypeId' })
+  findOneByTypeId(
+    @Args('typeId', { type: () => Int }) typeId: number,
+  ): Promise<TechLowType> {
+    return this.techLowTypeService.findOneByTypeId(typeId);
+  }
+
   @Mutation(() => TechLowType)
   updateTechLowType(
     @Args('updateTechLowTypeInput')

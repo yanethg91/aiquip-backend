@@ -7,13 +7,36 @@ import {
 } from '@ai-package/nest-common';
 import { RequestsForTechnicalDowngrades } from './entities/requests-for-technical-downgrades.entity';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { RequestsForTechnicalDowngradesPaginationDtoOut } from './dto/requests-for-technical-downgrades-pagination.dto';
 import { CreateRequestsForTechnicalDowngradesInput } from './dto/requests-for-technical-downgrades-create-input';
+import { WorkflowStatusTransition } from '../workflow-status-transition/entities/workflow-status-transition.entity';
+import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { Equipment } from '../equipment/entities/equipment.entity';
+import { CurrentSituation } from '../current-situation/entities/current-situation.entity';
+import { CurrentSituationTemp } from '../current-situation-temp/entities/current-situation-temp.entity';
+import { ApproveRequestForTechnicalDowngradesInput } from './dto/approve-request-for-technical-downgrades.input';
+import { WorkflowStatus } from '../workflow-status/entities/workflow-status.entity';
 
 @Injectable()
 export class RequestsForTechnicalDowngradesService extends CrudServiceBase<RequestsForTechnicalDowngrades> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(
+    @Inject(DATA_CONNECTION) private connection: DataSource,
+    @InjectRepository(WorkflowStatusTransition)
+    private readonly workflowStatusRepository: Repository<WorkflowStatusTransition>,
+    @InjectRepository(TechLowType)
+    private readonly techLowTypeRepository: Repository<TechLowType>,
+    @InjectRepository(LegalPerson)
+    private readonly legalPersonRepository: Repository<LegalPerson>,
+    @InjectRepository(Equipment)
+    private readonly equipmentRepository: Repository<Equipment>,
+    @InjectRepository(CurrentSituation)
+    private readonly currentSituationRepository: Repository<CurrentSituation>,
+    @InjectRepository(CurrentSituationTemp)
+    private readonly currentSituationTempRepository: Repository<CurrentSituationTemp>,
+  ) {
     super(connection.getRepository(RequestsForTechnicalDowngrades));
   }
 
@@ -67,6 +90,167 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
       .getRepository(RequestsForTechnicalDowngrades)
       .delete(leftId.map((data) => data.id));
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
+    return true;
+  }
+
+  /**
+   * Verifica si un estado es final (no tiene transiciones de salida válidas)
+   * @param statusId ID del estado a verificar
+   * @param techLowTypeId ID del tipo de baja/traslado
+   * @returns Promise<boolean> true si es estado final, false si no lo es
+   */
+  async isFinal(statusId: string, techLowTypeId: string) {
+    const techLowType: TechLowType = await this.techLowTypeRepository.findOne({
+      where: { id: techLowTypeId },
+    });
+    if (!techLowType) {
+      console.log(`TechLowType con ID ${techLowTypeId} no encontrado.`);
+      throw new Error(`TechLowType con ID ${techLowTypeId} no encontrado.`);
+    }
+
+    const queryBuilder = this.workflowStatusRepository
+      .createQueryBuilder('transition')
+      .innerJoinAndSelect('transition.initialWorkflowStatus', 'initialStatus')
+      .innerJoinAndSelect('transition.finalWorkflowStatus', 'finalStatus')
+      .innerJoinAndSelect('transition.techLowTypes', 'techLowType')
+      .where('initialStatus.id = :statusId', { statusId })
+      .andWhere('initialStatus.id != finalStatus.id')
+      .andWhere('techLowType.id = :techLowTypeId', { techLowTypeId });
+
+    if (techLowType.typeId !== 1) {
+      queryBuilder.andWhere('techLowType.typeId <> 1'); // Solo traslados.
+    } else {
+      queryBuilder.andWhere('techLowType.typeId = 1'); // Solo bajas técnicas.
+    }
+
+    const workflowStatusTransition: WorkflowStatusTransition =
+      await queryBuilder.getOneOrFail();
+
+    const count: number = await queryBuilder.getCount();
+    return {
+      workflowStatusTransition: workflowStatusTransition,
+      isFinal: count === 0,
+    };
+  }
+
+  async approveTechnicalDowngrades(
+    requestForTechnicalDowngradeInput: ApproveRequestForTechnicalDowngradesInput,
+  ): Promise<boolean> {
+    const legalPerson: LegalPerson = await this.connection.transaction(
+      async (transactionManager) => {
+        return await transactionManager.getRepository(LegalPerson).findOne({
+          where: {
+            id: requestForTechnicalDowngradeInput.securityUserData
+              .legalPersonDetails.id,
+          },
+        });
+      },
+    );
+    console.log('Entidad logueada: ', legalPerson);
+
+    for (const id of requestForTechnicalDowngradeInput.ids) {
+      const requestForTechnicalDowngrade = await this.connection.transaction(
+        async (transactionManager) => {
+          return await transactionManager
+            .getRepository(RequestsForTechnicalDowngrades)
+            .findOne({
+              where: { id: id },
+              relations: [
+                'equipment',
+                'downgradeType',
+                'state',
+                'equipment.currentSituation',
+              ],
+            });
+        },
+      );
+
+      console.log('Solicitud de baja técnica: ', requestForTechnicalDowngrade);
+
+      const initialWorkflowStatus: WorkflowStatus =
+        requestForTechnicalDowngrade.state;
+
+      const techLowType: TechLowType =
+        requestForTechnicalDowngrade.downgradeType;
+
+      const result = await this.isFinal(
+        initialWorkflowStatus.id,
+        techLowType.id,
+      );
+
+      console.log('Resultado: ', result);
+
+      if (!result.isFinal) {
+        console.log('No es último nodo de transición...');
+        requestForTechnicalDowngrade.state =
+          result.workflowStatusTransition.finalWorkflowStatus;
+        await this.connection.transaction(async (transactionManaget) => {
+          return await transactionManaget
+            .getRepository(RequestsForTechnicalDowngrades)
+            .save(requestForTechnicalDowngrade);
+        });
+      } else {
+        console.log('Es último nodo de transición...');
+        legalPerson.equipments.push(requestForTechnicalDowngrade.equipment);
+        requestForTechnicalDowngrade.equipment.legalPerson = legalPerson;
+
+        await this.connection.transaction(async (transactionManager) => {
+          await transactionManager.getRepository(LegalPerson).save(legalPerson);
+          await transactionManager
+            .getRepository(Equipment)
+            .save(requestForTechnicalDowngrade.equipment);
+        });
+      }
+    }
+
+    return true;
+  }
+
+  async denyTechnicalDowngrades(
+    requestForTechnicalDowngradeInput: ApproveRequestForTechnicalDowngradesInput,
+  ): Promise<boolean> {
+    const legalPerson: LegalPerson = await this.connection.transaction(
+      async (transactionManager) => {
+        return await transactionManager.getRepository(LegalPerson).findOne({
+          where: {
+            id: requestForTechnicalDowngradeInput.securityUserData
+              .legalPersonDetails.id,
+          },
+        });
+      },
+    );
+
+    for (const id of requestForTechnicalDowngradeInput.ids) {
+      const requestForTechnicalDowngrade = await this.connection.transaction(
+        async (transactionManager) => {
+          return await transactionManager
+            .getRepository(RequestsForTechnicalDowngrades)
+            .findOne({
+              where: { id: id },
+              relations: [
+                'equipment',
+                'downgradeType',
+                'state',
+                'equipment.currentSituation',
+              ],
+            });
+        },
+      );
+
+      console.log('Solicitud de baja técnica: ', requestForTechnicalDowngrade);
+
+      const initialWorkflowStatus: WorkflowStatus =
+        requestForTechnicalDowngrade.state;
+
+      const techLowType: TechLowType =
+        requestForTechnicalDowngrade.downgradeType;
+
+      const result = await this.isFinal(
+        initialWorkflowStatus.id,
+        techLowType.id,
+      );
+    }
+
     return true;
   }
 }

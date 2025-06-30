@@ -110,7 +110,7 @@ export class CurrentSituationService extends CrudServiceBase<CurrentSituation> {
   //     leftId.length > 0 &&
   //       (await this.connection.transaction(async (transactionManager) => {
   //         await transactionManager
-  //           .getRepository(CurrentSituation)
+  //           .getRepository(CurrentSituationEntity)
   //           .delete(leftId);
   //       }));
   //   } catch (_) {

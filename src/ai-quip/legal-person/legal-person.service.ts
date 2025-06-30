@@ -24,6 +24,8 @@ import { LegalPersonForLicensesArgs } from './dto/legal-person-for-licenses.args
 import { LegalPersonLicenseDto } from './dto/legal-person-license.dto';
 import { Structure } from '../structure/entities/structure.entity';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
+import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { RequestsForTechnicalDowngrades } from '../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
@@ -111,6 +113,15 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       errorNotFoundElement('legalPerson');
     }
     return legalPerson;
+  }
+
+  async findOneById(id: string): Promise<LegalPerson | null> {
+    return (
+      (await this.legalPersonRepository.findOne({
+        where: { id },
+        relations: ['municipality', 'municipality.province'], // Asegura que se cargue la relación
+      })) ?? null
+    );
   }
 
   async createLegalPerson(
@@ -226,6 +237,84 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     return legalPersonBranch;
   }
 
+  // async findLegalPersonBranchRequestsForTransferTechnicalDowngrades(
+  //   legalPersonId: string,
+  // ) {
+  //   const branch: LegalPerson[] = await this.findLegalPersonBranch(
+  //     legalPersonId,
+  //   );
+  //
+  //   const transfersRequests: RequestsForTransfersDowngrades[] = [];
+  //   const technicalRequests: RequestsForTechnicalDowngrades[] = [];
+  //
+  //   if (branch && branch.length > 0) {
+  //     for (const legalPerson of branch) {
+  //       const tempTransferRequests: RequestsForTransfersDowngrades[] =
+  //         legalPerson.transferRequestsIssued;
+  //       const tempTechnicalRequests: RequestsForTechnicalDowngrades[] =
+  //         legalPerson.technicalRequestsIssued;
+  //
+  //       transfersRequests.push(...tempTransferRequests);
+  //       technicalRequests.push(...tempTechnicalRequests);
+  //     }
+  //   }
+  //
+  //   return {
+  //     transferRequests: transfersRequests,
+  //     technicalRequests: technicalRequests,
+  //   };
+  // }
+
+  async findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
+    legalPersonId: string,
+    pagination: PaginateDTO,
+  ) {
+    const branch: LegalPerson[] = await this.findLegalPersonBranch(
+      legalPersonId,
+    );
+
+    console.log('Rama: ', branch);
+
+    const branchIds: string[] = [];
+    for (const item of branch) {
+      branchIds.push(item.id);
+    }
+
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = pagination;
+
+    const query = this.legalPersonRepository
+      .createQueryBuilder('legalPerson')
+      .select('legalPerson')
+      .innerJoinAndSelect(
+        'legalPerson.transferRequestsIssued',
+        'transferRequests',
+      )
+      .innerJoinAndSelect(
+        'legalPerson.technicalRequestsIssued',
+        'technicalRequests',
+      )
+      .where('legalPerson.id IN (:...ids)', { ids: branchIds });
+
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      query,
+      orSearchFields,
+      select,
+      reports,
+    );
+  }
+
   async findLegalPersonOrganismParent(
     legalPersonId: string,
   ): Promise<LegalPerson> {
@@ -264,6 +353,26 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       }
 
       return parent;
+    }
+  }
+
+  async checkDirectChildNacionById(id: string): Promise<boolean> {
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(id);
+    const parent: LegalPerson = legalPersonData.structure?.parent?.legalPersonId
+      ? await this.findLegalPersonForSync(
+          legalPersonData.structure.parent.legalPersonId,
+        )
+      : null;
+    if (parent) {
+      if (parent.id === 'd8f05d50-f31d-401e-abc4-b8c4e572845e') {
+        return true;
+      } else if (parent.id === '3427afd4-b290-4601-b765-0832458673f3') {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return true;
     }
   }
 
@@ -457,5 +566,31 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
         .findByIds(ids);
       return legalPeople.map((legalPerson) => legalPerson.name).join(', ');
     });
+  }
+
+  //Recorre hacia arriba y retorna el primer hijo directo de Nacion encontrado
+  async findDirectChildNacionFromBranch(id: string): Promise<LegalPerson> {
+    let legalPersonData = await this.findLegalPersonForSync(id);
+
+    while (legalPersonData.structure?.parent?.legalPersonId) {
+      const isDirectChild = await this.checkDirectChildNacionById(
+        legalPersonData.id,
+      );
+      if (isDirectChild) {
+        return legalPersonData;
+      }
+
+      // Sube a su padre
+      legalPersonData = await this.findLegalPersonForSync(
+        legalPersonData.structure.parent.legalPersonId,
+      );
+    }
+
+    // Si es raíz sin padre, y es directamente de Nación, lo retorna
+    if (await this.checkDirectChildNacionById(legalPersonData.id)) {
+      return legalPersonData;
+    }
+
+    throw new Error('No se encontró un hijo directo de Nación en la rama.');
   }
 }

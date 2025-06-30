@@ -4,9 +4,9 @@ import { GeneralMessages } from '../../../config/util/messages/general.messages'
 import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { Equipment } from '../../equipment/entities/equipment.entity';
-import { TransferDowngradeType } from '../../transfer-downgrade-type/entities/transfer-downgrade-type.entity';
-import { RequestForDowngradeState } from '../../request-for-downgrade-state/entities/request-for-downgrade-state.entity';
 import { Province } from '../../province/entities/province.entity';
+import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatusDto } from 'src/ai-quip/workflow-status/dto/workflow-status.dto';
 
 @ObjectType()
 export class RequestsForTransfersDowngradesDto {
@@ -122,21 +122,21 @@ export class RequestsForTransfersDowngradesDto {
   @AutoMap()
   receivingLegalPerson: LegalPerson;
 
-  //TypeOfTransfer
-  @Field(() => TransferDowngradeType, {
+  //DowngradeType
+  @Field(() => TechLowType, {
     description: RequestsForTransfersDowngradesRules.typeOfTranferDescription,
     nullable: RequestsForTransfersDowngradesRules.typeOfTransferNull,
   })
   @AutoMap()
-  typeOfTransfer: TransferDowngradeType;
+  downgradeType: TechLowType;
 
   //State
-  @Field(() => RequestForDowngradeState, {
+  @Field(() => WorkflowStatusDto, {
     description: RequestsForTransfersDowngradesRules.stateDescription,
     nullable: RequestsForTransfersDowngradesRules.stateNull,
   })
   @AutoMap()
-  state: RequestForDowngradeState;
+  state: WorkflowStatusDto;
 
   //Province
   @Field(() => Province, { nullable: true })
@@ -144,7 +144,7 @@ export class RequestsForTransfersDowngradesDto {
   province: Province;
 
   //Equipment
-  @Field(() => Equipment, { nullable: true })
+  @Field(() => Equipment, { description: 'Equipo', nullable: false })
   @AutoMap()
   equipment: Equipment;
 }

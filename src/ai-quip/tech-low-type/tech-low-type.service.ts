@@ -47,6 +47,16 @@ export class TechLowTypeService {
     return await this.techLowTypeRepository.findOne({ where: { id: id } });
   }
 
+  async findOneByName(name: string) {
+    return await this.techLowTypeRepository.findOne({ where: { name: name } });
+  }
+
+  async findOneByTypeId(typeId: number) {
+    return await this.techLowTypeRepository.findOne({
+      where: { typeId: typeId },
+    });
+  }
+
   update(updateTechLowTypeInput: UpdateTechLowTypeInput) {
     return true;
   }

@@ -18,4 +18,8 @@ export class UpdateTechLowTypeInput extends PartialType(
   @IsNotEmpty()
   @Field(() => String, { nullable: TechLowTypeRules.nameNull })
   name: string;
+
+  @AutoMap()
+  @Field(() => Int, { nullable: true })
+  typeId?: number;
 }

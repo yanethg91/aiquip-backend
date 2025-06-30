@@ -81,6 +81,14 @@ export class WorkflowStatusService extends CrudServiceBase<WorkflowStatus> {
     });
   }
 
+  async findOneByTypeId(typeId: number): Promise<WorkflowStatus> {
+    return await this.connection.transaction(async (transactionManager) => {
+      return await transactionManager
+        .getRepository(WorkflowStatus)
+        .findOneOrFail({ where: { typeId: typeId } });
+    });
+  }
+
   async update(
     updateWorkflowStatusInput: UpdateWorkflowStatusInput,
   ): Promise<boolean> {
@@ -99,7 +107,13 @@ export class WorkflowStatusService extends CrudServiceBase<WorkflowStatus> {
 
   async remove(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-    const leftId: WorkflowStatus[] = await this.findByIds(ids, true);
+    let leftId: WorkflowStatus[] = await this.findByIds(ids, true);
+
+    leftId = this.excludeWithRelations(leftId, [
+      'initialWorkflowStatusTransitions',
+      'finalWorkflowStatusTransitions',
+    ]);
+
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
 
     await this.connection

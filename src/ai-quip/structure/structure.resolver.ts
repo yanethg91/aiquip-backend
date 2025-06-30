@@ -207,4 +207,14 @@ export class StructureResolver {
   //     })
   //   ).items;
   // }
+
+  //GetOrganizationIdByLegalPersonId
+  @Query(() => String, { nullable: true })
+  async organizationIdByLegalPerson(
+    @Args('legalPersonId', { type: () => String }) legalPersonId: string,
+  ): Promise<string | null> {
+    return this.structureService.getOrganizationIdByLegalPersonId(
+      legalPersonId,
+    );
+  }
 }

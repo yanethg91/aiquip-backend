@@ -7,6 +7,8 @@ import { RequestsForTechnicalDowngradesPaginationDtoOut } from './dto/requests-f
 import { PaginateDTO } from '@ai-package/nest-common';
 import { CreateRequestsForTechnicalDowngradesInput } from './dto/requests-for-technical-downgrades-create-input';
 import { RequestsForTechnicalDowngrades } from './entities/requests-for-technical-downgrades.entity';
+import { ApproveRequestForTechnicalDowngradesInput } from './dto/approve-request-for-technical-downgrades.input';
+import {DenyRequestForTechnicalDowngradesInput} from "./dto/deny-request-for-technical-downgrades.input";
 
 @Resolver(() => RequestsForTechnicalDowngradesDto)
 export class RequestsForTechnicalDowngradesResolver {
@@ -46,5 +48,27 @@ export class RequestsForTechnicalDowngradesResolver {
     input: string[],
   ): Promise<boolean> {
     return await this.service.removeRequestsForTechnicalDowngrades(input);
+  }
+
+  @Mutation(() => Boolean, { name: 'approveRequestForTechnicalDowngrades' })
+  async approveRequestForTechnicalDowngrades(
+    @Args('requestForTechnicalDowngrades', {
+      type: () => ApproveRequestForTechnicalDowngradesInput,
+    })
+    requestForTechnicalDowngrades: ApproveRequestForTechnicalDowngradesInput,
+  ) {
+    return this.service.approveTechnicalDowngrades(
+      requestForTechnicalDowngrades,
+    );
+  }
+
+  @Mutation(() => Boolean, { name: 'denyRequestForTechnicalDowngrades' })
+  async denyRequestForTechnicalDowngrades(
+    @Args('requestForTechnicalDowngrades', {
+      type: () => DenyRequestForTechnicalDowngradesInput,
+    })
+    requestForTechnicalDowngrades: ApproveRequestForTechnicalDowngradesInput,
+  ) {
+    return this.service.denyTechnicalDowngrades(requestForTechnicalDowngrades);
   }
 }

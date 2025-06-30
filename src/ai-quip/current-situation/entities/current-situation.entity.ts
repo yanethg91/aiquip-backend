@@ -4,6 +4,7 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { CurrentSituationRules } from '../../../config/rules/current-situation.rules';
 import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { CurrentSituationTemp } from '../../current-situation-temp/entities/current-situation-temp.entity';
 
 @ObjectType()
 @Entity({ name: 'current_situation' })
@@ -38,4 +39,15 @@ export class CurrentSituation extends CBaseEntity {
   @Field(() => [Equipment], { description: 'Equipos' })
   @AutoMap()
   equipment: Equipment[];
+
+  @OneToMany(
+    () => CurrentSituationTemp,
+    (cst: CurrentSituationTemp) => cst.currentSituation,
+    { cascade: true },
+  )
+  @Field(() => [CurrentSituationTemp], {
+    description: 'Situaciones actuales temporales',
+  })
+  @AutoMap()
+  currentSituationTemp?: CurrentSituationTemp[];
 }
