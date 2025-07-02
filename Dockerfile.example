@@ -1,13 +1,18 @@
 FROM library/library/node:18-alpine
-ENV TZ America/Havana
-ENV NODE_ENV prod
-ENV NODE_OPTIONS=--max-old-space-size=10240
+ENV TZ=America/Havana \
+    NODE_ENV=prod \
+    NODE_OPTIONS=--max-old-space-size=10240
 COPY .npmrc.example /home/node/.npmrc
 WORKDIR /home/node/app
-COPY --chown=node:node package.json .
+COPY --chown=node:node package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
 RUN chown -R node:node /home/node/app
 USER node
-RUN yarn install --ignore-engines --no-optional \
-&& yarn cache clean --force
+RUN \
+  if [ -f yarn.lock ]; then yarn --frozen-lockfile; \
+  elif [ -f package-lock.json ]; then npm ci; \
+  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm i; \
+  # Allow install without lockfile, so example works even without Node.js installed locally
+  else echo "Warning: Lockfile not found. It is recommended to commit lockfiles to version control." && yarn install --ignore-engines --no-optional && yarn cache clean --force; \
+  fi
 COPY --chown=node:node . .
 CMD ["sh", "-c", "yarn start:${NODE_ENV}"]
