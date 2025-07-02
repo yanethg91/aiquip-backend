@@ -11,4 +11,4 @@ if [[ ! "$branch_name" =~ ^(feature|bugfix|hotfix|refactor)\/.+|main$|stage$|dev
     exit 1
 fi
 
-yarn run lint:full
+npm run lint:full

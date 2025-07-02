@@ -344,6 +344,33 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     );
   }
 
+  buildCombinedQuery(
+    legalPersonIds: string[],
+  ): SelectQueryBuilder<LegalPerson> {
+    // 1. Construir la consulta combinada usando una expresión CASE
+    return this.legalPersonRepository
+      .createQueryBuilder('legalPerson') // Alias corto y consistente
+      .select([
+        "CASE WHEN tr.id IS NOT NULL THEN 'transfer' ELSE 'technical' END AS \"requestType\"",
+        'legalPerson.id',
+        'legalPerson.name',
+        'legalPerson.registryCode',
+        'COALESCE(tr_eq.noInventary, tec_eq.noInventary) AS "inventaryNumber"',
+        'COALESCE(tr_prov.name, tec_prov.name) AS "provinceName"',
+        'tr.id AS "transferRequestId"',
+        'tec.id AS "technicalRequestId"',
+        'COALESCE(tr.requestDate, tec.requestDate) AS "requestDate"',
+      ])
+      .leftJoin('legalPerson.transferRequestsIssued', 'tr')
+      .leftJoin('legalPerson.technicalRequestsIssued', 'tec')
+      .leftJoin('legalPerson.equipments', 'tr_eq')
+      .leftJoin('tec.equipment', 'tec_eq')
+      .leftJoin('tr.province', 'tr_prov')
+      .leftJoin('tec_eq.province', 'tec_prov')
+      .where('legalPerson.id IN (:...legalPersonIds)', { legalPersonIds })
+      .andWhere('(tr.id IS NOT NULL OR tec.id IS NOT NULL)');
+  }
+
   async findLegalPersonOrganismParent(
     legalPersonId: string,
   ): Promise<LegalPerson> {
