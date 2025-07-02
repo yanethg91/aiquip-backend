@@ -231,26 +231,29 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
         const equipment: Equipment = await this.equipmentRepository.findOne({
           where: { id: depreciation.equipmentId },
         });
-        if (depreciation.residualValue != 0) {
-          const depreciationRate = depreciation.rateDepreciation / 12;
-          const accumulatedDepreciation =
-            depreciation.accumulatedDepreciation +
-            (depreciation.bookValue + depreciationRate);
-          const residualValue =
-            depreciation.bookValue - accumulatedDepreciation;
 
-          depreciation.residualValue = residualValue > 0 ? residualValue : 0;
+        if (equipment.isBlocked == false) {
+          if (depreciation.residualValue > 0) {
+            const depreciationRate = depreciation.rateDepreciation / 12;
+            const accumulatedDepreciation =
+              depreciation.accumulatedDepreciation +
+              (depreciation.bookValue + depreciationRate);
+            const residualValue =
+              depreciation.bookValue - accumulatedDepreciation;
 
-          await this.connection.transaction(async (transactionManager) => {
-            await transactionManager
-              .getRepository(Depreciation)
-              .save(depreciation);
-          });
+            depreciation.residualValue = residualValue > 0 ? residualValue : 0;
 
-          if (equipment) {
-            if (residualValue <= 0) {
-              equipment.isBlocked = true;
-              await this.equipmentRepository.save(equipment);
+            await this.connection.transaction(async (transactionManager) => {
+              await transactionManager
+                .getRepository(Depreciation)
+                .save(depreciation);
+            });
+
+            if (equipment) {
+              if (residualValue <= 0) {
+                equipment.isBlocked = true;
+                await this.equipmentRepository.save(equipment);
+              }
             }
           }
         }

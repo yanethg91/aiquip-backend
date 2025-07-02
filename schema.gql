@@ -2317,6 +2317,14 @@ type PaginationWorkflowStatusTransitionDto {
   items: [WorkflowStatusTransition!]!
 }
 
+type CreateWorkflowStatusTransitionDto {
+  success: Boolean!
+  createdCount: Int!
+  skippedCount: Int!
+  existingTechLowTypeIds: [String!]!
+  message: String!
+}
+
 type PaginationTechLowTypeDto {
   count: Float!
   items: [TechLowType!]!
@@ -2361,6 +2369,7 @@ type Query {
   getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
   getOneUomSystem(id: String!): UomSystem!
   findAllPaginationLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  findAllExceptNation(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
   findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(id: String!, requestType: String!, paginationDto: PaginateDTO!): LegalPersonPaginationRequestsDto!
   findOneLegalPersonById(id: String!): LegalPerson
   findLegalPersonParent(legalPersonId: String!): [LegalPerson!]!
@@ -2627,6 +2636,7 @@ type Mutation {
   updateWorkflowStatus(updateWorkflowStatusInput: UpdateWorkflowStatusInput!): Boolean!
   removeWorkflowStatus(ids: [String!]!): Boolean!
   createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): Boolean!
+  createWFSTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): CreateWorkflowStatusTransitionDto!
   updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): Boolean!
   deleteWorkflowStatusTransitions(ids: [String!]!): Boolean!
   createTechLowType(createTechLowTypeInput: CreateTechLowTypeInput!): Boolean!

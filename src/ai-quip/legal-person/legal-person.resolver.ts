@@ -25,6 +25,11 @@ export class LegalPersonResolver {
     return this.service.findAll(paginationDto);
   }
 
+  @Query(() => LegalPersonPaginationDtoOut, { name: 'findAllExceptNation' })
+  async findAllExceptNation(@Args('paginationDto') paginationDto: PaginateDTO) {
+    return this.service.findAllExceptNation(paginationDto);
+  }
+
   @Query(() => LegalPersonPaginationRequestsDto, {
     name: 'findAllPaginateLPBranchRequestsTransferTechnicalDowngrades',
   })

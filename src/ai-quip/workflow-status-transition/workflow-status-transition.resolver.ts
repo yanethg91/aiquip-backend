@@ -5,6 +5,7 @@ import { CreateWorkflowStatusTransitionInput } from './dto/create-workflow-statu
 import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-status-transition.input';
 import { ISelect, PaginateDTO } from '@ai-package/nest-common';
 import { PaginationWorkflowStatusTransitionDto } from './dto/pagination-workflow-status-transition.dto';
+import { CreateWorkflowStatusTransitionDto } from './dto/create-workflow-status-transition.dto';
 
 @Resolver(() => WorkflowStatusTransition)
 export class WorkflowStatusTransitionResolver {
@@ -20,6 +21,18 @@ export class WorkflowStatusTransitionResolver {
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
   ): Promise<boolean> {
     return this.workflowStatusTransitionService.create(
+      createWorkflowStatusTransitionInput,
+    );
+  }
+
+  @Mutation(() => CreateWorkflowStatusTransitionDto, {
+    name: 'createWFSTransition',
+  })
+  create(
+    @Args('createWorkflowStatusTransitionInput')
+    createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
+  ): Promise<CreateWorkflowStatusTransitionDto> {
+    return this.workflowStatusTransitionService.createWorkflowStatusTransition(
       createWorkflowStatusTransitionInput,
     );
   }

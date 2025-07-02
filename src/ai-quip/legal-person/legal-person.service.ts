@@ -5,6 +5,7 @@ import {
   DataSource,
   FindManyOptions,
   getRepository,
+  Not,
   Repository,
   SelectQueryBuilder,
 } from 'typeorm';
@@ -85,6 +86,37 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     const query = this.legalPersonRepository
       .createQueryBuilder('legalPerson')
       .select('legalPerson');
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      query,
+      orSearchFields,
+      select,
+      reports,
+    );
+  }
+
+  async findAllExceptNation(
+    pagination: PaginateDTO,
+  ): Promise<PaginateOutDTO<LegalPerson>> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = pagination;
+    const query = this.legalPersonRepository
+      .createQueryBuilder('legalPerson')
+      .select('legalPerson')
+      .where('legalPerson.id != :excludedId', {
+        excludedId: 'd8f05d50-f31d-401e-abc4-b8c4e572845e',
+      });
+
     return await Pagination.paginate(
       skip,
       take,
