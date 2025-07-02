@@ -1892,6 +1892,43 @@ type LegalPersonPaginationDtoOut {
   items: [LegalPersonDto!]!
 }
 
+type ProvinceDto {
+  """Province id database column. Type: string"""
+  id: String!
+  name: String!
+
+  """País"""
+  country: Province
+}
+
+type WorkflowStatusDto {
+  """WorkflowStatus id database column. Type: string"""
+  id: String!
+
+  """Nombre completo del estado de flujo de trabajo"""
+  name: String!
+  typeId: Int
+  requestsForTechnicalDowngrades: RequestsForTechnicalDowngrades!
+  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
+}
+
+type LegalPersonRequestsDto {
+  """LegalPerson id database column. Type: string"""
+  id: String!
+  issuingLegalPerson: LegalPersonDto!
+
+  """Datos del equipo"""
+  equipment: EquipmentDto
+  province: ProvinceDto!
+  requestDate: String!
+  state: WorkflowStatusDto!
+}
+
+type LegalPersonPaginationRequestsDto {
+  count: Float!
+  items: [LegalPersonRequestsDto!]!
+}
+
 type StructureDto {
   """Estructura inmediata superior."""
   parentChildren: [Structure!]
@@ -2141,17 +2178,6 @@ type ProvincePaginationDtoOut {
   items: [Province!]!
 }
 
-type WorkflowStatusDto {
-  """WorkflowStatus id database column. Type: string"""
-  id: String!
-
-  """Nombre completo del estado de flujo de trabajo"""
-  name: String!
-  typeId: Int
-  requestsForTechnicalDowngrades: RequestsForTechnicalDowngrades!
-  requestsForTransfersDowngrades: RequestsForTransfersDowngrades!
-}
-
 type RequestsForTransfersDowngradesDto {
   """requests_for_transfers_downgrades_id database column. Type: string"""
   id: String!
@@ -2291,6 +2317,14 @@ type PaginationWorkflowStatusTransitionDto {
   items: [WorkflowStatusTransition!]!
 }
 
+type CreateWorkflowStatusTransitionDto {
+  success: Boolean!
+  createdCount: Int!
+  skippedCount: Int!
+  existingTechLowTypeIds: [String!]!
+  message: String!
+}
+
 type PaginationTechLowTypeDto {
   count: Float!
   items: [TechLowType!]!
@@ -2335,7 +2369,8 @@ type Query {
   getUomSystem(paginationDto: PaginateDTO!): UomSystemPaginationDtoOut!
   getOneUomSystem(id: String!): UomSystem!
   findAllPaginationLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
-  findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(id: String!, paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  findAllExceptNation(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
+  findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(id: String!, requestType: String!, paginationDto: PaginateDTO!): LegalPersonPaginationRequestsDto!
   findOneLegalPersonById(id: String!): LegalPerson
   findLegalPersonParent(legalPersonId: String!): [LegalPerson!]!
   findLegalPersonOrganismParent(legalPersonId: String!): LegalPerson!
@@ -2345,6 +2380,7 @@ type Query {
   findLegalPersonInmediateChilds(legalPersonId: String!): [LegalPerson!]!
   getManyLegalPeopleNames(ids: [String!]!): String!
   legalPersonsWithEquipmentCount(ids: [String!], includeChilds: Boolean): [LegalPersonEquipmentCountModel!]!
+  findDirectChildNacionFromBranch(id: String!): LegalPerson!
   getLegalPersonRegistry(paginationDto: PaginateDTO!): LegalPersonRegistryPaginationDtoOut!
   getLegalPersonType(paginationDto: PaginateDTO!): LegalPersonTypePaginationDtoOut!
 
@@ -2600,6 +2636,7 @@ type Mutation {
   updateWorkflowStatus(updateWorkflowStatusInput: UpdateWorkflowStatusInput!): Boolean!
   removeWorkflowStatus(ids: [String!]!): Boolean!
   createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): Boolean!
+  createWFSTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): CreateWorkflowStatusTransitionDto!
   updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): Boolean!
   deleteWorkflowStatusTransitions(ids: [String!]!): Boolean!
   createTechLowType(createTechLowTypeInput: CreateTechLowTypeInput!): Boolean!
