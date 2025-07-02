@@ -18,9 +18,7 @@ async function bootstrap(): Promise<void> {
         format.timestamp(),
         format.splat(),
         format.printf((info) => {
-          return `${info.level}: ${
-            info.message as string
-          }`;
+          return `${info.level}: ${info.message as string}`;
         }),
       ),
       transports: [
@@ -51,9 +49,7 @@ async function bootstrap(): Promise<void> {
             format.timestamp(),
             format.splat(),
             format.printf((info) => {
-              return `${info.level}: ${
-                info.message as string
-              }`;
+              return `${info.level}: ${info.message as string}`;
             }),
           ),
           level: 'warn',
@@ -65,9 +61,7 @@ async function bootstrap(): Promise<void> {
             format.splat(),
             format.timestamp(),
             format.printf((info) => {
-              return ` ${info.level}: ${
-                info.message as string
-              }`;
+              return ` ${info.level}: ${info.message as string}`;
             }),
           ),
         }),
