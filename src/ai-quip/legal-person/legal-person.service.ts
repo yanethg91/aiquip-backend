@@ -5,7 +5,9 @@ import {
   DataSource,
   FindManyOptions,
   getRepository,
+  Not,
   Repository,
+  SelectQueryBuilder,
 } from 'typeorm';
 import { LegalPerson } from './entities/legal-person.entity';
 import {
@@ -24,8 +26,8 @@ import { LegalPersonForLicensesArgs } from './dto/legal-person-for-licenses.args
 import { LegalPersonLicenseDto } from './dto/legal-person-license.dto';
 import { Structure } from '../structure/entities/structure.entity';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
-import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 import { RequestsForTechnicalDowngrades } from '../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
@@ -84,6 +86,37 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     const query = this.legalPersonRepository
       .createQueryBuilder('legalPerson')
       .select('legalPerson');
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      query,
+      orSearchFields,
+      select,
+      reports,
+    );
+  }
+
+  async findAllExceptNation(
+    pagination: PaginateDTO,
+  ): Promise<PaginateOutDTO<LegalPerson>> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = pagination;
+    const query = this.legalPersonRepository
+      .createQueryBuilder('legalPerson')
+      .select('legalPerson')
+      .where('legalPerson.id != :excludedId', {
+        excludedId: 'd8f05d50-f31d-401e-abc4-b8c4e572845e',
+      });
+
     return await Pagination.paginate(
       skip,
       take,
@@ -237,48 +270,19 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     return legalPersonBranch;
   }
 
-  // async findLegalPersonBranchRequestsForTransferTechnicalDowngrades(
-  //   legalPersonId: string,
-  // ) {
-  //   const branch: LegalPerson[] = await this.findLegalPersonBranch(
-  //     legalPersonId,
-  //   );
-  //
-  //   const transfersRequests: RequestsForTransfersDowngrades[] = [];
-  //   const technicalRequests: RequestsForTechnicalDowngrades[] = [];
-  //
-  //   if (branch && branch.length > 0) {
-  //     for (const legalPerson of branch) {
-  //       const tempTransferRequests: RequestsForTransfersDowngrades[] =
-  //         legalPerson.transferRequestsIssued;
-  //       const tempTechnicalRequests: RequestsForTechnicalDowngrades[] =
-  //         legalPerson.technicalRequestsIssued;
-  //
-  //       transfersRequests.push(...tempTransferRequests);
-  //       technicalRequests.push(...tempTechnicalRequests);
-  //     }
-  //   }
-  //
-  //   return {
-  //     transferRequests: transfersRequests,
-  //     technicalRequests: technicalRequests,
-  //   };
-  // }
-
   async findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
     legalPersonId: string,
+    requestType: string,
     pagination: PaginateDTO,
-  ) {
-    const branch: LegalPerson[] = await this.findLegalPersonBranch(
-      legalPersonId,
-    );
-
-    console.log('Rama: ', branch);
+  ): Promise<PaginateOutDTO<any>> {
+    const branch: LegalPerson[] =
+      await this.findLegalPersonFullChildrenWithEquipments(legalPersonId);
 
     const branchIds: string[] = [];
     for (const item of branch) {
       branchIds.push(item.id);
     }
+    console.log('IDs a buscar: ', branchIds);
 
     const {
       skip,
@@ -290,18 +294,43 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       reports,
     } = pagination;
 
-    const query = this.legalPersonRepository
-      .createQueryBuilder('legalPerson')
-      .select('legalPerson')
-      .innerJoinAndSelect(
-        'legalPerson.transferRequestsIssued',
-        'transferRequests',
-      )
-      .innerJoinAndSelect(
-        'legalPerson.technicalRequestsIssued',
-        'technicalRequests',
-      )
-      .where('legalPerson.id IN (:...ids)', { ids: branchIds });
+    let query: SelectQueryBuilder<any>;
+    if (requestType === 'bajas') {
+      // Bajas aprobadas
+      query = this.connection
+        .getRepository(RequestsForTechnicalDowngrades)
+        .createQueryBuilder('requestsForTechnicalDowngrades')
+        .leftJoinAndSelect(
+          'requestsForTechnicalDowngrades.issuingLegalPerson',
+          'legalPerson',
+        )
+        .leftJoinAndSelect(
+          'requestsForTechnicalDowngrades.equipment',
+          'equipment',
+        )
+        .leftJoinAndSelect('equipment.province', 'province')
+        .leftJoinAndSelect('requestsForTechnicalDowngrades.state', 'state')
+        .where('legalPerson.id IN (:...ids)', { ids: branchIds });
+    } else {
+      // Traslados aprobados
+      query = this.connection
+        .getRepository(RequestsForTransfersDowngrades)
+        .createQueryBuilder('requestsForTransferDowngrades')
+        .leftJoinAndSelect(
+          'requestsForTransferDowngrades.issuingLegalPerson',
+          'legalPerson',
+        )
+        .leftJoinAndSelect(
+          'requestsForTransferDowngrades.equipment',
+          'equipment',
+        )
+        .leftJoinAndSelect('equipment.province', 'province')
+        .leftJoinAndSelect('requestsForTransferDowngrades.state', 'state')
+        .where('legalPerson.id IN (:...ids)', { ids: branchIds });
+    }
+
+    const result = await query.getMany();
+    console.log('Resultados obtennidos: ', result);
 
     return await Pagination.paginate(
       skip,
@@ -484,6 +513,57 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     return legalPersonBranch;
   }
 
+  async findLegalPersonInmediateChildrenWithEquipments(legalPersonId: string) {
+    const legalPersonBranch: LegalPerson[] = [];
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+      legalPersonId,
+    );
+
+    const legalPersonChildrens: Structure[] =
+      await this.structureRepository.find({
+        where: {
+          parentId: legalPersonData.structure.id,
+        },
+      });
+
+    for (let i = 0; i < legalPersonChildrens.length; i++) {
+      const legalPersonChild: LegalPerson = await this.findLegalPersonForSync(
+        legalPersonChildrens[i].legalPersonId,
+      );
+      if (legalPersonChild.equipments.length > 0) {
+        legalPersonBranch.push(legalPersonChild);
+      }
+    }
+
+    return legalPersonBranch;
+  }
+
+  async findLegalPersonFullChildrenWithEquipments(legalPerson: string) {
+    const legalPersonBranch: LegalPerson[] = [];
+
+    // Función recursiva para obtener hijos y sus descendientes.
+    const getChildrens = async (parentId: string): Promise<void> => {
+      const childrens: LegalPerson[] =
+        await this.findLegalPersonInmediateChilds(parentId);
+
+      if (childrens && childrens.length > 0) {
+        for (const child of childrens) {
+          legalPersonBranch.push(child);
+          await getChildrens(child.id); // Llama recursivamente para obtener los descendientes.
+        }
+      }
+    };
+
+    const legalPersonData: LegalPerson = await this.findLegalPersonForSync(
+      legalPerson,
+    );
+
+    legalPersonBranch.push(legalPersonData);
+    await getChildrens(legalPerson);
+
+    return legalPersonBranch;
+  }
+
   async findLegalPersonFullChildrens(
     legalPersonIds: string[],
   ): Promise<LegalPerson[]> {
@@ -517,6 +597,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
 
   async findLegalPersonForSync(legalPersonId: string): Promise<LegalPerson> {
     return await this.findOne({ id: legalPersonId }, [
+      'equipments',
       'structure',
       'structure.parent',
       'structure.parent.legalPerson',
