@@ -2,8 +2,9 @@ FROM library/library/node:18-alpine
 ENV TZ=America/Havana \
     NODE_ENV=prod \
     NODE_OPTIONS=--max-old-space-size=10240
-COPY .npmrc.example /home/node/.npmrc
 WORKDIR /home/node/app
+COPY .npmrc.example /home/node/.npmrc
+
 COPY --chown=node:node package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
 RUN chown -R node:node /home/node/app
 USER node
