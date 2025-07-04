@@ -344,31 +344,82 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     );
   }
 
-  buildCombinedQuery(
+  async findAllTransferDischargeRequests(
     legalPersonIds: string[],
-  ): SelectQueryBuilder<LegalPerson> {
-    // 1. Construir la consulta combinada usando una expresión CASE
-    return this.legalPersonRepository
-      .createQueryBuilder('legalPerson') // Alias corto y consistente
+    pagination: PaginateDTO,
+  ): Promise<PaginateOutDTO<any>> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = pagination;
+
+    const query = this.connection
+      .createQueryBuilder()
       .select([
-        "CASE WHEN tr.id IS NOT NULL THEN 'transfer' ELSE 'technical' END AS \"requestType\"",
-        'legalPerson.id',
-        'legalPerson.name',
-        'legalPerson.registryCode',
-        'COALESCE(tr_eq.noInventary, tec_eq.noInventary) AS "inventaryNumber"',
-        'COALESCE(tr_prov.name, tec_prov.name) AS "provinceName"',
-        'tr.id AS "transferRequestId"',
-        'tec.id AS "technicalRequestId"',
-        'COALESCE(tr.requestDate, tec.requestDate) AS "requestDate"',
+        `CASE 
+        WHEN rtd.id IS NOT NULL THEN 'transfer' 
+        WHEN rftd.id IS NOT NULL THEN 'technical' 
+        ELSE 'unknown' 
+      END AS request_type`,
+        'lp.id',
+        'lp.name',
+        'lp.registryCode',
+        `COALESCE(eq_rtd.noInventary, eq_rftd.noInventary) AS inventary_number`,
+        `COALESCE(state_rtd.initials, state_rftd.initials) AS initials`,
+        'rtd.id AS transfer_request_id',
+        'rftd.id AS technical_request_id',
+        `COALESCE(rtd.request_date, rftd.request_date) AS request_date`,
       ])
-      .leftJoin('legalPerson.transferRequestsIssued', 'tr')
-      .leftJoin('legalPerson.technicalRequestsIssued', 'tec')
-      .leftJoin('legalPerson.equipments', 'tr_eq')
-      .leftJoin('tec.equipment', 'tec_eq')
-      .leftJoin('tr.province', 'tr_prov')
-      .leftJoin('tec_eq.province', 'tec_prov')
-      .where('legalPerson.id IN (:...legalPersonIds)', { legalPersonIds })
-      .andWhere('(tr.id IS NOT NULL OR tec.id IS NOT NULL)');
+      .from('legal_person', 'lp')
+      .innerJoinAndSelect(
+        'requests_for_transfers_downgrades',
+        'rtd',
+        'rtd."issuingLegalPerson_id" = lp.id',
+      )
+      .innerJoinAndSelect(
+        'requests_for_technical_downgrades',
+        'rftd',
+        'rftd."issuingLegalPersonId" = lp.id',
+      )
+      .innerJoinAndSelect('equipment', 'eq_rtd', 'eq_rtd.id = rtd.equipment_id')
+      .innerJoinAndSelect(
+        'equipment',
+        'eq_rftd',
+        'eq_rftd.id = rftd.equipment_id',
+      )
+      .innerJoinAndSelect(
+        'technical_state',
+        'state_rtd',
+        'state_rtd.id = eq_rtd.technical_state_id',
+      )
+      .innerJoinAndSelect(
+        'technical_state',
+        'state_rftd',
+        'state_rftd.id = eq_rftd.technical_state_id',
+      );
+
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      query.where('lp.id IN (:...ids)', { ids: legalPersonIds });
+    }
+
+    const result = await query.getMany();
+    console.log('Resultados: ', result);
+
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      query,
+      orSearchFields,
+      select,
+      reports,
+    );
   }
 
   async findLegalPersonOrganismParent(

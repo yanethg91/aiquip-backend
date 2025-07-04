@@ -15,7 +15,7 @@ import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import {CreateWorkflowStatusTransitionDto} from "./dto/create-workflow-status-transition.dto";
+import { CreateWorkflowStatusTransitionDto } from './dto/create-workflow-status-transition.dto';
 
 @Injectable()
 export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowStatusTransition> {
