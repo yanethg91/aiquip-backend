@@ -2,6 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { EquipmentGroupDto } from '../../equipment-group/dto/equipment-group.dto';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
+import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
 
 @ObjectType()
 export class EquipmentTypeDto {
@@ -29,6 +30,12 @@ export class EquipmentTypeDto {
   })
   @AutoMap()
   code: string;
+
+  @Field({
+    description: EquipmentTypeRules.selectedToBalanceDescription,
+  })
+  @AutoMap()
+  selectedToBalance: boolean;
 
   @Field(() => EquipmentGroupDto, {
     description: 'EquipmentGroup',

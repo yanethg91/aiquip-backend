@@ -43,6 +43,13 @@ export class CreateEquipmentTypeInput {
   @Validate(StringToNumberValidator)
   code: string;
 
+  @Field({
+    description: EquipmentTypeRules.selectedToBalanceDescription,
+    nullable: EquipmentTypeRules.selectedToBalanceNull,
+  })
+  @AutoMap()
+  selectedToBalance: boolean;
+
   @Field(() => String, {
     description: 'EquipmentGroup',
     nullable: EquipmentTypeRules.equipmentgroupNull,

@@ -13,7 +13,6 @@ import { DataSource } from 'typeorm';
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
 import { EquipmentType } from './entities/equipment-type.entity';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
-import { Country } from '../country/entities/country.entity';
 
 @Injectable()
 export class EquipmentTypeService extends CrudServiceBase<EquipmentType> {
@@ -79,10 +78,10 @@ export class EquipmentTypeService extends CrudServiceBase<EquipmentType> {
           where: {
             id: updateEquipmentType.id,
           },
-          loadRelationIds: true,
+          relations: ['equipmentGroup'],
         });
 
-      reasign(updateEquipmentType, equipmenttypeOnDB, ['id']);
+      reasign(updateEquipmentType, equipmenttypeOnDB, ['id', 'classifier']);
 
       return await transactionManager
         .getRepository(EquipmentType)
