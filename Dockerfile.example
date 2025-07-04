@@ -5,7 +5,8 @@ ENV TZ=America/Havana \
 WORKDIR /home/node/app
 COPY .npmrc.example /home/node/.npmrc
 
-COPY --chown=node:node package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
+#COPY --chown=node:node package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
+COPY --chown=node:node package.json yarn.lock*  ./
 RUN chown -R node:node /home/node/app
 USER node
 RUN \
