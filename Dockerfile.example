@@ -1,4 +1,4 @@
-FROM library/library/node:18
+FROM library/library/node:18-alpine
 ENV TZ America/Havana
 ENV NODE_ENV prod
 ENV NODE_OPTIONS=--max-old-space-size=10240
@@ -11,3 +11,4 @@ RUN yarn install --ignore-engines --no-optional \
 && yarn cache clean --force
 COPY --chown=node:node . .
 CMD ["sh", "-c", "yarn start:${NODE_ENV}"]
+
