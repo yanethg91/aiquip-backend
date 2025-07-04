@@ -3,6 +3,7 @@ export class EquipmentTypeRules {
   static codeUnique = true; // Code
   static initialsUnique = false; // Initials
   static nameUnique = true;
+  static selectedToBalanceUnique = false;
 
   // Length
   static codeLength = 10;
@@ -14,8 +15,12 @@ export class EquipmentTypeRules {
   static initialsNull = false;
   static nameNull = false;
   static equipmentgroupNull = false;
+  static selectedToBalanceNull = true;
 
   // Description
+  static selectedToBalanceDescription =
+    'Si el equipo es seleccionado o no para el balance';
 
   // DefaultValue
+  static selectedToBalanceDefaultValue = false;
 }

@@ -49,6 +49,13 @@ export class UpdateEquipmentTypeInput extends PartialType(
   @Validate(StringToNumberValidator)
   code?: string;
 
+  @Field({
+    description: EquipmentTypeRules.selectedToBalanceDescription,
+    nullable: true,
+  })
+  @AutoMap()
+  selectedToBalance?: boolean;
+
   @Field(() => String, {
     description: 'EquipmentGroup',
     nullable: true,

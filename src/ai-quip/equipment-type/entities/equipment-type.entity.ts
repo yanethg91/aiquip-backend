@@ -5,6 +5,7 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { EquipmentGroup } from '../../equipment-group/entities/equipment-group.entity';
 import { EquipmentTypeRules } from '../../../config/rules/equipment-type.rules';
 import { EquipmentClassifier } from '../../equipment-classifier/entities/equipment-classifier.entity';
+import { EquipmentRules } from 'src/config/rules/equipment.rules';
 
 @ObjectType()
 @Entity({ name: 'equipment_type' })
@@ -49,6 +50,19 @@ export class EquipmentType extends CBaseEntity {
   @AutoMap()
   code: string;
 
+  @Column({
+    type: 'bool',
+    unique: EquipmentTypeRules.selectedToBalanceUnique,
+    nullable: EquipmentTypeRules.selectedToBalanceNull,
+    default: EquipmentTypeRules.selectedToBalanceDefaultValue,
+  })
+  @Field({
+    description: EquipmentTypeRules.selectedToBalanceDescription,
+    nullable: EquipmentTypeRules.selectedToBalanceNull,
+  })
+  @AutoMap()
+  selectedToBalance: boolean;
+
   @ManyToOne(() => EquipmentGroup, (g) => g.equipmentTypes, {
     onDelete: 'CASCADE',
     nullable: EquipmentTypeRules.equipmentgroupNull,
@@ -61,9 +75,7 @@ export class EquipmentType extends CBaseEntity {
   @AutoMap()
   equipmentGroup: EquipmentGroup;
 
-  @OneToMany(() => EquipmentClassifier, (e) => e.equipmentType, {
-    cascade: true,
-  })
+  @OneToMany(() => EquipmentClassifier, (e) => e.equipmentType, {})
   @Field(() => [EquipmentClassifier], {
     description: 'Clasificador de Equipos',
   })
