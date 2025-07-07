@@ -138,6 +138,7 @@ export class RequestsForTransfersDowngrades extends CBaseEntity {
     type: 'varchar',
     unique: RequestsForTransfersDowngradesRules.requestDateUnique,
     nullable: RequestsForTransfersDowngradesRules.requestDateNull,
+    name: 'request_date',
   })
   @Field({
     description: RequestsForTransfersDowngradesRules.requestDateDescription,

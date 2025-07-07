@@ -4,9 +4,10 @@ import { LegalPerson } from './entities/legal-person.entity';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
-import { PaginateDTO } from '@ai-package/nest-common';
+import { ISelect, PaginateDTO } from '@ai-package/nest-common';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
 import { LegalPersonPaginationRequestsDto } from './dto/legal-person-pagination-requests.dto';
+import {LegalPersonCombinedRequestsPaginationDto} from "./dto/legal-person-combined-requests-pagination.dto";
 
 @Resolver(() => LegalPerson)
 export class LegalPersonResolver {
@@ -42,6 +43,37 @@ export class LegalPersonResolver {
       id,
       requestType,
       paginationDto,
+    );
+  }
+
+  @Query(() => LegalPersonCombinedRequestsPaginationDto, { name: 'findAllTransferDischargeRequests' })
+  async findAllTransferDischargeRequests(
+    @Args('paginationDto') pagination: PaginateDTO,
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
+    @Args('includeChildren') includeChildren?: boolean,
+  ) {
+    let legalPersons: LegalPerson[] = [];
+    const legalPersonFullIds: string[] = [];
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      if (includeChildren == true) {
+        legalPersons = legalPersons.concat(
+          await this.service.findLegalPersonFullChildrens(legalPersonIds),
+        );
+      } else {
+        for (let i = 0; i < legalPersonIds.length; i++) {
+          legalPersons = legalPersons.concat(
+            await this.service.findLegalPersonForSync(legalPersonIds[i]),
+          );
+        }
+      }
+      for (const legalPerson of legalPersons) {
+        legalPersonFullIds.push(legalPerson.id);
+      }
+    }
+
+    return this.service.findAllTransferDischargeRequests(
+      legalPersonFullIds,
+      pagination,
     );
   }
 

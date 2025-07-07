@@ -232,7 +232,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
           where: { id: depreciation.equipmentId },
         });
 
-        if (equipment.isBlocked == false) {
+        if (equipment && equipment.isBlocked == false) {
           if (depreciation.residualValue > 0) {
             const depreciationRate = depreciation.rateDepreciation / 12;
             const accumulatedDepreciation =
@@ -249,11 +249,9 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
                 .save(depreciation);
             });
 
-            if (equipment) {
-              if (residualValue <= 0) {
-                equipment.isBlocked = true;
-                await this.equipmentRepository.save(equipment);
-              }
+            if (residualValue <= 0) {
+              equipment.isBlocked = true;
+              await this.equipmentRepository.save(equipment);
             }
           }
         }

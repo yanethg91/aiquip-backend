@@ -17,6 +17,7 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
     type: 'varchar',
     unique: RequestsForTechnicalDowngradesRules.requestDateUnique,
     nullable: RequestsForTechnicalDowngradesRules.requestDateNull,
+    name: 'request_date',
   })
   @Field({
     description: RequestsForTechnicalDowngradesRules.requestDateDescription,
