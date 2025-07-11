@@ -1925,30 +1925,14 @@ type LegalPersonRequestsDto {
 
   """Datos del equipo"""
   equipment: EquipmentDto
-  province: ProvinceDto!
+  province: ProvinceDto
   requestDate: String!
-  state: WorkflowStatusDto!
+  state: WorkflowStatusDto
 }
 
 type LegalPersonPaginationRequestsDto {
   count: Float!
   items: [LegalPersonRequestsDto!]!
-}
-
-type LegalPersonCombinedRequestsDto {
-  requestType: String!
-  id: String!
-  name: String!
-  inventaryNumber: String!
-  transferRequestId: String!
-  technicalRequestId: String!
-  requestDate: String!
-  state: String!
-}
-
-type LegalPersonCombinedRequestsPaginationDto {
-  count: Float!
-  items: [LegalPersonCombinedRequestsDto!]!
 }
 
 type StructureDto {
@@ -2393,7 +2377,7 @@ type Query {
   findAllPaginationLegalPerson(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
   findAllExceptNation(paginationDto: PaginateDTO!): LegalPersonPaginationDtoOut!
   findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(id: String!, requestType: String!, paginationDto: PaginateDTO!): LegalPersonPaginationRequestsDto!
-  findAllTransferDischargeRequests(paginationDto: PaginateDTO!, legalPersonIds: [String!]!, includeChildren: Boolean!): LegalPersonCombinedRequestsPaginationDto!
+  findAllTransferDischargeRequests(paginationDto: PaginateDTO!, requestType: String!, legalPersonIds: [String!]!, includeChildren: Boolean!): LegalPersonPaginationRequestsDto!
   findOneLegalPersonById(id: String!): LegalPerson
   findLegalPersonParent(legalPersonId: String!): [LegalPerson!]!
   findLegalPersonOrganismParent(legalPersonId: String!): LegalPerson!
