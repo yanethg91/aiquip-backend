@@ -282,7 +282,6 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     for (const item of branch) {
       branchIds.push(item.id);
     }
-    console.log('IDs a buscar: ', branchIds);
 
     const {
       skip,
@@ -346,6 +345,7 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
 
   async findAllTransferDischargeRequests(
     legalPersonIds: string[],
+    requestType: string,
     pagination: PaginateDTO,
   ): Promise<PaginateOutDTO<any>> {
     const {
@@ -358,57 +358,40 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       reports,
     } = pagination;
 
-    const query = this.connection
-      .createQueryBuilder()
-      .select([
-        `CASE 
-        WHEN rtd.id IS NOT NULL THEN 'transfer' 
-        WHEN rftd.id IS NOT NULL THEN 'technical' 
-        ELSE 'unknown' 
-      END AS request_type`,
-        'lp.id',
-        'lp.name',
-        'lp.registryCode',
-        `COALESCE(eq_rtd.noInventary, eq_rftd.noInventary) AS inventary_number`,
-        `COALESCE(state_rtd.initials, state_rftd.initials) AS initials`,
-        'rtd.id AS transfer_request_id',
-        'rftd.id AS technical_request_id',
-        `COALESCE(rtd.request_date, rftd.request_date) AS request_date`,
-      ])
-      .from('legal_person', 'lp')
-      .innerJoinAndSelect(
-        'requests_for_transfers_downgrades',
-        'rtd',
-        'rtd."issuingLegalPerson_id" = lp.id',
-      )
-      .innerJoinAndSelect(
-        'requests_for_technical_downgrades',
-        'rftd',
-        'rftd."issuingLegalPersonId" = lp.id',
-      )
-      .innerJoinAndSelect('equipment', 'eq_rtd', 'eq_rtd.id = rtd.equipment_id')
-      .innerJoinAndSelect(
-        'equipment',
-        'eq_rftd',
-        'eq_rftd.id = rftd.equipment_id',
-      )
-      .innerJoinAndSelect(
-        'technical_state',
-        'state_rtd',
-        'state_rtd.id = eq_rtd.technical_state_id',
-      )
-      .innerJoinAndSelect(
-        'technical_state',
-        'state_rftd',
-        'state_rftd.id = eq_rftd.technical_state_id',
-      );
-
-    if (legalPersonIds && legalPersonIds.length > 0) {
-      query.where('lp.id IN (:...ids)', { ids: legalPersonIds });
+    let query: SelectQueryBuilder<any>;
+    if (requestType === 'bajas') {
+      // Bajas atrasadas
+      query = this.connection
+        .getRepository(RequestsForTechnicalDowngrades)
+        .createQueryBuilder('requestsForTechnicalDowngrades')
+        .leftJoinAndSelect(
+          'requestsForTechnicalDowngrades.issuingLegalPerson',
+          'legalPerson',
+        )
+        .leftJoinAndSelect(
+          'requestsForTechnicalDowngrades.equipment',
+          'equipment',
+        )
+        .leftJoinAndSelect('equipment.technicalState', 'technicalState');
+    } else {
+      // Traslados atrasados
+      query = this.connection
+        .getRepository(RequestsForTransfersDowngrades)
+        .createQueryBuilder('requestsForTransferDowngrades')
+        .leftJoinAndSelect(
+          'requestsForTransferDowngrades.issuingLegalPerson',
+          'legalPerson',
+        )
+        .leftJoinAndSelect(
+          'requestsForTransferDowngrades.equipment',
+          'equipment',
+        )
+        .leftJoinAndSelect('equipment.technicalState', 'technicalState');
     }
 
-    const result = await query.getMany();
-    console.log('Resultados: ', result);
+    if (legalPersonIds && legalPersonIds.length > 0) {
+      query.where('legalPerson.id IN (:...ids)', { ids: legalPersonIds });
+    }
 
     return await Pagination.paginate(
       skip,

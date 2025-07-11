@@ -7,7 +7,6 @@ import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
 import { ISelect, PaginateDTO } from '@ai-package/nest-common';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
 import { LegalPersonPaginationRequestsDto } from './dto/legal-person-pagination-requests.dto';
-import { LegalPersonCombinedRequestsPaginationDto } from './dto/legal-person-combined-requests-pagination.dto';
 
 @Resolver(() => LegalPerson)
 export class LegalPersonResolver {
@@ -46,14 +45,15 @@ export class LegalPersonResolver {
     );
   }
 
-  @Query(() => LegalPersonCombinedRequestsPaginationDto, {
+  @Query(() => LegalPersonPaginationRequestsDto, {
     name: 'findAllTransferDischargeRequests',
   })
   async findAllTransferDischargeRequests(
     @Args('paginationDto') pagination: PaginateDTO,
+    @Args('requestType') requestType: string,
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
     @Args('includeChildren') includeChildren?: boolean,
-  ) {
+  ): Promise<LegalPersonPaginationRequestsDto> {
     let legalPersons: LegalPerson[] = [];
     const legalPersonFullIds: string[] = [];
     if (legalPersonIds && legalPersonIds.length > 0) {
@@ -75,6 +75,7 @@ export class LegalPersonResolver {
 
     return this.service.findAllTransferDischargeRequests(
       legalPersonFullIds,
+      requestType,
       pagination,
     );
   }
