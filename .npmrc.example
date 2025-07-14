@@ -1,8 +1,24 @@
+
+# CONFIGURACIÓN REGISTRO PRINCIPAL
+#     registry=http://10.20.160.3:8081/repository/npm/
+
+# GESTIÓN DE PROXY PARA DEPENDENCIAS EXTERNAS
+proxy=http://aicros:aicros@proxyhijo.netcons.com.cu:3128
+https-proxy=http://aicros:aicros@proxyhijo.netcons.com.cu:3128
+no-proxy=10.0.0.0/8,*.netcons.com.cu,*.aicros.cu,127.0.0.1
+noproxy=10.0.0.0/8,*.netcons.com.cu,*.aicros.cu,127.0.0.1
+
+# AUTENTICACIÓN PARA SCOPES ESPECÍFICOS
 @ai-package:registry=https://git.netcons.com.cu/api/v4/packages/npm/
-registry=http://10.20.160.3:8081/repository/npm/
-strict-ssl=false
-#sass_binary_path=/home/node/linux-x64-83_binding.node
+'//git.netcons.com.cu/api/v4/packages/npm/:_authToken'='glpat-wCZc6j3dyGrhYAvS_myV'
+# '//git.netcons.com.cu/api/v4/projects/37/packages/npm/:_authToken' = 'glpat-k4oZVnMziKTK6FWiVXMJ'
+'//git.netcons.com.cu/api/v4/projects/:_authToken'='glpat-wCZc6j3dyGrhYAvS_myV'
+always-auth=true
 
-'//git.netcons.com.cu/api/v4/packages/npm/:_authToken'="5ygVq_bg5e5T5DawDE5o"
-
-'//git.netcons.com.cu/api/v4/projects/37/packages/npm/:_authToken'="5ygVq_bg5e5T5DawDE5o"
+# OPTIMIZACIONES DE CACHÉ Y SEGURIDAD
+cache=/home/node/.npm-cache
+prefer-offline=true
+fetch-retries=3
+fetch-retry-mintimeout=10000
+fetch-retry-maxtimeout=60000
+engine-strict=true
