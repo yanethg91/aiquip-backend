@@ -2,12 +2,11 @@ import { Inject } from '@nestjs/common';
 import { DataSource, MigrationInterface, QueryRunner } from 'typeorm';
 import { DATA_CONNECTION } from '../../type-orm/datasource.module';
 
-import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/legal-person-registry.entity';
-import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { LegalPersonRegistry } from '../../../ai-quip/legal-person-registry/entities/legal-person-registry.entity';
+import { LegalPersonType } from '../../../ai-quip/legal-person-type/entities/legal-person-type.entity';
+import { LegalPerson } from '../../../ai-quip/legal-person/entities/legal-person.entity';
 import { LEGAL_PERSON_REGISTRY } from '../legal-person/legal-person-registry.seed';
 import { LEGAL_PERSON_TYPE_SEED } from '../legal-person/legal-person-type.seed';
-import { LEGAL_PERSON } from '../legal-person/legal-person.seed';
 import { LEGAL_PERSON_STRUCTURE } from '../legal-person/legal-person-structure.seed';
 
 export class Seed1576405409740 implements MigrationInterface {

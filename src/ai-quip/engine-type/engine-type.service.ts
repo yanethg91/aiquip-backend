@@ -1,5 +1,4 @@
 import {
-  AllowedOperation,
   CantDeleteAllElements,
   CrudServiceBase,
   PaginateDTO,
@@ -7,7 +6,7 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { reasign } from '../../config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { CreateEngineTypeInput } from './dto/create-engine-type.input';
 import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';

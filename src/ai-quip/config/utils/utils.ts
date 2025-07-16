@@ -1,5 +1,4 @@
 import { GraphQLClient } from 'graphql-request';
-import { structureOperation } from './enums';
 
 import axios, { AxiosRequestHeaders, AxiosError } from 'axios';
 

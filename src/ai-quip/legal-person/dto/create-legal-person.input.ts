@@ -5,7 +5,6 @@ import { Field, InputType } from '@nestjs/graphql';
 import { IsUUID, Validate, ValidateIf } from 'class-validator';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
 import { LegalPerson } from '../entities/legal-person.entity';
-import { JoinColumn, ManyToOne } from 'typeorm';
 import { Municipality } from '../../municipality/entities/municipality.entity';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 

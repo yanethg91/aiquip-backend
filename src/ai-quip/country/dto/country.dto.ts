@@ -1,7 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
-import { Province } from 'src/ai-quip/province/entities/province.entity';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { Province } from '../../../ai-quip/province/entities/province.entity';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @ObjectType()
 export class CountryDto {

@@ -1,9 +1,8 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { LegalPersonRegistryDto } from '../../legal-person-registry/dto/legal-person-registry.dto';
 import { LegalPersonTypeDto } from '../../legal-person-type/dto/legal-person-type.dto';
-import { JoinColumn, ManyToOne } from 'typeorm';
 import { Municipality } from '../../municipality/entities/municipality.entity';
 
 @ObjectType()

@@ -5,7 +5,7 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DataSource, In, Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';

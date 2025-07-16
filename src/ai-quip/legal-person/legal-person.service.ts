@@ -1,11 +1,10 @@
 import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonInput } from './dto/create-legal-person.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import {
   DataSource,
   FindManyOptions,
   getRepository,
-  Not,
   Repository,
   SelectQueryBuilder,
 } from 'typeorm';

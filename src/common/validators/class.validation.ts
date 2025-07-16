@@ -2,7 +2,7 @@ import { WhereConstructorDto } from '../DTO/where.dto';
 import { Repository } from 'typeorm';
 import { HttpException, HttpStatus } from '@nestjs/common';
 import { CantDeleteAllElements } from '../error-handler/delete.error';
-import { ErrorMessages } from 'src/config/util/messages/error.messages';
+import { ErrorMessages } from '../../config/util/messages/error.messages';
 import { constructWhere } from '@ai-package/nest-common';
 
 export class CrudValidation {

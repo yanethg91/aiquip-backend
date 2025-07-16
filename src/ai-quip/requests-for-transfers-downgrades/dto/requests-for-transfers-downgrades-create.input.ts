@@ -4,9 +4,9 @@ import { RequestsForTransfersDowngradesRules } from '../../../config/rules/reque
 import { IsNotEmpty, IsUUID } from 'class-validator';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { Province } from '../../province/entities/province.entity';
-import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
-import { WorkflowStatusDto } from 'src/ai-quip/workflow-status/dto/workflow-status.dto';
-import { LegalPersonDto } from 'src/ai-quip/legal-person/dto/legal-person.dto';
+import { TechLowType } from '../../../ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatusDto } from '../../../ai-quip/workflow-status/dto/workflow-status.dto';
+import { LegalPersonDto } from '../../../ai-quip/legal-person/dto/legal-person.dto';
 
 @InputType()
 export class CreateRequestsForTransfersDowngradesInput {

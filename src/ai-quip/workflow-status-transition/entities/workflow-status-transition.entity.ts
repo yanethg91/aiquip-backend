@@ -1,6 +1,6 @@
 import { ObjectType, Field } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { Column, Entity, ManyToMany, ManyToOne } from 'typeorm';
+import { Entity, ManyToMany, ManyToOne } from 'typeorm';
 import { WorkflowStatus } from '../../workflow-status/entities/workflow-status.entity';
 import { TechLowType } from '../../tech-low-type/entities/tech-low-type.entity';
 import { JoinTable } from 'typeorm';

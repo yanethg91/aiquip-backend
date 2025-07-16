@@ -4,9 +4,9 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { TechLowTypeRules } from '../../../config/rules/tech-low-type.rules';
 import { AutoMap } from '@automapper/classes';
 import { WorkflowStatusTransition } from '../../workflow-status-transition/entities/workflow-status-transition.entity';
-import { RequestsForTransfersDowngrades } from 'src/ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
-import { TransferDowngradeTypeRules } from 'src/config/rules/transfer-downgrade-type.rules';
-import { RequestsForTechnicalDowngrades } from 'src/ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { RequestsForTransfersDowngrades } from '../../../ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { TransferDowngradeTypeRules } from '../../../config/rules/transfer-downgrade-type.rules';
+import { RequestsForTechnicalDowngrades } from '../../../ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 @ObjectType()
 @Entity({ name: 'tech-low-type' })

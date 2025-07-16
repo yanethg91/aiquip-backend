@@ -6,7 +6,6 @@ services:
         image: component:0.1.0
         build:
             context: .
-            target: builder
         ports:
             - 3003:3000
         tty: true

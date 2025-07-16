@@ -1,13 +1,13 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
-import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
-import { Country } from 'src/ai-quip/country/entities/country.entity';
-import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
-import { Model } from 'src/ai-quip/model/entities/model.entity';
-import { EquipmentClassifierRules } from 'src/config/rules/equipment-classifier.rules';
+import { Brand } from '../../../ai-quip/brand/entities/brand.entity';
+import { Country } from '../../../ai-quip/country/entities/country.entity';
+import { EquipmentType } from '../../../ai-quip/equipment-type/entities/equipment-type.entity';
+import { Equipment } from '../../../ai-quip/equipment/entities/equipment.entity';
+import { MachineryType } from '../../../ai-quip/machinery-type/entities/machinery-type.entity';
+import { Model } from '../../../ai-quip/model/entities/model.entity';
+import { EquipmentClassifierRules } from '../../../config/rules/equipment-classifier.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 
 @ObjectType()

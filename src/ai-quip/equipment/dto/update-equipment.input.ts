@@ -8,13 +8,13 @@ import {
   MaxLength,
   ValidateIf,
 } from 'class-validator';
-import { CurrentSituation } from 'src/ai-quip/current-situation/entities/current-situation.entity';
-import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { Province } from 'src/ai-quip/province/entities/province.entity';
-import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
-import { EquipmentRules } from 'src/config/rules/equipment.rules';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { CurrentSituation } from '../../../ai-quip/current-situation/entities/current-situation.entity';
+import { EquipmentClassifier } from '../../../ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { Province } from '../../../ai-quip/province/entities/province.entity';
+import { TechnicalState } from '../../../ai-quip/technical-state/entities/technical-state.entity';
+import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
+import { EquipmentRules } from '../../../config/rules/equipment.rules';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { CreateEquipmentInput } from './create-equipment.input';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 

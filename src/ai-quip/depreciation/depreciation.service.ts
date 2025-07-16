@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { CreateDepreciationInput } from './dto/create-depreciation.input';
 import {
   CrudServiceBase,
@@ -6,12 +6,11 @@ import {
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { DataSource, Repository } from 'typeorm';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
-import { reasign } from '../../config/util/algorithm/reasign';
 import { Equipment } from '../equipment/entities/equipment.entity';
 import { Cron, CronExpression } from '@nestjs/schedule';
 

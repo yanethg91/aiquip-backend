@@ -1,6 +1,6 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { EquipmentWheelRules } from 'src/config/rules/equipment-wheel.rules';
+import { EquipmentWheelRules } from '../../../../config/rules/equipment-wheel.rules';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { Equipment } from '../../../equipment/entities/equipment.entity';
 

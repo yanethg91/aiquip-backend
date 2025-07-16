@@ -8,9 +8,9 @@ import {
   MaxLength,
   Validate,
 } from 'class-validator';
-import { Country } from 'src/ai-quip/country/entities/country.entity';
-import { ProvinceRules } from 'src/config/rules/province.rules';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { Country } from '../../../ai-quip/country/entities/country.entity';
+import { ProvinceRules } from '../../../config/rules/province.rules';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @InputType()
 export class CreateProvinceInput {

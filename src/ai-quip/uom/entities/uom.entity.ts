@@ -1,9 +1,9 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, ObjectType } from '@nestjs/graphql';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
-import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
+import { Equipment } from '../../../ai-quip/equipment/entities/equipment.entity';
+import { UomSystem } from '../../../ai-quip/uom-system/entities/uom-system.entity';
+import { UomType } from '../../../ai-quip/uom-type/entities/uom-type.entity';
 import {
   Column,
   Entity,

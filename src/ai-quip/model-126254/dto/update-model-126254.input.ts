@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength } from 'class-validator';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { Uom } from '../../uom/entities/uom.entity';
 import { CreateModel126254Input } from './create-model-126254.input';

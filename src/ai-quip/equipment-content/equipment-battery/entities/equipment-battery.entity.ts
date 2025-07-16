@@ -1,7 +1,7 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { EquipmentBatteryRules } from 'src/config/rules/equipment-battery.rules';
+import { Equipment } from '../../../../ai-quip/equipment/entities/equipment.entity';
+import { EquipmentBatteryRules } from '../../../../config/rules/equipment-battery.rules';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
 @ObjectType()

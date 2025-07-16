@@ -1,12 +1,12 @@
 import { Field, ObjectType } from '@nestjs/graphql';
-import { Column, Entity, JoinColumn, ManyToOne, OneToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/requests-for-technical-downgrades.rules';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { PersonPosition } from '../../person-position/entities/person-position.entity';
-import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
-import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
+import { TechLowType } from '../../../ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatus } from '../../../ai-quip/workflow-status/entities/workflow-status.entity';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()

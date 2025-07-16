@@ -1,9 +1,9 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { EngineType } from 'src/ai-quip/engine-type/entities/engine-type.entity';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
-import { EquipmentEngineRules } from 'src/config/rules/equipment-engine.rules';
+import { EngineType } from '../../../../ai-quip/engine-type/entities/engine-type.entity';
+import { Equipment } from '../../../../ai-quip/equipment/entities/equipment.entity';
+import { Uom } from '../../../../ai-quip/uom/entities/uom.entity';
+import { EquipmentEngineRules } from '../../../../config/rules/equipment-engine.rules';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
 @ObjectType()

@@ -1,15 +1,13 @@
 import {
-  AllowedOperation,
   CrudServiceBase,
   PaginateDTO,
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+import { reasign } from '../../config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
-import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { CreateCurrentSituationInput } from './dto/create-current-situation.input';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 import { UpdateCurrentSituationInput } from './dto/update-current-situation.input';

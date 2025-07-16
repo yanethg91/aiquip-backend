@@ -6,9 +6,6 @@ import { Country } from '../../../ai-quip/country/entities/country.entity';
 import { COUNTRY_SEED, PROVINCES_SEED } from '../seed';
 
 import { Province } from '../../../ai-quip/province/entities/province.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
-import { LegalPersonRegistry } from 'src/ai-quip/legal-person-registry/entities/legal-person-registry.entity';
-import { LegalPersonType } from 'src/ai-quip/legal-person-type/entities/legal-person-type.entity';
 
 export class Seed1576405409745 implements MigrationInterface {
   constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}

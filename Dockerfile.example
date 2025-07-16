@@ -1,4 +1,4 @@
-FROM library/library/node:18-alpine
+FROM node:18-alpine
 ENV TZ America/Havana
 ENV NODE_ENV prod
 ENV NODE_OPTIONS=--max-old-space-size=10240

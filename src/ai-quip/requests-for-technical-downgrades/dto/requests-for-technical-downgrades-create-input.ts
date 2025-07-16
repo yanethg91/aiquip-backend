@@ -4,8 +4,8 @@ import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsNumber, IsString, IsUUID } from 'class-validator';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { PersonPosition } from '../../person-position/entities/person-position.entity';
-import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
-import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatus } from '../../../ai-quip/workflow-status/entities/workflow-status.entity';
+import { TechLowType } from '../../../ai-quip/tech-low-type/entities/tech-low-type.entity';
 
 @InputType()
 export class CreateRequestsForTechnicalDowngradesInput {

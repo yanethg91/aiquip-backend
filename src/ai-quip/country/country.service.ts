@@ -4,7 +4,7 @@ import {
   Pagination,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { CreateCountryInput } from './dto/create-country.dto';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';

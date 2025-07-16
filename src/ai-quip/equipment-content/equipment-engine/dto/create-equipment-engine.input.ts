@@ -1,9 +1,9 @@
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsNotEmpty, IsUUID, Validate } from 'class-validator';
-import { EngineType } from 'src/ai-quip/engine-type/entities/engine-type.entity';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
-import { CharactersValidators } from 'src/common/validators/ten-charasters.validator';
-import { EquipmentEngineRules } from 'src/config/rules/equipment-engine.rules';
+import { EngineType } from '../../../../ai-quip/engine-type/entities/engine-type.entity';
+import { Uom } from '../../../../ai-quip/uom/entities/uom.entity';
+import { CharactersValidators } from '../../../../common/validators/ten-charasters.validator';
+import { EquipmentEngineRules } from '../../../../config/rules/equipment-engine.rules';
 
 @InputType()
 export class CreateEquipmentEngineInput {

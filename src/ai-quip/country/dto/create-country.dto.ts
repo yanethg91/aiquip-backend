@@ -8,8 +8,8 @@ import {
   MaxLength,
   Validate,
 } from 'class-validator';
-import { CountryRules } from 'src/config/rules/country.rules';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { CountryRules } from '../../../config/rules/country.rules';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @InputType()
 export class CreateCountryInput {

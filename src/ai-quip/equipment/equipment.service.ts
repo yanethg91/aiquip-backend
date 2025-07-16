@@ -10,7 +10,7 @@ import {
   Injectable,
   InternalServerErrorException,
 } from '@nestjs/common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { CreateEquipmentBatteryInput } from '../equipment-content/equipment-battery/dto/create-equipment-battery.input';
 import { EquipmentBatteryService } from '../equipment-content/equipment-battery/equipment-battery.service';
@@ -23,8 +23,6 @@ import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
-import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
-import { RequestsForTechnicalDowngrades } from '../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {

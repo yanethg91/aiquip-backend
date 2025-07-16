@@ -1,9 +1,9 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { TechnicalStateRules } from 'src/config/rules/technical-state.rules';
+import { TechnicalStateRules } from '../../../config/rules/technical-state.rules';
 import { Column, Entity, OneToMany } from 'typeorm';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { Equipment } from '../../../ai-quip/equipment/entities/equipment.entity';
 
 @ObjectType()
 @Entity({ name: 'technical_state' })

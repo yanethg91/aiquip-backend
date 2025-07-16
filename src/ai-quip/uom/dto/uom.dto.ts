@@ -1,9 +1,9 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, ObjectType } from '@nestjs/graphql';
 import { Uom } from '../entities/uom.entity';
-import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
-import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { UomSystem } from '../../../ai-quip/uom-system/entities/uom-system.entity';
+import { UomType } from '../../../ai-quip/uom-type/entities/uom-type.entity';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 
 @ObjectType()
 export class UomDto {

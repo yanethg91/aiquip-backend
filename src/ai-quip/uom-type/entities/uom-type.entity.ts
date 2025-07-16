@@ -9,8 +9,8 @@ import {
   OneToOne,
 } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
-import { UomTypeRules } from 'src/config/rules/uom-type.rules';
+import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
+import { UomTypeRules } from '../../../config/rules/uom-type.rules';
 
 @ObjectType()
 @Entity({ name: 'uom-type' })

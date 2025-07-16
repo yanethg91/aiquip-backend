@@ -5,7 +5,6 @@ import { EquipmentDto } from '../../equipment/dto/equipment.dto';
 import { LegalPersonDto } from './legal-person.dto';
 import { ProvinceDto } from '../../province/dto/province.dto';
 import { WorkflowStatusDto } from '../../workflow-status/dto/workflow-status.dto';
-import { TechnicalStateDto } from 'src/ai-quip/technical-state/dto/technical-states.dto';
 
 @ObjectType()
 export class LegalPersonRequestsDto {

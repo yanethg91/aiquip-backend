@@ -7,8 +7,8 @@ import {
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+import { reasign } from '../../config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
 import { EquipmentType } from './entities/equipment-type.entity';

@@ -1,9 +1,9 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { Column, Entity, Index, OneToMany } from 'typeorm';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { UomSystemRules } from 'src/config/rules/uom-system.rules';
+import { UomSystemRules } from '../../../config/rules/uom-system.rules';
 
 @ObjectType()
 @Entity({ name: 'uom-system' })

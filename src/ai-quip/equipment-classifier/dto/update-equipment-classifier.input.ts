@@ -6,12 +6,12 @@ import {
   IsUUID,
   ValidateIf,
 } from 'class-validator';
-import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
-import { Country } from 'src/ai-quip/country/entities/country.entity';
-import { EquipmentType } from 'src/ai-quip/equipment-type/entities/equipment-type.entity';
-import { MachineryType } from 'src/ai-quip/machinery-type/entities/machinery-type.entity';
-import { Model } from 'src/ai-quip/model/entities/model.entity';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { Brand } from '../../../ai-quip/brand/entities/brand.entity';
+import { Country } from '../../../ai-quip/country/entities/country.entity';
+import { EquipmentType } from '../../../ai-quip/equipment-type/entities/equipment-type.entity';
+import { MachineryType } from '../../../ai-quip/machinery-type/entities/machinery-type.entity';
+import { Model } from '../../../ai-quip/model/entities/model.entity';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { CreateEquipmentClassifierInput } from './create-equipment-classifier.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 

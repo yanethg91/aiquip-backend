@@ -1,6 +1,6 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DataSourceConnection } from 'src/config/type-orm/datasource.module';
+import { DataSourceConnection } from '../../config/type-orm/datasource.module';
 import { LegalPersonModule } from '../legal-person/legal-person.module';
 import { Structure } from './entities/structure.entity';
 import { StructureResolver } from './structure.resolver';

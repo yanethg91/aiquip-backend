@@ -4,7 +4,7 @@ import {
   Pagination,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { reasign } from '../../config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { CreatePersonPositionInput } from './dto/create-person-position.input';

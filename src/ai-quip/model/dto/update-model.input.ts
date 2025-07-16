@@ -1,14 +1,11 @@
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
-import { Brand } from 'src/ai-quip/brand/entities/brand.entity';
-import {
-  NotNumberStringValidator,
-  StringToNumberValidator,
-} from '@ai-package/nest-common';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { Brand } from '../../../ai-quip/brand/entities/brand.entity';
+import { StringToNumberValidator } from '@ai-package/nest-common';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { CreateModelInput } from './create-model.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
-import { ModelRules } from 'src/config/rules/model.rules';
+import { ModelRules } from '../../../config/rules/model.rules';
 
 @InputType()
 export class UpdateModelInput extends PartialType(CreateModelInput) {

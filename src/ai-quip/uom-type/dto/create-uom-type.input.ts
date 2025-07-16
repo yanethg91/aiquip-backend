@@ -9,7 +9,7 @@ import {
   MaxLength,
   ValidateIf,
 } from 'class-validator';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
 
 @InputType()
 export class CreateUomTypeInput {

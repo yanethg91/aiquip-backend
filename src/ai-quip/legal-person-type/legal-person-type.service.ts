@@ -1,19 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonTypeInput } from './dto/create-legal-person-type.input';
 import { UpdateLegalPersonTypeInput } from './dto/update-legal-person-type.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource, In } from 'typeorm';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+import { DataSource } from 'typeorm';
 import { LegalPersonTypePaginationDtoOut } from './dto/pagination-legal-person-type.dto';
 import { LegalPersonType } from './entities/legal-person-type.entity';
 import { LegalPersonTypeDto } from './dto/legal-person-type.dto';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { reasign } from '../../config/util/algorithm/reasign';
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Injectable()
 export class LegalPersonTypeService extends CrudServiceBase<LegalPersonType> {

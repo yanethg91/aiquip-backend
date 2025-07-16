@@ -1,14 +1,13 @@
 import { AutoMap } from '@automapper/classes';
 import { CreateLegalPersonInput } from './create-legal-person.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { IsNotEmpty, IsString } from '@nestjs/class-validator';
 import { IsUUID, Validate, ValidateIf } from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { LegalPersonRegistry } from '../../legal-person-registry/entities/legal-person-registry.entity';
 import { LegalPersonType } from '../../legal-person-type/entities/legal-person-type.entity';
 import { LegalPerson } from '../entities/legal-person.entity';
-import { JoinColumn, ManyToOne } from 'typeorm';
 import { Municipality } from '../../municipality/entities/municipality.entity';
 
 @InputType()

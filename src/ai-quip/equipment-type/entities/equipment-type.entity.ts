@@ -5,7 +5,6 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { EquipmentGroup } from '../../equipment-group/entities/equipment-group.entity';
 import { EquipmentTypeRules } from '../../../config/rules/equipment-type.rules';
 import { EquipmentClassifier } from '../../equipment-classifier/entities/equipment-classifier.entity';
-import { EquipmentRules } from 'src/config/rules/equipment.rules';
 
 @ObjectType()
 @Entity({ name: 'equipment_type' })

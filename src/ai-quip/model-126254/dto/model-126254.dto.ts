@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { UomDto } from '../../uom/dto/uom.dto';
 import { Model126254Rules } from '../../../config/rules/model-126254.rules';
 

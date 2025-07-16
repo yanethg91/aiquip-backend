@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DataSourceConnection } from 'src/config/type-orm/datasource.module';
+import { DataSourceConnection } from '../../../config/type-orm/datasource.module';
 import { EquipmentEngine } from './entities/equipment-engine.entity';
 import { EquipmentEngineService } from './equipment-engine.service';
 

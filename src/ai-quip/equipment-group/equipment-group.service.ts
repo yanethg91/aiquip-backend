@@ -4,9 +4,9 @@ import {
   Pagination,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { ValidatorsCustom } from 'src/common/validators/validators.custom';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { ValidatorsCustom } from '../../common/validators/validators.custom';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+import { reasign } from '../../config/util/algorithm/reasign';
 import { DataSource } from 'typeorm';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { CreateEquipmentGroupInput } from './dto/create-equipment-group.input';

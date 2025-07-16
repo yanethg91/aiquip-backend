@@ -1,7 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
-import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
-import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
+import { EquipmentGroup } from '../../../ai-quip/equipment-group/entities/equipment-group.entity';
+import { EquipmentTypeRules } from '../../../config/rules/equipment-type.rules';
 import {
   NotNumberStringValidator,
   StringToNumberValidator,

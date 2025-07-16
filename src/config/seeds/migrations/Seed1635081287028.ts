@@ -2,9 +2,9 @@ import { Inject } from '@nestjs/common';
 import { DataSource, MigrationInterface, QueryRunner } from 'typeorm';
 import { DATA_CONNECTION } from '../../type-orm/datasource.module';
 
-import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
-import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { UomSystem } from '../../../ai-quip/uom-system/entities/uom-system.entity';
+import { UomType } from '../../../ai-quip/uom-type/entities/uom-type.entity';
+import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
 import { UOM_SEED, UOM_TYPE_SEED } from '../uom-seed/uom';
 
 export class Seed1635081287026 implements MigrationInterface {

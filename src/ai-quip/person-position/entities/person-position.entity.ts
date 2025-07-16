@@ -3,7 +3,6 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity, JoinColumn, OneToMany } from 'typeorm';
 import { PersonPositionRules } from '../../../config/rules/person-position.rules';
-import { RequestsForTechnicalDowngradesRules } from '../../../config/rules/requests-for-technical-downgrades.rules';
 import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 
 @ObjectType()

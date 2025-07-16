@@ -4,9 +4,9 @@ import { Column, Entity, OneToMany } from 'typeorm';
 import { WorkflowStatusRules } from '../../../config/rules/workflow-status.rules';
 import { AutoMap } from '@automapper/classes';
 import { WorkflowStatusTransition } from '../../workflow-status-transition/entities/workflow-status-transition.entity';
-import { RequestsForTransfersDowngrades } from 'src/ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
-import { RequestsForTechnicalDowngrades } from 'src/ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
-import { RequestForDowngradeStateRules } from 'src/config/rules/request-for-downgrade-state.rules';
+import { RequestsForTransfersDowngrades } from '../../../ai-quip/requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
+import { RequestsForTechnicalDowngrades } from '../../../ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { RequestForDowngradeStateRules } from '../../../config/rules/request-for-downgrade-state.rules';
 
 @ObjectType()
 @Entity({ name: 'workflow-status' })

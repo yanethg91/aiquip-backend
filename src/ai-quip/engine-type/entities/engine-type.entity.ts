@@ -3,7 +3,7 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { EngineTypeRules } from '../../../config/rules/engine-type.rules';
-import { EquipmentEngine } from 'src/ai-quip/equipment-content/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentEngine } from '../../../ai-quip/equipment-content/equipment-engine/entities/equipment-engine.entity';
 
 @ObjectType()
 @Entity({ name: 'engine_type' })

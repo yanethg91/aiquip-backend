@@ -9,8 +9,8 @@ import {
   ValidateIf,
 } from 'class-validator';
 import { UomRules } from '../../../config/rules/uom.rules';
-import { UomSystem } from 'src/ai-quip/uom-system/entities/uom-system.entity';
-import { UomType } from 'src/ai-quip/uom-type/entities/uom-type.entity';
+import { UomSystem } from '../../../ai-quip/uom-system/entities/uom-system.entity';
+import { UomType } from '../../../ai-quip/uom-type/entities/uom-type.entity';
 
 @InputType()
 export class CreateUomInput {

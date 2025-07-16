@@ -1,6 +1,6 @@
 import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { DataSource, FindManyOptions, Repository } from 'typeorm';
 import { errorNotFoundElement } from '../config/errors/not-found-error';
 import { parseDTO } from '../config/utils/algorithms';

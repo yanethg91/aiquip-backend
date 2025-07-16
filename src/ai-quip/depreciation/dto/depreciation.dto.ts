@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
+import { Equipment } from '../../../ai-quip/equipment/entities/equipment.entity';
 
 @ObjectType()
 export class DepreciationDto {

@@ -3,8 +3,8 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { Brand } from '../../brand/entities/brand.entity';
-import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { ModelRules } from 'src/config/rules/model.rules';
+import { EquipmentClassifier } from '../../../ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { ModelRules } from '../../../config/rules/model.rules';
 
 @ObjectType()
 @Entity({ name: 'model' })

@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { WorkflowStatusTransitionService } from './workflow-status-transition.service';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
 import { CreateWorkflowStatusTransitionInput } from './dto/create-workflow-status-transition.input';

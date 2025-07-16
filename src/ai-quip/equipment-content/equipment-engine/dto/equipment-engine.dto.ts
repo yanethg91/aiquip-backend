@@ -1,8 +1,8 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { EngineTypeDto } from 'src/ai-quip/engine-type/dto/engine-type.dto';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
-import { EquipmentEngineRules } from 'src/config/rules/equipment-engine.rules';
+import { EngineTypeDto } from '../../../../ai-quip/engine-type/dto/engine-type.dto';
+import { Uom } from '../../../../ai-quip/uom/entities/uom.entity';
+import { EquipmentEngineRules } from '../../../../config/rules/equipment-engine.rules';
 
 @ObjectType()
 export class EquipmentEngineDto {

@@ -1,7 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsString, MaxLength } from '@nestjs/class-validator';
 import { InputType, Field, Int } from '@nestjs/graphql';
-import { TechLowTypeRules } from 'src/config/rules/tech-low-type.rules';
+import { TechLowTypeRules } from '../../../config/rules/tech-low-type.rules';
 
 @InputType()
 export class CreateTechLowTypeInput {

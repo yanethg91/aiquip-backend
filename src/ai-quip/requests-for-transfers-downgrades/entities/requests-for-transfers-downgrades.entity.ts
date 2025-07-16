@@ -1,13 +1,13 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { Column, Entity, JoinColumn, ManyToOne, OneToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { RequestsForTransfersDowngradesRules } from '../../../config/rules/requests-for-transfers-downgrades.rules';
 import { Equipment } from '../../equipment/entities/equipment.entity';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { Province } from '../../province/entities/province.entity';
-import { TechLowType } from 'src/ai-quip/tech-low-type/entities/tech-low-type.entity';
-import { WorkflowStatus } from 'src/ai-quip/workflow-status/entities/workflow-status.entity';
+import { TechLowType } from '../../../ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { WorkflowStatus } from '../../../ai-quip/workflow-status/entities/workflow-status.entity';
 
 @ObjectType()
 @Entity({ name: 'requests_for_transfers_downgrades' })

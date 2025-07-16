@@ -4,7 +4,7 @@ import { LegalPerson } from './entities/legal-person.entity';
 import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { LegalPersonPaginationDtoOut } from './dto/pagination-legal-person.dto';
-import { ISelect, PaginateDTO } from '@ai-package/nest-common';
+import { PaginateDTO } from '@ai-package/nest-common';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
 import { LegalPersonPaginationRequestsDto } from './dto/legal-person-pagination-requests.dto';
 

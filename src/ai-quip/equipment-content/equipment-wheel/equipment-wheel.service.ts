@@ -1,7 +1,7 @@
 import { CrudServiceBase } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { Equipment } from '../../../ai-quip/equipment/entities/equipment.entity';
+import { DATA_CONNECTION } from '../../../config/type-orm/datasource.module';
 import { DataSource, EntityManager } from 'typeorm';
 import { CreateEquipmentWheelInput } from './dto/create-equipment-wheel.input';
 import { EquipmentWheel } from './entities/equipment-wheel.entity';

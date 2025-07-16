@@ -4,7 +4,7 @@ import {
   PaginateDTO,
   Pagination,
 } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
 import { Province } from './entities/province.entity';
 import { ProvincePaginationDtoOut } from './dto/pagination-province.dto';

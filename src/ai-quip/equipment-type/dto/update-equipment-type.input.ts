@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
-import { EquipmentGroup } from 'src/ai-quip/equipment-group/entities/equipment-group.entity';
+import { EquipmentGroup } from '../../../ai-quip/equipment-group/entities/equipment-group.entity';
 import {
   NotNumberStringValidator,
   StringToNumberValidator,
 } from '@ai-package/nest-common';
-import { EquipmentTypeRules } from 'src/config/rules/equipment-type.rules';
-import { GeneralMessages } from 'src/config/util/messages/general.messages';
+import { EquipmentTypeRules } from '../../../config/rules/equipment-type.rules';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { CreateEquipmentTypeInput } from './create-equipment-type.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 

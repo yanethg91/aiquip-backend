@@ -1,5 +1,5 @@
 import { CreateWorkflowStatusTransitionInput } from './create-workflow-status-transition.input';
-import { InputType, Field, Int, PartialType } from '@nestjs/graphql';
+import { InputType, Field, PartialType } from '@nestjs/graphql';
 
 @InputType()
 export class UpdateWorkflowStatusTransitionInput extends PartialType(

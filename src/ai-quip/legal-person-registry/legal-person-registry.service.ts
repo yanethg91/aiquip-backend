@@ -1,19 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonRegistryInput } from './dto/create-legal-person-registry.input';
 import { UpdateLegalPersonRegistryInput } from './dto/update-legal-person-registry.input';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
-import { DataSource, In } from 'typeorm';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+import { DataSource } from 'typeorm';
 import { LegalPersonRegistryPaginationDtoOut } from './dto/pagination-legal-person-registry.dto';
 import { LegalPersonRegistry } from './entities/legal-person-registry.entity';
 import { LegalPersonRegistryDto } from './dto/legal-person-registry.dto';
-import { reasign } from 'src/config/util/algorithm/reasign';
+import { reasign } from '../../config/util/algorithm/reasign';
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { LegalPersonType } from '../legal-person-type/entities/legal-person-type.entity';
 
 @Injectable()
 export class LegalPersonRegistryService extends CrudServiceBase<LegalPersonRegistry> {

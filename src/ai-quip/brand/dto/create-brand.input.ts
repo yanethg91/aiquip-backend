@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType } from '@nestjs/graphql';
-import { IsNotEmpty, IsString, MaxLength, Validate } from 'class-validator';
+import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
 import { BrandRules } from '../../../config/rules/brand.rules';
 
 @InputType()

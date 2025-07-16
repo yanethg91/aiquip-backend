@@ -1,4 +1,4 @@
-import { IsNumber, IsOptional } from 'class-validator';
+import { IsNumber } from 'class-validator';
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { SearchFilter } from './search-filter.dto';
 import { Sorting } from './sorting.dto';

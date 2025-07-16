@@ -1,14 +1,14 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { CurrentSituationDto } from 'src/ai-quip/current-situation/dto/current-situation.dto';
-import { EquipmentClassifier } from 'src/ai-quip/equipment-classifier/entities/equipment-classifier.entity';
-import { EquipmentBattery } from 'src/ai-quip/equipment-content/equipment-battery/entities/equipment-battery.entity';
-import { EquipmentEngine } from 'src/ai-quip/equipment-content/equipment-engine/entities/equipment-engine.entity';
-import { EquipmentWheel } from 'src/ai-quip/equipment-content/equipment-wheel/entities/equipment-wheel.entity';
-import { Province } from 'src/ai-quip/province/entities/province.entity';
-import { TechnicalState } from 'src/ai-quip/technical-state/entities/technical-state.entity';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
-import { EquipmentRules } from 'src/config/rules/equipment.rules';
+import { CurrentSituationDto } from '../../../ai-quip/current-situation/dto/current-situation.dto';
+import { EquipmentClassifier } from '../../../ai-quip/equipment-classifier/entities/equipment-classifier.entity';
+import { EquipmentBattery } from '../../../ai-quip/equipment-content/equipment-battery/entities/equipment-battery.entity';
+import { EquipmentEngine } from '../../../ai-quip/equipment-content/equipment-engine/entities/equipment-engine.entity';
+import { EquipmentWheel } from '../../../ai-quip/equipment-content/equipment-wheel/entities/equipment-wheel.entity';
+import { Province } from '../../../ai-quip/province/entities/province.entity';
+import { TechnicalState } from '../../../ai-quip/technical-state/entities/technical-state.entity';
+import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
+import { EquipmentRules } from '../../../config/rules/equipment.rules';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { Depreciation } from '../../depreciation/entities/depreciation.entity';
 
