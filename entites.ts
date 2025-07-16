@@ -17,26 +17,26 @@ import { RequestsForTransfersDowngrades } from './src/ai-quip/requests-for-trans
 import { UomSystem } from './src/ai-quip/uom-system/entities/uom-system.entity';
 import { UomType } from './src/ai-quip/uom-type/entities/uom-type.entity';
 import { Uom } from './src/ai-quip/uom/entities/uom.entity';
-import { CurrentSituation } from '././src/ai-quip/current-situation/entities/current-situation.entity';
-import { DowngradeComponentState } from '././src/ai-quip/downgrade-component-state/entities/downgrade-component-state.entity';
-import { DowngradeComponent } from '././src/ai-quip/downgrade-component/entities/downgrade-component.entity';
-import { EngineType } from '././src/ai-quip/engine-type/entities/engine-type.entity';
-import { MachineryType } from '././src/ai-quip/machinery-type/entities/machinery-type.entity';
-import { Model126254 } from '././src/ai-quip/model-126254/entities/model-126254.entity';
-import { Operation } from '././src/ai-quip/operation/entities/operation.entity';
-import { PersonPosition } from '././src/ai-quip/person-position/entities/person-position.entity';
-import { TechnicalState } from '././src/ai-quip/technical-state/entities/technical-state.entity';
-import { FuelType } from '././src/ai-quip/fuel-type/entities/fuel-type.entity';
-import { Structure } from '././src/ai-quip/structure/entities/structure.entity';
-import { Email } from '././src/ai-quip/email/entities/email.entity';
-import { PhoneNumber } from '././src/ai-quip/phone-number/entities/phone-number.entity';
-import { Municipality } from '././src/ai-quip/municipality/entities/municipality.entity';
-import { Favorite } from '././src/ai-quip/favorite/entities/favorite.entity';
-import { RequestsForTechnicalDowngrades } from '././src/ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
-import { WorkflowStatus } from '././src/ai-quip/workflow-status/entities/workflow-status.entity';
-import { WorkflowStatusTransition } from '././src/ai-quip/workflow-status-transition/entities/workflow-status-transition.entity';
-import { TechLowType } from '././src/ai-quip/tech-low-type/entities/tech-low-type.entity';
-import { CurrentSituationTemp } from '././src/ai-quip/current-situation-temp/entities/current-situation-temp.entity';
+import { CurrentSituation } from './src/ai-quip/current-situation/entities/current-situation.entity';
+import { DowngradeComponentState } from './src/ai-quip/downgrade-component-state/entities/downgrade-component-state.entity';
+import { DowngradeComponent } from './src/ai-quip/downgrade-component/entities/downgrade-component.entity';
+import { EngineType } from './src/ai-quip/engine-type/entities/engine-type.entity';
+import { MachineryType } from './src/ai-quip/machinery-type/entities/machinery-type.entity';
+import { Model126254 } from './src/ai-quip/model-126254/entities/model-126254.entity';
+import { Operation } from './src/ai-quip/operation/entities/operation.entity';
+import { PersonPosition } from './src/ai-quip/person-position/entities/person-position.entity';
+import { TechnicalState } from './src/ai-quip/technical-state/entities/technical-state.entity';
+import { FuelType } from './src/ai-quip/fuel-type/entities/fuel-type.entity';
+import { Structure } from './src/ai-quip/structure/entities/structure.entity';
+import { Email } from './src/ai-quip/email/entities/email.entity';
+import { PhoneNumber } from './src/ai-quip/phone-number/entities/phone-number.entity';
+import { Municipality } from './src/ai-quip/municipality/entities/municipality.entity';
+import { Favorite } from './src/ai-quip/favorite/entities/favorite.entity';
+import { RequestsForTechnicalDowngrades } from './src/ai-quip/requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { WorkflowStatus } from './src/ai-quip/workflow-status/entities/workflow-status.entity';
+import { WorkflowStatusTransition } from './src/ai-quip/workflow-status-transition/entities/workflow-status-transition.entity';
+import { TechLowType } from './src/ai-quip/tech-low-type/entities/tech-low-type.entity';
+import { CurrentSituationTemp } from './src/ai-quip/current-situation-temp/entities/current-situation-temp.entity';
 
 export const ENTITIES = [
   CurrentSituation,

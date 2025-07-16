@@ -111,7 +111,7 @@ module.exports = {
       "error", {
         "patterns": [
           {
-            "group": ["src/**"],
+            "group": ["src/**", "./entites.ts"],
             "message": "Las importaciones deben ser relativas"
           }
         ]
