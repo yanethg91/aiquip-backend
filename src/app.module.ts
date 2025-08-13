@@ -49,7 +49,6 @@ import { WorkflowStatusModule } from './ai-quip/workflow-status/workflow-status.
 import { WorkflowStatusTransitionModule } from './ai-quip/workflow-status-transition/workflow-status-transition.module';
 import { TechLowTypeModule } from './ai-quip/tech-low-type/tech-low-type.module';
 import { CurrentSituationTempModule } from './ai-quip/current-situation-temp/current-situation-temp.module';
-import { JasperReportsModule } from './ai-quip/jasper-reports/jasper-reports.module';
 
 @Module({
   imports: [
@@ -115,7 +114,6 @@ import { JasperReportsModule } from './ai-quip/jasper-reports/jasper-reports.mod
     WorkflowStatusTransitionModule,
     TechLowTypeModule,
     CurrentSituationTempModule,
-    JasperReportsModule,
   ],
   providers: [DateScalar],
 })
