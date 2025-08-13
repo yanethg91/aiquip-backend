@@ -4,9 +4,18 @@
 branch_name=$(git symbolic-ref --short HEAD)
 
 echo "Comprobando nombre de la rama"
-if [[ ! "$branch_name" =~ ^(feature|bugfix|hotfix|refactor)\/.+|main$|stage$|dev$  ]] || [${#branch_name} -gt 40]; then
+
+if [[  "$branch_name" =~ ^(main|stage|dev)$ ]] || [${#branch_name} -gt 40]; then
+    echo "Error: No puede subir código a las ramas principales"
+    echo "  > Las ramas permitidas deben comenzar con 'feature/', 'bugfix/', 'hotfix/'."
+    echo "  > El nombre de la rama no puede ser mayor a 15 caracteres"
+    exit 1
+fi
+
+
+if [[ ! "$branch_name" =~ ^(feature|bugfix|hotfix|refactor)\/.+  ]] || [${#branch_name} -gt 40]; then
     echo "Error: La rama no posee la estructura definida"
-    echo "  > Debe empezar con 'feature/', 'bugfix/', 'hotfix/' o ser 'main', 'stage' o 'dev'."
+    echo "  > Debe empezar con 'feature/', 'bugfix/', 'hotfix/'."
     echo "  > El nombre de la rama no puede ser mayor a 15 caracteres"
     exit 1
 fi
