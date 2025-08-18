@@ -215,7 +215,9 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
 
   async update(
     updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
-  ) {
+  ): Promise<boolean> {
+    console.log('Datos del front: ', updateWorkflowStatusTransitionInput);
+
     const {
       id,
       techLowTypeIds,
@@ -223,115 +225,245 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
       finalWorkflowStatusId,
       legalPersonIds,
     } = updateWorkflowStatusTransitionInput;
+
     const workflowStatusTransition: WorkflowStatusTransition =
       await this.workflowStatusTransitionRepository.findOne({
         where: { id: id },
-        relations: ['techLowTypes', 'legalPersons'],
+        relations: [
+          'techLowTypes',
+          'legalPersons',
+          'initialWorkflowStatus',
+          'finalWorkflowStatus',
+        ],
       });
 
-    if (techLowTypeIds) {
-      if (
-        !workflowStatusTransition.techLowTypes ||
-        workflowStatusTransition.techLowTypes.length == 0
-      ) {
-        workflowStatusTransition.techLowTypes = [];
-      }
-
-      for (const techLowTypeId of techLowTypeIds) {
-        const techEntity: TechLowType =
-          await this.techLowTypeRepository.findOne({
-            where: { id: techLowTypeId },
-          });
-        if (techEntity) {
-          workflowStatusTransition.techLowTypes = [];
-          workflowStatusTransition.techLowTypes.push(techEntity);
-          if (
-            !techEntity.workflowStatusTransitions ||
-            techEntity.workflowStatusTransitions.length == 0
-          ) {
-            techEntity.workflowStatusTransitions = [];
-          }
-          techEntity.workflowStatusTransitions.push(workflowStatusTransition);
-          await this.techLowTypeRepository.save(techEntity);
-        }
-      }
+    if (!workflowStatusTransition) {
+      throw new Error(
+        'La transición de flujo de trabajo no se encuentra en el sistema.',
+      );
     }
 
-    if (legalPersonIds) {
-      if (
-        !workflowStatusTransition.legalPersons ||
-        workflowStatusTransition.legalPersons.length == 0
-      ) {
-        workflowStatusTransition.legalPersons = [];
+    // Helper para manejar relaciones ManyToMany
+    const handleManyToManyRelation = async <T extends { id: string }>(
+      newIds: string[] | undefined,
+      currentRelations: T[],
+      repository: any,
+      relationName: string,
+    ) => {
+      if (!newIds) return;
+
+      // Inicializar array si no existen relaciones
+      if (!currentRelations) {
+        currentRelations = [];
       }
 
-      for (const legalPersonId of legalPersonIds) {
-        const legalPersonEntity: LegalPerson =
-          await this.legalPersonRepository.findOne({
-            where: { id: legalPersonId },
-          });
-        if (legalPersonEntity) {
-          workflowStatusTransition.legalPersons.push(legalPersonEntity);
-          if (
-            !legalPersonEntity.workflowStatusTransitions ||
-            legalPersonEntity.workflowStatusTransitions.length == 0
-          ) {
-            legalPersonEntity.workflowStatusTransitions = [];
+      // Filtrar IDs que ya existen
+      const existingIds = new Set(currentRelations.map((rel) => rel.id));
+      const idsToAdd = newIds.filter((id) => !existingIds.has(id));
+
+      if (idsToAdd.length === 0) return;
+
+      // Obtener entidades a agregar
+      const entitiesToAdd = await Promise.all(
+        idsToAdd.map((id) => repository.findOne({ where: { id } })),
+      ).then((entities) => entities.filter(Boolean));
+
+      if (entitiesToAdd.length === 0) return;
+
+      // Agregar relaciones a la transición
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      currentRelations.push(...entitiesToAdd);
+
+      // Actualizar relaciones inversas
+      await Promise.all(
+        entitiesToAdd.map(async (entity) => {
+          if (!entity[relationName]) {
+            entity[relationName] = [];
           }
-          legalPersonEntity.workflowStatusTransitions.push(
-            workflowStatusTransition,
+          // Verificar si la relación inversa ya existe
+          const relationExists = entity[relationName].some(
+            (rel) => rel.id === workflowStatusTransition.id,
           );
-          await this.legalPersonRepository.save(legalPersonEntity);
+          if (!relationExists) {
+            entity[relationName].push(workflowStatusTransition);
+            await repository.save(entity);
+          }
+        }),
+      );
+    };
+
+    // Helper para relaciones ManyToOne/OneToMany
+    const handleOneToManyRelation = async (
+      newId: string | undefined,
+      currentRelation: any,
+      repository: any,
+      relationProperty: string,
+      inverseRelationName: string,
+    ) => {
+      if (!newId || (currentRelation && currentRelation.id === newId)) return;
+
+      const newEntity = await repository.findOne({ where: { id: newId } });
+      if (!newEntity) return;
+
+      // Remover relación anterior si existe
+      if (currentRelation) {
+        if (currentRelation[inverseRelationName]) {
+          currentRelation[inverseRelationName] = currentRelation[
+            inverseRelationName
+          ].filter((rel: any) => rel.id !== workflowStatusTransition.id);
+          await repository.save(currentRelation);
         }
       }
-    }
 
-    if (initialWorkflowStatusId) {
-      const initWFStatus: WorkflowStatus =
-        await this.workflowStatusRepository.findOne({
-          where: { id: initialWorkflowStatusId },
-        });
-      if (initWFStatus) {
-        workflowStatusTransition.initialWorkflowStatus = initWFStatus;
-        if (
-          !initWFStatus.initialWorkflowStatusTransitions ||
-          initWFStatus.initialWorkflowStatusTransitions.length == 0
-        ) {
-          initWFStatus.initialWorkflowStatusTransitions = [];
-        }
-        initWFStatus.initialWorkflowStatusTransitions.push(
-          workflowStatusTransition,
-        );
-        await this.workflowStatusRepository.save(initWFStatus);
+      // Establecer nueva relación
+      workflowStatusTransition[relationProperty] = newEntity;
+
+      // Actualizar relación inversa
+      if (!newEntity[inverseRelationName]) {
+        newEntity[inverseRelationName] = [];
       }
-    }
 
-    if (finalWorkflowStatusId) {
-      const finalWFStatus: WorkflowStatus =
-        await this.workflowStatusRepository.findOne({
-          where: { id: finalWorkflowStatusId },
-        });
-      if (finalWFStatus) {
-        workflowStatusTransition.finalWorkflowStatus = finalWFStatus;
-        if (
-          !finalWFStatus.finalWorkflowStatusTransitions ||
-          finalWFStatus.finalWorkflowStatusTransitions.length == 0
-        ) {
-          finalWFStatus.finalWorkflowStatusTransitions = [];
-        }
-        finalWFStatus.finalWorkflowStatusTransitions.push(
-          workflowStatusTransition,
-        );
+      const relationExists = newEntity[inverseRelationName].some(
+        (rel: any) => rel.id === workflowStatusTransition.id,
+      );
 
-        await this.workflowStatusRepository.save(finalWFStatus);
+      if (!relationExists) {
+        newEntity[inverseRelationName].push(workflowStatusTransition);
+        await repository.save(newEntity);
       }
-    }
+    };
+
+    // Manejar todas las relaciones
+    await Promise.all([
+      handleManyToManyRelation(
+        techLowTypeIds,
+        workflowStatusTransition.techLowTypes,
+        this.techLowTypeRepository,
+        'workflowStatusTransitions',
+      ),
+      handleManyToManyRelation(
+        legalPersonIds,
+        workflowStatusTransition.legalPersons,
+        this.legalPersonRepository,
+        'workflowStatusTransitions',
+      ),
+      handleOneToManyRelation(
+        initialWorkflowStatusId,
+        workflowStatusTransition.initialWorkflowStatus,
+        this.workflowStatusRepository,
+        'initialWorkflowStatus',
+        'initialWorkflowStatusTransitions',
+      ),
+      handleOneToManyRelation(
+        finalWorkflowStatusId,
+        workflowStatusTransition.finalWorkflowStatus,
+        this.workflowStatusRepository,
+        'finalWorkflowStatus',
+        'finalWorkflowStatusTransitions',
+      ),
+    ]);
 
     await this.workflowStatusTransitionRepository.save(
       workflowStatusTransition,
     );
 
     return true;
+
+    // if (techLowTypeIds) {
+    //   if (
+    //     !workflowStatusTransition.techLowTypes ||
+    //     workflowStatusTransition.techLowTypes.length == 0
+    //   ) {
+    //     workflowStatusTransition.techLowTypes = [];
+    //   }
+
+    //   for (const techLowTypeId of techLowTypeIds) {
+    //     const techEntity: TechLowType =
+    //       await this.techLowTypeRepository.findOne({
+    //         where: { id: techLowTypeId },
+    //       });
+    //     if (techEntity) {
+    //       workflowStatusTransition.techLowTypes.push(techEntity);
+    //       if (
+    //         !techEntity.workflowStatusTransitions ||
+    //         techEntity.workflowStatusTransitions.length == 0
+    //       ) {
+    //         techEntity.workflowStatusTransitions = [];
+    //       }
+    //       techEntity.workflowStatusTransitions.push(workflowStatusTransition);
+    //       await this.techLowTypeRepository.save(techEntity);
+    //     }
+    //   }
+    // }
+
+    // if (legalPersonIds) {
+    //   for (const legalPersonId of legalPersonIds) {
+    //     const legalPersonEntity: LegalPerson =
+    //       await this.legalPersonRepository.findOne({
+    //         where: { id: legalPersonId },
+    //       });
+    //     if (legalPersonEntity) {
+    //       workflowStatusTransition.legalPersons.push(legalPersonEntity);
+    //       if (
+    //         !legalPersonEntity.workflowStatusTransitions ||
+    //         legalPersonEntity.workflowStatusTransitions.length == 0
+    //       ) {
+    //         legalPersonEntity.workflowStatusTransitions = [];
+    //       }
+    //       legalPersonEntity.workflowStatusTransitions.push(
+    //         workflowStatusTransition,
+    //       );
+    //       await this.legalPersonRepository.save(legalPersonEntity);
+    //     }
+    //   }
+    // }
+
+    // if (initialWorkflowStatusId) {
+    //   const initWFStatus: WorkflowStatus =
+    //     await this.workflowStatusRepository.findOne({
+    //       where: { id: initialWorkflowStatusId },
+    //     });
+    //   if (initWFStatus) {
+    //     workflowStatusTransition.initialWorkflowStatus = initWFStatus;
+    //     if (
+    //       !initWFStatus.initialWorkflowStatusTransitions ||
+    //       initWFStatus.initialWorkflowStatusTransitions.length == 0
+    //     ) {
+    //       initWFStatus.initialWorkflowStatusTransitions = [];
+    //     }
+    //     initWFStatus.initialWorkflowStatusTransitions.push(
+    //       workflowStatusTransition,
+    //     );
+    //     await this.workflowStatusRepository.save(initWFStatus);
+    //   }
+    // }
+
+    // if (finalWorkflowStatusId) {
+    //   const finalWFStatus: WorkflowStatus =
+    //     await this.workflowStatusRepository.findOne({
+    //       where: { id: finalWorkflowStatusId },
+    //     });
+    //   if (finalWFStatus) {
+    //     workflowStatusTransition.finalWorkflowStatus = finalWFStatus;
+    //     if (
+    //       !finalWFStatus.finalWorkflowStatusTransitions ||
+    //       finalWFStatus.finalWorkflowStatusTransitions.length == 0
+    //     ) {
+    //       finalWFStatus.finalWorkflowStatusTransitions = [];
+    //     }
+    //     finalWFStatus.finalWorkflowStatusTransitions.push(
+    //       workflowStatusTransition,
+    //     );
+
+    //     await this.workflowStatusRepository.save(finalWFStatus);
+    //   }
+    // }
+
+    // await this.workflowStatusTransitionRepository.save(
+    //   workflowStatusTransition,
+    // );
+
+    //return true;
   }
 
   async remove(ids: string[]): Promise<boolean> {

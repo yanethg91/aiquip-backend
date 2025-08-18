@@ -833,8 +833,12 @@ type WorkflowStatusTransition {
   initialWorkflowStatus: WorkflowStatus!
 
   """Estado de flujo de trabajo final"""
-  finalWorkflowStatus: WorkflowStatus!
+  finalWorkflowStatus: WorkflowStatus
+
+  """Tipo de baja técnica."""
   techLowTypes: [TechLowType!]
+
+  """Entidad"""
   legalPersons: [LegalPerson!]
 }
 

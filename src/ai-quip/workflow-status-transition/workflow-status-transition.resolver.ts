@@ -77,7 +77,7 @@ export class WorkflowStatusTransitionResolver {
     return this.workflowStatusTransitionService.findOne(id);
   }
 
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, { name: 'updateWorkflowStatusTransition' })
   updateWorkflowStatusTransition(
     @Args('updateWorkflowStatusTransitionInput')
     updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
