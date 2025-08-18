@@ -142,7 +142,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       async (transactionManager) => {
         return await transactionManager
           .getRepository(Depreciation)
-          .findOneOrFail({ where: { id: id } });
+          .findOneOrFail({ where: { id: id }, relations: ['equipment'] });
       },
     );
 
@@ -153,20 +153,14 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       result.residualValue = residualValue;
       result.bookValue = bookValue;
 
-      const equipment: Equipment = await this.equipmentRepository.findOne({
-        where: { id: result.equipmentId },
-        relations: ['depreciation'],
-      });
-
-      result.residualValue <= 0
-        ? (equipment.isBlocked = true)
-        : (equipment.isBlocked = false);
-      this.equipmentRepository.save(equipment);
+      await this.updateAutomaticEquipmentDepreciation(result.id);
     }
-    return await this.connection.transaction(async (transactionManager) => {
-      await transactionManager.getRepository(Depreciation).save(result);
-      return true;
-    });
+    // return await this.connection.transaction(async (transactionManager) => {
+    //   await transactionManager.getRepository(Depreciation).save(result);
+    //   return true;
+    // });
+
+    return true;
 
     // return await this.connection.transaction(async (transactionManager) => {
     //   const depreciation = await transactionManager
@@ -216,6 +210,33 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     return true;
   }
 
+  private async updateAutomaticEquipmentDepreciation(id: string): Promise<void> {
+    const depreciation: Depreciation = await this.connection.transaction(async (transactionManager) => {
+      return transactionManager.getRepository(Depreciation).findOne({ where: { id: id }, relations: ['equipment'] });
+    });
+
+    const depreciationRate = depreciation.rateDepreciation / 12;
+    const accumulatedDepreciation =
+      depreciation.accumulatedDepreciation +
+      (depreciation.bookValue + depreciationRate);
+    const residualValue =
+      depreciation.bookValue - accumulatedDepreciation;
+    depreciation.residualValue = residualValue > 0 ? residualValue : 0;
+
+    await this.connection.transaction(async (transactionManager) => {
+      await transactionManager
+        .getRepository(Depreciation)
+        .save(depreciation);
+    });
+
+    if (depreciation.residualValue == 0) {
+      depreciation.equipment.isBlocked = true;
+    } else {
+      depreciation.equipment.isBlocked = false;
+    }
+    await this.equipmentRepository.save(depreciation.equipment);
+  }
+
   private async automaticEquipmentDepreciation(): Promise<void> {
     const depreciations: Depreciation[] = await this.connection.transaction(
       async (transactionManager) => {
@@ -233,14 +254,18 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
 
         if (equipment && equipment.isBlocked == false) {
           if (depreciation.residualValue > 0) {
-            const depreciationRate = depreciation.rateDepreciation / 12;
-            const accumulatedDepreciation =
-              depreciation.accumulatedDepreciation +
-              (depreciation.bookValue + depreciationRate);
+            const accumulatedDepreciation = 0;
             const residualValue =
               depreciation.bookValue - accumulatedDepreciation;
 
             depreciation.residualValue = residualValue > 0 ? residualValue : 0;
+
+            if (residualValue <= 0) {
+              equipment.isBlocked = true;
+              depreciation.accumulatedDepreciation = depreciation.bookValue;
+            } else {
+              equipment.isBlocked = false;
+            }
 
             await this.connection.transaction(async (transactionManager) => {
               await transactionManager
@@ -248,10 +273,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
                 .save(depreciation);
             });
 
-            if (residualValue <= 0) {
-              equipment.isBlocked = true;
-              await this.equipmentRepository.save(equipment);
-            }
+            await this.equipmentRepository.save(equipment);
           }
         }
       }

@@ -26,6 +26,7 @@ export class WorkflowStatusTransition extends CBaseEntity {
   )
   @Field(() => WorkflowStatus, {
     description: 'Estado de flujo de trabajo final',
+    nullable: true,
   })
   finalWorkflowStatus: WorkflowStatus;
 
@@ -44,7 +45,7 @@ export class WorkflowStatusTransition extends CBaseEntity {
       referencedColumnName: 'id',
     },
   })
-  @Field(() => [TechLowType], { nullable: true })
+  @Field(() => [TechLowType], { nullable: true, description: 'Tipo de baja técnica.' })
   techLowTypes?: TechLowType[];
 
   @ManyToMany(
@@ -62,6 +63,6 @@ export class WorkflowStatusTransition extends CBaseEntity {
       referencedColumnName: 'id',
     },
   })
-  @Field(() => [LegalPerson], { nullable: true })
+  @Field(() => [LegalPerson], { nullable: true, description: 'Entidad' })
   legalPersons?: LegalPerson[];
 }
