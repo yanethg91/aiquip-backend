@@ -216,7 +216,7 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
   async update(
     updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
   ): Promise<boolean> {
-    console.log("Datos del front: ", updateWorkflowStatusTransitionInput);
+    console.log('Datos del front: ', updateWorkflowStatusTransitionInput);
 
     const {
       id,
@@ -225,139 +225,148 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
       finalWorkflowStatusId,
       legalPersonIds,
     } = updateWorkflowStatusTransitionInput;
-    
+
     const workflowStatusTransition: WorkflowStatusTransition =
       await this.workflowStatusTransitionRepository.findOne({
         where: { id: id },
-        relations: ['techLowTypes', 'legalPersons', 'initialWorkflowStatus', 'finalWorkflowStatus'],
+        relations: [
+          'techLowTypes',
+          'legalPersons',
+          'initialWorkflowStatus',
+          'finalWorkflowStatus',
+        ],
       });
 
-      if (!workflowStatusTransition) {
-        throw new Error('La transición de flujo de trabajo no se encuentra en el sistema.');
+    if (!workflowStatusTransition) {
+      throw new Error(
+        'La transición de flujo de trabajo no se encuentra en el sistema.',
+      );
+    }
+
+    // Helper para manejar relaciones ManyToMany
+    const handleManyToManyRelation = async <T extends { id: string }>(
+      newIds: string[] | undefined,
+      currentRelations: T[],
+      repository: any,
+      relationName: string,
+    ) => {
+      if (!newIds) return;
+
+      // Inicializar array si no existen relaciones
+      if (!currentRelations) {
+        currentRelations = [];
       }
 
-      // Helper para manejar relaciones ManyToMany
-      const handleManyToManyRelation = async <T extends { id: string }>(
-        newIds: string[] | undefined,
-        currentRelations: T[],
-        repository: any,
-        relationName: string
-      ) => {
-        if (!newIds) return;
+      // Filtrar IDs que ya existen
+      const existingIds = new Set(currentRelations.map((rel) => rel.id));
+      const idsToAdd = newIds.filter((id) => !existingIds.has(id));
 
-        // Inicializar array si no existen relaciones
-        if (!currentRelations) {
-          currentRelations = [];
-        }
+      if (idsToAdd.length === 0) return;
 
-        // Filtrar IDs que ya existen
-        const existingIds = new Set(currentRelations.map(rel => rel.id));
-        const idsToAdd = newIds.filter(id => !existingIds.has(id));
+      // Obtener entidades a agregar
+      const entitiesToAdd = await Promise.all(
+        idsToAdd.map((id) => repository.findOne({ where: { id } })),
+      ).then((entities) => entities.filter(Boolean));
 
-        if (idsToAdd.length === 0) return;
+      if (entitiesToAdd.length === 0) return;
 
-        // Obtener entidades a agregar
-        const entitiesToAdd = await Promise.all(
-          idsToAdd.map(id => repository.findOne({ where: { id } }))
-        ).then(entities => entities.filter(Boolean));
+      // Agregar relaciones a la transición
+      currentRelations.push(...entitiesToAdd);
 
-        if (entitiesToAdd.length === 0) return;
-
-        // Agregar relaciones a la transición
-        currentRelations.push(...entitiesToAdd);
-
-        // Actualizar relaciones inversas
-        await Promise.all(
-          entitiesToAdd.map(async (entity) => {
-            if (!entity[relationName]) {
-              entity[relationName] = [];
-            }
-            // Verificar si la relación inversa ya existe
-            const relationExists = entity[relationName].some(
-              rel => rel.id === workflowStatusTransition.id
-            );
-            if (!relationExists) {
-              entity[relationName].push(workflowStatusTransition);
-              await repository.save(entity);
-            }
-          })
-        );
-      };
-
-      // Helper para relaciones ManyToOne/OneToMany
-      const handleOneToManyRelation = async (
-        newId: string | undefined,
-        currentRelation: any,
-        repository: any,
-        relationProperty: string,
-        inverseRelationName: string
-      ) => {
-        if (!newId || (currentRelation && currentRelation.id === newId)) return;
-
-        const newEntity = await repository.findOne({ where: { id: newId } });
-        if (!newEntity) return;
-
-        // Remover relación anterior si existe
-        if (currentRelation) {
-          if (currentRelation[inverseRelationName]) {
-            currentRelation[inverseRelationName] = currentRelation[inverseRelationName].filter(
-              (rel: any) => rel.id !== workflowStatusTransition.id
-            );
-            await repository.save(currentRelation);
+      // Actualizar relaciones inversas
+      await Promise.all(
+        entitiesToAdd.map(async (entity) => {
+          if (!entity[relationName]) {
+            entity[relationName] = [];
           }
+          // Verificar si la relación inversa ya existe
+          const relationExists = entity[relationName].some(
+            (rel) => rel.id === workflowStatusTransition.id,
+          );
+          if (!relationExists) {
+            entity[relationName].push(workflowStatusTransition);
+            await repository.save(entity);
+          }
+        }),
+      );
+    };
+
+    // Helper para relaciones ManyToOne/OneToMany
+    const handleOneToManyRelation = async (
+      newId: string | undefined,
+      currentRelation: any,
+      repository: any,
+      relationProperty: string,
+      inverseRelationName: string,
+    ) => {
+      if (!newId || (currentRelation && currentRelation.id === newId)) return;
+
+      const newEntity = await repository.findOne({ where: { id: newId } });
+      if (!newEntity) return;
+
+      // Remover relación anterior si existe
+      if (currentRelation) {
+        if (currentRelation[inverseRelationName]) {
+          currentRelation[inverseRelationName] = currentRelation[
+            inverseRelationName
+          ].filter((rel: any) => rel.id !== workflowStatusTransition.id);
+          await repository.save(currentRelation);
         }
+      }
 
-        // Establecer nueva relación
-        workflowStatusTransition[relationProperty] = newEntity;
+      // Establecer nueva relación
+      workflowStatusTransition[relationProperty] = newEntity;
 
-        // Actualizar relación inversa
-        if (!newEntity[inverseRelationName]) {
-          newEntity[inverseRelationName] = [];
-        }
-        
-        const relationExists = newEntity[inverseRelationName].some(
-          (rel: any) => rel.id === workflowStatusTransition.id
-        );
-        
-        if (!relationExists) {
-          newEntity[inverseRelationName].push(workflowStatusTransition);
-          await repository.save(newEntity);
-        }
-      };
+      // Actualizar relación inversa
+      if (!newEntity[inverseRelationName]) {
+        newEntity[inverseRelationName] = [];
+      }
 
-      // Manejar todas las relaciones
-      await Promise.all([
-        handleManyToManyRelation(
-          techLowTypeIds,
-          workflowStatusTransition.techLowTypes,
-          this.techLowTypeRepository,
-          'workflowStatusTransitions'
-        ),
-        handleManyToManyRelation(
-          legalPersonIds,
-          workflowStatusTransition.legalPersons,
-          this.legalPersonRepository,
-          'workflowStatusTransitions'
-        ),
-        handleOneToManyRelation(
-          initialWorkflowStatusId,
-          workflowStatusTransition.initialWorkflowStatus,
-          this.workflowStatusRepository,
-          'initialWorkflowStatus',
-          'initialWorkflowStatusTransitions'
-        ),
-        handleOneToManyRelation(
-          finalWorkflowStatusId,
-          workflowStatusTransition.finalWorkflowStatus,
-          this.workflowStatusRepository,
-          'finalWorkflowStatus',
-          'finalWorkflowStatusTransitions'
-        ),
-      ]);
+      const relationExists = newEntity[inverseRelationName].some(
+        (rel: any) => rel.id === workflowStatusTransition.id,
+      );
 
-      await this.workflowStatusTransitionRepository.save(workflowStatusTransition);
+      if (!relationExists) {
+        newEntity[inverseRelationName].push(workflowStatusTransition);
+        await repository.save(newEntity);
+      }
+    };
 
-      return true;
+    // Manejar todas las relaciones
+    await Promise.all([
+      handleManyToManyRelation(
+        techLowTypeIds,
+        workflowStatusTransition.techLowTypes,
+        this.techLowTypeRepository,
+        'workflowStatusTransitions',
+      ),
+      handleManyToManyRelation(
+        legalPersonIds,
+        workflowStatusTransition.legalPersons,
+        this.legalPersonRepository,
+        'workflowStatusTransitions',
+      ),
+      handleOneToManyRelation(
+        initialWorkflowStatusId,
+        workflowStatusTransition.initialWorkflowStatus,
+        this.workflowStatusRepository,
+        'initialWorkflowStatus',
+        'initialWorkflowStatusTransitions',
+      ),
+      handleOneToManyRelation(
+        finalWorkflowStatusId,
+        workflowStatusTransition.finalWorkflowStatus,
+        this.workflowStatusRepository,
+        'finalWorkflowStatus',
+        'finalWorkflowStatusTransitions',
+      ),
+    ]);
+
+    await this.workflowStatusTransitionRepository.save(
+      workflowStatusTransition,
+    );
+
+    return true;
 
     // if (techLowTypeIds) {
     //   if (
