@@ -210,23 +210,26 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     return true;
   }
 
-  private async updateAutomaticEquipmentDepreciation(id: string): Promise<void> {
-    const depreciation: Depreciation = await this.connection.transaction(async (transactionManager) => {
-      return transactionManager.getRepository(Depreciation).findOne({ where: { id: id }, relations: ['equipment'] });
-    });
+  private async updateAutomaticEquipmentDepreciation(
+    id: string,
+  ): Promise<void> {
+    const depreciation: Depreciation = await this.connection.transaction(
+      async (transactionManager) => {
+        return transactionManager
+          .getRepository(Depreciation)
+          .findOne({ where: { id: id }, relations: ['equipment'] });
+      },
+    );
 
     const depreciationRate = depreciation.rateDepreciation / 12;
     const accumulatedDepreciation =
       depreciation.accumulatedDepreciation +
       (depreciation.bookValue + depreciationRate);
-    const residualValue =
-      depreciation.bookValue - accumulatedDepreciation;
+    const residualValue = depreciation.bookValue - accumulatedDepreciation;
     depreciation.residualValue = residualValue > 0 ? residualValue : 0;
 
     await this.connection.transaction(async (transactionManager) => {
-      await transactionManager
-        .getRepository(Depreciation)
-        .save(depreciation);
+      await transactionManager.getRepository(Depreciation).save(depreciation);
     });
 
     if (depreciation.residualValue == 0) {

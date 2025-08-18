@@ -45,7 +45,10 @@ export class WorkflowStatusTransition extends CBaseEntity {
       referencedColumnName: 'id',
     },
   })
-  @Field(() => [TechLowType], { nullable: true, description: 'Tipo de baja técnica.' })
+  @Field(() => [TechLowType], {
+    nullable: true,
+    description: 'Tipo de baja técnica.',
+  })
   techLowTypes?: TechLowType[];
 
   @ManyToMany(

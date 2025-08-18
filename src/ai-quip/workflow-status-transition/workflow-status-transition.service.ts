@@ -271,6 +271,7 @@ export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowSta
       if (entitiesToAdd.length === 0) return;
 
       // Agregar relaciones a la transición
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       currentRelations.push(...entitiesToAdd);
 
       // Actualizar relaciones inversas
