@@ -59,7 +59,6 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   })
   @AutoMap()
   @MaxLength(EquipmentRules.vinLength)
-  @IsNotEmpty()
   @IsString()
   vin?: string;
 
@@ -193,6 +192,7 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   //isDecommissioned
   @Field(() => Boolean, {
     description: EquipmentRules.isDecommissionedDescription,
+    nullable: EquipmentRules.isDecommissionedNull,
   })
   @AutoMap()
   isDecommissioned?: boolean; //para saber si el equipo es baja o no
@@ -200,16 +200,18 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   //downgradeDate
   @Field(() => String, {
     description: EquipmentRules.downgradeDateDescription,
+    nullable: EquipmentRules.downgradeDateNull,
   })
   @AutoMap()
-  downgradeDate?: string; //fecha en que fue dado en baja
+  downgradeDate: string; //fecha en que fue dado en baja
 
   //downgradeType
   @Field(() => String, {
     description: EquipmentRules.downgradeTypeDescription,
+    nullable: EquipmentRules.downgradeTypeNull,
   })
   @AutoMap()
-  downgradeType?: string; //tipo de baja que se le dió
+  downgradeType: string; //tipo de baja que se le dió
 
   //Realations
   @Field(() => String, {
