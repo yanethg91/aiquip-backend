@@ -23,6 +23,7 @@ import { Municipality } from '../../municipality/entities/municipality.entity';
 import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-downgrades/entities/requests-for-transfers-downgrades.entity';
 import { WorkflowStatusTransition } from '../../workflow-status-transition/entities/workflow-status-transition.entity';
 import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { PersonPosition } from 'src/ai-quip/person-position/entities/person-position.entity';
 
 @ObjectType()
 @Entity({ name: 'legal_person' })
@@ -177,4 +178,11 @@ export class LegalPerson extends CBaseEntity {
   )
   @Field(() => [WorkflowStatusTransition], { nullable: true })
   workflowStatusTransitions?: WorkflowStatusTransition[];
+
+  @OneToMany(
+    () => PersonPosition,
+    (personPos: PersonPosition) => personPos.legalPerson,
+  )
+  @Field(() => [PersonPosition], { nullable: true })
+  personPositions?: PersonPosition[];
 }

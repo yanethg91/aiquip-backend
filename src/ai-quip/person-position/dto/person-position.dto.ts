@@ -2,6 +2,7 @@ import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { RequestsForTechnicalDowngradesDto } from '../../requests-for-technical-downgrades/dto/requests-for-technical-downgrades.dto';
+import { LegalPersonPersonPositionDto } from 'src/ai-quip/legal-person/dto/legal-person-person-position.dto';
 
 @ObjectType()
 export class PersonPositionDto {
@@ -22,6 +23,9 @@ export class PersonPositionDto {
   })
   @AutoMap()
   position?: string;
+
+  @Field(() => LegalPersonPersonPositionDto, { nullable: true })
+  legalPerson?: LegalPersonPersonPositionDto;
 
   //Request For Technical Downgrades Relations
   //MadeBy

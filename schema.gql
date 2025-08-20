@@ -676,6 +676,7 @@ type PersonPosition {
 
   """Relación de aprobación."""
   requestForTechnicalDowngradeApprovedBy: RequestsForTechnicalDowngrades
+  legalPerson: LegalPerson
 }
 
 type RequestsForTechnicalDowngrades {
@@ -996,6 +997,7 @@ type LegalPerson {
   """Relación de recepción."""
   transferRequestsReceived: RequestsForTransfersDowngrades!
   workflowStatusTransitions: [WorkflowStatusTransition!]
+  personPositions: [PersonPosition!]
 }
 
 type Equipment {
@@ -1555,6 +1557,7 @@ type LegalPersonEquipmentCountModel {
   """Relación de recepción."""
   transferRequestsReceived: RequestsForTransfersDowngrades!
   workflowStatusTransitions: [WorkflowStatusTransition!]
+  personPositions: [PersonPosition!]
 }
 
 type DowngradeComponentStateDto {
@@ -2161,6 +2164,14 @@ type RequestsForTechnicalDowngradesDto {
   equipment: EquipmentDto!
 }
 
+type LegalPersonPersonPositionDto {
+  """PersonPosition id database column. Type: string"""
+  id: String!
+
+  """Nombre completo de la persona."""
+  name: String!
+}
+
 type PersonPositionDto {
   """PersonPosition id database column. Type: string"""
   id: String!
@@ -2170,6 +2181,7 @@ type PersonPositionDto {
 
   """Cargo que ocupa la persona."""
   position: String!
+  legalPerson: LegalPersonPersonPositionDto
 
   """Relación de confección."""
   requestForTechnicalDowngradeMadeBy: [RequestsForTechnicalDowngradesDto!]
@@ -2677,6 +2689,9 @@ input CreatePersonPositionInput {
 
   """Cargo que ocupa la persona."""
   position: String!
+
+  """Entidad del usuario logueado en el front."""
+  legalPersonId: String
 }
 
 input UpdatePersonPositionInput {
@@ -2685,6 +2700,9 @@ input UpdatePersonPositionInput {
 
   """Cargo que ocupa la persona."""
   position: String
+
+  """Entidad del usuario logueado en el front."""
+  legalPersonId: String
 
   """PersonPosition id database column. Type: string"""
   id: String!
