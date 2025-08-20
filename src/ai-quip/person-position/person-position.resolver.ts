@@ -57,8 +57,10 @@ export class PersonPositionResolver {
   async removePersonPosition(
     @Args('ids', { type: () => [String] })
     input: string[],
+    @Args('legalPersonId', { type: () => String })
+    legalPersonId: string,
   ): Promise<boolean> {
-    await this.service.remove(input);
+    await this.service.remove(input, legalPersonId);
     return true;
   }
 }

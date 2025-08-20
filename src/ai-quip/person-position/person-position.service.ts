@@ -150,37 +150,45 @@ export class PersonPositionService {
     });
   }
 
-  async remove(ids: string[]): Promise<boolean> {
+  async remove(ids: string[], legalPersonId: string): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
 
-    const leftId: string[] = (
-      await this.findAllPagination({
-        skip: 0,
-        take: -1,
-        searchFields: [
-          {
-            field: 'id',
-            values: ids,
-            operation: AllowedOperation.IN,
-          },
-        ],
-      })
-    ).items.map((data) => data.id);
-
     try {
-      leftId.length > 0 &&
-        (await this.connection.transaction(async (transactionManager) => {
-          await transactionManager.getRepository(PersonPosition).delete(leftId);
-        }));
-    } catch (_) {
-      throw new CantDeleteAllElements(`Error del servidor al borrar.`);
-    }
+      return await this.connection.transaction(async (transactionManager) => {
+        const repo = transactionManager.getRepository(PersonPosition);
 
-    if (leftId.length < ids.length) {
+        // 1. Verificar y eliminar en una sola operación
+        const deleteResult = await repo
+          .createQueryBuilder()
+          .delete()
+          .from(PersonPosition)
+          .where('id IN (:...ids)', { ids })
+          .andWhere('legalPersonId = :legalPersonId', {
+            legalPersonId,
+          })
+          .execute();
+
+        // 2. Verificar si se eliminaron todos los elementos solicitados
+        if (deleteResult.affected < ids.length) {
+          const deletedCount = deleteResult.affected;
+          const notDeletedCount = ids.length - deletedCount;
+
+          throw new CantDeleteAllElements(
+            `Solo se eliminaron ${deletedCount} de ${ids.length} elemento(s). ` +
+              `${notDeletedCount} no pertenecen a la entidad especificada o no existen.`,
+          );
+        }
+
+        return true;
+      });
+    } catch (error) {
+      if (error instanceof CantDeleteAllElements) {
+        throw error;
+      }
       throw new CantDeleteAllElements(
-        `No se pudieron borrar todos los elementos.`,
+        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+        `Error del servidor al borrar: ${error.message}`,
       );
     }
-    return true;
   }
 }

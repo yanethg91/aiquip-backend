@@ -2583,7 +2583,7 @@ type Mutation {
   removeMachineryType(ids: [String!]!): Boolean!
   createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPositionDto!
   updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPositionDto!
-  removePersonPosition(ids: [String!]!): Boolean!
+  removePersonPosition(ids: [String!]!, legalPersonId: String!): Boolean!
   createEngineType(createEngineType: CreateEngineTypeInput!): EngineTypeDto!
   updateEngineType(updateEngineType: UpdateEngineTypeInput!): EngineTypeDto!
   removeEngineType(ids: [String!]!): Boolean!
