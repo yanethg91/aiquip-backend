@@ -4,7 +4,7 @@ import { CBaseEntity } from '@ai-package/nest-common';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { PersonPositionRules } from '../../../config/rules/person-position.rules';
 import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
-import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
+import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 
 @ObjectType()
 @Entity({ name: 'person_position' })
