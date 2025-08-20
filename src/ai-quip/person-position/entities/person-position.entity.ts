@@ -1,16 +1,16 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
 import { CBaseEntity } from '@ai-package/nest-common';
-import { Column, Entity, JoinColumn, OneToMany } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { PersonPositionRules } from '../../../config/rules/person-position.rules';
 import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
+import { LegalPerson } from 'src/ai-quip/legal-person/entities/legal-person.entity';
 
 @ObjectType()
 @Entity({ name: 'person_position' })
 export class PersonPosition extends CBaseEntity {
   @Column({
     type: 'varchar',
-    unique: PersonPositionRules.nameUnique,
     length: PersonPositionRules.nameLength,
     nullable: PersonPositionRules.nameNull,
   })
@@ -24,7 +24,6 @@ export class PersonPosition extends CBaseEntity {
   @Column({
     type: 'varchar',
     length: PersonPositionRules.positionLength,
-    unique: PersonPositionRules.positionUnique,
     nullable: PersonPositionRules.positionNull,
   })
   @Field({
@@ -62,4 +61,11 @@ export class PersonPosition extends CBaseEntity {
   })
   @AutoMap()
   requestForTechnicalDowngradeApprovedBy: RequestsForTechnicalDowngrades[];
+
+  @ManyToOne(
+    () => LegalPerson,
+    (legalPerson: LegalPerson) => legalPerson.personPositions,
+  )
+  @Field(() => LegalPerson, { nullable: true })
+  legalPerson?: LegalPerson;
 }

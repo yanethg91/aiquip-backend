@@ -1,7 +1,13 @@
 import { CreatePersonPositionInput } from './create-person-position.input';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, IsUUID, MaxLength, Validate } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsString,
+  IsUUID,
+  MaxLength,
+  Validate,
+} from 'class-validator';
 import { NotNumberStringValidator } from '@ai-package/nest-common';
 import { GeneralMessages } from '../../../config/util/messages/general.messages';
 import { PersonPositionRules } from '../../../config/rules/person-position.rules';
@@ -32,4 +38,13 @@ export class UpdatePersonPositionInput extends PartialType(
   @MaxLength(PersonPositionRules.positionLength)
   @Validate(NotNumberStringValidator)
   position?: string;
+
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @Field({
+    description: 'Entidad del usuario logueado en el front.',
+    nullable: true,
+  })
+  legalPersonId: string;
 }

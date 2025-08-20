@@ -27,4 +27,13 @@ export class CreatePersonPositionInput {
   @IsString()
   @Validate(NotNumberStringValidator)
   position: string;
+
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @Field({
+    description: 'Entidad del usuario logueado en el front.',
+    nullable: true,
+  })
+  legalPersonId: string;
 }
