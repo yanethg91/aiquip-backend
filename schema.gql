@@ -2358,6 +2358,7 @@ scalar Date
 type Query {
   getMachineryType(paginationDto: PaginateDTO!): MachineryTypePaginationDtoOut!
   getPersonPosition(paginationDto: PaginateDTO!): PersonPositionPaginationDtoOut!
+  findAllPersonPositionPaginationWithDescendants(paginationDto: PaginateDTO!, legalPersonId: String!): PersonPositionPaginationDtoOut!
   getEngineType(paginationDto: PaginateDTO!): EngineTypePaginationDtoOut!
   getDowngradeComponent(paginationDto: PaginateDTO!): DowngradeComponentPaginationDtoOut!
   getDowngradeComponentState(paginationDto: PaginateDTO!): DowngradeComponentStatePaginationDtoOut!

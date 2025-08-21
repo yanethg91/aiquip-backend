@@ -152,8 +152,12 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       result.initialValue = initialValue;
       result.residualValue = residualValue;
       result.bookValue = bookValue;
+      result.equipment.isBlocked = false;
 
-      await this.updateAutomaticEquipmentDepreciation(result.id);
+      await this.equipmentRepository.save(result.equipment);
+      await this.connection.transaction(async (manager) => {
+        await manager.getRepository(Depreciation).save(result);
+      });
     }
     // return await this.connection.transaction(async (transactionManager) => {
     //   await transactionManager.getRepository(Depreciation).save(result);

@@ -1,8 +1,4 @@
-import {
-  AllowedOperation,
-  PaginateDTO,
-  Pagination,
-} from '@ai-package/nest-common';
+import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
@@ -14,6 +10,7 @@ import { ValidatorsCustom } from '../../common/validators/validators.custom';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { DuplicatePersonPositionException } from '../../common/error-handler/duplicate-person-position.error';
+import { Structure } from '../structure/entities/structure.entity';
 
 @Injectable()
 export class PersonPositionService {
@@ -44,6 +41,57 @@ export class PersonPositionService {
       select,
       reports,
     );
+  }
+
+  async findAllPaginationWithDescendants(
+    paginate: PaginateDTO,
+    legalPersonId: string,
+  ): Promise<PersonPositionPaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
+
+    const legalPersonIds = await this.getLegalPersonIdsFromStructureHierarchy(
+      legalPersonId,
+    );
+
+    const queryBuilder = this.connection
+      .getRepository(PersonPosition)
+      .createQueryBuilder('personPosition')
+      .leftJoinAndSelect('personPosition.legalPerson', 'legalPerson')
+      .where('legalPerson.id IN (:...legalPersonIds)', { legalPersonIds });
+
+    const data = await queryBuilder
+      .skip(skip)
+      .take(take)
+      .orderBy('personPosition.createdAt', 'DESC')
+      .getMany();
+
+    console.log('Resultados antes del paginate: ', data.length);
+    return {
+      count: data.length,
+      items: data,
+    };
+
+    // const result = await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   queryBuilder,
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
+
+    // console.log('Total resultados:', result.count);
+    // return result;
   }
 
   async findOne(id: string): Promise<PersonPosition> {
@@ -190,5 +238,70 @@ export class PersonPositionService {
         `Error del servidor al borrar: ${error.message}`,
       );
     }
+  }
+
+  private async getLegalPersonIdsFromStructureHierarchy(
+    legalPersonId: string,
+  ): Promise<string[]> {
+    try {
+      const query = `
+      WITH RECURSIVE structure_hierarchy AS (
+        SELECT s.id, s.parent_id, s.legal_person_id
+        FROM structure s
+        WHERE s.legal_person_id = $1
+        
+        UNION ALL
+        
+        SELECT child.id, child.parent_id, child.legal_person_id
+        FROM structure child
+        INNER JOIN structure_hierarchy parent ON child.parent_id = parent.id
+      )
+      SELECT DISTINCT legal_person_id FROM structure_hierarchy
+      WHERE legal_person_id IS NOT NULL
+    `;
+
+      const result = await this.connection.query(query, [legalPersonId]);
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+      return result.map((row: any) => row.legal_person_id);
+    } catch (error) {
+      // Fallback: método iterativo
+      return await this.getLegalPersonIdsIterative(legalPersonId);
+    }
+  }
+
+  private async getLegalPersonIdsIterative(
+    legalPersonId: string,
+  ): Promise<string[]> {
+    const allIds: string[] = [legalPersonId];
+
+    // Primero obtenemos el structure asociado
+    const structure = await this.connection
+      .getRepository(Structure)
+      .createQueryBuilder('structure')
+      .where('structure.legalPersonId = :legalPersonId', { legalPersonId })
+      .getOne();
+
+    if (!structure) {
+      return allIds;
+    }
+
+    const processStructure = async (structureId: string): Promise<void> => {
+      const children = await this.connection
+        .getRepository(Structure)
+        .createQueryBuilder('structure')
+        .leftJoinAndSelect('structure.legalPerson', 'legalPerson')
+        .where('structure.parentId = :parentId', { parentId: structureId })
+        .getMany();
+
+      for (const child of children) {
+        if (child.legalPerson && !allIds.includes(child.legalPerson.id)) {
+          allIds.push(child.legalPerson.id);
+          await processStructure(child.id);
+        }
+      }
+    };
+
+    await processStructure(structure.id);
+    return allIds;
   }
 }

@@ -24,6 +24,19 @@ export class PersonPositionResolver {
     return await this.service.findAllPagination(pagination);
   }
 
+  @Query(() => PersonPositionPaginationDtoOut, {
+    name: 'findAllPersonPositionPaginationWithDescendants',
+  })
+  async findAllWithDescendants(
+    @Args('paginationDto') pagination: PaginateDTO,
+    @Args('legalPersonId', { type: () => String }) legalPersonId: string,
+  ): Promise<PersonPositionPaginationDtoOut> {
+    return await this.service.findAllPaginationWithDescendants(
+      pagination,
+      legalPersonId,
+    );
+  }
+
   //@Query(() => PersonPosition, { name: 'personposition' })
   //findOne(@Args('id', { type: () => Int }) id: number) {
   //  return this.personpositionService.findOne(id);
