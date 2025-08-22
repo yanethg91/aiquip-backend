@@ -178,6 +178,32 @@ export class CreateEquipmentInput {
   @IsNumber()
   tankCapacity?: number;
 
+  //Bajas
+  //isDecommissioned
+  @Field(() => Boolean, {
+    description: EquipmentRules.isDecommissionedDescription,
+    nullable: EquipmentRules.isDecommissionedNull,
+  })
+  @AutoMap()
+  isDecommissioned?: boolean; //para saber si el equipo es baja o no
+
+  //downgradeDate
+  @Field(() => String, {
+    description: EquipmentRules.downgradeDateDescription,
+    nullable: EquipmentRules.downgradeDateNull,
+  })
+  @AutoMap()
+  downgradeDate: string; //fecha en que fue dado en baja
+
+  //downgradeType
+  @Field(() => String, {
+    description: EquipmentRules.downgradeTypeDescription,
+    nullable: EquipmentRules.downgradeTypeNull,
+  })
+  @AutoMap()
+  downgradeType: string; //tipo de baja que se le dió
+
+  //Realations
   @Field(() => String, {
     description: 'Clasificador del Equipo',
     nullable: EquipmentRules.classifierNull,
