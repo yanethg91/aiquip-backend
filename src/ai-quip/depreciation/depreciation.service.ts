@@ -148,7 +148,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
 
     if (result) {
       result.rateDepreciation = rateDepreciation;
-      result.accumulatedDepreciation = accumulatedDepreciation;
+      result.accumulatedDepreciation = 0;
       result.initialValue = initialValue;
       result.residualValue = residualValue;
       result.bookValue = bookValue;
@@ -269,7 +269,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
 
             if (residualValue <= 0) {
               equipment.isBlocked = true;
-              depreciation.accumulatedDepreciation = depreciation.bookValue;
+              depreciation.accumulatedDepreciation = 0;
             } else {
               equipment.isBlocked = false;
             }
