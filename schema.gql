@@ -2950,6 +2950,15 @@ input CreateEquipmentInput {
   """Capacidad del tanque"""
   tankCapacity: Float
 
+  """Es baja"""
+  isDecommissioned: Boolean!
+
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String
+
   """Clasificador del Equipo"""
   classifier: String!
 
@@ -3063,6 +3072,15 @@ input UpdateEquipmentInput {
   """Capacidad del tanque"""
   tankCapacity: Float
 
+  """Es baja"""
+  isDecommissioned: Boolean!
+
+  """Fecha en que fue dado en baja"""
+  downgradeDate: String
+
+  """Tipo de baja que se le dió"""
+  downgradeType: String
+
   """Clasificador del Equipo"""
   classifier: String!
 
@@ -3080,15 +3098,6 @@ input UpdateEquipmentInput {
 
   """Documento del mincon id database column. Type: string"""
   id: String!
-
-  """Es baja"""
-  isDecommissioned: Boolean!
-
-  """Fecha en que fue dado en baja"""
-  downgradeDate: String!
-
-  """Tipo de baja que se le dió"""
-  downgradeType: String!
 }
 
 input CreateEquipmentClassifierInput {
