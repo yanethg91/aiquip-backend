@@ -84,11 +84,27 @@ export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassif
           where: {
             id: updateEquipmentClassifier.id,
           },
-          loadRelationIds: true,
+          relations: [
+            // Cambiar loadRelationIds por relations
+            'country',
+            'equipmentType',
+            'machineryType',
+            'brand',
+            'model',
+          ],
         });
-      console.log('antes del reasign', classifierOnDB);
-      reasign(updateEquipmentClassifier, classifierOnDB, ['id']);
-      console.log('despues del reasign', classifierOnDB);
+
+      // Actualizar solo las propiedades simples, no las relaciones
+      classifierOnDB.code = updateEquipmentClassifier.code;
+      classifierOnDB.serial = updateEquipmentClassifier.serial;
+      classifierOnDB.tuition = updateEquipmentClassifier.tuition;
+      classifierOnDB.c32 = updateEquipmentClassifier.c32;
+      classifierOnDB.rutePaper = updateEquipmentClassifier.rutePaper;
+      classifierOnDB.simpleRutePaper =
+        updateEquipmentClassifier.simpleRutePaper;
+
+      // Las relaciones se mantienen como estaban o se actualizan por separado si es necesario
+
       return await transactionManager
         .getRepository(EquipmentClassifier)
         .save(classifierOnDB);
