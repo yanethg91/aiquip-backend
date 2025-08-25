@@ -23,6 +23,7 @@ import { EquipmentPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
+import { Structure } from '../structure/entities/structure.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -37,6 +38,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
 
   async findAllPagination(
     paginate: PaginateDTO,
+    legalPersonId?: string,
     // TODO(SECURITY): Este es el usuario inyectado por la seguridad
     // user: User
   ): Promise<EquipmentPaginationDtoOut> {
@@ -49,6 +51,47 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       select = [],
       reports,
     } = paginate;
+
+    if (legalPersonId) {
+      const legalPersonIds = await this.getLegalPersonIdsFromStructureHierarchy(
+        legalPersonId,
+      );
+
+      const queryBuilder = this.connection
+        .getRepository(Equipment)
+        .createQueryBuilder('equipment')
+        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+        .where('legalPerson.id IN (:...legalPersonIds)', { legalPersonIds })
+        .andWhere('equipment.isDecommissioned = :isDecommissioned', {
+          isDecommissioned: false,
+        });
+
+      const data = await queryBuilder
+        .skip(skip)
+        .take(take)
+        .orderBy('equipment.createdAt', 'DESC')
+        .getMany();
+
+      console.log('Resultados: ', data.length);
+      return {
+        count: data.length,
+        items: data,
+      };
+    } else {
+      return await Pagination.paginate(
+        skip,
+        take,
+        searchFields,
+        sortField,
+        this.connection
+          .getRepository(Equipment)
+          .createQueryBuilder('equipment'),
+        orSearchFields,
+        select,
+        reports,
+      );
+    }
+
     // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
     // const legalPersonAccess: string[] = legalPersonSubordinates(user.legalPerson);
     // if (!select.some((s) => s.key === 'equipment.legalPerson'))
@@ -61,17 +104,6 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     //   operation: AllowedOperation.IN,
     //   values: legalPersonAccess,
     // });
-
-    return await Pagination.paginate(
-      skip,
-      take,
-      searchFields,
-      sortField,
-      this.connection.getRepository(Equipment).createQueryBuilder('equipment'),
-      orSearchFields,
-      select,
-      reports,
-    );
   }
 
   async findAllEquipmentIdsByLegalPersonIds(
@@ -393,5 +425,70 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
     return true;
+  }
+
+  private async getLegalPersonIdsFromStructureHierarchy(
+    legalPersonId: string,
+  ): Promise<string[]> {
+    try {
+      const query = `
+        WITH RECURSIVE structure_hierarchy AS (
+          SELECT s.id, s.parent_id, s.legal_person_id
+          FROM structure s
+          WHERE s.legal_person_id = $1
+          
+          UNION ALL
+          
+          SELECT child.id, child.parent_id, child.legal_person_id
+          FROM structure child
+          INNER JOIN structure_hierarchy parent ON child.parent_id = parent.id
+        )
+        SELECT DISTINCT legal_person_id FROM structure_hierarchy
+        WHERE legal_person_id IS NOT NULL
+      `;
+
+      const result = await this.connection.query(query, [legalPersonId]);
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+      return result.map((row: any) => row.legal_person_id);
+    } catch (error) {
+      // Fallback: método iterativo
+      return await this.getLegalPersonIdsIterative(legalPersonId);
+    }
+  }
+
+  private async getLegalPersonIdsIterative(
+    legalPersonId: string,
+  ): Promise<string[]> {
+    const allIds: string[] = [legalPersonId];
+
+    // Primero obtenemos el structure asociado
+    const structure = await this.connection
+      .getRepository(Structure)
+      .createQueryBuilder('structure')
+      .where('structure.legalPersonId = :legalPersonId', { legalPersonId })
+      .getOne();
+
+    if (!structure) {
+      return allIds;
+    }
+
+    const processStructure = async (structureId: string): Promise<void> => {
+      const children = await this.connection
+        .getRepository(Structure)
+        .createQueryBuilder('structure')
+        .leftJoinAndSelect('structure.legalPerson', 'legalPerson')
+        .where('structure.parentId = :parentId', { parentId: structureId })
+        .getMany();
+
+      for (const child of children) {
+        if (child.legalPerson && !allIds.includes(child.legalPerson.id)) {
+          allIds.push(child.legalPerson.id);
+          await processStructure(child.id);
+        }
+      }
+    };
+
+    await processStructure(structure.id);
+    return allIds;
   }
 }

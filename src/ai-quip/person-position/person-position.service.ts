@@ -73,7 +73,7 @@ export class PersonPositionService {
       .orderBy('personPosition.createdAt', 'DESC')
       .getMany();
 
-    console.log('Resultados antes del paginate: ', data.length);
+    console.log('Resultados: ', data.length);
     return {
       count: data.length,
       items: data,
