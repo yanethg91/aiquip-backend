@@ -12,6 +12,7 @@ import { CreateModelInput } from './dto/create-model.input';
 import { ModelPaginationDtoOut } from './dto/pagination-model.dto';
 import { UpdateModelInput } from './dto/update-model.input';
 import { Model } from './entities/model.entity';
+import { Brand } from '../brand/entities/brand.entity';
 
 @Injectable()
 export class ModelService extends CrudServiceBase<Model> {
@@ -41,6 +42,36 @@ export class ModelService extends CrudServiceBase<Model> {
       select,
       reports,
     );
+  }
+
+  async findAllByBrandId(
+    paginate: PaginateDTO,
+    brandId: string,
+  ): Promise<ModelPaginationDtoOut> {
+    const brand: Brand = await this.connection.transaction(async (manager) => {
+      return await manager
+        .getRepository(Brand)
+        .findOne({ where: { id: brandId }, relations: ['models'] });
+    });
+    if (!brand) {
+      throw new Error(
+        `La marca con ID: ${brandId} no se encuentra en el sistema.`,
+      );
+    }
+
+    const query = this.connection
+      .getRepository(Model)
+      .createQueryBuilder('model')
+      .leftJoinAndSelect('model.brand', 'brand')
+      .where('brand.id = :brandId', { brandId: brand.id })
+      .orderBy('model.createdAt', 'ASC');
+
+    const data = await query.skip(paginate.skip).take(100).getMany();
+
+    return {
+      count: data.length,
+      items: data,
+    };
   }
 
   async findOne(id: string): Promise<Model> {

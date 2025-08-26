@@ -34,6 +34,14 @@ export class ModelResolver {
     return this.service.getModelCodeByName(name);
   }
 
+  @Query(() => ModelPaginationDtoOut, { name: 'findAllByBrandId' })
+  findAllByBrandId(
+    @Args('paginationDto') pagination: PaginateDTO,
+    @Args('brandId', { type: () => String }) brandId: string,
+  ): Promise<ModelPaginationDtoOut> {
+    return this.service.findAllByBrandId(pagination, brandId);
+  }
+
   @Mutation(() => ModelDto)
   async createModel(
     @Args('createModel')

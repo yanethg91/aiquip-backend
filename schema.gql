@@ -2367,6 +2367,7 @@ type Query {
   getBrand(paginationDto: PaginateDTO!): BrandPaginationDtoOut!
   getModel(paginationDto: PaginateDTO!): ModelPaginationDtoOut!
   getModelCodeByName(name: String!): String
+  findAllByBrandId(paginationDto: PaginateDTO!, brandId: String!): ModelPaginationDtoOut!
   getEquipmentType(paginationDto: PaginateDTO!): EquipmentTypePaginationDtoOut!
   getEquipmentTypeCodeByName(name: String!): String
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
