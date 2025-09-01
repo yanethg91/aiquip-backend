@@ -233,4 +233,8 @@ export class EquipmentDto {
   })
   @AutoMap()
   downgradeType: string; //tipo de baja que se le dió
+
+  @Field(() => [String], { nullable: true })
+  @AutoMap()
+  documentIds?: string[];
 }

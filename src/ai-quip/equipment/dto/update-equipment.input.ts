@@ -3,6 +3,7 @@ import { Field, InputType, Int, PartialType } from '@nestjs/graphql';
 import {
   IsNotEmpty,
   IsNumber,
+  IsOptional,
   IsString,
   IsUUID,
   MaxLength,
@@ -258,4 +259,9 @@ export class UpdateEquipmentInput extends PartialType(CreateEquipmentInput) {
   @IsNotEmpty()
   @IsUUID()
   legalPerson: LegalPerson;
+
+  @Field(() => [String], { nullable: true })
+  @IsOptional()
+  @AutoMap()
+  documentIds?: string[];
 }
