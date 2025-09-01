@@ -15,6 +15,7 @@ import { TechnicalState } from '../../../ai-quip/technical-state/entities/techni
 import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from '../../../config/rules/equipment.rules';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
+import { IsOptional } from '@nestjs/class-validator';
 
 @InputType()
 export class CreateEquipmentInput {
@@ -248,4 +249,9 @@ export class CreateEquipmentInput {
   @IsNotEmpty()
   @IsUUID()
   legalPerson: LegalPerson;
+
+  @Field(() => [String], { nullable: true })
+  @IsOptional()
+  @AutoMap()
+  documentIds?: string[];
 }

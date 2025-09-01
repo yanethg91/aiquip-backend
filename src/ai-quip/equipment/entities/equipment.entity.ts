@@ -14,6 +14,7 @@ import { EquipmentRules } from '../../../config/rules/equipment.rules';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { CurrentSituationTemp } from '../../current-situation-temp/entities/current-situation-temp.entity';
+import { IsOptional } from '@nestjs/class-validator';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -415,4 +416,10 @@ export class Equipment extends CBaseEntity {
   })
   @AutoMap()
   downgradeType: string; //tipo de baja que se le dió
+
+  @Column({ type: 'text', array: true, nullable: true })
+  @Field(() => [String], { nullable: true })
+  @IsOptional()
+  @AutoMap()
+  documentIds?: string[];
 }

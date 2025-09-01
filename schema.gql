@@ -1117,6 +1117,7 @@ type Equipment {
 
   """Tipo de baja que se le dió"""
   downgradeType: String
+  documentIds: [String!]
 }
 
 type Province {
@@ -1814,6 +1815,7 @@ type EquipmentDto {
 
   """Tipo de baja que se le dió"""
   downgradeType: String
+  documentIds: [String!]
 }
 
 type EquipmentPaginationDtoOut {
@@ -2974,6 +2976,7 @@ input CreateEquipmentInput {
 
   """Entidad a la que pertenece"""
   legalPerson: String
+  documentIds: [String!]
 }
 
 input CreateEquipmentWheelInput {
@@ -3096,6 +3099,7 @@ input UpdateEquipmentInput {
 
   """Entidad a la que pertenece"""
   legalPerson: String
+  documentIds: [String!]
 
   """Documento del mincon id database column. Type: string"""
   id: String!
