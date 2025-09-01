@@ -49,6 +49,7 @@ import { WorkflowStatusModule } from './ai-quip/workflow-status/workflow-status.
 import { WorkflowStatusTransitionModule } from './ai-quip/workflow-status-transition/workflow-status-transition.module';
 import { TechLowTypeModule } from './ai-quip/tech-low-type/tech-low-type.module';
 import { CurrentSituationTempModule } from './ai-quip/current-situation-temp/current-situation-temp.module';
+import { ReportsModule } from './ai-quip/reports-module/reports.module';
 
 @Module({
   imports: [
@@ -114,6 +115,7 @@ import { CurrentSituationTempModule } from './ai-quip/current-situation-temp/cur
     WorkflowStatusTransitionModule,
     TechLowTypeModule,
     CurrentSituationTempModule,
+    ReportsModule,
   ],
   providers: [DateScalar],
 })
