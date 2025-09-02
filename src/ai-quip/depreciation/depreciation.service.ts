@@ -36,7 +36,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
   // }
 
   @Cron('0 0 0 1 * *', { name: 'monthly-depreciation' })
-  async handleMonthlyDepreciations() {
+  async handleMonthlyDepreciations(): Promise<void> {
     await this.automaticEquipmentDepreciation();
   }
 
@@ -159,14 +159,8 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
         await manager.getRepository(Depreciation).save(result);
       });
     }
-    // return await this.connection.transaction(async (transactionManager) => {
-    //   await transactionManager.getRepository(Depreciation).save(result);
-    //   return true;
-    // });
 
     return true;
-
-    // return await this.connection.transaction(async (transactionManager) => {
     //   const depreciation = await transactionManager
     //     .getRepository(Depreciation)
     //     .findOneOrFail({
@@ -188,7 +182,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     // });
   }
 
-  async findByEquipmentId(equipmentId: string) {
+  async findByEquipmentId(equipmentId: string): Promise<Depreciation> {
     return await this.connection.transaction(async (transactionManager) => {
       return transactionManager.getRepository(Depreciation).findOneOrFail({
         where: {
@@ -214,76 +208,58 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     return true;
   }
 
-  private async updateAutomaticEquipmentDepreciation(
-    id: string,
-  ): Promise<void> {
-    const depreciation: Depreciation = await this.connection.transaction(
-      async (transactionManager) => {
-        return transactionManager
-          .getRepository(Depreciation)
-          .findOne({ where: { id: id }, relations: ['equipment'] });
-      },
-    );
-
-    const depreciationRate = depreciation.rateDepreciation / 12;
-    const accumulatedDepreciation =
-      depreciation.accumulatedDepreciation +
-      (depreciation.bookValue + depreciationRate);
-    const residualValue = depreciation.bookValue - accumulatedDepreciation;
-    depreciation.residualValue = residualValue > 0 ? residualValue : 0;
-
-    await this.connection.transaction(async (transactionManager) => {
-      await transactionManager.getRepository(Depreciation).save(depreciation);
-    });
-
-    if (depreciation.residualValue == 0) {
-      depreciation.equipment.isBlocked = true;
-    } else {
-      depreciation.equipment.isBlocked = false;
-    }
-    await this.equipmentRepository.save(depreciation.equipment);
-  }
-
   private async automaticEquipmentDepreciation(): Promise<void> {
-    const depreciations: Depreciation[] = await this.connection.transaction(
-      async (transactionManager) => {
-        return transactionManager.getRepository(Depreciation).find({
-          relations: ['equipment'],
-        });
-      },
-    );
+    try {
+      await this.connection.transaction(async (transactionManager) => {
+        const depreciations: Depreciation[] = await transactionManager
+          .getRepository(Depreciation)
+          .find({
+            relations: ['equipment'],
+          });
 
-    if (depreciations || depreciations.length > 0) {
-      for (const depreciation of depreciations) {
-        const equipment: Equipment = await this.equipmentRepository.findOne({
-          where: { id: depreciation.equipmentId },
-        });
+        if (!depreciations || depreciations.length === 0) {
+          return;
+        }
 
-        if (equipment && equipment.isBlocked == false) {
+        for (const depreciation of depreciations) {
+          const equipment = depreciation.equipment;
+          if (!equipment || equipment.isBlocked) {
+            continue;
+          }
+
           if (depreciation.residualValue > 0) {
-            const accumulatedDepreciation = 0;
+            const residualValue =
+              depreciation.bookValue - depreciation.accumulatedDepreciation;
+            depreciation.residualValue = Math.max(0, residualValue);
+          } else {
+            const accumulatedDepreciation =
+              depreciation.accumulatedDepreciation +
+              depreciation.bookValue * depreciation.rateDepreciation;
+
+            depreciation.accumulatedDepreciation = accumulatedDepreciation;
+
             const residualValue =
               depreciation.bookValue - accumulatedDepreciation;
-
-            depreciation.residualValue = residualValue > 0 ? residualValue : 0;
-
-            if (residualValue <= 0) {
-              equipment.isBlocked = true;
-              depreciation.accumulatedDepreciation = 0;
-            } else {
-              equipment.isBlocked = false;
-            }
-
-            await this.connection.transaction(async (transactionManager) => {
-              await transactionManager
-                .getRepository(Depreciation)
-                .save(depreciation);
-            });
-
-            await this.equipmentRepository.save(equipment);
+            depreciation.residualValue = Math.max(0, residualValue);
           }
+
+          if (depreciation.residualValue <= 0) {
+            equipment.isBlocked = true;
+            depreciation.accumulatedDepreciation = 0;
+          }
+
+          await transactionManager
+            .getRepository(Depreciation)
+            .save(depreciation);
+          await transactionManager.save(Equipment, equipment);
         }
-      }
+      });
+    } catch (error) {
+      console.error(
+        'Error durante la depreciación automática de equipos:',
+        error,
+      );
+      throw error; // Re-throw to allow calling code to handle it
     }
   }
 }

@@ -2345,13 +2345,21 @@ type CreateWorkflowStatusTransitionDto {
   success: Boolean!
   createdCount: Int!
   skippedCount: Int!
-  existingTechLowTypeIds: [String!]!
-  message: String!
+  existingTechLowTypeIds: [String]
+  message: String
 }
 
 type PaginationTechLowTypeDto {
   count: Float!
   items: [TechLowType!]!
+}
+
+type ReportOutput {
+  """PDF en formato base64"""
+  pdf: String
+
+  """Excel en formato base64"""
+  xls: String
 }
 
 """Date custom scalar type"""
@@ -2672,6 +2680,9 @@ type Mutation {
   createCurrentSituationTemp(createCurrentSituationTempInput: CreateCurrentSituationTempInput!): CurrentSituationTemp!
   updateCurrentSituationTemp(updateCurrentSituationTempInput: UpdateCurrentSituationTempInput!): CurrentSituationTemp!
   removeCurrentSituationTemp(id: Int!): CurrentSituationTemp!
+
+  """Genera un reporte PDF y Excel utilizando el microservicio Jasper"""
+  generateReport(input: ReportInput!): ReportOutput!
 }
 
 input CreateMachineryTypeInput {
@@ -3710,4 +3721,9 @@ input UpdateCurrentSituationTempInput {
   """Example field (placeholder)"""
   exampleField: Int
   id: Int!
+}
+
+input ReportInput {
+  fileName: String!
+  data: String
 }
