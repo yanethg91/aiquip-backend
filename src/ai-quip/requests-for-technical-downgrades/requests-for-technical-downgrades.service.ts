@@ -133,76 +133,101 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
     };
   }
 
+  // async approveTechnicalDowngrades(
+  //   requestForTechnicalDowngradeInput: ApproveRequestForTechnicalDowngradesInput,
+  // ): Promise<boolean> {
+  //   const legalPerson: LegalPerson = await this.connection.transaction(
+  //     async (transactionManager) => {
+  //       return await transactionManager.getRepository(LegalPerson).findOne({
+  //         where: {
+  //           id: requestForTechnicalDowngradeInput.securityUserData
+  //             .legalPersonDetails.id,
+  //         },
+  //       });
+  //     },
+  //   );
+  //   console.log('Entidad logueada: ', legalPerson);
+
+  //   for (const id of requestForTechnicalDowngradeInput.ids) {
+  //     const requestForTechnicalDowngrade = await this.connection.transaction(
+  //       async (transactionManager) => {
+  //         return await transactionManager
+  //           .getRepository(RequestsForTechnicalDowngrades)
+  //           .findOne({
+  //             where: { id: id },
+  //             relations: [
+  //               'equipment',
+  //               'downgradeType',
+  //               'state',
+  //               'equipment.currentSituation',
+  //             ],
+  //           });
+  //       },
+  //     );
+
+  //     console.log('Solicitud de baja técnica: ', requestForTechnicalDowngrade);
+
+  //     const initialWorkflowStatus: WorkflowStatus =
+  //       requestForTechnicalDowngrade.state;
+
+  //     const techLowType: TechLowType =
+  //       requestForTechnicalDowngrade.downgradeType;
+
+  //     const result = await this.isFinal(
+  //       initialWorkflowStatus.id,
+  //       techLowType.id,
+  //     );
+
+  //     console.log('Resultado: ', result);
+
+  //     if (!result.isFinal) {
+  //       console.log('No es último nodo de transición...');
+  //       requestForTechnicalDowngrade.state =
+  //         result.workflowStatusTransition.finalWorkflowStatus;
+  //       await this.connection.transaction(async (transactionManaget) => {
+  //         await transactionManaget
+  //           .getRepository(RequestsForTechnicalDowngrades)
+  //           .save(requestForTechnicalDowngrade);
+  //       });
+  //     } else {
+  //       console.log('Es último nodo de transición...');
+  //       legalPerson.equipments.push(requestForTechnicalDowngrade.equipment);
+  //       requestForTechnicalDowngrade.equipment.legalPerson = legalPerson;
+  //       requestForTechnicalDowngrade.equipment.isDecommissioned = true;
+
+  //       await this.connection.transaction(async (transactionManager) => {
+  //         await transactionManager.getRepository(LegalPerson).save(legalPerson);
+  //         await transactionManager
+  //           .getRepository(Equipment)
+  //           .save(requestForTechnicalDowngrade.equipment);
+  //       });
+  //     }
+  //   }
+
+  //   return true;
+  // }
+
   async approveTechnicalDowngrades(
     requestForTechnicalDowngradeInput: ApproveRequestForTechnicalDowngradesInput,
   ): Promise<boolean> {
-    const legalPerson: LegalPerson = await this.connection.transaction(
+    const { securityUserData, ids } = requestForTechnicalDowngradeInput;
+    const legalPersonId = securityUserData.legalPersonDetails.id;
+
+    // Obtener la entidad LegalPerson una sola vez
+    const legalPerson = await this.connection.transaction(
       async (transactionManager) => {
         return await transactionManager.getRepository(LegalPerson).findOne({
-          where: {
-            id: requestForTechnicalDowngradeInput.securityUserData
-              .legalPersonDetails.id,
-          },
+          where: { id: legalPersonId },
         });
       },
     );
-    console.log('Entidad logueada: ', legalPerson);
 
-    for (const id of requestForTechnicalDowngradeInput.ids) {
-      const requestForTechnicalDowngrade = await this.connection.transaction(
-        async (transactionManager) => {
-          return await transactionManager
-            .getRepository(RequestsForTechnicalDowngrades)
-            .findOne({
-              where: { id: id },
-              relations: [
-                'equipment',
-                'downgradeType',
-                'state',
-                'equipment.currentSituation',
-              ],
-            });
-        },
-      );
-
-      console.log('Solicitud de baja técnica: ', requestForTechnicalDowngrade);
-
-      const initialWorkflowStatus: WorkflowStatus =
-        requestForTechnicalDowngrade.state;
-
-      const techLowType: TechLowType =
-        requestForTechnicalDowngrade.downgradeType;
-
-      const result = await this.isFinal(
-        initialWorkflowStatus.id,
-        techLowType.id,
-      );
-
-      console.log('Resultado: ', result);
-
-      if (!result.isFinal) {
-        console.log('No es último nodo de transición...');
-        requestForTechnicalDowngrade.state =
-          result.workflowStatusTransition.finalWorkflowStatus;
-        await this.connection.transaction(async (transactionManaget) => {
-          return await transactionManaget
-            .getRepository(RequestsForTechnicalDowngrades)
-            .save(requestForTechnicalDowngrade);
-        });
-      } else {
-        console.log('Es último nodo de transición...');
-        legalPerson.equipments.push(requestForTechnicalDowngrade.equipment);
-        requestForTechnicalDowngrade.equipment.legalPerson = legalPerson;
-        requestForTechnicalDowngrade.equipment.isDecommissioned = true;
-
-        await this.connection.transaction(async (transactionManager) => {
-          await transactionManager.getRepository(LegalPerson).save(legalPerson);
-          await transactionManager
-            .getRepository(Equipment)
-            .save(requestForTechnicalDowngrade.equipment);
-        });
-      }
-    }
+    // Procesar todas las solicitudes en paralelo
+    await Promise.all(
+      ids.map(async (id) => {
+        await this.processTechnicalDowngradeRequest(id, legalPerson);
+      }),
+    );
 
     return true;
   }
@@ -253,5 +278,75 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
     }
 
     return true;
+  }
+
+  private async processTechnicalDowngradeRequest(
+    id: string,
+    legalPerson: LegalPerson,
+  ): Promise<void> {
+    // Obtener la solicitud con todas las relaciones necesarias
+    const requestForTechnicalDowngrade = await this.connection.transaction(
+      async (transactionManager) => {
+        return await transactionManager
+          .getRepository(RequestsForTechnicalDowngrades)
+          .findOne({
+            where: { id },
+            relations: [
+              'equipment',
+              'downgradeType',
+              'state',
+              'equipment.currentSituation',
+            ],
+          });
+      },
+    );
+
+    const {
+      state: initialWorkflowStatus,
+      downgradeType: techLowType,
+      equipment,
+    } = requestForTechnicalDowngrade;
+    const result = await this.isFinal(initialWorkflowStatus.id, techLowType.id);
+
+    if (!result.isFinal) {
+      console.log('No es último nodo de transición...');
+      await this.handleNonFinalTransition(requestForTechnicalDowngrade, result);
+    } else {
+      console.log('Es último nodo de transición...');
+      await this.handleFinalTransition(
+        requestForTechnicalDowngrade,
+        legalPerson,
+      );
+    }
+  }
+
+  private async handleNonFinalTransition(
+    request: RequestsForTechnicalDowngrades,
+    result: any,
+  ): Promise<void> {
+    request.state = result.workflowStatusTransition.finalWorkflowStatus;
+
+    await this.connection.transaction(async (transactionManager) => {
+      await transactionManager
+        .getRepository(RequestsForTechnicalDowngrades)
+        .save(request);
+    });
+  }
+
+  private async handleFinalTransition(
+    request: RequestsForTechnicalDowngrades,
+    legalPerson: LegalPerson,
+  ): Promise<void> {
+    const { equipment } = request;
+
+    legalPerson.equipments.push(equipment);
+    equipment.legalPerson = legalPerson;
+    equipment.isDecommissioned = true;
+
+    await this.connection.transaction(async (transactionManager) => {
+      // Ejecutar ambas operaciones en la misma transacción
+      await transactionManager.getRepository(LegalPerson).save(legalPerson);
+      await transactionManager.getRepository(Equipment).save(equipment);
+    });
   }
 }

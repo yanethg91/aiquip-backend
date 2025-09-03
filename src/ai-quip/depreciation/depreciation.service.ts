@@ -245,7 +245,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
 
           if (depreciation.residualValue <= 0) {
             equipment.isBlocked = true;
-            depreciation.accumulatedDepreciation = 0;
+            depreciation.accumulatedDepreciation = depreciation.bookValue;
           }
 
           await transactionManager

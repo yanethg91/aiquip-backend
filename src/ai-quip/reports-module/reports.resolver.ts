@@ -8,7 +8,8 @@ export class ReportsResolver {
   constructor(private readonly reportsService: ReportsService) {}
 
   @Mutation(() => ReportOutput, {
-    description: 'Genera un reporte PDF y Excel utilizando el microservicio Jasper',
+    description:
+      'Genera un reporte PDF y Excel utilizando el microservicio Jasper',
   })
   async generateReport(
     @Args('input') input: ReportInput,
