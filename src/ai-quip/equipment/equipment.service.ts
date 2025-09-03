@@ -424,7 +424,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       const data = {
         entity: equipment,
       };
-      await syncEquipment(data, EquipmentOperation.New);
+      await syncEquipment(data, EquipmentOperation.NEW);
 
       return equipment;
     });
@@ -468,7 +468,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       const data = {
         entity: equipmentOnDB,
       };
-      await syncEquipment(data, EquipmentOperation.New);
+      await syncEquipment(data, EquipmentOperation.NEW);
 
       return await transactionManager.getRepository(Equipment).save({
         ...equipmentOnDB,
@@ -495,7 +495,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     const data = {
       entity: leftId,
     };
-    await syncEquipment(data, EquipmentOperation.Delete);
+    await syncEquipment(data, EquipmentOperation.DELETE);
     return true;
   }
 
