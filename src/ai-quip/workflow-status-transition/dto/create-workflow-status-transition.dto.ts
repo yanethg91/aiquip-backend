@@ -11,9 +11,9 @@ export class CreateWorkflowStatusTransitionDto {
   @Field(() => Int)
   skippedCount: number;
 
-  @Field(() => [String])
-  existingTechLowTypeIds: string[];
+  @Field(() => [String], { nullable: 'itemsAndList' })
+  existingTechLowTypeIds: string[] | null;
 
-  @Field(() => String)
+  @Field(() => String, { nullable: true })
   message?: string;
 }

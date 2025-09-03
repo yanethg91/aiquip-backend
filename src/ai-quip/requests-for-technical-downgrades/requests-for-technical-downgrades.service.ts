@@ -193,6 +193,7 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
         console.log('Es último nodo de transición...');
         legalPerson.equipments.push(requestForTechnicalDowngrade.equipment);
         requestForTechnicalDowngrade.equipment.legalPerson = legalPerson;
+        requestForTechnicalDowngrade.equipment.isDecommissioned = true;
 
         await this.connection.transaction(async (transactionManager) => {
           await transactionManager.getRepository(LegalPerson).save(legalPerson);
