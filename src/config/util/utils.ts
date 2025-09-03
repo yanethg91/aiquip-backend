@@ -57,13 +57,13 @@ export async function syncEquipment(data: any, operation: EquipmentOperation) {
 
   let aiBalanApiDir: string;
   switch (operation) {
-    case EquipmentOperation.New:
+    case EquipmentOperation.NEW:
       aiBalanApiDir = `${aiBalanDir}/api/aiquip/equipos/new`;
       break;
-    case EquipmentOperation.Move:
+    case EquipmentOperation.MOVE:
       aiBalanApiDir = `${aiBalanDir}/api/aiquip/equipos/move`;
       break;
-    case EquipmentOperation.Delete:
+    case EquipmentOperation.DELETE:
       aiBalanApiDir = `${aiBalanDir}/api/aiquip/equipos/delete`;
       break;
   }
