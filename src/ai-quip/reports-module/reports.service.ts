@@ -5,6 +5,7 @@ import axios from 'axios';
 
 @Injectable()
 export class ReportsService {
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   private readonly jasperUrl: string;
 
   constructor() {
@@ -32,11 +33,13 @@ export class ReportsService {
         },
         {
           headers: {
+            // eslint-disable-next-line @typescript-eslint/naming-convention
             'Content-Type': 'application/json',
-            'Accept': 'application/json',
+            // eslint-disable-next-line @typescript-eslint/naming-convention
+            Accept: 'application/json',
           },
           timeout: 30000, // 30 segundos timeout
-        }
+        },
       );
 
       // Asumiendo que el microservicio devuelve los archivos en base64
@@ -48,20 +51,25 @@ export class ReportsService {
       if (error.response) {
         // El servidor respondió con un código de error
         throw new HttpException(
-          `Error del servidor de reportes: ${error.response.data?.message || error.response.statusText}`,
-          error.response.status
+          `Error del servidor de reportes: ${
+            // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+            error.response.data?.message || error.response.statusText
+          }`,
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          error.response.status,
         );
       } else if (error.request) {
         // La petición fue hecha pero no hubo respuesta
         throw new HttpException(
           'No se pudo conectar con el servidor de reportes',
-          HttpStatus.SERVICE_UNAVAILABLE
+          HttpStatus.SERVICE_UNAVAILABLE,
         );
       } else {
         // Algo más pasó
         throw new HttpException(
+          // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
           `Error al generar el reporte: ${error.message}`,
-          HttpStatus.INTERNAL_SERVER_ERROR
+          HttpStatus.INTERNAL_SERVER_ERROR,
         );
       }
     }

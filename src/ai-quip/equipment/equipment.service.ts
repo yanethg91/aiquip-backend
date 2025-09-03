@@ -24,6 +24,8 @@ import { UpdateEquipmentInput } from './dto/update-equipment.input';
 import { Equipment } from './entities/equipment.entity';
 import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
 import { Structure } from '../structure/entities/structure.entity';
+import { syncEquipment } from '../../config/util/utils';
+import { EquipmentOperation } from '../../config/util/enums';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -61,6 +63,25 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
         .getRepository(Equipment)
         .createQueryBuilder('equipment')
         .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+        .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+        .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+        .leftJoinAndSelect('equipment.classifier', 'classifier')
+        .leftJoinAndSelect('classifier.brand', 'brand')
+        .leftJoinAndSelect('classifier.model', 'model')
+        .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+        .leftJoinAndSelect('classifier.country', 'country')
+        .leftJoinAndSelect('classifier.machineryType', 'machineryType')
+        .leftJoinAndSelect('equipment.province', 'province')
+        .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
+        .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+        .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
+        .leftJoinAndSelect('equipmentEngine.uom', 'uom')
+        .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
+        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+        .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+        .leftJoinAndSelect('equipment.uomPF', 'uomPF')
+        .leftJoinAndSelect('equipment.uomW', 'uomW')
+        .leftJoinAndSelect('equipment.uomWG', 'uomWG')
         .where('legalPerson.id IN (:...legalPersonIds)', { legalPersonIds })
         .andWhere('equipment.isDecommissioned = :isDecommissioned', {
           isDecommissioned: false,
@@ -78,18 +99,55 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
         items: data,
       };
     } else {
-      return await Pagination.paginate(
-        skip,
-        take,
-        searchFields,
-        sortField,
-        this.connection
-          .getRepository(Equipment)
-          .createQueryBuilder('equipment'),
-        orSearchFields,
-        select,
-        reports,
-      );
+      const queryBuilder = this.connection
+        .getRepository(Equipment)
+        .createQueryBuilder('equipment')
+        .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+        .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+        .leftJoinAndSelect('equipment.classifier', 'classifier')
+        .leftJoinAndSelect('classifier.brand', 'brand')
+        .leftJoinAndSelect('classifier.model', 'model')
+        .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+        .leftJoinAndSelect('classifier.country', 'country')
+        .leftJoinAndSelect('classifier.machineryType', 'machineryType')
+        .leftJoinAndSelect('equipment.province', 'province')
+        .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
+        .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+        .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
+        .leftJoinAndSelect('equipmentEngine.uom', 'uom')
+        .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
+        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+        .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+        .leftJoinAndSelect('equipment.uomPF', 'uomPF')
+        .leftJoinAndSelect('equipment.uomW', 'uomW')
+        .leftJoinAndSelect('equipment.uomWG', 'uomWG')
+        .where('equipment.isDecommissioned = :isDecommissioned', {
+          isDecommissioned: false,
+        });
+
+      const data = await queryBuilder
+        .skip(skip)
+        .take(take)
+        .orderBy('equipment.createdAt', 'DESC')
+        .getMany();
+
+      return {
+        count: data.length,
+        items: data,
+      };
+
+      // return await Pagination.paginate(
+      //   skip,
+      //   take,
+      //   searchFields,
+      //   sortField,
+      //   this.connection
+      //     .getRepository(Equipment)
+      //     .createQueryBuilder('equipment'),
+      //   orSearchFields,
+      //   select,
+      //   reports,
+      // );
     }
 
     // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
@@ -363,6 +421,12 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
         await this.engineService.create(dat, equipment, transactionManager);
       }
 
+      // Sincronizar aibalan con los equipos nuevos.
+      const data = {
+        entity: equipment,
+      };
+      await syncEquipment(data, EquipmentOperation.New);
+
       return equipment;
     });
   }
@@ -402,6 +466,11 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           transactionManager,
         ));
 
+      const data = {
+        entity: equipmentOnDB,
+      };
+      await syncEquipment(data, EquipmentOperation.New);
+
       return await transactionManager.getRepository(Equipment).save({
         ...equipmentOnDB,
         equipmentWheel: equipmentWheel,
@@ -424,6 +493,10 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
 
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
 
+    const data = {
+      entity: leftId,
+    };
+    await syncEquipment(data, EquipmentOperation.Delete);
     return true;
   }
 
