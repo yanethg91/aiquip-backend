@@ -7,7 +7,7 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, MoreThan, Repository } from 'typeorm';
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
@@ -147,16 +147,18 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     );
 
     if (result) {
-      result.rateDepreciation = rateDepreciation;
+      result.rateDepreciation = 0;
       result.accumulatedDepreciation = 0;
       result.initialValue = initialValue;
-      result.residualValue = residualValue;
+      result.residualValue = 0;
       result.bookValue = bookValue;
-      result.equipment.isBlocked = false;
 
-      await this.equipmentRepository.save(result.equipment);
+      const equipment: Equipment = result.equipment;
+      equipment.isBlocked = false;
+
       await this.connection.transaction(async (manager) => {
         await manager.getRepository(Depreciation).save(result);
+        await manager.getRepository(Equipment).save(equipment);
       });
     }
 
@@ -215,6 +217,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
           .getRepository(Depreciation)
           .find({
             relations: ['equipment'],
+            where: { residualValue: MoreThan(0) },
           });
 
         if (!depreciations || depreciations.length === 0) {
@@ -227,25 +230,19 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
             continue;
           }
 
-          if (depreciation.residualValue > 0) {
-            const residualValue =
-              depreciation.bookValue - depreciation.accumulatedDepreciation;
-            depreciation.residualValue = Math.max(0, residualValue);
-          } else {
-            const accumulatedDepreciation =
-              depreciation.accumulatedDepreciation +
-              depreciation.bookValue * depreciation.rateDepreciation;
+          const residualValue =
+            depreciation.bookValue - depreciation.accumulatedDepreciation;
+          depreciation.residualValue = Math.max(0, residualValue);
 
-            depreciation.accumulatedDepreciation = accumulatedDepreciation;
+          const accumulatedDepreciation =
+            depreciation.accumulatedDepreciation +
+            depreciation.bookValue * depreciation.rateDepreciation;
 
-            const residualValue =
-              depreciation.bookValue - accumulatedDepreciation;
-            depreciation.residualValue = Math.max(0, residualValue);
-          }
+          depreciation.accumulatedDepreciation = accumulatedDepreciation;
 
           if (depreciation.residualValue <= 0) {
             equipment.isBlocked = true;
-            depreciation.accumulatedDepreciation = depreciation.bookValue;
+            depreciation.accumulatedDepreciation = 0;
           }
 
           await transactionManager

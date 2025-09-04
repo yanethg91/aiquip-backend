@@ -124,11 +124,22 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           isDecommissioned: false,
         });
 
-      const data = await queryBuilder
+      let data = await queryBuilder
         .skip(skip)
         .take(take)
         .orderBy('equipment.createdAt', 'DESC')
         .getMany();
+
+      if (searchFields.length > 0) {
+        data = await queryBuilder
+          .skip(skip)
+          .take(take)
+          .andWhere('equipment.inventary_number = :inventory', {
+            inventory: searchFields[0]['values'][0],
+          })
+          .orderBy('equipment.createdAt', 'DESC')
+          .getMany();
+      }
 
       return {
         count: data.length,
