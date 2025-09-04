@@ -85,6 +85,13 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     const query = this.legalPersonRepository
       .createQueryBuilder('legalPerson')
       .select('legalPerson');
+
+    if (searchFields.length > 0) {
+      if (searchFields[0]['field'] == 'name') {
+        searchFields[0]['field'] = 'legalPerson.name';
+      }
+    }
+
     return await Pagination.paginate(
       skip,
       take,
