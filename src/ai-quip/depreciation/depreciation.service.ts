@@ -147,7 +147,7 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     );
 
     if (result) {
-      result.rateDepreciation = 0;
+      result.rateDepreciation = rateDepreciation;
       result.accumulatedDepreciation = 0;
       result.initialValue = initialValue;
       result.residualValue = 0;
@@ -230,15 +230,15 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
             continue;
           }
 
-          const residualValue =
-            depreciation.bookValue - depreciation.accumulatedDepreciation;
-          depreciation.residualValue = Math.max(0, residualValue);
-
           const accumulatedDepreciation =
             depreciation.accumulatedDepreciation +
             depreciation.bookValue * depreciation.rateDepreciation;
 
           depreciation.accumulatedDepreciation = accumulatedDepreciation;
+
+          const residualValue =
+            depreciation.bookValue - depreciation.accumulatedDepreciation;
+          depreciation.residualValue = Math.max(0, residualValue);
 
           if (depreciation.residualValue <= 0) {
             equipment.isBlocked = true;
