@@ -91,6 +91,11 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
         searchFields[0]['field'] = 'legalPerson.name';
       }
     }
+    if (orSearchFields) {
+      if (orSearchFields[0]['field'] == 'name') {
+        orSearchFields[0]['field'] = 'legalPerson.name';
+      }
+    }
 
     return await Pagination.paginate(
       skip,
