@@ -60,7 +60,10 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
       sortField,
       this.connection
         .getRepository(RequestsForTransfersDowngrades)
-        .createQueryBuilder('requestsForTransfersDowngrades'),
+        .createQueryBuilder('requestsForTransfersDowngrades')
+        .where('requestsForTransfersDowngrades.isApproved = :approved', {
+          approved: false,
+        }),
       orSearchFields,
       select,
       reports,
@@ -184,13 +187,8 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
       .innerJoinAndSelect('transition.techLowTypes', 'techLowType')
       .where('initialStatus.id = :statusId', { statusId })
       .andWhere('initialStatus.id != finalStatus.id')
-      .andWhere('techLowType.id = :techLowTypeId', { techLowTypeId });
-
-    if (techLowType.typeId !== 1) {
-      queryBuilder.andWhere('techLowType.typeId <> 1'); // Solo traslados.
-    } else {
-      queryBuilder.andWhere('techLowType.typeId = 1'); // Solo bajas técnicas.
-    }
+      .andWhere('techLowType.id = :techLowTypeId', { techLowTypeId })
+      .andWhere('techLowType.typeId <> 1'); // Solo traslados.
 
     const workflowStatusTransition: WorkflowStatusTransition =
       await queryBuilder.getOneOrFail();
@@ -212,6 +210,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
             id: requestForTransfersDowngrdesInput.securityUserData
               .legalPersonDetails.id,
           },
+          relations: ['equipments'],
         });
       },
     );
@@ -264,7 +263,14 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
         });
       } else {
         console.log('Es último nodo de transición...');
+
+        if (!legalPerson.equipments && legalPerson.equipments.length == 0) {
+          legalPerson.equipments = [];
+        }
+
         legalPerson.equipments.push(requestForTransferDowngrade.equipment);
+        requestForTransferDowngrade.isApproved = true;
+
         requestForTransferDowngrade.equipment.legalPerson = legalPerson;
         await this.connection.transaction(async (transactionManager) => {
           await transactionManager.getRepository(LegalPerson).save(legalPerson);

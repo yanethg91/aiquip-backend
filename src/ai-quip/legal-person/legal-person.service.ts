@@ -320,7 +320,10 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
         )
         .leftJoinAndSelect('equipment.province', 'province')
         .leftJoinAndSelect('requestsForTechnicalDowngrades.state', 'state')
-        .where('legalPerson.id IN (:...ids)', { ids: branchIds });
+        .where('legalPerson.id IN (:...ids)', { ids: branchIds })
+        .andWhere('requestsForTechnicalDowngrades.isApproved = :approved', {
+          approved: true,
+        });
     } else {
       // Traslados aprobados
       query = this.connection
@@ -336,7 +339,10 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
         )
         .leftJoinAndSelect('equipment.province', 'province')
         .leftJoinAndSelect('requestsForTransferDowngrades.state', 'state')
-        .where('legalPerson.id IN (:...ids)', { ids: branchIds });
+        .where('legalPerson.id IN (:...ids)', { ids: branchIds })
+        .andWhere('requestsForTransferDowngrades.isApproved = :approved', {
+          approved: true,
+        });
     }
 
     const result = await query.getMany();

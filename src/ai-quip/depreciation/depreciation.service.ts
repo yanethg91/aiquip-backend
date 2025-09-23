@@ -147,14 +147,24 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     );
 
     if (result) {
+      const equipment: Equipment = result.equipment;
+
       result.rateDepreciation = rateDepreciation;
-      result.accumulatedDepreciation = 0;
       result.initialValue = initialValue;
-      result.residualValue = 0;
       result.bookValue = bookValue;
 
-      const equipment: Equipment = result.equipment;
-      equipment.isBlocked = false;
+      const multiplication = result.bookValue * result.rateDepreciation;
+      const accumulatedDepreciation =
+        result.accumulatedDepreciation + multiplication;
+      result.accumulatedDepreciation = accumulatedDepreciation;
+
+      const residualValue = result.bookValue - result.accumulatedDepreciation;
+      result.residualValue = Math.max(0, residualValue);
+
+      if (result.residualValue == 0) {
+        equipment.isBlocked = true;
+        result.accumulatedDepreciation = 0;
+      }
 
       await this.connection.transaction(async (manager) => {
         await manager.getRepository(Depreciation).save(result);
@@ -230,17 +240,17 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
             continue;
           }
 
-          const accumulatedDepreciation =
-            depreciation.accumulatedDepreciation +
+          const multiplication =
             depreciation.bookValue * depreciation.rateDepreciation;
-
+          const accumulatedDepreciation =
+            depreciation.accumulatedDepreciation + multiplication;
           depreciation.accumulatedDepreciation = accumulatedDepreciation;
 
           const residualValue =
             depreciation.bookValue - depreciation.accumulatedDepreciation;
           depreciation.residualValue = Math.max(0, residualValue);
 
-          if (depreciation.residualValue <= 0) {
+          if (depreciation.residualValue == 0) {
             equipment.isBlocked = true;
             depreciation.accumulatedDepreciation = 0;
           }

@@ -414,4 +414,8 @@ export class RequestsForTechnicalDowngrades extends CBaseEntity {
   })
   @AutoMap()
   issuingLegalPerson: LegalPerson;
+
+  @Column({ type: 'boolean', name: 'is_approved', nullable: true })
+  @Field(() => Boolean, { nullable: true })
+  isApproved: boolean;
 }

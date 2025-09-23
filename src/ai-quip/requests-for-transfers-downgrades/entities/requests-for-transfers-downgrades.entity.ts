@@ -221,4 +221,8 @@ export class RequestsForTransfersDowngrades extends CBaseEntity {
   })
   @AutoMap()
   state: WorkflowStatus;
+
+  @Column({ type: 'boolean', name: 'is_approved', nullable: true })
+  @Field(() => Boolean, { nullable: true })
+  isApproved: boolean;
 }

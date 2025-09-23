@@ -60,7 +60,10 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
       sortField,
       this.connection
         .getRepository(RequestsForTechnicalDowngrades)
-        .createQueryBuilder('requestsForTechnicalDowngrades'),
+        .createQueryBuilder('requestsForTechnicalDowngrades')
+        .where('requestsForTechnicalDowngrades.isApproved = :approved', {
+          approved: false,
+        }),
       orSearchFields,
       select,
       reports,
@@ -115,13 +118,8 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
       .innerJoinAndSelect('transition.techLowTypes', 'techLowType')
       .where('initialStatus.id = :statusId', { statusId })
       .andWhere('initialStatus.id != finalStatus.id')
-      .andWhere('techLowType.id = :techLowTypeId', { techLowTypeId });
-
-    if (techLowType.typeId !== 1) {
-      queryBuilder.andWhere('techLowType.typeId <> 1'); // Solo traslados.
-    } else {
-      queryBuilder.andWhere('techLowType.typeId = 1'); // Solo bajas técnicas.
-    }
+      .andWhere('techLowType.id = :techLowTypeId', { techLowTypeId })
+      .andWhere('techLowType.typeId = 1');
 
     const workflowStatusTransition: WorkflowStatusTransition =
       await queryBuilder.getOneOrFail();
@@ -129,7 +127,7 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
     const count: number = await queryBuilder.getCount();
     return {
       workflowStatusTransition: workflowStatusTransition,
-      isFinal: count === 0,
+      isFinal: count > 0,
     };
   }
 
@@ -218,6 +216,7 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
       async (transactionManager) => {
         return await transactionManager.getRepository(LegalPerson).findOne({
           where: { id: legalPersonId },
+          relations: ['equipments'],
         });
       },
     );
@@ -339,9 +338,14 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
   ): Promise<void> {
     const { equipment } = request;
 
+    if (!legalPerson.equipments && legalPerson.equipments.length == 0) {
+      legalPerson.equipments = [];
+    }
+
     legalPerson.equipments.push(equipment);
     equipment.legalPerson = legalPerson;
     equipment.isDecommissioned = true;
+    request.isApproved = true;
 
     await this.connection.transaction(async (transactionManager) => {
       // Ejecutar ambas operaciones en la misma transacción

@@ -785,6 +785,7 @@ type RequestsForTechnicalDowngrades {
 
   """Relación con LegalPerson"""
   issuingLegalPerson: LegalPerson
+  isApproved: Boolean
 }
 
 type WorkflowStatus {
@@ -930,6 +931,7 @@ type RequestsForTransfersDowngrades {
 
   """Estado de la solicitud de baja"""
   state: WorkflowStatus!
+  isApproved: Boolean
 }
 
 type LegalPerson {
