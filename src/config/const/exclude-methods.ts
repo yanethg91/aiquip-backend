@@ -1,1 +1,1 @@
-export const EXCLUDE_METHODS = ['getPermissions']
+export const EXCLUDE_METHODS = ['getPermissions'];

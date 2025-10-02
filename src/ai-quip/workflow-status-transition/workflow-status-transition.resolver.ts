@@ -8,7 +8,7 @@ import { ISelect, PaginateDTO } from '@ai-package/nest-common';
 import { PaginationWorkflowStatusTransitionDto } from './dto/pagination-workflow-status-transition.dto';
 import { CreateWorkflowStatusTransitionDto } from './dto/create-workflow-status-transition.dto';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => WorkflowStatusTransition)
@@ -21,7 +21,7 @@ export class WorkflowStatusTransitionResolver {
     name: 'createWorkflowStatusTransition',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_transition_create')
+  @PERMISSIONS('workflow_status_transition_create')
   createWorkflowStatusTransition(
     @Args('createWorkflowStatusTransitionInput')
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
@@ -35,7 +35,7 @@ export class WorkflowStatusTransitionResolver {
     name: 'createWFSTransition',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_transition_create')
+  @PERMISSIONS('workflow_status_transition_create')
   create(
     @Args('createWorkflowStatusTransitionInput')
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
@@ -49,7 +49,7 @@ export class WorkflowStatusTransitionResolver {
     name: 'findAllWorkflowStatusTransitions',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_transition_list')
+  @PERMISSIONS('workflow_status_transition_list')
   findAll() {
     return this.workflowStatusTransitionService.findAll();
   }
@@ -58,7 +58,7 @@ export class WorkflowStatusTransitionResolver {
     name: 'findAllPaginatedWorkflowStatusTransitions',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_transition_list')
+  @PERMISSIONS('workflow_status_transition_list')
   findAllPagination(@Args('paginationDto') pagination: PaginateDTO) {
     const select: ISelect[] = [
       {
@@ -86,14 +86,14 @@ export class WorkflowStatusTransitionResolver {
     name: 'findOneWorkflowStatusTransition',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_transition_one')
+  @PERMISSIONS('workflow_status_transition_one')
   findOne(@Args('id', { type: () => String }) id: string) {
     return this.workflowStatusTransitionService.findOne(id);
   }
 
   @Mutation(() => Boolean, { name: 'updateWorkflowStatusTransition' })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_transition_update')
+  @PERMISSIONS('workflow_status_transition_update')
   updateWorkflowStatusTransition(
     @Args('updateWorkflowStatusTransitionInput')
     updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
@@ -105,7 +105,7 @@ export class WorkflowStatusTransitionResolver {
 
   @Mutation(() => Boolean, { name: 'deleteWorkflowStatusTransitions' })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_transition_delete')
+  @PERMISSIONS('workflow_status_transition_delete')
   removeWorkflowStatusTransition(
     @Args('ids', { type: () => [String] }) ids: string[],
   ): Promise<boolean> {

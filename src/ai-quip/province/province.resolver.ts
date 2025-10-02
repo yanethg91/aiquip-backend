@@ -4,7 +4,7 @@ import { Province } from './entities/province.entity';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { ProvincePaginationDtoOut } from './dto/pagination-province.dto';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Province)
@@ -13,7 +13,7 @@ export class ProvinceResolver {
 
   @Query(() => ProvincePaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('province_list')
+  @PERMISSIONS('province_list')
   async getProvince(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -23,7 +23,7 @@ export class ProvinceResolver {
 
   @Query(() => Province)
   @UseGuards(PermissionsGuard)
-  @Permissions('province_one')
+  @PERMISSIONS('province_one')
   async findOne(
     @Args('id', { type: () => String })
     id: string,

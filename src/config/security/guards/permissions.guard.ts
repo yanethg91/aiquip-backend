@@ -1,3 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable unused-imports/no-unused-vars */
+/* eslint-disable @typescript-eslint/explicit-function-return-type */
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/await-thenable */
 import {
   CanActivate,
   ExecutionContext,
@@ -7,13 +13,13 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import { GqlExecutionContext } from '@nestjs/graphql';
-import { EXCLUDE_METHODS } from 'src/config/const/exclude-methods';
-import { requestApi } from 'src/config/util/algorithm/algorithms';
-import { excludeGraphqlMethods } from 'src/config/util/algorithm/graphql';
+import { EXCLUDE_METHODS } from '../../const/exclude-methods';
+import { requestApi } from '../../util/algorithm/algorithms';
+import { excludeGraphqlMethods } from '../../util/algorithm/graphql';
 
 @Injectable()
 export class PermissionsGuard implements CanActivate {
-  VERIFY_TOKEN_QUERY = `
+  verifyTokenQuery = `
   query verifyToken($permissions: [String!]!){
       verifyToken(permissions: $permissions)
   }`;
@@ -55,7 +61,7 @@ export class PermissionsGuard implements CanActivate {
     };
     const apiResponse: any = await requestApi(
       aiSecurityDir,
-      this.VERIFY_TOKEN_QUERY,
+      this.verifyTokenQuery,
       headers,
       variables,
     );

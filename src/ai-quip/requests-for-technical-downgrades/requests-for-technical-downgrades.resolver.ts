@@ -11,7 +11,7 @@ import { RequestsForTechnicalDowngrades } from './entities/requests-for-technica
 import { ApproveRequestForTechnicalDowngradesInput } from './dto/approve-request-for-technical-downgrades.input';
 import { DenyRequestForTechnicalDowngradesInput } from './dto/deny-request-for-technical-downgrades.input';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => RequestsForTechnicalDowngradesDto)
@@ -24,7 +24,7 @@ export class RequestsForTechnicalDowngradesResolver {
   //FindAll
   @Query(() => RequestsForTechnicalDowngradesPaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_technical_downgrade_list')
+  @PERMISSIONS('request_for_technical_downgrade_list')
   async getRequestsForTechnicalDowngrades(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -35,7 +35,7 @@ export class RequestsForTechnicalDowngradesResolver {
   //Create
   @Mutation(() => RequestsForTechnicalDowngradesDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_technical_downgrade_create')
+  @PERMISSIONS('request_for_technical_downgrade_create')
   async createRequestForTechnicalDowngrade(
     @Args('createRequestForTechnicalDowngradeInput')
     createRequestForTechnicalDowngradeInput: CreateRequestsForTechnicalDowngradesInput,
@@ -52,7 +52,7 @@ export class RequestsForTechnicalDowngradesResolver {
   //Remove
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_technical_downgrade_delete')
+  @PERMISSIONS('request_for_technical_downgrade_delete')
   async removeRequestsForTechnicalDowngrades(
     @Args('ids', { type: () => [String] })
     input: string[],
@@ -62,7 +62,7 @@ export class RequestsForTechnicalDowngradesResolver {
 
   @Mutation(() => Boolean, { name: 'approveRequestForTechnicalDowngrades' })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_technical_downgrade_approve')
+  @PERMISSIONS('request_for_technical_downgrade_approve')
   async approveRequestForTechnicalDowngrades(
     @Args('requestForTechnicalDowngrades', {
       type: () => ApproveRequestForTechnicalDowngradesInput,
@@ -76,7 +76,7 @@ export class RequestsForTechnicalDowngradesResolver {
 
   @Mutation(() => Boolean, { name: 'denyRequestForTechnicalDowngrades' })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_technical_downgrade_deny')
+  @PERMISSIONS('request_for_technical_downgrade_deny')
   async denyRequestForTechnicalDowngrades(
     @Args('requestForTechnicalDowngrades', {
       type: () => DenyRequestForTechnicalDowngradesInput,

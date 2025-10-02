@@ -9,7 +9,7 @@ import { PaginateDTO } from '@ai-package/nest-common';
 import { LegalPersonEquipmentCountModel } from './model/legal-person-equipment-count.model';
 import { LegalPersonPaginationRequestsDto } from './dto/legal-person-pagination-requests.dto';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => LegalPerson)
@@ -23,7 +23,7 @@ export class LegalPersonResolver {
     name: 'findAllPaginationLegalPerson',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_list')
+  @PERMISSIONS('legal_person_list')
   async getAllLegalPersons(
     @Args('paginationDto')
     paginationDto: PaginateDTO,
@@ -33,7 +33,7 @@ export class LegalPersonResolver {
 
   @Query(() => LegalPersonPaginationDtoOut, { name: 'findAllExceptNation' })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_except_nation')
+  @PERMISSIONS('legal_person_except_nation')
   async findAllExceptNation(@Args('paginationDto') paginationDto: PaginateDTO) {
     return this.service.findAllExceptNation(paginationDto);
   }
@@ -42,7 +42,7 @@ export class LegalPersonResolver {
     name: 'findAllPaginateLPBranchRequestsTransferTechnicalDowngrades',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_transfer_technical_downgrades')
+  @PERMISSIONS('legal_person_transfer_technical_downgrades')
   async findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(
     @Args('id') id: string,
     @Args('requestType') requestType: string,
@@ -59,7 +59,7 @@ export class LegalPersonResolver {
     name: 'findAllTransferDischargeRequests',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_transfer_technical_downgrades')
+  @PERMISSIONS('legal_person_transfer_technical_downgrades')
   async findAllTransferDischargeRequests(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('requestType') requestType: string,
@@ -94,7 +94,7 @@ export class LegalPersonResolver {
 
   @Query(() => LegalPerson, { name: 'findOneLegalPersonById', nullable: true })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_one')
+  @PERMISSIONS('legal_person_one')
   async findOneById(@Args('id') id: string): Promise<LegalPerson | null> {
     return this.service.findOneById(id);
   }
@@ -103,7 +103,7 @@ export class LegalPersonResolver {
     name: 'findLegalPersonParent',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_branch')
+  @PERMISSIONS('legal_person_branch')
   findLegalPersonBranch(
     @Args('legalPersonId') legalPersonId: string,
   ): Promise<LegalPerson[]> {
@@ -114,7 +114,7 @@ export class LegalPersonResolver {
     name: 'findLegalPersonOrganismParent',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_parent')
+  @PERMISSIONS('legal_person_parent')
   async findLegalPersonOrganismParent(
     @Args('legalPersonId') legalPersonId: string,
   ) {
@@ -123,7 +123,7 @@ export class LegalPersonResolver {
 
   @Query(() => Boolean, { name: 'checkDirectChildNacionById' })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_list')
+  @PERMISSIONS('legal_person_list')
   async checkDirectChildNacionById(
     @Args('id', { type: () => String }) id: string,
   ) {
@@ -134,7 +134,7 @@ export class LegalPersonResolver {
     name: 'findLegalPersonChildrens',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_full_childrens')
+  @PERMISSIONS('legal_person_full_childrens')
   findLegalPersonChildrens(
     @Args('ids', { type: () => [String] }) ids: string[],
   ): Promise<LegalPerson[]> {
@@ -145,7 +145,7 @@ export class LegalPersonResolver {
     name: 'findLegalPersonForSync',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_one')
+  @PERMISSIONS('legal_person_one')
   findLegalPersonForSync(
     @Args('legalPersonId') legalPersonId: string,
   ): Promise<LegalPerson> {
@@ -156,7 +156,7 @@ export class LegalPersonResolver {
     name: 'findLegalPersonInmediateChilds',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_childrens')
+  @PERMISSIONS('legal_person_childrens')
   findLegalPersonInmediateChilds(
     @Args('legalPersonId') legalPersonId: string,
   ): Promise<LegalPerson[]> {
@@ -166,7 +166,7 @@ export class LegalPersonResolver {
   //Get many legal people names by ids
   @Query(() => String)
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_list')
+  @PERMISSIONS('legal_person_list')
   async getManyLegalPeopleNames(
     @Args('ids', { type: () => [String] }) ids: string[],
   ): Promise<string> {
@@ -176,7 +176,7 @@ export class LegalPersonResolver {
 
   @Query(() => [LegalPersonEquipmentCountModel])
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_list')
+  @PERMISSIONS('legal_person_list')
   async legalPersonsWithEquipmentCount(
     @Args('ids', { type: () => [String], nullable: true }) ids?: string[],
     @Args('includeChilds', { nullable: true }) includeChilds?: boolean,
@@ -216,7 +216,7 @@ export class LegalPersonResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_delete')
+  @PERMISSIONS('legal_person_delete')
   async removeLegalPerson(
     @Args('ids', { type: () => [String] })
     input: string[],
@@ -228,7 +228,7 @@ export class LegalPersonResolver {
   //Retorna el hijo directo de Nacion desde la entidad dada.
   @Query(() => LegalPerson, { name: 'findDirectChildNacionFromBranch' })
   @UseGuards(PermissionsGuard)
-  @Permissions('legal_person_nation_childrens')
+  @PERMISSIONS('legal_person_nation_childrens')
   findDirectChildNacionFromBranch(
     @Args('id') id: string,
   ): Promise<LegalPerson> {

@@ -19,7 +19,7 @@ import { StructureDto } from './dto/structure.dto';
 import { Structure } from './entities/structure.entity';
 import { StructureService } from './structure.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Structure)
@@ -32,7 +32,7 @@ export class StructureResolver {
 
   @Mutation(() => Structure)
   @UseGuards(PermissionsGuard)
-  @Permissions('structure_create')
+  @PERMISSIONS('structure_create')
   createStructure(
     @Args('createStructureInput') createStructureInput: CreateStructureInput,
   ) {
@@ -43,7 +43,7 @@ export class StructureResolver {
     description: 'Listado de estructuras organizativas.',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('structure_list')
+  @PERMISSIONS('structure_list')
   async findAllStructures(
     @Args({ name: 'paginationDto' })
     pagination: PaginateDTO,
@@ -60,7 +60,7 @@ export class StructureResolver {
     description: 'Listado de estructuras organizativas acticas y eliminadas.',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('structure_list_with_deleted')
+  @PERMISSIONS('structure_list_with_deleted')
   async findAllWithDeletedStructures(
     @Args({ name: 'pagination' })
     pagination: PaginateDTO,
@@ -72,7 +72,7 @@ export class StructureResolver {
     description: 'Filtrar por el identificador único.',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('structure_one')
+  @PERMISSIONS('structure_one')
   async findOneStructure(
     @Args('searchFields') structureFindDto: StructureFindDto,
   ): Promise<Structure> {
@@ -88,7 +88,7 @@ export class StructureResolver {
     description: 'Filtrar por el identificador único.',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('structure_one_with_deleted')
+  @PERMISSIONS('structure_one_with_deleted')
   async findOneStructureWithDeleted(
     @Args('searchFields') structureFindDto: StructureFindDto,
   ): Promise<StructureDto> {
@@ -225,7 +225,7 @@ export class StructureResolver {
   //GetOrganizationIdByLegalPersonId
   @Query(() => String, { nullable: true })
   @UseGuards(PermissionsGuard)
-  @Permissions('structure_one')
+  @PERMISSIONS('structure_one')
   async organizationIdByLegalPerson(
     @Args('legalPersonId', { type: () => String }) legalPersonId: string,
   ): Promise<string | null> {

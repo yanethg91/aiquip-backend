@@ -9,7 +9,7 @@ import { Model126254Dto } from './dto/model-126254.dto';
 import { CreateModel126254Input } from './dto/create-model-126254.input';
 import { UpdateModel126254Input } from './dto/update-model-126254.input';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Model126254)
@@ -21,7 +21,7 @@ export class Model126254Resolver {
 
   @Query(() => Model126254PaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('model_125254_list')
+  @PERMISSIONS('model_125254_list')
   async getModel126254(
     @Args('paginateDto')
     pagination: PaginateDTO,
@@ -31,7 +31,7 @@ export class Model126254Resolver {
 
   @Query(() => Model126254)
   @UseGuards(PermissionsGuard)
-  @Permissions('model_125254_one')
+  @PERMISSIONS('model_125254_one')
   async findOneModel126254(
     @Args('id', { type: () => String })
     id: string,
@@ -41,7 +41,7 @@ export class Model126254Resolver {
 
   @Mutation(() => Model126254Dto)
   @UseGuards(PermissionsGuard)
-  @Permissions('model_125254_create')
+  @PERMISSIONS('model_125254_create')
   async createModel126254(
     @Args('createModel126254')
     model126254Input: CreateModel126254Input,
@@ -55,7 +55,7 @@ export class Model126254Resolver {
 
   @Mutation(() => Model126254Dto)
   @UseGuards(PermissionsGuard)
-  @Permissions('model_125254_update')
+  @PERMISSIONS('model_125254_update')
   async updateModel126254(
     @Args('updateModel126254')
     model126254Input: UpdateModel126254Input,
@@ -69,7 +69,7 @@ export class Model126254Resolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('model_125254_delete')
+  @PERMISSIONS('model_125254_delete')
   async removeModel126254(
     @Args('ids', { type: () => [String] })
     input: string[],

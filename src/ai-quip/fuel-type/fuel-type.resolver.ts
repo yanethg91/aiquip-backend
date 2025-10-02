@@ -9,7 +9,7 @@ import { FuelTypeDto } from './dto/fuel-type.dto';
 import { CreateFuelTypeInput } from './dto/create-fuel-type.input';
 import { UpdateFuelTypeInput } from './dto/update-fuel-type.input';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => FuelType)
@@ -21,7 +21,7 @@ export class FuelTypeResolver {
 
   @Query(() => FuelTypePaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('fuel_type_list')
+  @PERMISSIONS('fuel_type_list')
   async getFuelType(
     @Args('paginateDto')
     pagination: PaginateDTO,
@@ -31,7 +31,7 @@ export class FuelTypeResolver {
 
   @Query(() => FuelType)
   @UseGuards(PermissionsGuard)
-  @Permissions('fuel_type_one')
+  @PERMISSIONS('fuel_type_one')
   async findOneFuelType(
     @Args('id', { type: () => String })
     id: string,
@@ -41,7 +41,7 @@ export class FuelTypeResolver {
 
   @Mutation(() => FuelTypeDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('fuel_type_create')
+  @PERMISSIONS('fuel_type_create')
   async createFuelType(
     @Args('createFuelType')
     fuelTypeInput: CreateFuelTypeInput,
@@ -55,7 +55,7 @@ export class FuelTypeResolver {
 
   @Mutation(() => FuelTypeDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('fuel_type_update')
+  @PERMISSIONS('fuel_type_update')
   async updateFuelType(
     @Args('updateFuelType')
     fuelTypeInput: UpdateFuelTypeInput,
@@ -69,7 +69,7 @@ export class FuelTypeResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('fuel_type_delete')
+  @PERMISSIONS('fuel_type_delete')
   async removeFuelType(
     @Args('ids', { type: () => [String] })
     input: string[],

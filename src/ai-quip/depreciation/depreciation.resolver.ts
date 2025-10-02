@@ -16,7 +16,7 @@ import { LegalPersonService } from '../legal-person/legal-person.service';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Depreciation)
@@ -30,7 +30,7 @@ export class DepreciationResolver {
 
   @Query(() => DepreciationPaginationDtoOut, { name: 'getDepreciation' })
   @UseGuards(PermissionsGuard)
-  @Permissions('depreciation_list')
+  @PERMISSIONS('depreciation_list')
   async getDepreciation(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -42,7 +42,7 @@ export class DepreciationResolver {
     name: 'getDepreciationByLegalPersonIds',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('depreciation_list')
+  @PERMISSIONS('depreciation_list')
   async getDepreciationByLegalPersonIds(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
@@ -98,7 +98,7 @@ export class DepreciationResolver {
 
   @Query(() => Depreciation, { name: 'findOne' })
   @UseGuards(PermissionsGuard)
-  @Permissions('depreciation_list')
+  @PERMISSIONS('depreciation_list')
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -108,7 +108,7 @@ export class DepreciationResolver {
 
   @Query(() => Depreciation)
   @UseGuards(PermissionsGuard)
-  @Permissions('depreciation_list')
+  @PERMISSIONS('depreciation_list')
   // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
   async findOneByEquipmentId(
     @Args('equipmentId', { type: () => String }) equipmentId: string,
@@ -118,7 +118,7 @@ export class DepreciationResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('depreciation_create')
+  @PERMISSIONS('depreciation_create')
   async createDepreciation(
     @Args('createDepreciation')
     createDepreciation: CreateDepreciationInput,
@@ -128,7 +128,7 @@ export class DepreciationResolver {
 
   @Mutation(() => Boolean, { name: 'updateDepreciation' })
   @UseGuards(PermissionsGuard)
-  @Permissions('depreciation_update')
+  @PERMISSIONS('depreciation_update')
   async updateDepreciation(
     @Args('updateDepreciation')
     updateDepreciation: UpdateDepreciationInput,
@@ -138,7 +138,7 @@ export class DepreciationResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('depreciation_delete')
+  @PERMISSIONS('depreciation_delete')
   async removeDepreciation(
     @Args('ids', { type: () => [String] })
     input: string[],

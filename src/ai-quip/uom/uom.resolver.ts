@@ -9,7 +9,7 @@ import { UomDto } from './dto/uom.dto';
 import { ConverterDimensionInput } from './dto/converter-dimension.input';
 import { ConverterUomInput } from './dto/converter-uom.input';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Uom)
@@ -21,7 +21,7 @@ export class UomResolver {
 
   @Query(() => UomPaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('uom_list')
+  @PERMISSIONS('uom_list')
   async getUom(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -31,7 +31,7 @@ export class UomResolver {
 
   @Query(() => UomPaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('uom_list')
+  @PERMISSIONS('uom_list')
   async getUomByType(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('uomTypeId', { nullable: true }) uomTypeId?: string,
@@ -41,7 +41,7 @@ export class UomResolver {
 
   @Query(() => UomDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('uom_one')
+  @PERMISSIONS('uom_one')
   async getOneUom(
     @Args('id', { type: () => String })
     id: string,
@@ -51,7 +51,7 @@ export class UomResolver {
 
   @Query(() => Float, { name: 'convertTest' })
   @UseGuards(PermissionsGuard)
-  @Permissions('uom_convert')
+  @PERMISSIONS('uom_convert')
   async convertTest(
     @Args('coeficient', { type: () => Float }) coeficient: number,
     @Args('uomSource', { type: () => ConverterUomInput })

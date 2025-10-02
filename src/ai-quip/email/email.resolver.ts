@@ -5,7 +5,7 @@ import { Email } from './entities/email.entity';
 import { CreateEmailInput } from './dto/create-email.input';
 import { UpdateEmailInput } from './dto/update-email.input';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Email)
@@ -14,35 +14,35 @@ export class EmailResolver {
 
   @Mutation(() => Email)
   @UseGuards(PermissionsGuard)
-  @Permissions('email_create')
+  @PERMISSIONS('email_create')
   createEmail(@Args('createEmailInput') createEmailInput: CreateEmailInput) {
     return this.emailService.create(createEmailInput);
   }
 
   @Query(() => [Email], { name: 'email' })
   @UseGuards(PermissionsGuard)
-  @Permissions('email_list')
+  @PERMISSIONS('email_list')
   findAll() {
     return this.emailService.findAll();
   }
 
   @Query(() => Email, { name: 'email' })
   @UseGuards(PermissionsGuard)
-  @Permissions('email_list')
+  @PERMISSIONS('email_list')
   findOne(@Args('id', { type: () => Int }) id: number) {
     return this.emailService.findOne(id);
   }
 
   @Mutation(() => Email)
   @UseGuards(PermissionsGuard)
-  @Permissions('email_update')
+  @PERMISSIONS('email_update')
   updateEmail(@Args('updateEmailInput') updateEmailInput: UpdateEmailInput) {
     return this.emailService.update(updateEmailInput.id, updateEmailInput);
   }
 
   @Mutation(() => Email)
   @UseGuards(PermissionsGuard)
-  @Permissions('email_delete')
+  @PERMISSIONS('email_delete')
   removeEmail(@Args('id', { type: () => Int }) id: number) {
     return this.emailService.remove(id);
   }

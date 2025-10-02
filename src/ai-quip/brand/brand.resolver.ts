@@ -10,7 +10,7 @@ import { BrandDto } from './dto/brand.dto';
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 import { UseGuards } from '@nestjs/common';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 
 @Resolver(() => Brand)
 export class BrandResolver {
@@ -21,7 +21,7 @@ export class BrandResolver {
 
   @Query(() => BrandPaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('brand_list')
+  @PERMISSIONS('brand_list')
   async getBrand(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -31,7 +31,7 @@ export class BrandResolver {
 
   @Mutation(() => BrandDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('brand_create')
+  @PERMISSIONS('brand_create')
   async createBrand(
     @Args('createBrand')
     brandInput: CreateBrandInput,
@@ -45,7 +45,7 @@ export class BrandResolver {
 
   @Mutation(() => BrandDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('brand_update')
+  @PERMISSIONS('brand_update')
   async updateBrand(
     @Args('updateBrand')
     brandInput: UpdateBrandInput,
@@ -59,7 +59,7 @@ export class BrandResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('brand_delete')
+  @PERMISSIONS('brand_delete')
   async removeBrand(
     @Args('ids', { type: () => [String] })
     input: string[],

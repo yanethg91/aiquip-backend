@@ -9,7 +9,7 @@ import { PaginateDTO } from '@ai-package/nest-common';
 import { EquipmentGroupDto } from './dto/equipment-group.dto';
 import { EquipmentGroupPaginationDtoOut } from './dto/pagination-equipment-group.dto';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => EquipmentGroup)
@@ -21,7 +21,7 @@ export class EquipmentGroupResolver {
 
   @Query(() => EquipmentGroupPaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('equipment_group_list')
+  @PERMISSIONS('equipment_group_list')
   async getEquipmentGroup(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -36,7 +36,7 @@ export class EquipmentGroupResolver {
 
   @Mutation(() => EquipmentGroupDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('equipment_group_create')
+  @PERMISSIONS('equipment_group_create')
   async createEquipmentGroup(
     @Args('createEquipmentGroup')
     equipmentgroupInput: CreateEquipmentGroupInput,
@@ -50,7 +50,7 @@ export class EquipmentGroupResolver {
 
   @Mutation(() => EquipmentGroupDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('equipment_group_update')
+  @PERMISSIONS('equipment_group_update')
   async updateEquipmentGroup(
     @Args('updateEquipmentGroup')
     equipmentgroupInput: UpdateEquipmentGroupInput,
@@ -64,7 +64,7 @@ export class EquipmentGroupResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('equipment_group_delete')
+  @PERMISSIONS('equipment_group_delete')
   async removeEquipmentGroup(
     @Args('ids', { type: () => [String] })
     input: string[],

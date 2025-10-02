@@ -9,7 +9,7 @@ import { Mapper } from '@automapper/core';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => PersonPosition)
@@ -21,7 +21,7 @@ export class PersonPositionResolver {
 
   @Query(() => PersonPositionPaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('person_position_list')
+  @PERMISSIONS('person_position_list')
   async getPersonPosition(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -33,7 +33,7 @@ export class PersonPositionResolver {
     name: 'findAllPersonPositionPaginationWithDescendants',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('person_position_descendants')
+  @PERMISSIONS('person_position_descendants')
   async findAllWithDescendants(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('legalPersonId', { type: () => String }) legalPersonId: string,
@@ -51,7 +51,7 @@ export class PersonPositionResolver {
 
   @Mutation(() => PersonPositionDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('person_position_create')
+  @PERMISSIONS('person_position_create')
   async createPersonPosition(
     @Args('createPersonPosition')
     personpositionInput: CreatePersonPositionInput,
@@ -65,7 +65,7 @@ export class PersonPositionResolver {
 
   @Mutation(() => PersonPositionDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('person_position_update')
+  @PERMISSIONS('person_position_update')
   async updatePersonPosition(
     @Args('updatePersonPosition')
     personpositionInput: UpdatePersonPositionInput,
@@ -79,7 +79,7 @@ export class PersonPositionResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('person_position_delete')
+  @PERMISSIONS('person_position_delete')
   async removePersonPosition(
     @Args('ids', { type: () => [String] })
     input: string[],

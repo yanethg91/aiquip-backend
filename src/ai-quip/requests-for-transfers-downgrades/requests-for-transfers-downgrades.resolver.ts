@@ -12,7 +12,7 @@ import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 import { ApproveRequestForTransfersDowngradesInput } from './dto/approve-request-for-transfers-downgrades.input';
 import { DenyRequestForTransfersDowngradesInput } from './dto/deny-request-for-transfers-downgrades.input';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => RequestsForTransfersDowngradesDto)
@@ -25,7 +25,7 @@ export class RequestsForTransfersDowngradesResolver {
   //FindAll
   @Query(() => RequestsForTransfersDowngradesPaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_list')
+  @PERMISSIONS('request_for_transfer_downgrade_list')
   async getRequestsForTransfersDowngrades(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -36,7 +36,7 @@ export class RequestsForTransfersDowngradesResolver {
   //FindeOne
   @Query(() => RequestsForTransfersDowngradesDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_list')
+  @PERMISSIONS('request_for_transfer_downgrade_list')
   async getRequestForTransferDowngradeById(
     @Args('id', { type: () => String }) id: string,
   ): Promise<RequestsForTransfersDowngradesDto> {
@@ -52,7 +52,7 @@ export class RequestsForTransfersDowngradesResolver {
     name: 'findRequestForDowngradeStateById',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_by_state')
+  @PERMISSIONS('request_for_transfer_downgrade_by_state')
   async findRequestForDowngradeStateById(
     @Args('id', { type: () => String }) id: string,
   ) {
@@ -66,7 +66,7 @@ export class RequestsForTransfersDowngradesResolver {
 
   @Query(() => TechLowType, { name: 'findOneByTechLowName' })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_by_tech_low_name')
+  @PERMISSIONS('request_for_transfer_downgrade_by_tech_low_name')
   async findOneByTechLowName(
     @Args('name', { type: () => String }) name: string,
   ) {
@@ -78,7 +78,7 @@ export class RequestsForTransfersDowngradesResolver {
     name: 'createRequestForTransferDowngrade',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_create')
+  @PERMISSIONS('request_for_transfer_downgrade_create')
   createRequestForTransferDowngrade(
     @Args('createRequestForTransferDowngradeInput')
     createRequestForTransferDowngradeInput: CreateRequestsForTransfersDowngradesInput,
@@ -100,7 +100,7 @@ export class RequestsForTransfersDowngradesResolver {
     name: 'approveTransfersRequestForTransfersDowngrades',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_approve')
+  @PERMISSIONS('request_for_transfer_downgrade_approve')
   async approveTransfersRequestForTransfersDowngrades(
     @Args('requestForTransfersDowngrades', {
       type: () => ApproveRequestForTransfersDowngradesInput,
@@ -112,7 +112,7 @@ export class RequestsForTransfersDowngradesResolver {
 
   @Mutation(() => Boolean, { name: 'denyRequestForTransferDowngrades' })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_deny')
+  @PERMISSIONS('request_for_transfer_downgrade_deny')
   async denyRequestForTransferDowngrades(
     @Args('requestForTransfersDowngrades', {
       type: () => DenyRequestForTransfersDowngradesInput,
@@ -125,7 +125,7 @@ export class RequestsForTransfersDowngradesResolver {
   //Remove
   @Mutation(() => Boolean, { name: 'removeRequestsForTransfersDowngrades' })
   @UseGuards(PermissionsGuard)
-  @Permissions('request_for_transfer_downgrade_delete')
+  @PERMISSIONS('request_for_transfer_downgrade_delete')
   async removeRequestsForTransfersDowngrades(
     @Args('ids', { type: () => [String] })
     input: string[],

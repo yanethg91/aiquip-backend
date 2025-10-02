@@ -9,7 +9,7 @@ import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto'
 import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => DowngradeComponentState)
@@ -21,7 +21,7 @@ export class DowngradeComponentStateResolver {
 
   @Query(() => DowngradeComponentStatePaginationDtoOut)
   @UseGuards(PermissionsGuard)
-  @Permissions('downgrade_component_state_list')
+  @PERMISSIONS('downgrade_component_state_list')
   async getDowngradeComponentState(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -31,7 +31,7 @@ export class DowngradeComponentStateResolver {
 
   @Mutation(() => DowngradeComponentStateDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('downgrade_component_state_create')
+  @PERMISSIONS('downgrade_component_state_create')
   async createDowngradeComponentState(
     @Args('createDowngradeComponentState')
     downgradeComponentStateInput: CreateDowngradeComponentStateInput,
@@ -47,7 +47,7 @@ export class DowngradeComponentStateResolver {
 
   @Mutation(() => DowngradeComponentStateDto)
   @UseGuards(PermissionsGuard)
-  @Permissions('downgrade_component_state_update')
+  @PERMISSIONS('downgrade_component_state_update')
   async updateDowngradeComponentState(
     @Args('updateDowngradeComponentState')
     downgradeComponentStateInput: UpdateDowngradeComponentStateInput,
@@ -63,7 +63,7 @@ export class DowngradeComponentStateResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('downgrade_component_state_delete')
+  @PERMISSIONS('downgrade_component_state_delete')
   async removeDowngradeComponentState(
     @Args('ids', { type: () => [String] })
     input: string[],

@@ -7,7 +7,7 @@ import { UpdateWorkflowStatusInput } from './dto/update-workflow-status.input';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { PaginationWorkflowStatusDto } from './dto/pagination-workflow-status.dto';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
-import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
 import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => WorkflowStatus)
@@ -16,7 +16,7 @@ export class WorkflowStatusResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_create')
+  @PERMISSIONS('workflow_status_create')
   createWorkflowStatus(
     @Args('createWorkflowStatusInput')
     createWorkflowStatusInput: CreateWorkflowStatusInput,
@@ -26,7 +26,7 @@ export class WorkflowStatusResolver {
 
   @Query(() => [WorkflowStatus], { name: 'findAllWorkflowStatus' })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_create')
+  @PERMISSIONS('workflow_status_create')
   findAll(): Promise<WorkflowStatus[]> {
     return this.workflowStatusService.findAll();
   }
@@ -35,14 +35,14 @@ export class WorkflowStatusResolver {
     name: 'findAllPaginatedWorkflowStatus',
   })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_list')
+  @PERMISSIONS('workflow_status_list')
   async findAllPagination(@Args('paginationDto') pagination: PaginateDTO) {
     return await this.workflowStatusService.findAllPagination(pagination);
   }
 
   @Query(() => WorkflowStatus, { name: 'findOneWorkflowStatus' })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_one')
+  @PERMISSIONS('workflow_status_one')
   findOne(
     @Args('id', { type: () => String }) id: string,
   ): Promise<WorkflowStatus> {
@@ -51,7 +51,7 @@ export class WorkflowStatusResolver {
 
   @Query(() => WorkflowStatus, { name: 'findOneWorkflowStatusByTypeId' })
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_one')
+  @PERMISSIONS('workflow_status_one')
   findOneByTypeid(
     @Args('typeId', { type: () => Int }) typeId: number,
   ): Promise<WorkflowStatus> {
@@ -60,7 +60,7 @@ export class WorkflowStatusResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_update')
+  @PERMISSIONS('workflow_status_update')
   updateWorkflowStatus(
     @Args('updateWorkflowStatusInput')
     updateWorkflowStatusInput: UpdateWorkflowStatusInput,
@@ -70,7 +70,7 @@ export class WorkflowStatusResolver {
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
-  @Permissions('workflow_status_delete')
+  @PERMISSIONS('workflow_status_delete')
   removeWorkflowStatus(
     @Args('ids', { type: () => [String] }) ids: string[],
   ): Promise<boolean> {
