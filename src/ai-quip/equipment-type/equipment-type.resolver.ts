@@ -8,6 +8,9 @@ import { InjectMapper } from '@automapper/nestjs';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => EquipmentType)
 export class EquipmentTypeResolver {
@@ -17,6 +20,8 @@ export class EquipmentTypeResolver {
   ) {}
 
   @Query(() => EquipmentTypePaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_type_list')
   async getEquipmentType(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -30,11 +35,15 @@ export class EquipmentTypeResolver {
   //}
 
   @Query(() => String, { nullable: true })
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_type_code_name')
   getEquipmentTypeCodeByName(@Args('name') name: string): Promise<string> {
     return this.service.getEquipmentTypeCodeByName(name);
   }
 
   @Mutation(() => EquipmentTypeDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_type_create')
   async createEquipmentType(
     @Args('createEquipmentType')
     equipmenttypeInput: CreateEquipmentTypeInput,
@@ -47,6 +56,8 @@ export class EquipmentTypeResolver {
   }
 
   @Mutation(() => EquipmentTypeDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_type_update')
   async updateEquipmentType(
     @Args('updateEquipmentType')
     equipmenttypeInput: UpdateEquipmentTypeInput,
@@ -59,6 +70,8 @@ export class EquipmentTypeResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_type_delete')
   async removeEquipmentType(
     @Args('ids', { type: () => [String] })
     input: string[],

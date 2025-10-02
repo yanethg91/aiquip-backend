@@ -8,6 +8,9 @@ import { PaginateDTO } from '@ai-package/nest-common';
 import { TechnicalStatePaginationDtoOut } from './dto/pagination-techical-state.dto';
 import { TechnicalStateDto } from './dto/technical-states.dto';
 import { TechnicalStateService } from './technical-state.service';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => TechnicalState)
 export class TechnicalStateResolver {
@@ -17,6 +20,8 @@ export class TechnicalStateResolver {
   ) {}
 
   @Query(() => TechnicalStatePaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @Permissions('technical_state_list')
   async getTechnicalState(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -30,6 +35,8 @@ export class TechnicalStateResolver {
   //}
 
   @Mutation(() => TechnicalStateDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('technical_state_create')
   async createTechnicalState(
     @Args('createTechnicalState')
     technicalstateInput: CreateTechnicalStateInput,
@@ -42,6 +49,8 @@ export class TechnicalStateResolver {
   }
 
   @Mutation(() => TechnicalStateDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('technical_state_update')
   async updateTechnicalState(
     @Args('updateTechnicalState')
     technicalstateInput: UpdateTechnicalStateInput,
@@ -54,6 +63,8 @@ export class TechnicalStateResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @Permissions('technical_state_delete')
   async removeTechnicalState(
     @Args('ids', { type: () => [String] })
     input: string[],

@@ -8,6 +8,9 @@ import { InjectMapper } from '@automapper/nestjs';
 import { DowngradeComponentDto } from './dto/downgrade-component.dto';
 import { DowngradeComponentPaginationDtoOut } from './dto/pagination-downgrade-component.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => DowngradeComponent)
 export class DowngradeComponentResolver {
@@ -17,6 +20,8 @@ export class DowngradeComponentResolver {
   ) {}
 
   @Query(() => DowngradeComponentPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @Permissions('downgrade_component_list')
   async getDowngradeComponent(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -25,6 +30,8 @@ export class DowngradeComponentResolver {
   }
 
   @Mutation(() => DowngradeComponentDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('downgrade_component_create')
   async createDowngradeComponent(
     @Args('createDowngradeComponent')
     downgradeComponentInput: CreateDowngradeComponentInput,
@@ -37,6 +44,8 @@ export class DowngradeComponentResolver {
   }
 
   @Mutation(() => DowngradeComponentDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('downgrade_component_update')
   async updateDowngradeComponent(
     @Args('updateDowngradeComponent')
     downgradeComponentInput: UpdateDowngradeComponentInput,
@@ -49,6 +58,8 @@ export class DowngradeComponentResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @Permissions('downgrade_component_delete')
   async removeDowngradeComponent(
     @Args('ids', { type: () => [String] })
     input: string[],

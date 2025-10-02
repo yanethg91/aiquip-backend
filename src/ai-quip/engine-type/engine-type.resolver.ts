@@ -8,6 +8,9 @@ import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => EngineType)
 export class EngineTypeResolver {
@@ -17,6 +20,8 @@ export class EngineTypeResolver {
   ) {}
 
   @Query(() => EngineTypePaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @Permissions('engine_type_list')
   async getEngineType(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -30,6 +35,8 @@ export class EngineTypeResolver {
   //}
 
   @Mutation(() => EngineTypeDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('engine_type_create')
   async createEngineType(
     @Args('createEngineType')
     enginetypeInput: CreateEngineTypeInput,
@@ -42,6 +49,8 @@ export class EngineTypeResolver {
   }
 
   @Mutation(() => EngineTypeDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('engine_type_update')
   async updateEngineType(
     @Args('updateEngineType')
     enginetypeInput: UpdateEngineTypeInput,
@@ -54,6 +63,8 @@ export class EngineTypeResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @Permissions('engine_type_delete')
   async removeEngineType(
     @Args('ids', { type: () => [String] })
     input: string[],

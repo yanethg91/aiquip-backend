@@ -5,6 +5,9 @@ import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { UomTypePaginationDtoOut } from './dto/pagination-uom-type.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => UomType)
 export class UomTypeResolver {
@@ -14,6 +17,8 @@ export class UomTypeResolver {
   ) {}
 
   @Query(() => UomTypePaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @Permissions('uom_type_list')
   async getUomType(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -22,6 +27,8 @@ export class UomTypeResolver {
   }
 
   @Query(() => UomType)
+  @UseGuards(PermissionsGuard)
+  @Permissions('uom_type_one')
   async getOneUomType(
     @Args('id', { type: () => String })
     id: string,

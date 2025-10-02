@@ -8,6 +8,9 @@ import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
 import { EquipmentClassifierDto } from './dto/equipment-classifier.dto';
 import { EquipmentClassifierPaginationDtoOut } from './dto/paginate-equipment-classifier.dto';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Permissions } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => EquipmentClassifier)
 export class EquipmentClassifierResolver {
@@ -17,6 +20,8 @@ export class EquipmentClassifierResolver {
   ) {}
 
   @Query(() => EquipmentClassifierPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_classifier_list')
   async getEquipmentClassifier(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -25,6 +30,8 @@ export class EquipmentClassifierResolver {
   }
 
   @Query(() => EquipmentClassifier)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_classifier_one')
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -33,6 +40,8 @@ export class EquipmentClassifierResolver {
   }
 
   @Mutation(() => EquipmentClassifierDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_classifier_create')
   async createEquipmentClassifier(
     @Args('createEquipmentClassifier')
     classifierInput: CreateEquipmentClassifierInput,
@@ -45,6 +54,8 @@ export class EquipmentClassifierResolver {
   }
 
   @Mutation(() => EquipmentClassifierDto)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_classifier_update')
   async updateEquipmentClassifier(
     @Args('updateEquipmentClassifier')
     classifierInput: UpdateEquipmentClassifierInput,
@@ -57,6 +68,8 @@ export class EquipmentClassifierResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @Permissions('equipment_classifier_delete')
   async removeEquipmentClassifier(
     @Args('ids', { type: () => [String] })
     input: string[],

@@ -50,6 +50,8 @@ import { WorkflowStatusTransitionModule } from './ai-quip/workflow-status-transi
 import { TechLowTypeModule } from './ai-quip/tech-low-type/tech-low-type.module';
 import { CurrentSituationTempModule } from './ai-quip/current-situation-temp/current-situation-temp.module';
 import { ReportsModule } from './ai-quip/reports-module/reports.module';
+import { APP_GUARD } from '@nestjs/core';
+import { PermissionsGuard } from './config/security/guards/permissions.guard';
 
 @Module({
   imports: [
@@ -117,7 +119,13 @@ import { ReportsModule } from './ai-quip/reports-module/reports.module';
     CurrentSituationTempModule,
     ReportsModule,
   ],
-  providers: [DateScalar],
+  providers: [
+    DateScalar,
+    {
+      provide: APP_GUARD,
+      useClass: PermissionsGuard,
+    },
+  ],
 })
 export class AppModule {}
 //   implements NestModule {
