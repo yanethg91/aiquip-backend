@@ -8,6 +8,9 @@ import { InjectMapper } from '@automapper/nestjs';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { CurrentSituationDto } from './dto/current-situation.dto';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => CurrentSituation)
 export class CurrentSituationResolver {
@@ -17,6 +20,8 @@ export class CurrentSituationResolver {
   ) {}
 
   @Query(() => CurrentSituationPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('current_situation_list')
   async getCurrentSituation(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -30,6 +35,8 @@ export class CurrentSituationResolver {
   //}
 
   @Mutation(() => CurrentSituationDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('current_situation_create')
   async createCurrentSituation(
     @Args('createCurrentSituation')
     currentsituationInput: CreateCurrentSituationInput,
@@ -42,6 +49,8 @@ export class CurrentSituationResolver {
   }
 
   @Mutation(() => CurrentSituationDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('current_situation_update')
   async updateCurrentSituation(
     @Args('updateCurrentSituation')
     currentsituationInput: UpdateCurrentSituationInput,
@@ -54,6 +63,8 @@ export class CurrentSituationResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('current_situation_delete')
   async removeCurrentSituation(
     @Args('ids', { type: () => [String] })
     input: string[],

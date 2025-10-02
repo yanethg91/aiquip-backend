@@ -8,6 +8,9 @@ import { Mapper } from '@automapper/core';
 import { LegalPersonTypePaginationDtoOut } from './dto/pagination-legal-person-type.dto';
 import { LegalPersonTypeDto } from './dto/legal-person-type.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => LegalPersonType)
 export class LegalPersonTypeResolver {
@@ -17,6 +20,8 @@ export class LegalPersonTypeResolver {
   ) {}
 
   @Query(() => LegalPersonTypePaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_type_list')
   async getLegalPersonType(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -25,6 +30,8 @@ export class LegalPersonTypeResolver {
   }
 
   @Mutation(() => LegalPersonTypeDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_type_create')
   async createLegalPersonType(
     @Args('createLegalPersonType')
     legalPersonTypeInput: CreateLegalPersonTypeInput,
@@ -33,6 +40,8 @@ export class LegalPersonTypeResolver {
   }
 
   @Mutation(() => LegalPersonType)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_type_update')
   async updateLegalPersonType(
     @Args('updateLegalPersonType')
     legalPersonTypeInput: UpdateLegalPersonTypeInput,
@@ -41,6 +50,8 @@ export class LegalPersonTypeResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_type_delete')
   async removeLegalPersonType(
     @Args('ids', { type: () => [String] })
     input: string[],

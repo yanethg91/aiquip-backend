@@ -8,6 +8,9 @@ import { OperationPaginationDtoOut } from './dto/pagination-operation.dto';
 import { Operation } from './entities/operation.entity';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => OperationDto)
 export class OperationResolver {
@@ -17,6 +20,8 @@ export class OperationResolver {
   ) {}
 
   @Query(() => OperationPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('operation_list')
   async getOperations(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -25,6 +30,8 @@ export class OperationResolver {
   }
 
   @Mutation(() => OperationDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('operation_create')
   async createOperation(
     @Args('createOperationInput')
     createOperationInput: CreateOperationInput,
@@ -35,6 +42,8 @@ export class OperationResolver {
   }
 
   @Mutation(() => OperationDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('operation_update')
   async updateOperation(
     @Args('updateOperationInput')
     updateOperationInput: UpdateOperationInput,
@@ -45,6 +54,8 @@ export class OperationResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('operation_delete')
   async removeOperation(
     @Args('ids', { type: () => [String] })
     input: string[],

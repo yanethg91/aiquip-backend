@@ -8,6 +8,9 @@ import { InjectMapper } from '@automapper/nestjs';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { ModelDto } from './dto/model.dto';
 import { ModelPaginationDtoOut } from './dto/pagination-model.dto';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Model)
 export class ModelResolver {
@@ -17,6 +20,8 @@ export class ModelResolver {
   ) {}
 
   @Query(() => ModelPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('model_list')
   async getModel(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -30,11 +35,15 @@ export class ModelResolver {
   //}
 
   @Query(() => String, { nullable: true })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('model_code')
   getModelCodeByName(@Args('name') name: string): Promise<string> {
     return this.service.getModelCodeByName(name);
   }
 
   @Query(() => ModelPaginationDtoOut, { name: 'findAllByBrandId' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('model_by_brand')
   findAllByBrandId(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('brandId', { type: () => String }) brandId: string,
@@ -43,6 +52,8 @@ export class ModelResolver {
   }
 
   @Mutation(() => ModelDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('model_create')
   async createModel(
     @Args('createModel')
     modelInput: CreateModelInput,
@@ -55,6 +66,8 @@ export class ModelResolver {
   }
 
   @Mutation(() => ModelDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('model_update')
   async updateModel(
     @Args('updateModel')
     modelInput: UpdateModelInput,
@@ -67,6 +80,8 @@ export class ModelResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('model_delete')
   async removeModel(
     @Args('ids', { type: () => [String] })
     input: string[],

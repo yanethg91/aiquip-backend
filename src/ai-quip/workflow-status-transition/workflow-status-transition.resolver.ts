@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { WorkflowStatusTransitionService } from './workflow-status-transition.service';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
@@ -6,6 +7,9 @@ import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-statu
 import { ISelect, PaginateDTO } from '@ai-package/nest-common';
 import { PaginationWorkflowStatusTransitionDto } from './dto/pagination-workflow-status-transition.dto';
 import { CreateWorkflowStatusTransitionDto } from './dto/create-workflow-status-transition.dto';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => WorkflowStatusTransition)
 export class WorkflowStatusTransitionResolver {
@@ -16,6 +20,8 @@ export class WorkflowStatusTransitionResolver {
   @Mutation(() => Boolean, {
     name: 'createWorkflowStatusTransition',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('workflow_status_transition_create')
   createWorkflowStatusTransition(
     @Args('createWorkflowStatusTransitionInput')
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
@@ -28,6 +34,8 @@ export class WorkflowStatusTransitionResolver {
   @Mutation(() => CreateWorkflowStatusTransitionDto, {
     name: 'createWFSTransition',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('workflow_status_transition_create')
   create(
     @Args('createWorkflowStatusTransitionInput')
     createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput,
@@ -40,6 +48,8 @@ export class WorkflowStatusTransitionResolver {
   @Query(() => [WorkflowStatusTransition], {
     name: 'findAllWorkflowStatusTransitions',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('workflow_status_transition_list')
   findAll() {
     return this.workflowStatusTransitionService.findAll();
   }
@@ -47,6 +57,8 @@ export class WorkflowStatusTransitionResolver {
   @Query(() => PaginationWorkflowStatusTransitionDto, {
     name: 'findAllPaginatedWorkflowStatusTransitions',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('workflow_status_transition_list')
   findAllPagination(@Args('paginationDto') pagination: PaginateDTO) {
     const select: ISelect[] = [
       {
@@ -73,11 +85,15 @@ export class WorkflowStatusTransitionResolver {
   @Query(() => WorkflowStatusTransition, {
     name: 'findOneWorkflowStatusTransition',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('workflow_status_transition_one')
   findOne(@Args('id', { type: () => String }) id: string) {
     return this.workflowStatusTransitionService.findOne(id);
   }
 
   @Mutation(() => Boolean, { name: 'updateWorkflowStatusTransition' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('workflow_status_transition_update')
   updateWorkflowStatusTransition(
     @Args('updateWorkflowStatusTransitionInput')
     updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput,
@@ -88,6 +104,8 @@ export class WorkflowStatusTransitionResolver {
   }
 
   @Mutation(() => Boolean, { name: 'deleteWorkflowStatusTransitions' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('workflow_status_transition_delete')
   removeWorkflowStatusTransition(
     @Args('ids', { type: () => [String] }) ids: string[],
   ): Promise<boolean> {

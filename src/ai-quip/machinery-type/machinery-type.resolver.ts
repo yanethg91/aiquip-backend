@@ -8,6 +8,9 @@ import { PaginateDTO } from '@ai-package/nest-common';
 import { MachineryTypeDto } from './dto/machinery-type.dto';
 import { CreateMachineryTypeInput } from './dto/create-machinery-type.input';
 import { UpdateMachineryTypeInput } from './dto/update-machinery-type.input';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => MachineryType)
 export class MachineryTypeResolver {
@@ -17,6 +20,8 @@ export class MachineryTypeResolver {
   ) {}
 
   @Query(() => MachineryTypePaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('machinery_type_list')
   async getMachineryType(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -25,6 +30,8 @@ export class MachineryTypeResolver {
   }
 
   @Mutation(() => MachineryTypeDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('machinery_type_create')
   async createMachineryType(
     @Args('createMachineryType')
     machineryTypeInput: CreateMachineryTypeInput,
@@ -39,6 +46,8 @@ export class MachineryTypeResolver {
   }
 
   @Mutation(() => MachineryType)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('machinery_type_update')
   async updateMachineryType(
     @Args('updateMachineryType')
     machineryTypeInput: UpdateMachineryTypeInput,
@@ -53,6 +62,8 @@ export class MachineryTypeResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('machinery_type_delete')
   async removeMachineryType(
     @Args('ids', { type: () => [String] })
     input: string[],

@@ -5,6 +5,9 @@ import { Args, Query, Resolver } from '@nestjs/graphql';
 import { CountryService } from './country.service';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';
 import { Country } from './entities/country.entity';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Country)
 export class CountryResolver {
@@ -14,6 +17,8 @@ export class CountryResolver {
   ) {}
 
   @Query(() => CountryPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('country_list')
   async getCountry(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -22,6 +27,8 @@ export class CountryResolver {
   }
 
   @Query(() => Country)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('country_list')
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -30,6 +37,8 @@ export class CountryResolver {
   }
 
   @Query(() => String, { nullable: true })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('country_name')
   getCountryCodeByName(@Args('name') name: string): Promise<string> {
     return this.service.getCountryCodeByName(name);
   }
