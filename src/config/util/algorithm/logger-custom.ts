@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/explicit-function-return-type */
+/* eslint-disable @typescript-eslint/naming-convention */
 import { Logger } from '@nestjs/common';
 import { ILog } from '../../../common/interfaces/log.interface';
 import { LogLevelType } from '../../../common/types/log-level.type';
