@@ -239,8 +239,9 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
           if (!equipment || equipment.isBlocked) {
             continue;
           }
-          const multiplication =
-            depreciation.bookValue * depreciation.rateDepreciation;
+
+          const rateDepreciation = depreciation.rateDepreciation / 12 / 100;
+          const multiplication = depreciation.bookValue * rateDepreciation;
           const accumulatedDepreciation =
             depreciation.accumulatedDepreciation + multiplication;
           depreciation.accumulatedDepreciation = accumulatedDepreciation;

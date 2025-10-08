@@ -346,18 +346,20 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
     }
 
     const result = await query.getMany();
-    console.log('Resultados obtennidos: ', result);
+    console.log('Total de registros de la query original: ', result.length);
 
-    return await Pagination.paginate(
-      skip,
-      take,
-      searchFields,
-      sortField,
-      query,
-      orSearchFields,
-      select,
-      reports,
-    );
+    const total = await query.getCount();
+    const paginatedData = await query
+      .skip(pagination.skip)
+      .take(pagination.take)
+      .getMany();
+
+    const paginationResult: PaginateOutDTO<any> = {
+      count: total,
+      items: paginatedData,
+    };
+
+    return paginationResult;
   }
 
   async findAllTransferDischargeRequests(
@@ -410,16 +412,28 @@ export class LegalPersonService extends CrudServiceBase<LegalPerson> {
       query.where('legalPerson.id IN (:...ids)', { ids: legalPersonIds });
     }
 
-    return await Pagination.paginate(
-      skip,
-      take,
-      searchFields,
-      sortField,
-      query,
-      orSearchFields,
-      select,
-      reports,
-    );
+    const total = await query.getCount();
+    const paginatedData = await query
+      .skip(pagination.skip)
+      .take(pagination.take)
+      .getMany();
+
+    const paginationResult: PaginateOutDTO<any> = {
+      count: total,
+      items: paginatedData,
+    };
+    return paginationResult;
+
+    // return await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   query,
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
   }
 
   async findLegalPersonOrganismParent(
