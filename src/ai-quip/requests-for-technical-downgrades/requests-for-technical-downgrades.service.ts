@@ -1,13 +1,13 @@
+/* eslint-disable prefer-const */
 import { Inject, Injectable } from '@nestjs/common';
 import {
   CrudServiceBase,
   PaginateDTO,
-  Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { RequestsForTechnicalDowngrades } from './entities/requests-for-technical-downgrades.entity';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, Repository, SelectQueryBuilder } from 'typeorm';
 import { RequestsForTechnicalDowngradesPaginationDtoOut } from './dto/requests-for-technical-downgrades-pagination.dto';
 import { CreateRequestsForTechnicalDowngradesInput } from './dto/requests-for-technical-downgrades-create-input';
 import { WorkflowStatusTransition } from '../workflow-status-transition/entities/workflow-status-transition.entity';
@@ -53,21 +53,61 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
       select,
       reports,
     } = paginate;
-    return await Pagination.paginate(
-      skip,
-      take,
-      searchFields,
-      sortField,
-      this.connection
-        .getRepository(RequestsForTechnicalDowngrades)
-        .createQueryBuilder('requestsForTechnicalDowngrades')
-        .where('requestsForTechnicalDowngrades.isApproved = :approved', {
-          approved: false,
-        }),
-      orSearchFields,
-      select,
-      reports,
-    );
+
+    let query: SelectQueryBuilder<RequestsForTechnicalDowngrades>;
+    query = this.connection
+      .getRepository(RequestsForTechnicalDowngrades)
+      .createQueryBuilder('requestsForTechnicalDowngrades')
+      .leftJoinAndSelect('requestsForTechnicalDowngrades.madeBy', 'madeBy')
+      .leftJoinAndSelect(
+        'requestsForTechnicalDowngrades.approvedBy',
+        'approvedBy',
+      )
+      .leftJoinAndSelect('requestsForTechnicalDowngrades.state', 'state')
+      .leftJoinAndSelect(
+        'requestsForTechnicalDowngrades.equipment',
+        'equipment',
+      )
+      .leftJoinAndSelect('equipment.province', 'province')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .where(
+        'requestsForTechnicalDowngrades.isApproved = :approved OR requestsForTechnicalDowngrades.isApproved IS NULL',
+        { approved: null },
+      );
+
+    const total = await query.getCount();
+    const paginatedData = await query
+      .skip(paginate.skip)
+      .take(paginate.take)
+      .getMany();
+    const paginationResult: RequestsForTechnicalDowngradesPaginationDtoOut = {
+      count: total,
+      items: paginatedData,
+    };
+
+    return paginationResult;
+
+    // return await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   this.connection
+    //     .getRepository(RequestsForTechnicalDowngrades)
+    //     .createQueryBuilder('requestsForTechnicalDowngrades')
+    //     .where('requestsForTechnicalDowngrades.isApproved = :approved', {
+    //       approved: false,
+    //     }),
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
   }
 
   //Create
@@ -346,6 +386,7 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
     equipment.legalPerson = legalPerson;
     equipment.isDecommissioned = true;
     request.isApproved = true;
+    request.issuingLegalPerson = legalPerson;
 
     await this.connection.transaction(async (transactionManager) => {
       // Ejecutar ambas operaciones en la misma transacción

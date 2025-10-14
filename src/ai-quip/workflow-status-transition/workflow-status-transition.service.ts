@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateWorkflowStatusTransitionInput } from './dto/create-workflow-status-transition.input';
 import { UpdateWorkflowStatusTransitionInput } from './dto/update-workflow-status-transition.input';
