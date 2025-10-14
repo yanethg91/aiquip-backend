@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   CrudServiceBase,
   PaginateDTO,
@@ -53,112 +55,193 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       reports,
     } = paginate;
 
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('classifier.machineryType', 'machineryType')
+      .leftJoinAndSelect('equipment.province', 'province')
+      .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
+      .leftJoinAndSelect('equipmentEngine.uom', 'uom')
+      .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.uomPF', 'uomPF')
+      .leftJoinAndSelect('equipment.uomW', 'uomW')
+      .leftJoinAndSelect('equipment.uomWG', 'uomWG')
+      .where('equipment.isDecommissioned = :isDecommissioned', {
+        isDecommissioned: false,
+      });
+
+    const whereParams: any = {};
+
     if (legalPersonId) {
       const legalPersonIds = await this.getLegalPersonIdsFromStructureHierarchy(
         legalPersonId,
       );
 
-      const queryBuilder = this.connection
-        .getRepository(Equipment)
-        .createQueryBuilder('equipment')
-        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
-        .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
-        .leftJoinAndSelect('equipment.technicalState', 'technicalState')
-        .leftJoinAndSelect('equipment.classifier', 'classifier')
-        .leftJoinAndSelect('classifier.brand', 'brand')
-        .leftJoinAndSelect('classifier.model', 'model')
-        .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
-        .leftJoinAndSelect('classifier.country', 'country')
-        .leftJoinAndSelect('classifier.machineryType', 'machineryType')
-        .leftJoinAndSelect('equipment.province', 'province')
-        .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
-        .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
-        .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
-        .leftJoinAndSelect('equipmentEngine.uom', 'uom')
-        .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
-        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
-        .leftJoinAndSelect('equipment.depreciation', 'depreciation')
-        .leftJoinAndSelect('equipment.uomPF', 'uomPF')
-        .leftJoinAndSelect('equipment.uomW', 'uomW')
-        .leftJoinAndSelect('equipment.uomWG', 'uomWG')
-        .where('legalPerson.id IN (:...legalPersonIds)', { legalPersonIds })
-        .andWhere('equipment.isDecommissioned = :isDecommissioned', {
-          isDecommissioned: false,
-        });
-
-      const data = await queryBuilder
-        .skip(skip)
-        .take(take)
-        .orderBy('equipment.createdAt', 'DESC')
-        .getMany();
-
-      console.log('Resultados: ', data.length);
-      return {
-        count: data.length,
-        items: data,
-      };
-    } else {
-      const queryBuilder = this.connection
-        .getRepository(Equipment)
-        .createQueryBuilder('equipment')
-        .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
-        .leftJoinAndSelect('equipment.technicalState', 'technicalState')
-        .leftJoinAndSelect('equipment.classifier', 'classifier')
-        .leftJoinAndSelect('classifier.brand', 'brand')
-        .leftJoinAndSelect('classifier.model', 'model')
-        .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
-        .leftJoinAndSelect('classifier.country', 'country')
-        .leftJoinAndSelect('classifier.machineryType', 'machineryType')
-        .leftJoinAndSelect('equipment.province', 'province')
-        .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
-        .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
-        .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
-        .leftJoinAndSelect('equipmentEngine.uom', 'uom')
-        .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
-        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
-        .leftJoinAndSelect('equipment.depreciation', 'depreciation')
-        .leftJoinAndSelect('equipment.uomPF', 'uomPF')
-        .leftJoinAndSelect('equipment.uomW', 'uomW')
-        .leftJoinAndSelect('equipment.uomWG', 'uomWG')
-        .where('equipment.isDecommissioned = :isDecommissioned', {
-          isDecommissioned: false,
-        });
-
-      let data = await queryBuilder
-        .skip(skip)
-        .take(take)
-        .orderBy('equipment.createdAt', 'DESC')
-        .getMany();
-
-      if (searchFields.length > 0) {
-        data = await queryBuilder
-          .skip(skip)
-          .take(take)
-          .andWhere('equipment.inventary_number = :inventory', {
-            inventory: searchFields[0]['values'][0],
-          })
-          .orderBy('equipment.createdAt', 'DESC')
-          .getMany();
-      }
-
-      return {
-        count: data.length,
-        items: data,
-      };
-
-      // return await Pagination.paginate(
-      //   skip,
-      //   take,
-      //   searchFields,
-      //   sortField,
-      //   this.connection
-      //     .getRepository(Equipment)
-      //     .createQueryBuilder('equipment'),
-      //   orSearchFields,
-      //   select,
-      //   reports,
-      // );
+      queryBuilder.andWhere('legalPerson.id IN (:...legalPersonIds)');
+      whereParams.legalPersonIds = legalPersonIds;
     }
+
+    if (searchFields.length > 0) {
+      const name = searchFields[0]['field'];
+      const value = searchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :searchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.searchValue = value;
+    }
+
+    if (orSearchFields && orSearchFields.length > 0) {
+      const name = orSearchFields[0]['field'];
+      const value = orSearchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :orSearchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.orSearchValue = value;
+    }
+
+    queryBuilder.setParameters(whereParams);
+
+    const data = await queryBuilder
+      .skip(skip)
+      .take(take)
+      .orderBy('equipment.createdAt', 'DESC')
+      .getMany();
+
+    return {
+      count: data.length,
+      items: data,
+    };
+
+    // return await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   this.connection
+    //     .getRepository(Equipment)
+    //     .createQueryBuilder('equipment'),
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
+
+    // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
+    // const legalPersonAccess: string[] = legalPersonSubordinates(user.legalPerson);
+    // if (!select.some((s) => s.key === 'equipment.legalPerson'))
+    //   select.push({
+    //     key: 'equipment.legalPerson',
+    //     alias: 'legalPerson',
+    //   });
+    // searchFields.push({
+    //   field: 'legalPerson.id',
+    //   operation: AllowedOperation.IN,
+    //   values: legalPersonAccess,
+    // });
+  }
+
+  async findOnePagination(
+    paginate: PaginateDTO,
+    legalPersonId?: string,
+    // TODO(SECURITY): Este es el usuario inyectado por la seguridad
+    // user: User
+  ): Promise<EquipmentPaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields = [],
+      sortField,
+      orSearchFields,
+      select = [],
+      reports,
+    } = paginate;
+
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('classifier.machineryType', 'machineryType')
+      .leftJoinAndSelect('equipment.province', 'province')
+      .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
+      .leftJoinAndSelect('equipmentEngine.uom', 'uom')
+      .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.uomPF', 'uomPF')
+      .leftJoinAndSelect('equipment.uomW', 'uomW')
+      .leftJoinAndSelect('equipment.uomWG', 'uomWG')
+      .where('equipment.isDecommissioned = :isDecommissioned', {
+        isDecommissioned: false,
+      });
+
+    const whereParams: any = {};
+
+    if (legalPersonId) {
+      const legalPersonIds = await this.getLegalPersonIdsFromStructureHierarchy(
+        legalPersonId,
+      );
+
+      queryBuilder.andWhere('legalPerson.id IN (:...legalPersonIds)');
+      whereParams.legalPersonIds = legalPersonIds;
+    }
+
+    if (searchFields.length > 0) {
+      const name = searchFields[0]['field'];
+      const value = searchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :searchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.searchValue = value;
+    }
+
+    if (orSearchFields && orSearchFields.length > 0) {
+      const name = orSearchFields[0]['field'];
+      const value = orSearchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :orSearchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.orSearchValue = value;
+    }
+
+    queryBuilder.setParameters(whereParams);
+
+    const data = await queryBuilder
+      .skip(skip)
+      .take(take)
+      .orderBy('equipment.createdAt', 'DESC')
+      .getMany();
+
+    return {
+      count: data.length,
+      items: data,
+    };
+
+    // return await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   this.connection
+    //     .getRepository(Equipment)
+    //     .createQueryBuilder('equipment'),
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
 
     // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
     // const legalPersonAccess: string[] = legalPersonSubordinates(user.legalPerson);

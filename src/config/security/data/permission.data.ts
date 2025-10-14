@@ -183,6 +183,10 @@ export const PERMISSIONS: Permission[] = [
     humanName: 'Listar equipo',
   },
   {
+    name: 'equipment_one',
+    humanName: 'Buscar equipo',
+  },
+  {
     name: 'equipment_create',
     humanName: 'Crear equipo',
   },

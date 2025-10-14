@@ -2384,6 +2384,7 @@ type Query {
   getEquipmentTypeCodeByName(name: String!): String
   getEquipmentGroup(paginationDto: PaginateDTO!): EquipmentGroupPaginationDtoOut!
   getEquipment(paginationDto: PaginateDTO!, legalPersonId: String): EquipmentPaginationDtoOut!
+  getOneEquipment(paginationDto: PaginateDTO!, legalPersonId: String): EquipmentPaginationDtoOut!
   findAllEquipmentsByLegalPerson(paginationDto: PaginateDTO!, legalPersonIds: [String!]!, includeChilds: Boolean!): EquipmentPaginationDtoOut!
   getEquipmentsEmptyEngineSerialNumber(legalPersonIds: [String!]!, includeChildrens: Boolean!): [Equipment!]!
   getEquipmentsByEquipmentType(legalPersonIds: [String!]!): [Equipment!]!

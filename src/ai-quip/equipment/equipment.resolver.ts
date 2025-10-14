@@ -48,6 +48,23 @@ export class EquipmentResolver {
     );
   }
 
+  @Query(() => EquipmentPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_one')
+  async getOneEquipment(
+    @Args('paginationDto')
+    pagination: PaginateDTO,
+    @Args('legalPersonId', { type: () => String, nullable: true })
+    legalPersonId?: string,
+    // TODO(SECURITY): Este es el usuario inyectado por la seguridad
+    // @UserDecorator() user: User
+  ): Promise<EquipmentPaginationDtoOut> {
+    return await this.service.findOnePagination(
+      pagination,
+      legalPersonId, //user
+    );
+  }
+
   @Query(() => EquipmentPaginationDtoOut, {
     name: 'findAllEquipmentsByLegalPerson',
   })
