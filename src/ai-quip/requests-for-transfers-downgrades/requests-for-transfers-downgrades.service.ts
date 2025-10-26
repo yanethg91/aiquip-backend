@@ -1,11 +1,12 @@
+/* eslint-disable @typescript-eslint/explicit-function-return-type */
+/* eslint-disable prefer-const */
 import {
   CrudServiceBase,
   PaginateDTO,
-  Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, Repository, SelectQueryBuilder } from 'typeorm';
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
@@ -25,7 +26,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
   constructor(
     @Inject(DATA_CONNECTION) private connection: DataSource,
     @InjectRepository(WorkflowStatusTransition)
-    private readonly workflowStatusRepository: Repository<WorkflowStatusTransition>,
+    private readonly workflowStatusTransitionRepository: Repository<WorkflowStatusTransition>,
     @InjectRepository(TechLowType)
     private readonly techLowTypeRepository: Repository<TechLowType>,
     @InjectRepository(LegalPerson)
@@ -53,21 +54,60 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
       select,
       reports,
     } = paginate;
-    return await Pagination.paginate(
-      skip,
-      take,
-      searchFields,
-      sortField,
-      this.connection
-        .getRepository(RequestsForTransfersDowngrades)
-        .createQueryBuilder('requestsForTransfersDowngrades')
-        .where('requestsForTransfersDowngrades.isApproved = :approved', {
-          approved: false,
-        }),
-      orSearchFields,
-      select,
-      reports,
-    );
+
+    let query: SelectQueryBuilder<RequestsForTransfersDowngrades>;
+    query = this.connection
+      .getRepository(RequestsForTransfersDowngrades)
+      .createQueryBuilder('requestsForTransfersDowngrades')
+      .leftJoinAndSelect(
+        'requestsForTransfersDowngrades.downgradeType',
+        'downgradeType',
+      )
+      .leftJoinAndSelect('requestsForTransfersDowngrades.state', 'state')
+      .leftJoinAndSelect(
+        'requestsForTransfersDowngrades.equipment',
+        'equipment',
+      )
+      .leftJoinAndSelect(
+        'requestsForTransfersDowngrades.issuingLegalPerson',
+        'issuingLegalPerson',
+      )
+      .leftJoinAndSelect(
+        'requestsForTransfersDowngrades.receivingLegalPerson',
+        'receivingLegalPerson',
+      )
+      .where(
+        '(requestsForTransfersDowngrades.isApproved = :approved OR requestsForTransfersDowngrades.isApproved IS NULL)',
+        { approved: false },
+      );
+
+    const total = await query.getCount();
+    const paginatedData = await query
+      .skip(paginate.skip)
+      .take(paginate.take)
+      .getMany();
+    const paginationResult: RequestsForTransfersDowngradesPaginationDtoOut = {
+      count: total,
+      items: paginatedData,
+    };
+
+    return paginationResult;
+
+    // return await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   this.connection
+    //     .getRepository(RequestsForTransfersDowngrades)
+    //     .createQueryBuilder('requestsForTransfersDowngrades')
+    //     .where('requestsForTransfersDowngrades.isApproved = :approved', {
+    //       approved: false,
+    //     }),
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
   }
 
   //FindeOne
@@ -180,7 +220,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
       throw new Error(`TechLowType con ID ${techLowTypeId} no encontrado.`);
     }
 
-    const queryBuilder = this.workflowStatusRepository
+    const queryBuilder = this.workflowStatusTransitionRepository
       .createQueryBuilder('transition')
       .innerJoinAndSelect('transition.initialWorkflowStatus', 'initialStatus')
       .innerJoinAndSelect('transition.finalWorkflowStatus', 'finalStatus')
@@ -227,6 +267,7 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
                 'equipment',
                 'downgradeType',
                 'state',
+                'receivingLegalPerson',
                 'equipment.currentSituation',
               ],
             });
@@ -235,25 +276,23 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
 
       console.log('Solicitud de traslado: ', requestForTransferDowngrade);
 
-      const initialWorkflowStatus: WorkflowStatus =
+      let receivingLegalPerson: LegalPerson =
+        requestForTransferDowngrade.receivingLegalPerson;
+      let equipment: Equipment = requestForTransferDowngrade.equipment;
+
+      const currentWorkflowStatus: WorkflowStatus =
         requestForTransferDowngrade.state;
 
       const techLowType: TechLowType =
         requestForTransferDowngrade.downgradeType;
 
-      console.log(
-        'RequestForTransferDowngrades object: ',
-        requestForTransferDowngrade,
-      );
-
       const result = await this.isFinal(
-        initialWorkflowStatus.id,
+        currentWorkflowStatus.id,
         techLowType.id,
       );
 
       console.log('Resultado: ', result);
       if (!result.isFinal) {
-        console.log('No es último nodo de transición...');
         requestForTransferDowngrade.state =
           result.workflowStatusTransition.finalWorkflowStatus;
         await this.connection.transaction(async (transactionManager) => {
@@ -262,21 +301,26 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
             .save(requestForTransferDowngrade);
         });
       } else {
-        console.log('Es último nodo de transición...');
-
-        if (!legalPerson.equipments && legalPerson.equipments.length == 0) {
-          legalPerson.equipments = [];
+        if (
+          !receivingLegalPerson.equipments &&
+          receivingLegalPerson.equipments.length == 0
+        ) {
+          receivingLegalPerson.equipments = [];
         }
 
-        legalPerson.equipments.push(requestForTransferDowngrade.equipment);
+        receivingLegalPerson.equipments.push(
+          requestForTransferDowngrade.equipment,
+        );
         requestForTransferDowngrade.isApproved = true;
+        equipment.legalPerson = receivingLegalPerson;
 
-        requestForTransferDowngrade.equipment.legalPerson = legalPerson;
         await this.connection.transaction(async (transactionManager) => {
-          await transactionManager.getRepository(LegalPerson).save(legalPerson);
-          await transactionManager
-            .getRepository(Equipment)
-            .save(requestForTransferDowngrade.equipment);
+          await transactionManager.save(
+            RequestsForTransfersDowngrades,
+            requestForTransferDowngrade,
+          );
+          await transactionManager.save(LegalPerson, receivingLegalPerson);
+          await transactionManager.save(Equipment, equipment);
         });
       }
     }

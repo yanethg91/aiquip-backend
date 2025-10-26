@@ -325,6 +325,7 @@ export class Equipment extends CBaseEntity {
 
   @OneToMany(() => Depreciation, (d) => d.equipment, {
     cascade: true,
+    onDelete: 'CASCADE',
   })
   @Field(() => [Depreciation], {
     description: 'Depreciacion del Equipo',

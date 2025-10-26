@@ -132,11 +132,10 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     const {
       id,
       rateDepreciation,
-      accumulatedDepreciation,
-      equipmentId,
       initialValue,
-      residualValue,
       bookValue,
+      accumulatedDepreciation,
+      residualValue,
     } = updateDepreciationInput;
     const result: Depreciation = await this.connection.transaction(
       async (transactionManager) => {
@@ -152,46 +151,32 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
       result.rateDepreciation = rateDepreciation;
       result.initialValue = initialValue;
       result.bookValue = bookValue;
-
-      const multiplication = result.bookValue * result.rateDepreciation;
-      const accumulatedDepreciation =
-        result.accumulatedDepreciation + multiplication;
       result.accumulatedDepreciation = accumulatedDepreciation;
-
-      const residualValue = result.bookValue - result.accumulatedDepreciation;
       result.residualValue = Math.max(0, residualValue);
+
+      // const rate = result.rateDepreciation / 12 / 100;
+      // const multiplication = result.bookValue * rate;
+      // const accumulatedDepreciation =
+      //   result.accumulatedDepreciation + multiplication;
+      // result.accumulatedDepreciation = accumulatedDepreciation;
+
+      // const residualValue = result.bookValue - result.accumulatedDepreciation;
+      // result.residualValue = Math.max(0, residualValue);
 
       if (result.residualValue == 0) {
         equipment.isBlocked = true;
         result.accumulatedDepreciation = 0;
+      } else {
+        equipment.isBlocked = false;
       }
 
       await this.connection.transaction(async (manager) => {
-        await manager.getRepository(Depreciation).save(result);
-        await manager.getRepository(Equipment).save(equipment);
+        await manager.save(Depreciation, result);
+        await manager.save(Equipment, equipment);
       });
     }
 
     return true;
-    //   const depreciation = await transactionManager
-    //     .getRepository(Depreciation)
-    //     .findOneOrFail({
-    //       where: {
-    //         id: updateDepreciationInput.id,
-    //       },
-    //     });
-    //   if (depreciation.residualValue > 0) {
-    //     const equipment = await transactionManager
-    //       .getRepository(Equipment)
-    //       .findOneOrFail({
-    //         where: {
-    //           id: depreciation.equipmentId,
-    //         },
-    //       });
-    //     equipment.isBlocked = false;
-    //   }
-    //   reasign(updateDepreciationInput, depreciation, ['id']);
-    // });
   }
 
   async findByEquipmentId(equipmentId: string): Promise<Depreciation> {
@@ -240,8 +225,8 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
             continue;
           }
 
-          const multiplication =
-            depreciation.bookValue * depreciation.rateDepreciation;
+          const rateDepreciation = depreciation.rateDepreciation / 12 / 100;
+          const multiplication = depreciation.bookValue * rateDepreciation;
           const accumulatedDepreciation =
             depreciation.accumulatedDepreciation + multiplication;
           depreciation.accumulatedDepreciation = accumulatedDepreciation;

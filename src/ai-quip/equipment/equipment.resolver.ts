@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/explicit-function-return-type */
 import {
   AllowedOperation,
   ISelect,
@@ -17,6 +18,9 @@ import { Equipment } from './entities/equipment.entity';
 import { EquipmentService } from './equipment.service';
 import { LegalPersonService } from '../legal-person/legal-person.service';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Equipment)
 export class EquipmentResolver {
@@ -27,6 +31,8 @@ export class EquipmentResolver {
   ) {}
 
   @Query(() => EquipmentPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async getEquipment(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -42,9 +48,28 @@ export class EquipmentResolver {
     );
   }
 
+  @Query(() => EquipmentPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_one')
+  async getOneEquipment(
+    @Args('paginationDto')
+    pagination: PaginateDTO,
+    @Args('legalPersonId', { type: () => String, nullable: true })
+    legalPersonId?: string,
+    // TODO(SECURITY): Este es el usuario inyectado por la seguridad
+    // @UserDecorator() user: User
+  ): Promise<EquipmentPaginationDtoOut> {
+    return await this.service.findOnePagination(
+      pagination,
+      legalPersonId, //user
+    );
+  }
+
   @Query(() => EquipmentPaginationDtoOut, {
     name: 'findAllEquipmentsByLegalPerson',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async getEquipmentsByLegalPersons(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
@@ -103,6 +128,8 @@ export class EquipmentResolver {
   }
 
   @Query(() => [Equipment])
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async getEquipmentsEmptyEngineSerialNumber(
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
     @Args('includeChildrens') includeChildrens?: boolean,
@@ -143,6 +170,8 @@ export class EquipmentResolver {
 
   //Report406
   @Query(() => [Equipment])
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async getEquipmentsByEquipmentType(
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
   ): Promise<Equipment[]> {
@@ -154,6 +183,8 @@ export class EquipmentResolver {
 
   //Report-Equipments WithRepeated Inventary Number
   @Query(() => [Equipment])
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async getEquipmentsWithRepeatedInventoryNumber(
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
   ): Promise<Equipment[]> {
@@ -166,6 +197,8 @@ export class EquipmentResolver {
 
   //Report415
   @Query(() => [Equipment])
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async getEquipmentsReport415(
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
   ): Promise<Equipment[]> {
@@ -175,6 +208,8 @@ export class EquipmentResolver {
   }
 
   @Query(() => Equipment)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -183,6 +218,8 @@ export class EquipmentResolver {
   }
 
   @Query(() => Equipment, { name: 'findEquipmentById' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async findOneById(@Args('id', { type: () => String }) id: string) {
     const equipment = await this.service.findOneById(id);
     console.log(equipment);
@@ -190,6 +227,8 @@ export class EquipmentResolver {
   }
 
   @Query(() => Equipment, { name: 'findEquipmentByIdWithRelationships' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_list')
   async findOneByIdWithRelationships(
     @Args('id', { type: () => String }) id: string,
   ) {
@@ -197,6 +236,8 @@ export class EquipmentResolver {
   }
 
   @Mutation(() => EquipmentDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_create')
   async createEquipment(
     @Args('createEquipment')
     equipmentInput: CreateEquipmentInput,
@@ -226,6 +267,8 @@ export class EquipmentResolver {
   }
 
   @Mutation(() => EquipmentDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_update')
   async updateEquipment(
     @Args('updateEquipment')
     equipmentInput: UpdateEquipmentInput,
@@ -255,6 +298,8 @@ export class EquipmentResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('equipment_delete')
   async removeEquipment(
     @Args('ids', { type: () => [String] })
     input: string[],

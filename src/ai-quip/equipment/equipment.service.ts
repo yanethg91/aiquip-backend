@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   CrudServiceBase,
   PaginateDTO,
   ValidatorsCustom,
-  reasign,
+  //reasign,
 } from '@ai-package/nest-common';
 import {
   Inject,
@@ -25,6 +27,9 @@ import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
 import { Structure } from '../structure/entities/structure.entity';
 import { syncEquipment } from '../../config/util/utils';
 import { EquipmentOperation } from '../../config/util/enums';
+import { EquipmentWheel } from '../equipment-content/equipment-wheel/entities/equipment-wheel.entity';
+import { EquipmentBattery } from '../equipment-content/equipment-battery/entities/equipment-battery.entity';
+import { EquipmentEngine } from '../equipment-content/equipment-engine/entities/equipment-engine.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -53,112 +58,180 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       reports,
     } = paginate;
 
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('classifier.machineryType', 'machineryType')
+      .leftJoinAndSelect('equipment.province', 'province')
+      .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
+      .leftJoinAndSelect('equipmentEngine.uom', 'uom')
+      .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.uomPF', 'uomPF')
+      .leftJoinAndSelect('equipment.uomW', 'uomW')
+      .leftJoinAndSelect('equipment.uomWG', 'uomWG')
+      .where('equipment.isDecommissioned = :isDecommissioned', {
+        isDecommissioned: false,
+      });
+
+    const whereParams: any = {};
+
     if (legalPersonId) {
       const legalPersonIds = await this.getLegalPersonIdsFromStructureHierarchy(
         legalPersonId,
       );
 
-      const queryBuilder = this.connection
-        .getRepository(Equipment)
-        .createQueryBuilder('equipment')
-        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
-        .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
-        .leftJoinAndSelect('equipment.technicalState', 'technicalState')
-        .leftJoinAndSelect('equipment.classifier', 'classifier')
-        .leftJoinAndSelect('classifier.brand', 'brand')
-        .leftJoinAndSelect('classifier.model', 'model')
-        .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
-        .leftJoinAndSelect('classifier.country', 'country')
-        .leftJoinAndSelect('classifier.machineryType', 'machineryType')
-        .leftJoinAndSelect('equipment.province', 'province')
-        .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
-        .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
-        .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
-        .leftJoinAndSelect('equipmentEngine.uom', 'uom')
-        .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
-        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
-        .leftJoinAndSelect('equipment.depreciation', 'depreciation')
-        .leftJoinAndSelect('equipment.uomPF', 'uomPF')
-        .leftJoinAndSelect('equipment.uomW', 'uomW')
-        .leftJoinAndSelect('equipment.uomWG', 'uomWG')
-        .where('legalPerson.id IN (:...legalPersonIds)', { legalPersonIds })
-        .andWhere('equipment.isDecommissioned = :isDecommissioned', {
-          isDecommissioned: false,
-        });
-
-      const data = await queryBuilder
-        .skip(skip)
-        .take(take)
-        .orderBy('equipment.createdAt', 'DESC')
-        .getMany();
-
-      console.log('Resultados: ', data.length);
-      return {
-        count: data.length,
-        items: data,
-      };
-    } else {
-      const queryBuilder = this.connection
-        .getRepository(Equipment)
-        .createQueryBuilder('equipment')
-        .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
-        .leftJoinAndSelect('equipment.technicalState', 'technicalState')
-        .leftJoinAndSelect('equipment.classifier', 'classifier')
-        .leftJoinAndSelect('classifier.brand', 'brand')
-        .leftJoinAndSelect('classifier.model', 'model')
-        .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
-        .leftJoinAndSelect('classifier.country', 'country')
-        .leftJoinAndSelect('classifier.machineryType', 'machineryType')
-        .leftJoinAndSelect('equipment.province', 'province')
-        .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
-        .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
-        .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
-        .leftJoinAndSelect('equipmentEngine.uom', 'uom')
-        .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
-        .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
-        .leftJoinAndSelect('equipment.depreciation', 'depreciation')
-        .leftJoinAndSelect('equipment.uomPF', 'uomPF')
-        .leftJoinAndSelect('equipment.uomW', 'uomW')
-        .leftJoinAndSelect('equipment.uomWG', 'uomWG')
-        .where('equipment.isDecommissioned = :isDecommissioned', {
-          isDecommissioned: false,
-        });
-
-      let data = await queryBuilder
-        .skip(skip)
-        .take(take)
-        .orderBy('equipment.createdAt', 'DESC')
-        .getMany();
-
-      if (searchFields.length > 0) {
-        data = await queryBuilder
-          .skip(skip)
-          .take(take)
-          .andWhere('equipment.inventary_number = :inventory', {
-            inventory: searchFields[0]['values'][0],
-          })
-          .orderBy('equipment.createdAt', 'DESC')
-          .getMany();
-      }
-
-      return {
-        count: data.length,
-        items: data,
-      };
-
-      // return await Pagination.paginate(
-      //   skip,
-      //   take,
-      //   searchFields,
-      //   sortField,
-      //   this.connection
-      //     .getRepository(Equipment)
-      //     .createQueryBuilder('equipment'),
-      //   orSearchFields,
-      //   select,
-      //   reports,
-      // );
+      queryBuilder.andWhere('legalPerson.id IN (:...legalPersonIds)');
+      whereParams.legalPersonIds = legalPersonIds;
     }
+
+    if (searchFields.length > 0) {
+      const name = searchFields[0]['field'];
+      const value = searchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :searchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.searchValue = value;
+    }
+
+    if (orSearchFields && orSearchFields.length > 0) {
+      const name = orSearchFields[0]['field'];
+      const value = orSearchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :orSearchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.orSearchValue = value;
+    }
+
+    queryBuilder.setParameters(whereParams);
+
+    const data = await queryBuilder
+      .skip(skip)
+      .take(take)
+      .orderBy('equipment.createdAt', 'DESC')
+      .getMany();
+
+    return {
+      count: data.length,
+      items: data,
+    };
+
+    // return await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   this.connection
+    //     .getRepository(Equipment)
+    //     .createQueryBuilder('equipment'),
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
+
+    // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
+    // const legalPersonAccess: string[] = legalPersonSubordinates(user.legalPerson);
+    // if (!select.some((s) => s.key === 'equipment.legalPerson'))
+    //   select.push({
+    //     key: 'equipment.legalPerson',
+    //     alias: 'legalPerson',
+    //   });
+    // searchFields.push({
+    //   field: 'legalPerson.id',
+    //   operation: AllowedOperation.IN,
+    //   values: legalPersonAccess,
+    // });
+  }
+
+  async findOnePagination(
+    paginate: PaginateDTO,
+    legalPersonId?: string,
+    // TODO(SECURITY): Este es el usuario inyectado por la seguridad
+    // user: User
+  ): Promise<EquipmentPaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields = [],
+      sortField,
+      orSearchFields,
+      select = [],
+      reports,
+    } = paginate;
+
+    const queryBuilder = this.connection
+      .getRepository(Equipment)
+      .createQueryBuilder('equipment')
+      .leftJoinAndSelect('equipment.currentSituation', 'currentSituation')
+      .leftJoinAndSelect('equipment.technicalState', 'technicalState')
+      .leftJoinAndSelect('equipment.classifier', 'classifier')
+      .leftJoinAndSelect('classifier.brand', 'brand')
+      .leftJoinAndSelect('classifier.model', 'model')
+      .leftJoinAndSelect('classifier.equipmentType', 'equipmentType')
+      .leftJoinAndSelect('classifier.country', 'country')
+      .leftJoinAndSelect('classifier.machineryType', 'machineryType')
+      .leftJoinAndSelect('equipment.province', 'province')
+      .leftJoinAndSelect('equipment.equipmentBattery', 'equipmentBattery')
+      .leftJoinAndSelect('equipment.equipmentEngine', 'equipmentEngine')
+      .leftJoinAndSelect('equipmentEngine.engineType', 'engineType')
+      .leftJoinAndSelect('equipmentEngine.uom', 'uom')
+      .leftJoinAndSelect('equipment.equipmentWheel', 'equipmentWheel')
+      .leftJoinAndSelect('equipment.legalPerson', 'legalPerson')
+      .leftJoinAndSelect('equipment.depreciation', 'depreciation')
+      .leftJoinAndSelect('equipment.uomPF', 'uomPF')
+      .leftJoinAndSelect('equipment.uomW', 'uomW')
+      .leftJoinAndSelect('equipment.uomWG', 'uomWG')
+      .where('equipment.isDecommissioned = :isDecommissioned', {
+        isDecommissioned: false,
+      });
+
+    const whereParams: any = {};
+
+    if (legalPersonId) {
+      const legalPersonIds = await this.getLegalPersonIdsFromStructureHierarchy(
+        legalPersonId,
+      );
+
+      queryBuilder.andWhere('legalPerson.id IN (:...legalPersonIds)');
+      whereParams.legalPersonIds = legalPersonIds;
+    }
+
+    if (searchFields.length > 0) {
+      const name = searchFields[0]['field'];
+      const value = searchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :searchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.searchValue = value;
+    }
+
+    if (orSearchFields && orSearchFields.length > 0) {
+      const name = orSearchFields[0]['field'];
+      const value = orSearchFields[0]['values'][0];
+      const queryAndWhere = `${name} = :orSearchValue`;
+      queryBuilder.andWhere(queryAndWhere);
+      whereParams.orSearchValue = value;
+    }
+
+    queryBuilder.setParameters(whereParams);
+
+    const data = await queryBuilder
+      .skip(skip)
+      .take(take)
+      .orderBy('equipment.createdAt', 'DESC')
+      .getMany();
+
+    return {
+      count: data.length,
+      items: data,
+    };
 
     // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
     // const legalPersonAccess: string[] = legalPersonSubordinates(user.legalPerson);
@@ -447,46 +520,115 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     equipmentBattery: CreateEquipmentBatteryInput[],
     equipmentEngine: CreateEquipmentEngineInput[],
   ): Promise<Equipment> {
+    console.log('Datos a actualizar: ', updateEquipment);
+
     return await this.connection.transaction(async (transactionManager) => {
-      const equipmentOnDB = await transactionManager
-        .getRepository(Equipment)
-        .findOneOrFail({
-          where: {
-            id: updateEquipment.id,
-          },
-          loadRelationIds: true,
-        });
+      // const equipmentOnDB = await transactionManager
+      //   .getRepository(Equipment)
+      //   .findOneOrFail({
+      //     where: {
+      //       id: updateEquipment.id,
+      //     },
+      //     relations: [
+      //       'depreciation',
+      //       'equipmentWheel',
+      //       'equipmentBattery',
+      //       'equipmentEngine',
+      //     ],
+      //   });
 
-      reasign(updateEquipment, equipmentOnDB, ['id']);
+      // reasign(updateEquipment, equipmentOnDB, ['id']);
 
-      // Delete OLD content
-      equipmentOnDB.equipmentWheel.length > 0 &&
-        (await this.wheelService.remove(
-          [...equipmentOnDB.equipmentWheel.map((data) => data.id)],
-          transactionManager,
-        ));
-      equipmentOnDB.equipmentBattery.length > 0 &&
-        (await this.batteryService.remove(
-          [...equipmentOnDB.equipmentBattery.map((data) => data.id)],
-          transactionManager,
-        ));
-      equipmentOnDB.equipmentEngine.length > 0 &&
-        (await this.engineService.remove(
-          [...equipmentOnDB.equipmentEngine.map((data) => data.id)],
-          transactionManager,
-        ));
+      // // Delete OLD content
+      // equipmentOnDB.equipmentWheel.length > 0 &&
+      //   (await this.wheelService.remove(
+      //     [...equipmentOnDB.equipmentWheel.map((data) => data.id)],
+      //     transactionManager,
+      //   ));
+      // equipmentOnDB.equipmentBattery.length > 0 &&
+      //   (await this.batteryService.remove(
+      //     [...equipmentOnDB.equipmentBattery.map((data) => data.id)],
+      //     transactionManager,
+      //   ));
+      // equipmentOnDB.equipmentEngine.length > 0 &&
+      //   (await this.engineService.remove(
+      //     [...equipmentOnDB.equipmentEngine.map((data) => data.id)],
+      //     transactionManager,
+      //   ));
 
-      const data = {
-        entity: equipmentOnDB,
-      };
-      await syncEquipment(data, EquipmentOperation.NEW);
+      // const data = {
+      //   entity: equipmentOnDB,
+      // };
+      // await syncEquipment(data, EquipmentOperation.UPDATE);
 
-      return await transactionManager.getRepository(Equipment).save({
-        ...equipmentOnDB,
-        equipmentWheel: equipmentWheel,
-        equipmentBattery: equipmentBattery,
-        equipmentEngine: equipmentEngine,
+      // return await transactionManager.getRepository(Equipment).save({
+      //   ...equipmentOnDB,
+      //   equipmentWheel: equipmentWheel,
+      //   equipmentBattery: equipmentBattery,
+      //   equipmentEngine: equipmentEngine,
+      // });
+
+      // 1. Actualizar solo los campos básicos del equipo primero
+      const equipmentRepo = transactionManager.getRepository(Equipment);
+
+      await equipmentRepo.update(updateEquipment.id, {
+        ...updateEquipment,
+        // Excluir relaciones
+        equipmentWheel: undefined,
+        equipmentBattery: undefined,
+        equipmentEngine: undefined,
+        depreciation: undefined,
       });
+
+      // 2. Eliminar relaciones existentes
+      await transactionManager.delete(EquipmentWheel, {
+        equipment: { id: updateEquipment.id },
+      });
+      await transactionManager.delete(EquipmentBattery, {
+        equipment: { id: updateEquipment.id },
+      });
+      await transactionManager.delete(EquipmentEngine, {
+        equipment: { id: updateEquipment.id },
+      });
+
+      // 3. Crear nuevas relaciones
+      const newWheels = equipmentWheel.map((wheel) =>
+        equipmentRepo.manager.getRepository(EquipmentWheel).create({
+          ...wheel,
+          equipment: { id: updateEquipment.id } as Equipment,
+        }),
+      );
+
+      const newBatteries = equipmentBattery.map((battery) =>
+        equipmentRepo.manager.getRepository(EquipmentBattery).create({
+          ...battery,
+          equipment: { id: updateEquipment.id } as Equipment,
+        }),
+      );
+
+      const newEngines = equipmentEngine.map((engine) =>
+        equipmentRepo.manager.getRepository(EquipmentEngine).create({
+          ...engine,
+          equipment: { id: updateEquipment.id } as Equipment,
+        }),
+      );
+
+      await transactionManager.save(EquipmentWheel, newWheels);
+      await transactionManager.save(EquipmentBattery, newBatteries);
+      await transactionManager.save(EquipmentEngine, newEngines);
+
+      // 4. Recuperar el equipo actualizado con relaciones
+      const updatedEquipment = await equipmentRepo.findOneOrFail({
+        where: { id: updateEquipment.id },
+        relations: [
+          'equipmentWheel',
+          'equipmentBattery',
+          'equipmentEngine',
+          'depreciation',
+        ],
+      });
+
+      return updatedEquipment;
     });
   }
 

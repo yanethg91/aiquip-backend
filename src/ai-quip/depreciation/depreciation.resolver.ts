@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { DepreciationService } from './depreciation.service';
 import { Depreciation } from './entities/depreciation.entity';
@@ -14,6 +15,9 @@ import { EquipmentService } from '../equipment/equipment.service';
 import { LegalPersonService } from '../legal-person/legal-person.service';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => Depreciation)
 export class DepreciationResolver {
@@ -25,6 +29,8 @@ export class DepreciationResolver {
   ) {}
 
   @Query(() => DepreciationPaginationDtoOut, { name: 'getDepreciation' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('depreciation_list')
   async getDepreciation(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -35,6 +41,8 @@ export class DepreciationResolver {
   @Query(() => DepreciationPaginationDtoOut, {
     name: 'getDepreciationByLegalPersonIds',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('depreciation_list')
   async getDepreciationByLegalPersonIds(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('legalPersonIds', { type: () => [String] }) legalPersonIds?: string[],
@@ -89,6 +97,8 @@ export class DepreciationResolver {
   }
 
   @Query(() => Depreciation, { name: 'findOne' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('depreciation_list')
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -97,6 +107,8 @@ export class DepreciationResolver {
   }
 
   @Query(() => Depreciation)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('depreciation_list')
   // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
   async findOneByEquipmentId(
     @Args('equipmentId', { type: () => String }) equipmentId: string,
@@ -105,22 +117,18 @@ export class DepreciationResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('depreciation_create')
   async createDepreciation(
     @Args('createDepreciation')
     createDepreciation: CreateDepreciationInput,
   ): Promise<boolean> {
-    /*
-    return this.mapper.map(
-      await this.service.createDepreciation(createDepreciation),
-      Depreciation,
-      DepreciationDto,
-    );
-    */
-    console.log(createDepreciation);
     return await this.service.createDepreciation(createDepreciation);
   }
 
   @Mutation(() => Boolean, { name: 'updateDepreciation' })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('depreciation_update')
   async updateDepreciation(
     @Args('updateDepreciation')
     updateDepreciation: UpdateDepreciationInput,
@@ -129,6 +137,8 @@ export class DepreciationResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('depreciation_delete')
   async removeDepreciation(
     @Args('ids', { type: () => [String] })
     input: string[],
