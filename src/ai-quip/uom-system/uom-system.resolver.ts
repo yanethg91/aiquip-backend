@@ -6,6 +6,9 @@ import { Mapper } from '@automapper/core';
 import { UomSystemPaginationDtoOut } from './dto/pagination-uom-system.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { UomSystemDto } from './dto/uom-system.dto';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => UomSystem)
 export class UomSystemResolver {
@@ -15,6 +18,8 @@ export class UomSystemResolver {
   ) {}
 
   @Query(() => UomSystemPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('uom_system_list')
   async getUomSystem(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -23,6 +28,8 @@ export class UomSystemResolver {
   }
 
   @Query(() => UomSystemDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('uom_system_one')
   async findOne(
     @Args('id', { type: () => String })
     id: string,
@@ -31,6 +38,8 @@ export class UomSystemResolver {
   }
 
   @Query(() => UomSystem)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('uom_system_one')
   async getOneUomSystem(
     @Args('id', { type: () => String })
     id: string,

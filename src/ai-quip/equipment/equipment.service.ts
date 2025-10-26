@@ -233,6 +233,19 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       items: data,
     };
 
+    // return await Pagination.paginate(
+    //   skip,
+    //   take,
+    //   searchFields,
+    //   sortField,
+    //   this.connection
+    //     .getRepository(Equipment)
+    //     .createQueryBuilder('equipment'),
+    //   orSearchFields,
+    //   select,
+    //   reports,
+    // );
+
     // TODO(SECURITY): Acá se debe llamar al método que dado el legalPerson de usuario devuelva un array de legalPerson
     // const legalPersonAccess: string[] = legalPersonSubordinates(user.legalPerson);
     // if (!select.some((s) => s.key === 'equipment.legalPerson'))

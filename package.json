@@ -98,6 +98,7 @@
   "resolutions": {
     "@types/mime": "3.0.4"
   },
+  "resolutions":{"@types/mime":"3.0.4"},
   "jest": {
     "moduleFileExtensions": [
       "js",

@@ -8,6 +8,9 @@ import { InjectMapper } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => PersonPosition)
 export class PersonPositionResolver {
@@ -17,6 +20,8 @@ export class PersonPositionResolver {
   ) {}
 
   @Query(() => PersonPositionPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('person_position_list')
   async getPersonPosition(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -27,6 +32,8 @@ export class PersonPositionResolver {
   @Query(() => PersonPositionPaginationDtoOut, {
     name: 'findAllPersonPositionPaginationWithDescendants',
   })
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('person_position_descendants')
   async findAllWithDescendants(
     @Args('paginationDto') pagination: PaginateDTO,
     @Args('legalPersonId', { type: () => String }) legalPersonId: string,
@@ -43,6 +50,8 @@ export class PersonPositionResolver {
   //}
 
   @Mutation(() => PersonPositionDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('person_position_create')
   async createPersonPosition(
     @Args('createPersonPosition')
     personpositionInput: CreatePersonPositionInput,
@@ -55,6 +64,8 @@ export class PersonPositionResolver {
   }
 
   @Mutation(() => PersonPositionDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('person_position_update')
   async updatePersonPosition(
     @Args('updatePersonPosition')
     personpositionInput: UpdatePersonPositionInput,
@@ -67,6 +78,8 @@ export class PersonPositionResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('person_position_delete')
   async removePersonPosition(
     @Args('ids', { type: () => [String] })
     input: string[],

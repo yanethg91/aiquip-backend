@@ -8,6 +8,9 @@ import { Mapper } from '@automapper/core';
 import { LegalPersonRegistryPaginationDtoOut } from './dto/pagination-legal-person-registry.dto';
 import { LegalPersonRegistryDto } from './dto/legal-person-registry.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { PERMISSIONS } from '../../config/security/decorators/permissions.decorator';
+import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => LegalPersonRegistry)
 export class LegalPersonRegistryResolver {
@@ -17,6 +20,8 @@ export class LegalPersonRegistryResolver {
   ) {}
 
   @Query(() => LegalPersonRegistryPaginationDtoOut)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_registry_list')
   async getLegalPersonRegistry(
     @Args('paginationDto')
     pagination: PaginateDTO,
@@ -26,6 +31,8 @@ export class LegalPersonRegistryResolver {
   }
 
   @Mutation(() => LegalPersonRegistryDto)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_registry_create')
   async createLegalPersonRegistry(
     @Args('createLegalPersonRegistry')
     legalPersonRegistryInput: CreateLegalPersonRegistryInput,
@@ -36,6 +43,8 @@ export class LegalPersonRegistryResolver {
   }
 
   @Mutation(() => LegalPersonRegistry)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_registry_update')
   async updateLegalPersonRegistry(
     @Args('updateLegalPersonRegistry')
     legalPersonRegistryInput: UpdateLegalPersonRegistryInput,
@@ -46,6 +55,8 @@ export class LegalPersonRegistryResolver {
   }
 
   @Mutation(() => Boolean)
+  @UseGuards(PermissionsGuard)
+  @PERMISSIONS('legal_person_registry_delete')
   async removeLegalPersonRegistry(
     @Args('ids', { type: () => [String] })
     input: string[],
