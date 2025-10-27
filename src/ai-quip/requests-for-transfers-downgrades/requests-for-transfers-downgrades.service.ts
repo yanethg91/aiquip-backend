@@ -313,10 +313,12 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
           requestForTransferDowngrade.receivingLegalPerson;
 
         await this.connection.transaction(async (transactionManager) => {
-          await transactionManager.getRepository(LegalPerson).save(legalPerson);
-          await transactionManager
-            .getRepository(Equipment)
-            .save(requestForTransferDowngrade.equipment);
+          await transactionManager.save(
+            RequestsForTransfersDowngrades,
+            requestForTransferDowngrade,
+          );
+          await transactionManager.save(LegalPerson, receivingLegalPerson);
+          await transactionManager.save(Equipment, equipment);
         });
       }
     }

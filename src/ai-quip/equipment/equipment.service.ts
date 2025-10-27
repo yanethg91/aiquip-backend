@@ -4,7 +4,7 @@ import {
   CrudServiceBase,
   PaginateDTO,
   ValidatorsCustom,
-  reasign,
+  //reasign,
 } from '@ai-package/nest-common';
 import {
   Inject,
@@ -27,6 +27,9 @@ import { IEquipmentFilterInterface } from './dto/equipment-filter.interface';
 import { Structure } from '../structure/entities/structure.entity';
 import { syncEquipment } from '../../config/util/utils';
 import { EquipmentOperation } from '../../config/util/enums';
+import { EquipmentWheel } from '../equipment-content/equipment-wheel/entities/equipment-wheel.entity';
+import { EquipmentBattery } from '../equipment-content/equipment-battery/entities/equipment-battery.entity';
+import { EquipmentEngine } from '../equipment-content/equipment-engine/entities/equipment-engine.entity';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
@@ -530,46 +533,115 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
     equipmentBattery: CreateEquipmentBatteryInput[],
     equipmentEngine: CreateEquipmentEngineInput[],
   ): Promise<Equipment> {
+    console.log('Datos a actualizar: ', updateEquipment);
+
     return await this.connection.transaction(async (transactionManager) => {
-      const equipmentOnDB = await transactionManager
-        .getRepository(Equipment)
-        .findOneOrFail({
-          where: {
-            id: updateEquipment.id,
-          },
-          loadRelationIds: true,
-        });
+      // const equipmentOnDB = await transactionManager
+      //   .getRepository(Equipment)
+      //   .findOneOrFail({
+      //     where: {
+      //       id: updateEquipment.id,
+      //     },
+      //     relations: [
+      //       'depreciation',
+      //       'equipmentWheel',
+      //       'equipmentBattery',
+      //       'equipmentEngine',
+      //     ],
+      //   });
 
-      reasign(updateEquipment, equipmentOnDB, ['id']);
+      // reasign(updateEquipment, equipmentOnDB, ['id']);
 
-      // Delete OLD content
-      equipmentOnDB.equipmentWheel.length > 0 &&
-        (await this.wheelService.remove(
-          [...equipmentOnDB.equipmentWheel.map((data) => data.id)],
-          transactionManager,
-        ));
-      equipmentOnDB.equipmentBattery.length > 0 &&
-        (await this.batteryService.remove(
-          [...equipmentOnDB.equipmentBattery.map((data) => data.id)],
-          transactionManager,
-        ));
-      equipmentOnDB.equipmentEngine.length > 0 &&
-        (await this.engineService.remove(
-          [...equipmentOnDB.equipmentEngine.map((data) => data.id)],
-          transactionManager,
-        ));
+      // // Delete OLD content
+      // equipmentOnDB.equipmentWheel.length > 0 &&
+      //   (await this.wheelService.remove(
+      //     [...equipmentOnDB.equipmentWheel.map((data) => data.id)],
+      //     transactionManager,
+      //   ));
+      // equipmentOnDB.equipmentBattery.length > 0 &&
+      //   (await this.batteryService.remove(
+      //     [...equipmentOnDB.equipmentBattery.map((data) => data.id)],
+      //     transactionManager,
+      //   ));
+      // equipmentOnDB.equipmentEngine.length > 0 &&
+      //   (await this.engineService.remove(
+      //     [...equipmentOnDB.equipmentEngine.map((data) => data.id)],
+      //     transactionManager,
+      //   ));
 
-      const data = {
-        entity: equipmentOnDB,
-      };
-      await syncEquipment(data, EquipmentOperation.NEW);
+      // const data = {
+      //   entity: equipmentOnDB,
+      // };
+      // await syncEquipment(data, EquipmentOperation.UPDATE);
 
-      return await transactionManager.getRepository(Equipment).save({
-        ...equipmentOnDB,
-        equipmentWheel: equipmentWheel,
-        equipmentBattery: equipmentBattery,
-        equipmentEngine: equipmentEngine,
+      // return await transactionManager.getRepository(Equipment).save({
+      //   ...equipmentOnDB,
+      //   equipmentWheel: equipmentWheel,
+      //   equipmentBattery: equipmentBattery,
+      //   equipmentEngine: equipmentEngine,
+      // });
+
+      // 1. Actualizar solo los campos básicos del equipo primero
+      const equipmentRepo = transactionManager.getRepository(Equipment);
+
+      await equipmentRepo.update(updateEquipment.id, {
+        ...updateEquipment,
+        // Excluir relaciones
+        equipmentWheel: undefined,
+        equipmentBattery: undefined,
+        equipmentEngine: undefined,
+        depreciation: undefined,
       });
+
+      // 2. Eliminar relaciones existentes
+      await transactionManager.delete(EquipmentWheel, {
+        equipment: { id: updateEquipment.id },
+      });
+      await transactionManager.delete(EquipmentBattery, {
+        equipment: { id: updateEquipment.id },
+      });
+      await transactionManager.delete(EquipmentEngine, {
+        equipment: { id: updateEquipment.id },
+      });
+
+      // 3. Crear nuevas relaciones
+      const newWheels = equipmentWheel.map((wheel) =>
+        equipmentRepo.manager.getRepository(EquipmentWheel).create({
+          ...wheel,
+          equipment: { id: updateEquipment.id } as Equipment,
+        }),
+      );
+
+      const newBatteries = equipmentBattery.map((battery) =>
+        equipmentRepo.manager.getRepository(EquipmentBattery).create({
+          ...battery,
+          equipment: { id: updateEquipment.id } as Equipment,
+        }),
+      );
+
+      const newEngines = equipmentEngine.map((engine) =>
+        equipmentRepo.manager.getRepository(EquipmentEngine).create({
+          ...engine,
+          equipment: { id: updateEquipment.id } as Equipment,
+        }),
+      );
+
+      await transactionManager.save(EquipmentWheel, newWheels);
+      await transactionManager.save(EquipmentBattery, newBatteries);
+      await transactionManager.save(EquipmentEngine, newEngines);
+
+      // 4. Recuperar el equipo actualizado con relaciones
+      const updatedEquipment = await equipmentRepo.findOneOrFail({
+        where: { id: updateEquipment.id },
+        relations: [
+          'equipmentWheel',
+          'equipmentBattery',
+          'equipmentEngine',
+          'depreciation',
+        ],
+      });
+
+      return updatedEquipment;
     });
   }
 

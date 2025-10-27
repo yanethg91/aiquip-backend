@@ -390,8 +390,9 @@ export class RequestsForTechnicalDowngradesService extends CrudServiceBase<Reque
 
     await this.connection.transaction(async (transactionManager) => {
       // Ejecutar ambas operaciones en la misma transacción
-      await transactionManager.getRepository(LegalPerson).save(legalPerson);
-      await transactionManager.getRepository(Equipment).save(equipment);
+      await transactionManager.save(RequestsForTechnicalDowngrades, request);
+      await transactionManager.save(LegalPerson, legalPerson);
+      await transactionManager.save(Equipment, equipment);
     });
   }
 }
