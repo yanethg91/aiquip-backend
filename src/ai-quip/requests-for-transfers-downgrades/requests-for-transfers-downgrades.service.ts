@@ -276,6 +276,10 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
 
       console.log('Solicitud de traslado: ', requestForTransferDowngrade);
 
+      let receivingLegalPerson: LegalPerson =
+        requestForTransferDowngrade.receivingLegalPerson;
+      let equipment: Equipment = requestForTransferDowngrade.equipment;
+
       const currentWorkflowStatus: WorkflowStatus =
         requestForTransferDowngrade.state;
 
@@ -298,19 +302,17 @@ export class RequestsForTransfersDowngradesService extends CrudServiceBase<Reque
         });
       } else {
         if (
-          !requestForTransferDowngrade.receivingLegalPerson.equipments &&
-          requestForTransferDowngrade.receivingLegalPerson.equipments.length ==
-            0
+          !receivingLegalPerson.equipments &&
+          receivingLegalPerson.equipments.length == 0
         ) {
-          requestForTransferDowngrade.receivingLegalPerson.equipments = [];
+          receivingLegalPerson.equipments = [];
         }
 
-        requestForTransferDowngrade.receivingLegalPerson.equipments.push(
+        receivingLegalPerson.equipments.push(
           requestForTransferDowngrade.equipment,
         );
         requestForTransferDowngrade.isApproved = true;
-        requestForTransferDowngrade.equipment.legalPerson =
-          requestForTransferDowngrade.receivingLegalPerson;
+        equipment.legalPerson = receivingLegalPerson;
 
         await this.connection.transaction(async (transactionManager) => {
           await transactionManager.save(
