@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import axios, { AxiosRequestHeaders, AxiosError, AxiosHeaders } from 'axios';
 import { GraphQLClient } from 'graphql-request';
 import { EquipmentOperation } from './enums';
@@ -41,11 +43,13 @@ export async function requestApiRest(
     })
     .then(function (response) {
       const { status, statusText } = response;
+      console.log('Respuesta OK ...', status);
       return status == 200 && statusText == 'OK';
     })
     .catch(function (error: AxiosError) {
       // eslint-disable-next-line unused-imports/no-unused-vars
       const response = error.response;
+      console.log('Respuesta error ...', error);
       return false;
     });
 }
@@ -74,6 +78,6 @@ export async function syncEquipment(data: any, operation: EquipmentOperation) {
 
   const aiBalanPromise = requestApiRest(aiBalanApiDir, data, headers);
 
-  const [aiBalanResponse] = await Promise.all([aiBalanPromise]);
-  return aiBalanPromise;
+  return await Promise.all([aiBalanPromise]);
+  //return aiBalanPromise;
 }

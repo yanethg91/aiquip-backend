@@ -52,6 +52,7 @@ import { CurrentSituationTempModule } from './ai-quip/current-situation-temp/cur
 import { ReportsModule } from './ai-quip/reports-module/reports.module';
 import { APP_GUARD } from '@nestjs/core';
 import { PermissionsGuard } from './config/security/guards/permissions.guard';
+import { EquipmentStandardModule } from './ai-quip/equipment-standard/equipment-standard.module';
 
 @Module({
   imports: [
@@ -118,6 +119,7 @@ import { PermissionsGuard } from './config/security/guards/permissions.guard';
     TechLowTypeModule,
     CurrentSituationTempModule,
     ReportsModule,
+    EquipmentStandardModule,
   ],
   providers: [
     DateScalar,

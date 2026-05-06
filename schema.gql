@@ -256,6 +256,32 @@ type Model126254 {
   uom: Uom!
 }
 
+type EquipmentStandard {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código"""
+  code: Float!
+
+  """Descripción de la operación"""
+  operationDescription: String!
+  uom: Uom!
+  equipments: [Equipment!]!
+}
+
 type Uom {
   """id column"""
   id: String!
@@ -327,6 +353,7 @@ type Uom {
   uomW: [Equipment!]
   uomPF: [Equipment!]
   um: [Model126254!]
+  equipmentStandards: [EquipmentStandard!]
 }
 
 type EquipmentEngine {
@@ -1120,6 +1147,7 @@ type Equipment {
   """Tipo de baja que se le dió"""
   downgradeType: String
   documentIds: [String!]
+  equipmentStandards: EquipmentStandard
 }
 
 type Province {
@@ -2364,6 +2392,28 @@ type ReportOutput {
   xls: String
 }
 
+type EquipmentStandardDto {
+  """Id de la Depreciacion"""
+  id: String!
+
+  """Código"""
+  code: Float!
+
+  """Descripción del equipo"""
+  operationDescription: String!
+
+  """UM"""
+  uom: Uom!
+
+  """Equipos"""
+  equipments: Equipment!
+}
+
+type EquipmentStandardPaginationDtoOut {
+  count: Float!
+  items: [EquipmentStandardDto!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -2463,6 +2513,9 @@ type Query {
   findOneTechLowTypeByName(name: String!): TechLowType!
   findOneTechLowTypeByTypeId(typeId: Int!): TechLowType!
   currentSituationTemp(id: Int!): CurrentSituationTemp!
+  findAllEquipmentStandardPagination(paginationDto: PaginateDTO!): EquipmentStandardPaginationDtoOut!
+  findAllEquipmentStandards: [EquipmentStandard!]!
+  findOneEquipmentStandard(id: String!): EquipmentStandard!
 }
 
 input PaginateDTO {
@@ -2686,6 +2739,9 @@ type Mutation {
 
   """Genera un reporte PDF y Excel utilizando el microservicio Jasper"""
   generateReport(input: ReportInput!): ReportOutput!
+  createEquipmentStandard(createEquipmentStandardInput: CreateEquipmentStandardInput!): EquipmentStandard!
+  updateEquipmentStandard(updateEquipmentStandardInput: UpdateEquipmentStandardInput!): EquipmentStandard!
+  removeEquipmentStandard(id: String!): EquipmentStandard!
 }
 
 input CreateMachineryTypeInput {
@@ -3729,4 +3785,32 @@ input UpdateCurrentSituationTempInput {
 input ReportInput {
   fileName: String!
   data: String
+}
+
+input CreateEquipmentStandardInput {
+  """Id"""
+  id: String
+
+  """Código"""
+  code: Float!
+
+  """Descripción del equipo"""
+  operationDescription: String!
+
+  """Equipos"""
+  equipments: UpdateEquipmentInput!
+}
+
+input UpdateEquipmentStandardInput {
+  """Id"""
+  id: String
+
+  """Código"""
+  code: Float!
+
+  """Descripción del equipo"""
+  operationDescription: String!
+
+  """Equipos"""
+  equipments: UpdateEquipmentInput!
 }
