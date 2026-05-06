@@ -1,12 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateEquipmentStandardInput } from './dto/create-equipment-standard.input';
 import { UpdateEquipmentStandardInput } from './dto/update-equipment-standard.input';
-import { CrudServiceBase, PaginateDTO, Pagination } from '@ai-package/nest-common';
+import {
+  CrudServiceBase,
+  PaginateDTO,
+  Pagination,
+} from '@ai-package/nest-common';
 import { EquipmentStandard } from './entities/equipment-standard.entity';
 import { EquipmentStandardPaginationDtoOut } from './dto/pagination-equipment-standard.dto';
 import { DataSource, Repository } from 'typeorm';
 import { Equipment } from '../equipment/entities/equipment.entity';
-import { DATA_CONNECTION } from 'src/config/type-orm/datasource.module';
+import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 
 @Injectable()
 export class EquipmentStandardService extends CrudServiceBase<EquipmentStandard> {
@@ -55,7 +59,10 @@ export class EquipmentStandardService extends CrudServiceBase<EquipmentStandard>
     return `This action returns a #${id} equipmentStandard`;
   }
 
-  update(id: string, updateEquipmentStandardInput: UpdateEquipmentStandardInput) {
+  update(
+    id: string,
+    updateEquipmentStandardInput: UpdateEquipmentStandardInput,
+  ) {
     return `This action updates a #${id} equipmentStandard`;
   }
 

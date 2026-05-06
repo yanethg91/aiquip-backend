@@ -1,6 +1,6 @@
 import { AutoMap } from '@automapper/classes';
-import { InputType, Int, Field } from '@nestjs/graphql';
-import { UpdateEquipmentInput } from 'src/ai-quip/equipment/dto/update-equipment.input';
+import { InputType, Field } from '@nestjs/graphql';
+import { UpdateEquipmentInput } from '../../equipment/dto/update-equipment.input';
 
 @InputType()
 export class CreateEquipmentStandardInput {

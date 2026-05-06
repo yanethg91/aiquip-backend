@@ -14,7 +14,7 @@ import {
 } from 'typeorm';
 import { UomRules } from '../../../config/rules/uom.rules';
 import { Model126254 } from '../../model-126254/entities/model-126254.entity';
-import { EquipmentStandard } from 'src/ai-quip/equipment-standard/entities/equipment-standard.entity';
+import { EquipmentStandard } from '../../equipment-standard/entities/equipment-standard.entity';
 
 @ObjectType()
 @Entity({ name: 'uom' })

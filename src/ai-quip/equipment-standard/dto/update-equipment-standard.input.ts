@@ -1,10 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { UpdateEquipmentInput } from 'src/ai-quip/equipment/dto/update-equipment.input';
+import { UpdateEquipmentInput } from '../../equipment/dto/update-equipment.input';
 import { CreateEquipmentStandardInput } from './create-equipment-standard.input';
-import { InputType, Field, Int, PartialType } from '@nestjs/graphql';
+import { InputType, Field, PartialType } from '@nestjs/graphql';
 
 @InputType()
-export class UpdateEquipmentStandardInput extends PartialType(CreateEquipmentStandardInput) {
+export class UpdateEquipmentStandardInput extends PartialType(
+  CreateEquipmentStandardInput,
+) {
   @Field(() => String, { description: 'Id', nullable: true })
   @AutoMap()
   id: string;

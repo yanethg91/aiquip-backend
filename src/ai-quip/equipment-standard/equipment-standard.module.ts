@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { EquipmentStandardService } from './equipment-standard.service';
 import { EquipmentStandardResolver } from './equipment-standard.resolver';
-import { DataSourceConnection } from 'src/config/type-orm/datasource.module';
+import { DataSourceConnection } from '../../config/type-orm/datasource.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { EquipmentStandard } from './entities/equipment-standard.entity';
 import { Equipment } from '../equipment/entities/equipment.entity';
@@ -19,17 +19,17 @@ import { UomService } from '../uom/uom.service';
 
 @Module({
   imports: [
-    DataSourceConnection, 
+    DataSourceConnection,
     TypeOrmModule.forFeature([
-      EquipmentStandard, 
+      EquipmentStandard,
       Equipment,
       LegalPerson,
       Structure,
       Uom,
-    ])
+    ]),
   ],
   providers: [
-    EquipmentStandardResolver, 
+    EquipmentStandardResolver,
     EquipmentStandardService,
     EquipmentStandardProfile,
     EquipmentService,
@@ -39,6 +39,6 @@ import { UomService } from '../uom/uom.service';
     LegalPersonService,
     StructureService,
     UomService,
-  ]
+  ],
 })
 export class EquipmentStandardModule {}

@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { EquipmentStandardService } from './equipment-standard.service';
 import { EquipmentStandard } from './entities/equipment-standard.entity';
 import { CreateEquipmentStandardInput } from './dto/create-equipment-standard.input';
@@ -20,14 +20,19 @@ export class EquipmentStandardResolver {
   ) {}
 
   @Mutation(() => EquipmentStandard)
-  createEquipmentStandard(@Args('createEquipmentStandardInput') createEquipmentStandardInput: CreateEquipmentStandardInput) {
+  createEquipmentStandard(
+    @Args('createEquipmentStandardInput')
+    createEquipmentStandardInput: CreateEquipmentStandardInput,
+  ) {
     return this.equipmentStandardService.create(createEquipmentStandardInput);
   }
 
-  @Query(() => EquipmentStandardPaginationDtoOut, { name: 'findAllEquipmentStandardPagination' })
+  @Query(() => EquipmentStandardPaginationDtoOut, {
+    name: 'findAllEquipmentStandardPagination',
+  })
   async findAllPagination(
-    @Args('paginationDto') 
-    pagination: PaginateDTO
+    @Args('paginationDto')
+    pagination: PaginateDTO,
   ): Promise<EquipmentStandardPaginationDtoOut> {
     return await this.equipmentStandardService.findAllPagination(pagination);
   }
@@ -43,8 +48,14 @@ export class EquipmentStandardResolver {
   }
 
   @Mutation(() => EquipmentStandard)
-  updateEquipmentStandard(@Args('updateEquipmentStandardInput') updateEquipmentStandardInput: UpdateEquipmentStandardInput) {
-    return this.equipmentStandardService.update(updateEquipmentStandardInput.id, updateEquipmentStandardInput);
+  updateEquipmentStandard(
+    @Args('updateEquipmentStandardInput')
+    updateEquipmentStandardInput: UpdateEquipmentStandardInput,
+  ) {
+    return this.equipmentStandardService.update(
+      updateEquipmentStandardInput.id,
+      updateEquipmentStandardInput,
+    );
   }
 
   @Mutation(() => EquipmentStandard)

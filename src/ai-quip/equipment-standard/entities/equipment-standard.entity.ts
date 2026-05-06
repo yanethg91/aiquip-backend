@@ -1,10 +1,10 @@
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { IsInt, IsString, Max, MaxLength } from '@nestjs/class-validator';
-import { ObjectType, Field, Int } from '@nestjs/graphql';
+import { ObjectType, Field } from '@nestjs/graphql';
 import { MinLength } from 'class-validator';
-import { Equipment } from 'src/ai-quip/equipment/entities/equipment.entity';
-import { Uom } from 'src/ai-quip/uom/entities/uom.entity';
+import { Equipment } from '../../equipment/entities/equipment.entity';
+import { Uom } from '../../uom/entities/uom.entity';
 import { Column, Entity, JoinColumn, ManyToMany, ManyToOne } from 'typeorm';
 
 @ObjectType()
