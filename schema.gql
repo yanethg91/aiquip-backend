@@ -256,6 +256,58 @@ type Model126254 {
   uom: Uom!
 }
 
+type EquipmentStandardSelectedEquipments {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Id del equipo"""
+  equipmentId: String!
+
+  """Código del equipo"""
+  equipmentCode: String!
+
+  """Tipo de equipo"""
+  equipmentType: String!
+
+  """Marca de equipo"""
+  equipmentBrand: String!
+
+  """Modelo de equipo"""
+  equipmentModel: String!
+
+  """Norma de Rendimiento Horaria M2"""
+  hourlyPerformanceStandardM2: Float!
+
+  """Norma de Rendimiento Horaria X Viaje"""
+  hourlyPerformanceStandardX: Float!
+
+  """Norma de Tiempo Horaria M2"""
+  hourlyTimeStandardM2: Float!
+
+  """Norma de Tiempo Horaria X Viaje"""
+  hourlyTimeStandardX: Float!
+
+  """Índice de Consumo Km"""
+  indexKm: Float!
+
+  """Índice de Consumo M2"""
+  indexM2: Float!
+  equipmentStandard: EquipmentStandard!
+}
+
 type EquipmentStandard {
   """id column"""
   id: String!
@@ -274,12 +326,18 @@ type EquipmentStandard {
   is_mutable: Boolean!
 
   """Código"""
-  code: Float!
+  code: String!
 
   """Descripción de la operación"""
   operationDescription: String!
+
+  """Capacidad"""
+  capacity: Float!
+
+  """Tipo de equipos"""
+  type: String!
   uom: Uom!
-  equipments: [Equipment!]!
+  selectedEquipments: [EquipmentStandardSelectedEquipments!]
 }
 
 type Uom {
@@ -1147,7 +1205,6 @@ type Equipment {
   """Tipo de baja que se le dió"""
   downgradeType: String
   documentIds: [String!]
-  equipmentStandards: EquipmentStandard
 }
 
 type Province {
@@ -2393,20 +2450,26 @@ type ReportOutput {
 }
 
 type EquipmentStandardDto {
-  """Id de la Depreciacion"""
+  """Id de la Norma de equipo"""
   id: String!
 
   """Código"""
-  code: Float!
+  code: String!
+
+  """Capacidad"""
+  capacity: Float!
 
   """Descripción del equipo"""
   operationDescription: String!
+
+  """Tipo de equipos"""
+  type: String!
 
   """UM"""
   uom: Uom!
 
   """Equipos"""
-  equipments: Equipment!
+  selectedEquipments: [EquipmentStandardSelectedEquipments!]
 }
 
 type EquipmentStandardPaginationDtoOut {
@@ -2516,6 +2579,9 @@ type Query {
   findAllEquipmentStandardPagination(paginationDto: PaginateDTO!): EquipmentStandardPaginationDtoOut!
   findAllEquipmentStandards: [EquipmentStandard!]!
   findOneEquipmentStandard(id: String!): EquipmentStandard!
+  findEquipmentStandardByIds(ids: [String!]!): [EquipmentStandard!]!
+  existsEquipmentStandardByCode(code: String!, excludedId: String): Boolean!
+  findOneByOperationDescription(operationDescription: String!): EquipmentStandard!
 }
 
 input PaginateDTO {
@@ -2739,9 +2805,9 @@ type Mutation {
 
   """Genera un reporte PDF y Excel utilizando el microservicio Jasper"""
   generateReport(input: ReportInput!): ReportOutput!
-  createEquipmentStandard(createEquipmentStandardInput: CreateEquipmentStandardInput!): EquipmentStandard!
-  updateEquipmentStandard(updateEquipmentStandardInput: UpdateEquipmentStandardInput!): EquipmentStandard!
-  removeEquipmentStandard(id: String!): EquipmentStandard!
+  createEquipmentStandard(createEquipmentStandardInput: CreateEquipmentStandardInput!): Boolean!
+  updateEquipmentStandard(updateEquipmentStandardInput: UpdateEquipmentStandardInput!): Boolean!
+  removeEquipmentStandard(ids: [String!]!): EquipmentStandard!
 }
 
 input CreateMachineryTypeInput {
@@ -3792,13 +3858,53 @@ input CreateEquipmentStandardInput {
   id: String
 
   """Código"""
-  code: Float!
+  code: String!
 
-  """Descripción del equipo"""
+  """Capacidad"""
+  capacity: Float!
+
+  """Descripción de la operación"""
   operationDescription: String!
+  uomId: String!
+  selectedEquipments: [CreateEquipmentStandardSelectedEquipmentInput!]!
+}
 
-  """Equipos"""
-  equipments: UpdateEquipmentInput!
+input CreateEquipmentStandardSelectedEquipmentInput {
+  """Id"""
+  id: String
+
+  """Id del equipo"""
+  equipmentId: String!
+
+  """Código del equipo"""
+  equipmentCode: String!
+
+  """Tipo de equipo"""
+  equipmentType: String!
+
+  """Branda del equipo"""
+  equipmentBrand: String!
+
+  """Modelo del equipo"""
+  equipmentModel: String!
+
+  """Norma de Rendimiento Horaria M2"""
+  hourlyPerformanceStandardM2: Float!
+
+  """Norma de Rendimiento Horaria X Viaje"""
+  hourlyPerformanceStandardX: Float!
+
+  """Norma de Tiempo Horaria M2"""
+  hourlyTimeStandardM2: Float!
+
+  """Norma de Tiempo Horaria X Viaje"""
+  hourlyTimeStandardX: Float!
+
+  """Índice de Consumo Km"""
+  indexKm: Float!
+
+  """Índice de Consumo M2"""
+  indexM2: Float!
 }
 
 input UpdateEquipmentStandardInput {
@@ -3806,11 +3912,13 @@ input UpdateEquipmentStandardInput {
   id: String
 
   """Código"""
-  code: Float!
+  code: String
 
-  """Descripción del equipo"""
-  operationDescription: String!
+  """Capacidad"""
+  capacity: Float
 
-  """Equipos"""
-  equipments: UpdateEquipmentInput!
+  """Descripción de la operación"""
+  operationDescription: String
+  uomId: String
+  selectedEquipments: [CreateEquipmentStandardSelectedEquipmentInput!]
 }

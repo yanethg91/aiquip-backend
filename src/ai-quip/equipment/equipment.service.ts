@@ -113,6 +113,10 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
 
     queryBuilder.setParameters(whereParams);
 
+    // ✅ PRIMERO: Obtener el conteo total SIN skip y take
+    const countQueryBuilder = queryBuilder.clone();
+    const totalCount = await countQueryBuilder.getCount();
+
     const data = await queryBuilder
       .skip(skip)
       .take(take)
@@ -120,7 +124,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
       .getMany();
 
     return {
-      count: data.length,
+      count: totalCount,
       items: data,
     };
 

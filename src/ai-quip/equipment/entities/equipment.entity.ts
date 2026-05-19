@@ -432,16 +432,4 @@ export class Equipment extends CBaseEntity {
   @IsOptional()
   @AutoMap()
   documentIds?: string[];
-
-  @ManyToMany(() => EquipmentStandard, (es) => es.equipments)
-  @JoinTable({
-    name: 'equipment_equipment_standard',
-    joinColumn: { name: 'equipment_id', referencedColumnName: 'id' },
-    inverseJoinColumn: {
-      name: 'equipment_standard_id',
-      referencedColumnName: 'id',
-    },
-  })
-  @Field(() => EquipmentStandard, { nullable: true })
-  equipmentStandards: EquipmentStandard[];
 }
