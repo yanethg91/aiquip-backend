@@ -46,9 +46,9 @@ export class EquipmentStandard extends CBaseEntity {
   uom: Uom;
 
   @OneToMany(
-    () => EquipmentStandardSelectedEquipments, 
-    (se) => se.equipmentStandard, 
-    { nullable: true }
+    () => EquipmentStandardSelectedEquipments,
+    (se) => se.equipmentStandard,
+    { nullable: true },
   )
   @Field(() => [EquipmentStandardSelectedEquipments], { nullable: true })
   selectedEquipments: EquipmentStandardSelectedEquipments[];

@@ -1,5 +1,4 @@
 import { InputType, Field } from '@nestjs/graphql';
-import { CreateUomInput } from 'src/ai-quip/uom/dto/create-uom.input';
 import { CreateEquipmentStandardSelectedEquipmentInput } from './create-equipment-standard-selected-equipment.input';
 
 @InputType()

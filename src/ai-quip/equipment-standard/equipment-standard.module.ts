@@ -16,9 +16,6 @@ import { EquipmentStandardSelectedEquipments } from './entities/equipment-standa
       Uom,
     ]),
   ],
-  providers: [
-    EquipmentStandardResolver,
-    EquipmentStandardService,
-  ],
+  providers: [EquipmentStandardResolver, EquipmentStandardService],
 })
 export class EquipmentStandardModule {}

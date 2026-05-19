@@ -20,7 +20,9 @@ export class EquipmentStandardResolver {
     @Args('createEquipmentStandardInput')
     createEquipmentStandardInput: CreateEquipmentStandardInput,
   ) {
-    return await this.equipmentStandardService.create(createEquipmentStandardInput);
+    return await this.equipmentStandardService.create(
+      createEquipmentStandardInput,
+    );
   }
 
   @Query(() => EquipmentStandardPaginationDtoOut, {
@@ -44,7 +46,9 @@ export class EquipmentStandardResolver {
   }
 
   @Query(() => [EquipmentStandard], { name: 'findEquipmentStandardByIds' })
-  findEquipmentStandardByIds(@Args('ids', { type: () => [String] }) ids: string[]) {
+  findEquipmentStandardByIds(
+    @Args('ids', { type: () => [String] }) ids: string[],
+  ) {
     return this.equipmentStandardService.findEquipmentStandardByIds(ids);
   }
 
@@ -52,21 +56,30 @@ export class EquipmentStandardResolver {
   @Query(() => Boolean, { name: 'existsEquipmentStandardByCode' })
   async existsEquipmentStandardByCode(
     @Args('code') code: string,
-    @Args('excludedId', { nullable: true }) excludedId?: string
+    @Args('excludedId', { nullable: true }) excludedId?: string,
   ): Promise<boolean> {
-    console.log('📡 Backend - Verificando código:', code, 'excluyendo ID:', excludedId);
-    const result = await this.equipmentStandardService.existingCode(code, excludedId);
+    console.log(
+      '📡 Backend - Verificando código:',
+      code,
+      'excluyendo ID:',
+      excludedId,
+    );
+    const result = await this.equipmentStandardService.existingCode(
+      code,
+      excludedId,
+    );
     console.log('📡 Backend - Resultado:', result);
     return result;
   }
 
   @Query(() => EquipmentStandard, { name: 'findOneByOperationDescription' })
   async findOneByOperationDescription(
-    @Args('operationDescription', { type: () => String }) 
-    operationDescription: string
+    @Args('operationDescription', { type: () => String })
+    operationDescription: string,
   ): Promise<EquipmentStandard> {
-    return await this.equipmentStandardService
-      .findOneByOperationDescription(operationDescription)
+    return await this.equipmentStandardService.findOneByOperationDescription(
+      operationDescription,
+    );
   }
 
   @Mutation(() => Boolean)
@@ -81,7 +94,9 @@ export class EquipmentStandardResolver {
   }
 
   @Mutation(() => EquipmentStandard)
-  async removeEquipmentStandard(@Args('ids', { type: () => [String] }) ids: string[]) {
+  async removeEquipmentStandard(
+    @Args('ids', { type: () => [String] }) ids: string[],
+  ) {
     return await this.equipmentStandardService.remove(ids);
   }
 }
