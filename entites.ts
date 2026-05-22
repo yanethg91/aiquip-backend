@@ -37,8 +37,8 @@ import { WorkflowStatus } from './src/ai-quip/workflow-status/entities/workflow-
 import { WorkflowStatusTransition } from './src/ai-quip/workflow-status-transition/entities/workflow-status-transition.entity';
 import { TechLowType } from './src/ai-quip/tech-low-type/entities/tech-low-type.entity';
 import { CurrentSituationTemp } from './src/ai-quip/current-situation-temp/entities/current-situation-temp.entity';
-import { EquipmentStandard } from 'src/ai-quip/equipment-standard/entities/equipment-standard.entity';
-import { EquipmentStandardSelectedEquipments } from 'src/ai-quip/equipment-standard/entities/equipment-standard-selected-equipments.entity';
+import { EquipmentStandard } from './src/ai-quip/equipment-standard/entities/equipment-standard.entity';
+import { EquipmentStandardSelectedEquipments } from './src/ai-quip/equipment-standard/entities/equipment-standard-selected-equipments.entity';
 
 export const ENTITIES = [
   CurrentSituation,
