@@ -1,22 +1,29 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, ObjectType } from '@nestjs/graphql';
-import { Equipment } from '../../equipment/entities/equipment.entity';
 import { Uom } from '../../uom/entities/uom.entity';
+import { EquipmentStandardSelectedEquipments } from '../entities/equipment-standard-selected-equipments.entity';
 
 @ObjectType()
 export class EquipmentStandardDto {
   @Field(() => String, {
-    description: 'Id de la Depreciacion',
+    description: 'Id de la Norma de equipo',
   })
   @AutoMap()
   id: string;
 
-  @Field(() => Number, {
+  @Field(() => String, {
     description: 'Código',
     nullable: false,
   })
   @AutoMap()
-  code: number;
+  code: string;
+
+  @Field(() => Number, {
+    description: 'Capacidad',
+    nullable: false,
+  })
+  @AutoMap()
+  capacity: number;
 
   @Field(() => String, {
     description: 'Descripción del equipo',
@@ -25,6 +32,13 @@ export class EquipmentStandardDto {
   @AutoMap()
   operationDescription: string;
 
+  @Field(() => String, {
+    description: 'Tipo de equipos',
+    nullable: false,
+  })
+  @AutoMap()
+  type: string;
+
   @Field(() => Uom, {
     description: 'UM',
     nullable: false,
@@ -32,10 +46,9 @@ export class EquipmentStandardDto {
   @AutoMap()
   uom: Uom;
 
-  @Field(() => Equipment, {
+  @Field(() => [EquipmentStandardSelectedEquipments], {
+    nullable: true,
     description: 'Equipos',
-    nullable: false,
   })
-  @AutoMap()
-  equipments: Equipment[];
+  selectedEquipments: EquipmentStandardSelectedEquipments[];
 }

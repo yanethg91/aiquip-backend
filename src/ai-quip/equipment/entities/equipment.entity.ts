@@ -11,19 +11,10 @@ import { Province } from '../../../ai-quip/province/entities/province.entity';
 import { TechnicalState } from '../../../ai-quip/technical-state/entities/technical-state.entity';
 import { Uom } from '../../../ai-quip/uom/entities/uom.entity';
 import { EquipmentRules } from '../../../config/rules/equipment.rules';
-import {
-  Column,
-  Entity,
-  JoinColumn,
-  JoinTable,
-  ManyToMany,
-  ManyToOne,
-  OneToMany,
-} from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { CurrentSituationTemp } from '../../current-situation-temp/entities/current-situation-temp.entity';
 import { IsOptional } from '@nestjs/class-validator';
-import { EquipmentStandard } from '../../equipment-standard/entities/equipment-standard.entity';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -432,16 +423,4 @@ export class Equipment extends CBaseEntity {
   @IsOptional()
   @AutoMap()
   documentIds?: string[];
-
-  @ManyToMany(() => EquipmentStandard, (es) => es.equipments)
-  @JoinTable({
-    name: 'equipment_equipment_standard',
-    joinColumn: { name: 'equipment_id', referencedColumnName: 'id' },
-    inverseJoinColumn: {
-      name: 'equipment_standard_id',
-      referencedColumnName: 'id',
-    },
-  })
-  @Field(() => EquipmentStandard, { nullable: true })
-  equipmentStandards: EquipmentStandard[];
 }

@@ -3,28 +3,26 @@ import { EquipmentStandardService } from './equipment-standard.service';
 import { EquipmentStandard } from './entities/equipment-standard.entity';
 import { CreateEquipmentStandardInput } from './dto/create-equipment-standard.input';
 import { UpdateEquipmentStandardInput } from './dto/update-equipment-standard.input';
-import { EquipmentService } from '../equipment/equipment.service';
 import { Mapper } from '@automapper/core';
 import { InjectMapper } from '@automapper/nestjs';
 import { EquipmentStandardPaginationDtoOut } from './dto/pagination-equipment-standard.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
-import { UomService } from '../uom/uom.service';
 
 @Resolver(() => EquipmentStandard)
 export class EquipmentStandardResolver {
   constructor(
     private readonly equipmentStandardService: EquipmentStandardService,
-    private readonly equipmentService: EquipmentService,
-    private readonly uomService: UomService,
     @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
-  @Mutation(() => EquipmentStandard)
-  createEquipmentStandard(
+  @Mutation(() => Boolean)
+  async createEquipmentStandard(
     @Args('createEquipmentStandardInput')
     createEquipmentStandardInput: CreateEquipmentStandardInput,
   ) {
-    return this.equipmentStandardService.create(createEquipmentStandardInput);
+    return await this.equipmentStandardService.create(
+      createEquipmentStandardInput,
+    );
   }
 
   @Query(() => EquipmentStandardPaginationDtoOut, {
@@ -47,7 +45,44 @@ export class EquipmentStandardResolver {
     return this.equipmentStandardService.findOne(id);
   }
 
-  @Mutation(() => EquipmentStandard)
+  @Query(() => [EquipmentStandard], { name: 'findEquipmentStandardByIds' })
+  findEquipmentStandardByIds(
+    @Args('ids', { type: () => [String] }) ids: string[],
+  ) {
+    return this.equipmentStandardService.findEquipmentStandardByIds(ids);
+  }
+
+  // Query para verificar si existe una norma por código
+  @Query(() => Boolean, { name: 'existsEquipmentStandardByCode' })
+  async existsEquipmentStandardByCode(
+    @Args('code') code: string,
+    @Args('excludedId', { nullable: true }) excludedId?: string,
+  ): Promise<boolean> {
+    console.log(
+      '📡 Backend - Verificando código:',
+      code,
+      'excluyendo ID:',
+      excludedId,
+    );
+    const result = await this.equipmentStandardService.existingCode(
+      code,
+      excludedId,
+    );
+    console.log('📡 Backend - Resultado:', result);
+    return result;
+  }
+
+  @Query(() => EquipmentStandard, { name: 'findOneByOperationDescription' })
+  async findOneByOperationDescription(
+    @Args('operationDescription', { type: () => String })
+    operationDescription: string,
+  ): Promise<EquipmentStandard> {
+    return await this.equipmentStandardService.findOneByOperationDescription(
+      operationDescription,
+    );
+  }
+
+  @Mutation(() => Boolean)
   updateEquipmentStandard(
     @Args('updateEquipmentStandardInput')
     updateEquipmentStandardInput: UpdateEquipmentStandardInput,
@@ -59,7 +94,9 @@ export class EquipmentStandardResolver {
   }
 
   @Mutation(() => EquipmentStandard)
-  removeEquipmentStandard(@Args('id', { type: () => String }) id: string) {
-    return this.equipmentStandardService.remove(id);
+  async removeEquipmentStandard(
+    @Args('ids', { type: () => [String] }) ids: string[],
+  ) {
+    return await this.equipmentStandardService.remove(ids);
   }
 }

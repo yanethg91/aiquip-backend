@@ -1,31 +1,29 @@
-import { AutoMap } from '@automapper/classes';
 import { InputType, Field } from '@nestjs/graphql';
-import { UpdateEquipmentInput } from '../../equipment/dto/update-equipment.input';
+import { CreateEquipmentStandardSelectedEquipmentInput } from './create-equipment-standard-selected-equipment.input';
 
 @InputType()
 export class CreateEquipmentStandardInput {
   @Field(() => String, { description: 'Id', nullable: true })
-  @AutoMap()
   id?: string;
 
-  @Field(() => Number, {
+  @Field(() => String, {
     description: 'Código',
     nullable: false,
   })
-  @AutoMap()
-  code: number;
+  code: string;
+
+  @Field(() => Number, { description: 'Capacidad' })
+  capacity: number;
 
   @Field(() => String, {
-    description: 'Descripción del equipo',
+    description: 'Descripción de la operación',
     nullable: false,
   })
-  @AutoMap()
   operationDescription: string;
 
-  @Field(() => UpdateEquipmentInput, {
-    description: 'Equipos',
-    nullable: false,
-  })
-  @AutoMap()
-  equipments: UpdateEquipmentInput[];
+  @Field(() => String)
+  uomId: string;
+
+  @Field(() => [CreateEquipmentStandardSelectedEquipmentInput])
+  selectedEquipments: CreateEquipmentStandardSelectedEquipmentInput[];
 }
