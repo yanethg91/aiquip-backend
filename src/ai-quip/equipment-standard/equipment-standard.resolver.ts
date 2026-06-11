@@ -93,7 +93,7 @@ export class EquipmentStandardResolver {
     );
   }
 
-  @Mutation(() => EquipmentStandard)
+  @Mutation(() => Boolean)
   async removeEquipmentStandard(
     @Args('ids', { type: () => [String] }) ids: string[],
   ) {

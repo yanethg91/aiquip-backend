@@ -205,125 +205,145 @@ export class EquipmentStandardService extends CrudServiceBase<EquipmentStandard>
   ): Promise<boolean> {
     const { code, operationDescription, capacity, uomId, selectedEquipments } =
       updateEquipmentStandardInput;
+    
     try {
       const result = await this.connection.transaction(
         async (transactionManager) => {
-          const equipmentStandard: EquipmentStandard = await this.findOne(id);
-
+          // 1. Obtener la norma existente con sus relaciones
+          const equipmentStandard = await transactionManager
+            .getRepository(EquipmentStandard)
+            .findOne({
+              where: { id },
+              relations: ['uom', 'selectedEquipments'],
+            });
+  
           if (!equipmentStandard) {
             throw new Error(`Norma con id ${id} no encontrada`);
           }
-
+  
+          // 2. Actualizar campos básicos
           equipmentStandard.code = code;
           equipmentStandard.capacity = capacity;
           equipmentStandard.operationDescription = operationDescription;
-
-          const uomEntity = await this.connection.transaction(
-            async (transactionManager) => {
-              return await transactionManager.getRepository(Uom).findOneOrFail({
-                where: { id: uomId },
-                relations: ['equipmentStandards'],
-              });
-            },
-          );
-
-          if (uomEntity) {
-            equipmentStandard.uom = uomEntity;
+  
+          // 3. Actualizar UOM
+          const uomEntity = await transactionManager
+            .getRepository(Uom)
+            .findOne({
+              where: { id: uomId },
+            });
+  
+          if (!uomEntity) {
+            throw new Error(`UOM con id ${uomId} no encontrada`);
           }
-
-          const existingEquipments = equipmentStandard.selectedEquipments || [];
-
-          const savedStandard = await transactionManager
+          equipmentStandard.uom = uomEntity;
+  
+          // 4. Guardar la norma actualizada (sin los equipos aún)
+          await transactionManager
             .getRepository(EquipmentStandard)
             .save(equipmentStandard);
-
-          if (selectedEquipments || selectedEquipments.length > 0) {
-            // Crear un Set con los IDs de los nuevos equipos
-            const newEquipmentIds = new Set(
-              selectedEquipments.map((eq) => eq.equipmentId),
+  
+          // 5. Manejar los equipos seleccionados
+          if (selectedEquipments && selectedEquipments.length > 0) {
+            // Obtener los equipos existentes
+            const existingEquipments = equipmentStandard.selectedEquipments || [];
+            
+            // Crear un Map con los IDs de los equipos nuevos para búsqueda rápida
+            const newEquipmentMap = new Map(
+              selectedEquipments.map(eq => [eq.equipmentId, eq])
             );
-            // ✅ Eliminar equipos que ya no están en la nueva lista
+  
+            // Eliminar equipos que ya no están en la nueva lista
             const equipmentsToRemove = existingEquipments.filter(
-              (eq) => !newEquipmentIds.has(eq.equipmentId),
+              eq => !newEquipmentMap.has(eq.equipmentId)
             );
-
+  
             if (equipmentsToRemove.length > 0) {
               await transactionManager
                 .getRepository(EquipmentStandardSelectedEquipments)
                 .remove(equipmentsToRemove);
             }
-
+  
+            // Actualizar o crear equipos
             for (const eq of selectedEquipments) {
-              const equipSelected = existingEquipments.find(
-                (existing) => existing.equipmentId === eq.equipmentId,
+              let equipSelected = existingEquipments.find(
+                existing => existing.equipmentId === eq.equipmentId
               );
-
+  
               if (equipSelected) {
+                // Actualizar equipo existente
                 equipSelected.equipmentId = eq.equipmentId;
                 equipSelected.equipmentCode = eq.equipmentCode;
                 equipSelected.equipmentType = eq.equipmentType;
                 equipSelected.equipmentBrand = eq.equipmentBrand;
                 equipSelected.equipmentModel = eq.equipmentModel;
-                equipSelected.hourlyPerformanceStandardM2 =
-                  eq.hourlyPerformanceStandardM2;
-                equipSelected.hourlyPerformanceStandardX =
-                  eq.hourlyPerformanceStandardX;
-                equipSelected.hourlyTimeStandardM2 = eq.hourlyTimeStandardM2;
-                equipSelected.hourlyTimeStandardX = eq.hourlyTimeStandardX;
-                equipSelected.indexKm = eq.indexKm;
-                equipSelected.indexM2 = eq.indexM2;
+                equipSelected.hourlyPerformanceStandardM2 = eq.hourlyPerformanceStandardM2 || 0;
+                equipSelected.hourlyPerformanceStandardX = eq.hourlyPerformanceStandardX || 0;
+                equipSelected.hourlyTimeStandardM2 = eq.hourlyTimeStandardM2 || 0;
+                equipSelected.hourlyTimeStandardX = eq.hourlyTimeStandardX || 0;
+                equipSelected.indexKm = eq.indexKm || 0;
+                equipSelected.indexM2 = eq.indexM2 || 0;
+                
+                // Guardar cambios
+                await transactionManager
+                  .getRepository(EquipmentStandardSelectedEquipments)
+                  .save(equipSelected);
               } else {
-                const equipSelected: EquipmentStandardSelectedEquipments =
-                  new EquipmentStandardSelectedEquipments();
-                equipSelected.equipmentId = eq.equipmentId;
-                equipSelected.equipmentCode = eq.equipmentCode;
-                equipSelected.equipmentType = eq.equipmentType;
-                equipSelected.equipmentBrand = eq.equipmentBrand;
-                equipSelected.equipmentModel = eq.equipmentModel;
-                equipSelected.hourlyPerformanceStandardM2 =
-                  eq.hourlyPerformanceStandardM2;
-                equipSelected.hourlyPerformanceStandardX =
-                  eq.hourlyPerformanceStandardX;
-                equipSelected.hourlyTimeStandardM2 = eq.hourlyTimeStandardM2;
-                equipSelected.hourlyTimeStandardX = eq.hourlyTimeStandardX;
-                equipSelected.indexKm = eq.indexKm;
-                equipSelected.indexM2 = eq.indexM2;
-                equipSelected.equipmentStandard = savedStandard;
+                // Crear nuevo equipo
+                const newEquipSelected = new EquipmentStandardSelectedEquipments();
+                newEquipSelected.equipmentId = eq.equipmentId;
+                newEquipSelected.equipmentCode = eq.equipmentCode;
+                newEquipSelected.equipmentType = eq.equipmentType;
+                newEquipSelected.equipmentBrand = eq.equipmentBrand;
+                newEquipSelected.equipmentModel = eq.equipmentModel;
+                newEquipSelected.hourlyPerformanceStandardM2 = eq.hourlyPerformanceStandardM2 || 0;
+                newEquipSelected.hourlyPerformanceStandardX = eq.hourlyPerformanceStandardX || 0;
+                newEquipSelected.hourlyTimeStandardM2 = eq.hourlyTimeStandardM2 || 0;
+                newEquipSelected.hourlyTimeStandardX = eq.hourlyTimeStandardX || 0;
+                newEquipSelected.indexKm = eq.indexKm || 0;
+                newEquipSelected.indexM2 = eq.indexM2 || 0;
+                newEquipSelected.equipmentStandard = equipmentStandard;
+                
+                // Guardar nuevo equipo
+                const savedEquip = await transactionManager
+                  .getRepository(EquipmentStandardSelectedEquipments)
+                  .save(newEquipSelected);
+                
+                // Agregar a la lista de equipos de la norma
+                if (!equipmentStandard.selectedEquipments) {
+                  equipmentStandard.selectedEquipments = [];
+                }
+                equipmentStandard.selectedEquipments.push(savedEquip);
               }
-
-              await transactionManager
-                .getRepository(EquipmentStandardSelectedEquipments)
-                .save(equipSelected);
-
-              equipmentStandard.selectedEquipments.push(equipSelected);
             }
-
-            equipmentStandard.type =
-              equipmentStandard.selectedEquipments[0].equipmentType;
-
-            await transactionManager
-              .getRepository(EquipmentStandardSelectedEquipments)
-              .save(equipmentStandard.selectedEquipments);
-            return true;
+  
+            // Actualizar el tipo de la norma basado en el primer equipo
+            if (selectedEquipments.length > 0) {
+              equipmentStandard.type = selectedEquipments[0].equipmentType;
+            }
           } else {
-            // ✅ Si no vienen equipos, eliminar todos los existentes
-            if (existingEquipments.length > 0) {
+            // Si no vienen equipos, eliminar todos los existentes
+            if (equipmentStandard.selectedEquipments && equipmentStandard.selectedEquipments.length > 0) {
               await transactionManager
                 .getRepository(EquipmentStandardSelectedEquipments)
-                .remove(existingEquipments);
+                .remove(equipmentStandard.selectedEquipments);
+              equipmentStandard.selectedEquipments = [];
             }
           }
+  
+          // Guardar la norma con los equipos actualizados
           await transactionManager
             .getRepository(EquipmentStandard)
             .save(equipmentStandard);
+  
           return true;
         },
       );
-
+  
       return result;
     } catch (e) {
-      console.error('Error al crear norma:', e);
-      return false;
+      console.error('Error al actualizar norma:', e);
+      throw e; // Lanzar el error en lugar de retornar false para mejor depuración
     }
   }
 
