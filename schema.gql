@@ -1019,6 +1019,41 @@ type RequestsForTransfersDowngrades {
   isApproved: Boolean
 }
 
+type RegistryC32 {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Fecha"""
+  date: String!
+
+  """Siglas de tipo de equipo"""
+  acronym: String!
+
+  """Numero de Inventario"""
+  equipmentInventary: Int!
+
+  """FHE"""
+  fhe: String!
+
+  """HRS ROD"""
+  hrsRod: String!
+  legalPerson: LegalPerson!
+  equipment: Equipment!
+}
+
 type LegalPerson {
   """id column"""
   id: String!
@@ -1085,6 +1120,7 @@ type LegalPerson {
   transferRequestsReceived: RequestsForTransfersDowngrades!
   workflowStatusTransitions: [WorkflowStatusTransition!]
   personPositions: [PersonPosition!]
+  registriesC32: [RegistryC32!]
 }
 
 type Equipment {
@@ -1205,6 +1241,7 @@ type Equipment {
   """Tipo de baja que se le dió"""
   downgradeType: String
   documentIds: [String!]
+  registriesC32: [RegistryC32!]
 }
 
 type Province {
@@ -1646,6 +1683,7 @@ type LegalPersonEquipmentCountModel {
   transferRequestsReceived: RequestsForTransfersDowngrades!
   workflowStatusTransitions: [WorkflowStatusTransition!]
   personPositions: [PersonPosition!]
+  registriesC32: [RegistryC32!]
 }
 
 type DowngradeComponentStateDto {
@@ -2477,6 +2515,37 @@ type EquipmentStandardPaginationDtoOut {
   items: [EquipmentStandardDto!]!
 }
 
+type RegistryC32Dto {
+  """Id"""
+  id: String!
+
+  """Fecha"""
+  date: String!
+
+  """Siglas de tipo de equipo"""
+  acronym: String!
+
+  """Numero de Inventario"""
+  equipmentInventary: Int!
+
+  """FHE"""
+  fhe: String!
+
+  """HRS ROD"""
+  hrsRod: String!
+  legalPerson: LegalPerson!
+}
+
+type RegistryC32PaginationDtoOut {
+  count: Float!
+  items: [RegistryC32Dto!]!
+}
+
+type Roadmap {
+  """Example field (placeholder)"""
+  exampleField: Int!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -2582,6 +2651,10 @@ type Query {
   findEquipmentStandardByIds(ids: [String!]!): [EquipmentStandard!]!
   existsEquipmentStandardByCode(code: String!, excludedId: String): Boolean!
   findOneByOperationDescription(operationDescription: String!): EquipmentStandard!
+  findAllRegistryC32Pagination(paginationDto: PaginateDTO!, equipmentId: String): RegistryC32PaginationDtoOut!
+  findAllRegistryC32: [RegistryC32!]!
+  findOneRegistryC32(id: String!): RegistryC32!
+  roadmap(id: Int!): Roadmap!
 }
 
 input PaginateDTO {
@@ -2807,7 +2880,13 @@ type Mutation {
   generateReport(input: ReportInput!): ReportOutput!
   createEquipmentStandard(createEquipmentStandardInput: CreateEquipmentStandardInput!): Boolean!
   updateEquipmentStandard(updateEquipmentStandardInput: UpdateEquipmentStandardInput!): Boolean!
-  removeEquipmentStandard(ids: [String!]!): EquipmentStandard!
+  removeEquipmentStandard(ids: [String!]!): Boolean!
+  createRegistryC32(createRegistryC32Input: CreateRegistryC32Input!): Boolean!
+  updateRegistryC32(updateRegistryC32Input: UpdateRegistryC32Input!): Boolean!
+  removeRegistryC32(ids: [String!]!): Boolean!
+  createRoadmap(createRoadmapInput: CreateRoadmapInput!): Roadmap!
+  updateRoadmap(updateRoadmapInput: UpdateRoadmapInput!): Roadmap!
+  removeRoadmap(id: Int!): Roadmap!
 }
 
 input CreateMachineryTypeInput {
@@ -3921,4 +4000,26 @@ input UpdateEquipmentStandardInput {
   operationDescription: String
   uomId: String
   selectedEquipments: [CreateEquipmentStandardSelectedEquipmentInput!]
+}
+
+input CreateRegistryC32Input {
+  """Example field (placeholder)"""
+  exampleField: Int!
+}
+
+input UpdateRegistryC32Input {
+  """Example field (placeholder)"""
+  exampleField: Int
+  id: String!
+}
+
+input CreateRoadmapInput {
+  """Example field (placeholder)"""
+  exampleField: Int!
+}
+
+input UpdateRoadmapInput {
+  """Example field (placeholder)"""
+  exampleField: Int
+  id: Int!
 }

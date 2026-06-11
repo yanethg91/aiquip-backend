@@ -15,6 +15,7 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { LegalPerson } from '../../legal-person/entities/legal-person.entity';
 import { CurrentSituationTemp } from '../../current-situation-temp/entities/current-situation-temp.entity';
 import { IsOptional } from '@nestjs/class-validator';
+import { RegistryC32 } from '../../equipment-exploitation/registry-c32/entities/registry-c32.entity';
 
 @ObjectType()
 @Entity({ name: 'equipment' })
@@ -423,4 +424,8 @@ export class Equipment extends CBaseEntity {
   @IsOptional()
   @AutoMap()
   documentIds?: string[];
+
+  @OneToMany(() => RegistryC32, (c32: RegistryC32) => c32.equipment)
+  @Field(() => [RegistryC32], { nullable: true })
+  registriesC32: RegistryC32[];
 }

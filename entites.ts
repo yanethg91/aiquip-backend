@@ -39,6 +39,7 @@ import { TechLowType } from './src/ai-quip/tech-low-type/entities/tech-low-type.
 import { CurrentSituationTemp } from './src/ai-quip/current-situation-temp/entities/current-situation-temp.entity';
 import { EquipmentStandard } from './src/ai-quip/equipment-standard/entities/equipment-standard.entity';
 import { EquipmentStandardSelectedEquipments } from './src/ai-quip/equipment-standard/entities/equipment-standard-selected-equipments.entity';
+import { RegistryC32 } from './src/ai-quip/equipment-exploitation/registry-c32/entities/registry-c32.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -82,4 +83,5 @@ export const ENTITIES = [
   TechLowType,
   EquipmentStandard,
   EquipmentStandardSelectedEquipments,
+  RegistryC32,
 ];

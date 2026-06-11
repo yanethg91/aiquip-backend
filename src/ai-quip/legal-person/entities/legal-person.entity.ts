@@ -24,6 +24,7 @@ import { RequestsForTransfersDowngrades } from '../../requests-for-transfers-dow
 import { WorkflowStatusTransition } from '../../workflow-status-transition/entities/workflow-status-transition.entity';
 import { RequestsForTechnicalDowngrades } from '../../requests-for-technical-downgrades/entities/requests-for-technical-downgrades.entity';
 import { PersonPosition } from '../../person-position/entities/person-position.entity';
+import { RegistryC32 } from '../../equipment-exploitation/registry-c32/entities/registry-c32.entity';
 
 @ObjectType()
 @Entity({ name: 'legal_person' })
@@ -185,4 +186,9 @@ export class LegalPerson extends CBaseEntity {
   )
   @Field(() => [PersonPosition], { nullable: true })
   personPositions?: PersonPosition[];
+
+  @OneToMany(() => RegistryC32, (r: RegistryC32) => r.legalPerson)
+  @Field(() => [RegistryC32], { nullable: true })
+  @AutoMap()
+  registriesC32: RegistryC32[];
 }

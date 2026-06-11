@@ -484,6 +484,7 @@ export class EquipmentService extends CrudServiceBase<Equipment> {
           'depreciation',
           'legalPerson',
           'equipmentEngine',
+          'equipmentEngine.engineType',
           'equipmentWheel',
           'equipmentBattery',
         ],
