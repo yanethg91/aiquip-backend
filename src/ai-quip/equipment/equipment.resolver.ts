@@ -222,8 +222,7 @@ export class EquipmentResolver {
   @PERMISSIONS('equipment_list')
   async findOneById(@Args('id', { type: () => String }) id: string) {
     const equipment = await this.service.findOneById(id);
-    console.log(equipment);
-    return await this.service.findOneById(id);
+    return equipment;
   }
 
   @Query(() => Equipment, { name: 'findEquipmentByIdWithRelationships' })

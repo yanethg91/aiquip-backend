@@ -53,6 +53,8 @@ import { ReportsModule } from './ai-quip/reports-module/reports.module';
 import { APP_GUARD } from '@nestjs/core';
 import { PermissionsGuard } from './config/security/guards/permissions.guard';
 import { EquipmentStandardModule } from './ai-quip/equipment-standard/equipment-standard.module';
+import { RegistryC32Module } from './ai-quip/equipment-exploitation/registry-c32/registry-c32.module';
+import { RoadmapModule } from './ai-quip/equipment-exploitation/roadmap/roadmap.module';
 
 @Module({
   imports: [
@@ -120,6 +122,8 @@ import { EquipmentStandardModule } from './ai-quip/equipment-standard/equipment-
     CurrentSituationTempModule,
     ReportsModule,
     EquipmentStandardModule,
+    RegistryC32Module,
+    RoadmapModule,
   ],
   providers: [
     DateScalar,
