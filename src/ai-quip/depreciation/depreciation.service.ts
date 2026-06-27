@@ -12,7 +12,7 @@ import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
 import { Equipment } from '../equipment/entities/equipment.entity';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { Cron } from '@nestjs/schedule';
 
 @Injectable()
 export class DepreciationService extends CrudServiceBase<Depreciation> {
