@@ -23,12 +23,12 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     this.equipmentRepository = connection.getRepository(Equipment);
   }
 
-  @Cron(CronExpression.EVERY_10_MINUTES, { name: 'daily-depreciation' })
-  async handleDailyCronTask(): Promise<boolean> {
-    console.log('Ejecutando depreciación cada 10 minutos ...');
-    await this.automaticEquipmentDepreciation();
-    return true;
-  }
+  // @Cron(CronExpression.EVERY_10_MINUTES, { name: 'daily-depreciation' })
+  // async handleDailyCronTask(): Promise<boolean> {
+  //   console.log('Ejecutando depreciación cada 10 minutos ...');
+  //   await this.automaticEquipmentDepreciation();
+  //   return true;
+  // }
 
   // @Cron('0 0 0 1 1 *', { name: 'annual-depreciation' })
   // async handleAnnualDepreciations() {
