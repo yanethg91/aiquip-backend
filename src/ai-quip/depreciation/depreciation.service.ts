@@ -12,7 +12,7 @@ import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
 import { Equipment } from '../equipment/entities/equipment.entity';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { Cron } from '@nestjs/schedule';
 
 @Injectable()
 export class DepreciationService extends CrudServiceBase<Depreciation> {
@@ -23,12 +23,12 @@ export class DepreciationService extends CrudServiceBase<Depreciation> {
     this.equipmentRepository = connection.getRepository(Equipment);
   }
 
-  @Cron(CronExpression.EVERY_10_MINUTES, { name: 'daily-depreciation' })
-  async handleDailyCronTask(): Promise<boolean> {
-    console.log('Ejecutando depreciación cada 10 minutos ...');
-    await this.automaticEquipmentDepreciation();
-    return true;
-  }
+  // @Cron(CronExpression.EVERY_10_MINUTES, { name: 'daily-depreciation' })
+  // async handleDailyCronTask(): Promise<boolean> {
+  //   console.log('Ejecutando depreciación cada 10 minutos ...');
+  //   await this.automaticEquipmentDepreciation();
+  //   return true;
+  // }
 
   // @Cron('0 0 0 1 1 *', { name: 'annual-depreciation' })
   // async handleAnnualDepreciations() {
