@@ -745,4 +745,36 @@ export const PERMISSIONS: Permission[] = [
     name: 'workflow_status_transition_delete',
     humanName: 'Eliminar transición de estado de flujo de trabajo',
   },
+  /****************************************************************
+   *                          Coefficient
+   ***************************************************************/
+  { name: 'coefficient_list', humanName: 'Listar coeficientes' },
+  { name: 'coefficient_one', humanName: 'Mostrar coeficiente' },
+  { name: 'coefficient_create', humanName: 'Crear coeficiente' },
+  { name: 'coefficient_update', humanName: 'Actualizar coeficiente' },
+  { name: 'coefficient_delete', humanName: 'Eliminar coeficiente' },
+  // /****************************************************************
+  //  *                          Grease
+  //  ***************************************************************/
+  // { name: 'grease_list', humanName: 'Listar grasas' },
+  // { name: 'grease_one', humanName: 'Mostrar grasa' },
+  // { name: 'grease_create', humanName: 'Crear grasa' },
+  // { name: 'grease_update', humanName: 'Actualizar grasa' },
+  // { name: 'grease_delete', humanName: 'Eliminar grasa' },
+  // /****************************************************************
+  //  *                          Oil
+  //  ***************************************************************/
+  // { name: 'oil_list', humanName: 'Listar aceites' },
+  // { name: 'oil_one', humanName: 'Mostrar aceite' },
+  // { name: 'oil_create', humanName: 'Crear aceite' },
+  // { name: 'oil_update', humanName: 'Actualizar aceite' },
+  // { name: 'oil_delete', humanName: 'Eliminar aceite' },
+  // /****************************************************************
+  //  *                          Fuel
+  //  ***************************************************************/
+  // { name: 'fuel_list', humanName: 'Listar combustibles' },
+  // { name: 'fuel_one', humanName: 'Mostrar combustible' },
+  // { name: 'fuel_create', humanName: 'Crear combustible' },
+  // { name: 'fuel_update', humanName: 'Actualizar combustible' },
+  // { name: 'fuel_delete', humanName: 'Eliminar combustible' },
 ];
