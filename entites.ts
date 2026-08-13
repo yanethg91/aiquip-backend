@@ -45,7 +45,7 @@ import { GreaseType } from './src/ai-quip/grease-type/entities/grease-type.entit
 import { Grease } from './src/ai-quip/grease/entities/grease.entity';
 import { Fuel } from './src/ai-quip/fuel/entities/fuel.entity';
 import { OilType } from './src/ai-quip/oil-type/entities/oil-type.entity';
-// import { Oil } from './src/ai-quip/oil/entities/oil.entity';
+import { Oil } from './src/ai-quip/oil/entities/oil.entity';
 // import { OilConsumptionTable } from './src/ai-quip/oil-consumption/entities/oil-consumption-table.entity';
 // import { OilConsumptionRange } from './src/ai-quip/oil-consumption/entities/oil-consumption-range.entity';
 
@@ -97,7 +97,7 @@ export const ENTITIES = [
   Grease,
   Fuel,
   OilType,
-  // Oil,
+  Oil,
   // OilConsumptionRange,
   // OilConsumptionTable,
 ];
