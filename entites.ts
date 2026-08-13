@@ -40,6 +40,14 @@ import { CurrentSituationTemp } from './src/ai-quip/current-situation-temp/entit
 import { EquipmentStandard } from './src/ai-quip/equipment-standard/entities/equipment-standard.entity';
 import { EquipmentStandardSelectedEquipments } from './src/ai-quip/equipment-standard/entities/equipment-standard-selected-equipments.entity';
 import { RegistryC32 } from './src/ai-quip/equipment-exploitation/registry-c32/entities/registry-c32.entity';
+import { Coefficient } from './src/ai-quip/coefficient/entities/coefficient.entity';
+// import { OilType } from './src/ai-quip/oil-type/entities/oil-type.entity';
+// import { GreaseType } from './src/ai-quip/grease-type/entities/grease-type.entity';
+// import { Oil } from './src/ai-quip/oil/entities/oil.entity';
+// import { Grease } from './src/ai-quip/grease/entities/grease.entity';
+// import { Fuel } from './src/ai-quip/fuel/entities/fuel.entity';
+// import { OilConsumptionTable } from './src/ai-quip/oil-consumption/entities/oil-consumption-table.entity';
+// import { OilConsumptionRange } from './src/ai-quip/oil-consumption/entities/oil-consumption-range.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -84,4 +92,12 @@ export const ENTITIES = [
   EquipmentStandard,
   EquipmentStandardSelectedEquipments,
   RegistryC32,
+  Coefficient,
+  // OilType,
+  // GreaseType,
+  // Oil,
+  // Grease,
+  // Fuel,
+  // OilConsumptionRange,
+  // OilConsumptionTable,
 ];
