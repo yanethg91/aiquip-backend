@@ -56,11 +56,11 @@ import { EquipmentStandardModule } from './ai-quip/equipment-standard/equipment-
 import { RegistryC32Module } from './ai-quip/equipment-exploitation/registry-c32/registry-c32.module';
 import { RoadmapModule } from './ai-quip/equipment-exploitation/roadmap/roadmap.module';
 import { CoefficientModule } from './ai-quip/coefficient/coefficient.module';
-// import { OilTypeModule } from './ai-quip/oil-type/oil-type.module';
 import { GreaseTypeModule } from './ai-quip/grease-type/grease-type.module';
 import { GreaseModule } from './ai-quip/grease/grease.module';
+import { FuelModule } from './ai-quip/fuel/fuel.module';
+// import { OilTypeModule } from './ai-quip/oil-type/oil-type.module';
 // import { OilModule } from './ai-quip/oil/oil.module';
-// import { FuelModule } from './ai-quip/fuel/fuel.module';
 // import { OilConsumptionTableModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
 
 @Module({
@@ -134,7 +134,7 @@ import { GreaseModule } from './ai-quip/grease/grease.module';
     CoefficientModule,
     GreaseTypeModule,
     GreaseModule,
-    // FuelModule,
+    FuelModule,
     // OilTypeModule,
     // OilModule,
     // OilConsumptionTableModule,
