@@ -59,7 +59,7 @@ import { CoefficientModule } from './ai-quip/coefficient/coefficient.module';
 import { GreaseTypeModule } from './ai-quip/grease-type/grease-type.module';
 import { GreaseModule } from './ai-quip/grease/grease.module';
 import { FuelModule } from './ai-quip/fuel/fuel.module';
-// import { OilTypeModule } from './ai-quip/oil-type/oil-type.module';
+import { OilTypeModule } from './ai-quip/oil-type/oil-type.module';
 // import { OilModule } from './ai-quip/oil/oil.module';
 // import { OilConsumptionTableModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
 
@@ -135,7 +135,7 @@ import { FuelModule } from './ai-quip/fuel/fuel.module';
     GreaseTypeModule,
     GreaseModule,
     FuelModule,
-    // OilTypeModule,
+    OilTypeModule,
     // OilModule,
     // OilConsumptionTableModule,
   ],
