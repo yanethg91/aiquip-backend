@@ -63,7 +63,7 @@ import { OilTypeModule } from './ai-quip/oil-type/oil-type.module';
 import { OilModule } from './ai-quip/oil/oil.module';
 import { FuelConsumptionModule } from './ai-quip/fuel-consumption/fuel-consumption.module';
 import { GreaseConsumptionModule } from './ai-quip/grease-consumption/grease-consumption.module';
-// import { OilConsumptionModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
+import { OilConsumptionModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
 
 @Module({
   imports: [
@@ -139,7 +139,7 @@ import { GreaseConsumptionModule } from './ai-quip/grease-consumption/grease-con
     FuelModule,
     OilTypeModule,
     OilModule,
-    // OilConsumptionModule,
+    OilConsumptionModule,
     FuelConsumptionModule,
     GreaseConsumptionModule,
   ],

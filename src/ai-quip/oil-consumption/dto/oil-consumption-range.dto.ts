@@ -3,23 +3,19 @@ import { AutoMap } from '@automapper/classes';
 
 @ObjectType()
 export class OilConsumptionRangeDto {
-  @Field()
+  @Field(() => String, { description: 'ID' })
   @AutoMap()
   id: string;
 
-  @Field()
-  @AutoMap()
-  consumptionTableId: string;
-
-  @Field(() => Float)
+  @Field(() => Float, { description: 'Potencia inferior' })
   @AutoMap()
   powerInferior: number;
 
-  @Field(() => Float)
+  @Field(() => Float, { description: 'Potencia superior' })
   @AutoMap()
   powerSuperior: number;
 
-  @Field(() => Float)
+  @Field(() => Float, { description: 'Consumo' })
   @AutoMap()
   consumptionValue: number;
 }

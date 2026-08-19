@@ -1,23 +1,16 @@
-import { Field, Float, InputType } from '@nestjs/graphql';
-import { ConsumptionOilType } from '../entities/oil-consumption-table.entity';
+import { Field, InputType, PartialType } from '@nestjs/graphql';
+import { CreateOilConsumptionTableInput } from './create-oil-consumption-table.input';
+import { GeneralMessages } from '../../../config/util/messages/general.messages';
+import { AutoMap } from '@automapper/classes';
+import { IsNotEmpty, IsOptional, IsUUID, IsString, MaxLength } from 'class-validator';
 
 @InputType()
-export class UpdateOilConsumptionTableInput {
-  @Field()
+export class UpdateOilConsumptionTableInput extends PartialType(CreateOilConsumptionTableInput) {
+  @Field(() => String, {
+    description: GeneralMessages.fieldDescription('OilConsumptionTable id'),
+  })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsUUID()
   id: string;
-
-  @Field()
-  name: string;
-
-  @Field(() => ConsumptionOilType)
-  consumptionType: ConsumptionOilType;
-
-  @Field({ nullable: true })
-  description?: string;
-
-  @Field(() => Float, { nullable: true })
-  initialPower?: number;
-
-  @Field(() => Float, { nullable: true })
-  powerRange?: number;
 }

@@ -16,8 +16,10 @@ export class OilConsumptionProfile extends AutomapperProfile {
   get profile(): MappingProfile {
     return (mapper) => {
       createMap(mapper, OilConsumptionTable, OilConsumptionTableDto);
-      createMap(mapper, CreateOilConsumptionTableInput, OilConsumptionTable);
+      createMap(mapper, OilConsumptionTableDto, OilConsumptionTable);
       createMap(mapper, OilConsumptionRange, OilConsumptionRangeDto);
+      createMap(mapper, OilConsumptionRangeDto, OilConsumptionRange);
+      createMap(mapper, CreateOilConsumptionTableInput, OilConsumptionTable);
     };
   }
 }

@@ -1,35 +1,23 @@
-import { Field, Float, ObjectType } from '@nestjs/graphql';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
-import { ConsumptionOilType } from '../entities/oil-consumption-table.entity';
 import { OilConsumptionRangeDto } from './oil-consumption-range.dto';
+import { ConsumptionTableType } from '../entities/consumption-table-type.enum';
 
 @ObjectType()
 export class OilConsumptionTableDto {
-  @Field()
+  @Field(() => String, { description: 'ID' })
   @AutoMap()
   id: string;
 
-  @Field()
+  @Field({ description: 'Nombre de la tabla' })
   @AutoMap()
   name: string;
 
-  @Field(() => ConsumptionOilType)
+  @Field(() => ConsumptionTableType, { description: 'Tipo de tabla' })
   @AutoMap()
-  consumptionType: ConsumptionOilType;
+  type: ConsumptionTableType;
 
-  @Field({ nullable: true })
-  @AutoMap()
-  description: string;
-
-  @Field(() => Float, { nullable: true })
-  @AutoMap()
-  initialPower: number;
-
-  @Field(() => Float, { nullable: true })
-  @AutoMap()
-  powerRange: number;
-
-  @Field(() => [OilConsumptionRangeDto], { nullable: true })
+  @Field(() => [OilConsumptionRangeDto], { description: 'Rangos de consumo' })
   @AutoMap(() => [OilConsumptionRangeDto])
   ranges: OilConsumptionRangeDto[];
 }

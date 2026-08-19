@@ -7,12 +7,12 @@ import {
 } from '@ai-package/nest-common';
 import { OilConsumptionTable } from './entities/oil-consumption-table.entity';
 import { OilConsumptionRange } from './entities/oil-consumption-range.entity';
-import { CreateOilConsumptionTableInput } from './dto/create-oil-consumption-table.input';
-import { UpdateOilConsumptionTableInput } from './dto/update-oil-consumption-table.input';
-import { SaveRangesInput } from './dto/save-ranges.input';
 import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
 import { DataSource } from 'typeorm';
-import { OilConsumptionTablePaginationDtoOut } from './dto/paginate-oil-consumption-table.dto';
+import { OilConsumptionTablePaginationDtoOut } from './dto/pagination-oil-consumption-table.dto';
+import { CreateOilConsumptionTableInput } from './dto/create-oil-consumption-table.input';
+import { UpdateOilConsumptionTableInput } from './dto/update-oil-consumption-table.input';
+import { OilConsumptionRangeInput } from './dto/oil-consumption-range-input.dto';
 import { reasign } from '../../config/util/algorithm/reasign';
 
 @Injectable()
@@ -24,8 +24,15 @@ export class OilConsumptionTableService extends CrudServiceBase<OilConsumptionTa
   async findAllPagination(
     paginate: PaginateDTO,
   ): Promise<OilConsumptionTablePaginationDtoOut> {
-    const { skip, take, searchFields, sortField, orSearchFields, select, reports } =
-      paginate;
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
     return await Pagination.paginate(
       skip,
       take,
@@ -33,92 +40,122 @@ export class OilConsumptionTableService extends CrudServiceBase<OilConsumptionTa
       sortField,
       this.connection
         .getRepository(OilConsumptionTable)
-        .createQueryBuilder('oct'),
+        .createQueryBuilder('table')
+        .leftJoinAndSelect('table.ranges', 'range'),
       orSearchFields,
       select,
       reports,
     );
   }
 
-  async findOne(id: string): Promise<OilConsumptionTable> {
-    return await this.connection.transaction(async (tm) => {
-      return await tm.getRepository(OilConsumptionTable).findOne({
-        where: { id },
-        relations: ['ranges'],
-      });
-    });
-  }
-
-  async create(
+  async createOilConsumptionTable(
     input: CreateOilConsumptionTableInput,
   ): Promise<OilConsumptionTable> {
-    return await this.connection.transaction(async (tm) => {
-      return await tm.getRepository(OilConsumptionTable).save(input);
+    return await this.connection.transaction(async (transactionManager) => {
+      const table = new OilConsumptionTable();
+      table.name = input.name;
+      table.type = input.type;
+      table.ranges = [];
+      return await transactionManager
+        .getRepository(OilConsumptionTable)
+        .save(table);
     });
   }
 
-  async update(
+  async updateOilConsumptionTable(
     input: UpdateOilConsumptionTableInput,
   ): Promise<OilConsumptionTable> {
-    return await this.connection.transaction(async (tm) => {
-      const entity = await tm
+    return await this.connection.transaction(async (transactionManager) => {
+      const table = await transactionManager
         .getRepository(OilConsumptionTable)
-        .findOneOrFail({ where: { id: input.id } });
-      reasign(input, entity, ['id']);
-      return await tm.getRepository(OilConsumptionTable).save(entity);
+        .findOneOrFail({
+          where: { id: input.id },
+          relations: ['ranges'],
+        });
+
+      reasign(input, table, ['id']);
+
+      return await transactionManager
+        .getRepository(OilConsumptionTable)
+        .save(table);
     });
   }
 
-  async remove(ids: string[]): Promise<boolean> {
+  async removeOilConsumptionTable(ids: string[]): Promise<boolean> {
     ValidatorsCustom.emptyArray(ids);
-    const leftId = await this.findByIds(ids, true);
+
+    const leftId: OilConsumptionTable[] = await this.findByIds(ids, true);
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
+
+    // Cascade elimina los rangos automáticamente (onDelete: 'CASCADE')
     await this.connection
       .getRepository(OilConsumptionTable)
-      .delete(leftId.map((d) => d.id));
+      .delete(leftId.map((data) => data.id));
+
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
     return true;
   }
 
-  /**
-   * Guarda todos los rangos de una tabla.
-   * Estrategia: elimina los existentes y crea los nuevos.
-   */
-  async saveRanges(input: SaveRangesInput): Promise<OilConsumptionTable> {
-    return await this.connection.transaction(async (tm) => {
-      const table = await tm
+  async saveOilConsumptionRanges(
+    tableId: string,
+    ranges: OilConsumptionRangeInput[],
+  ): Promise<OilConsumptionTable> {
+    return await this.connection.transaction(async (transactionManager) => {
+      const table = await transactionManager
         .getRepository(OilConsumptionTable)
         .findOneOrFail({
-          where: { id: input.tableId },
+          where: { id: tableId },
           relations: ['ranges'],
         });
 
-      if (input.initialPower !== undefined) table.initialPower = input.initialPower;
-      if (input.powerRange !== undefined) table.powerRange = input.powerRange;
-      await tm.getRepository(OilConsumptionTable).save(table);
+      // Obtener IDs de los rangos que vienen del frontend
+      const incomingIds = ranges
+        .filter((r) => r.id)
+        .map((r) => r.id);
 
-      // Eliminar rangos existentes
-      await tm.getRepository(OilConsumptionRange).delete({
-        consumptionTableId: input.tableId,
-      });
-
-      // Crear nuevos rangos
-      if (input.ranges?.length) {
-        const ranges = input.ranges.map((r) => {
-          const range = new OilConsumptionRange();
-          range.consumptionTableId = input.tableId;
-          range.powerInferior = r.powerInferior;
-          range.powerSuperior = r.powerSuperior;
-          range.consumptionValue = r.consumptionValue;
-          return range;
-        });
-        await tm.getRepository(OilConsumptionRange).save(ranges);
+      // Eliminar rangos que ya no están en el array
+      const toDelete = table.ranges.filter(
+        (existing) => !incomingIds.includes(existing.id),
+      );
+      if (toDelete.length > 0) {
+        await transactionManager
+          .getRepository(OilConsumptionRange)
+          .delete(toDelete.map((r) => r.id));
       }
 
-      return tm.getRepository(OilConsumptionTable).findOne({
-        where: { id: input.tableId },
-        relations: ['ranges'],
-      });
+      // Crear o actualizar rangos
+      const savedRanges: OilConsumptionRange[] = [];
+      for (const rangeInput of ranges) {
+        if (rangeInput.id) {
+          // Actualizar existente
+          const existing = table.ranges.find((r) => r.id === rangeInput.id);
+          if (existing) {
+            existing.powerInferior = rangeInput.powerInferior;
+            existing.powerSuperior = rangeInput.powerSuperior;
+            existing.consumptionValue = rangeInput.consumptionValue;
+            savedRanges.push(
+              await transactionManager
+                .getRepository(OilConsumptionRange)
+                .save(existing),
+            );
+          }
+        } else {
+          // Crear nuevo
+          const newRange = new OilConsumptionRange();
+          newRange.consumptionTable = table;
+          newRange.powerInferior = rangeInput.powerInferior;
+          newRange.powerSuperior = rangeInput.powerSuperior;
+          newRange.consumptionValue = rangeInput.consumptionValue;
+          savedRanges.push(
+            await transactionManager
+              .getRepository(OilConsumptionRange)
+              .save(newRange),
+          );
+        }
+      }
+
+      table.ranges = savedRanges;
+      return table;
     });
   }
 }
