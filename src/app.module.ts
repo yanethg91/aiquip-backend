@@ -62,6 +62,7 @@ import { FuelModule } from './ai-quip/fuel/fuel.module';
 import { OilTypeModule } from './ai-quip/oil-type/oil-type.module';
 import { OilModule } from './ai-quip/oil/oil.module';
 import { OilConsumptionTableModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
+import { FuelConsumptionModule } from './ai-quip/fuel-consumption/fuel-consumption.module';
 
 @Module({
   imports: [
@@ -138,6 +139,7 @@ import { OilConsumptionTableModule } from './ai-quip/oil-consumption/oil-consump
     OilTypeModule,
     OilModule,
     OilConsumptionTableModule,
+    FuelConsumptionModule,
   ],
   providers: [
     DateScalar,

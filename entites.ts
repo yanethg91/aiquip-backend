@@ -48,6 +48,7 @@ import { OilType } from './src/ai-quip/oil-type/entities/oil-type.entity';
 import { Oil } from './src/ai-quip/oil/entities/oil.entity';
 import { OilConsumptionTable } from './src/ai-quip/oil-consumption/entities/oil-consumption-table.entity';
 import { OilConsumptionRange } from './src/ai-quip/oil-consumption/entities/oil-consumption-range.entity';
+import { FuelConsumption } from './src/ai-quip/fuel-consumption/entities/fuel-consumption.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -100,4 +101,5 @@ export const ENTITIES = [
   Oil,
   OilConsumptionRange,
   OilConsumptionTable,
+  FuelConsumption,
 ];
