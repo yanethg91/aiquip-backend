@@ -5,7 +5,8 @@ import { OilConsumptionTable } from '../entities/oil-consumption-table.entity';
 import { OilConsumptionTableDto } from '../dto/oil-consumption-table.dto';
 import { OilConsumptionRange } from '../entities/oil-consumption-range.entity';
 import { OilConsumptionRangeDto } from '../dto/oil-consumption-range.dto';
-import { CreateOilConsumptionTableInput } from '../dto/create-oil-consumption-table.input';
+import { CreateOilConsumptionRangeInput } from '../dto/create-oil-consumption-range.input';
+import { UpdateOilConsumptionRangeInput } from '../dto/update-oil-consumption-range.input';
 
 @Injectable()
 export class OilConsumptionProfile extends AutomapperProfile {
@@ -16,10 +17,9 @@ export class OilConsumptionProfile extends AutomapperProfile {
   get profile(): MappingProfile {
     return (mapper) => {
       createMap(mapper, OilConsumptionTable, OilConsumptionTableDto);
-      createMap(mapper, OilConsumptionTableDto, OilConsumptionTable);
       createMap(mapper, OilConsumptionRange, OilConsumptionRangeDto);
-      createMap(mapper, OilConsumptionRangeDto, OilConsumptionRange);
-      createMap(mapper, CreateOilConsumptionTableInput, OilConsumptionTable);
+      createMap(mapper, CreateOilConsumptionRangeInput, OilConsumptionRange);
+      createMap(mapper, UpdateOilConsumptionRangeInput, OilConsumptionRange);
     };
   }
 }

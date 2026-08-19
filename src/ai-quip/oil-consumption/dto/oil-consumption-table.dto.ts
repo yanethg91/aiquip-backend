@@ -9,10 +9,6 @@ export class OilConsumptionTableDto {
   @AutoMap()
   id: string;
 
-  @Field({ description: 'Nombre de la tabla' })
-  @AutoMap()
-  name: string;
-
   @Field(() => ConsumptionTableType, { description: 'Tipo de tabla' })
   @AutoMap()
   type: ConsumptionTableType;
