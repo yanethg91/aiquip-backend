@@ -61,8 +61,9 @@ import { GreaseModule } from './ai-quip/grease/grease.module';
 import { FuelModule } from './ai-quip/fuel/fuel.module';
 import { OilTypeModule } from './ai-quip/oil-type/oil-type.module';
 import { OilModule } from './ai-quip/oil/oil.module';
-import { OilConsumptionTableModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
 import { FuelConsumptionModule } from './ai-quip/fuel-consumption/fuel-consumption.module';
+import { GreaseConsumptionModule } from './ai-quip/grease-consumption/grease-consumption.module';
+// import { OilConsumptionModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
 
 @Module({
   imports: [
@@ -138,8 +139,9 @@ import { FuelConsumptionModule } from './ai-quip/fuel-consumption/fuel-consumpti
     FuelModule,
     OilTypeModule,
     OilModule,
-    OilConsumptionTableModule,
+    // OilConsumptionModule,
     FuelConsumptionModule,
+    GreaseConsumptionModule,
   ],
   providers: [
     DateScalar,
