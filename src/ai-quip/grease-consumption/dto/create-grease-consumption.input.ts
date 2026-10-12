@@ -4,7 +4,10 @@ import { IsNotEmpty, IsNumber, IsUUID } from 'class-validator';
 
 @InputType()
 export class CreateGreaseConsumptionInput {
-  @Field(() => String, { description: 'ID del tipo de equipo', nullable: false })
+  @Field(() => String, {
+    description: 'ID del tipo de equipo',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsUUID()

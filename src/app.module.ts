@@ -64,6 +64,13 @@ import { OilModule } from './ai-quip/oil/oil.module';
 import { FuelConsumptionModule } from './ai-quip/fuel-consumption/fuel-consumption.module';
 import { GreaseConsumptionModule } from './ai-quip/grease-consumption/grease-consumption.module';
 import { OilConsumptionModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
+import { InsumoModule } from './ai-quip/insumo/insumo.module';
+// import { SalaryScaleModule } from './ai-quip/salary-scale/salary-scale.module';
+// import { SalaryGroupModule } from './ai-quip/salary-group/salary-group.module';
+// import { InsuranceRateModule } from './ai-quip/insurance-rate/insurance-rate.module';
+// import { TaxTypeModule } from './ai-quip/tax-type/tax-type.module';
+// import { RepairCoeffModule } from './ai-quip/repair-coeff/repair-coeff.module';
+// import { PriceParameterModule } from './ai-quip/price-parameter/price-parameter.module';
 
 @Module({
   imports: [
@@ -142,6 +149,13 @@ import { OilConsumptionModule } from './ai-quip/oil-consumption/oil-consumption-
     OilConsumptionModule,
     FuelConsumptionModule,
     GreaseConsumptionModule,
+    InsumoModule,
+    // SalaryScaleModule,
+    // SalaryGroupModule,
+    // InsuranceRateModule,
+    // TaxTypeModule,
+    // RepairCoeffModule,
+    // PriceParameterModule,
   ],
   providers: [
     DateScalar,

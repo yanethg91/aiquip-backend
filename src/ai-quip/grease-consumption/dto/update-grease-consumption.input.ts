@@ -5,7 +5,9 @@ import { AutoMap } from '@automapper/classes';
 import { IsNotEmpty, IsNumber, IsOptional, IsUUID } from 'class-validator';
 
 @InputType()
-export class UpdateGreaseConsumptionInput extends PartialType(CreateGreaseConsumptionInput) {
+export class UpdateGreaseConsumptionInput extends PartialType(
+  CreateGreaseConsumptionInput,
+) {
   @Field(() => String, {
     description: GeneralMessages.fieldDescription('GreaseConsumption id'),
   })

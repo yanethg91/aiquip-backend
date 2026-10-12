@@ -24,7 +24,11 @@ export class OilConsumptionTableResolver {
   @PERMISSIONS('oil_consumption_list')
   async getOilConsumptionTables(): Promise<OilConsumptionTableDto[]> {
     const tables = await this.service.getTables();
-    return this.mapper.mapArray(tables, OilConsumptionTable, OilConsumptionTableDto);
+    return this.mapper.mapArray(
+      tables,
+      OilConsumptionTable,
+      OilConsumptionTableDto,
+    );
   }
 
   @Mutation(() => OilConsumptionRangeDto)

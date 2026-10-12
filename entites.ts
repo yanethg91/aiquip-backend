@@ -50,6 +50,8 @@ import { OilConsumptionTable } from './src/ai-quip/oil-consumption/entities/oil-
 import { OilConsumptionRange } from './src/ai-quip/oil-consumption/entities/oil-consumption-range.entity';
 import { FuelConsumption } from './src/ai-quip/fuel-consumption/entities/fuel-consumption.entity';
 import { GreaseConsumption } from './src/ai-quip/grease-consumption/entities/grease-consumption.entity';
+import { Insumo } from './src/ai-quip/insumo/entities/insumo.entity';
+import { InsumoPrice } from './src/ai-quip/insumo/entities/insumo-price.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -103,5 +105,7 @@ export const ENTITIES = [
   OilConsumptionRange,
   OilConsumptionTable,
   FuelConsumption,
-  GreaseConsumption
+  GreaseConsumption,
+  Insumo,
+  InsumoPrice,
 ];

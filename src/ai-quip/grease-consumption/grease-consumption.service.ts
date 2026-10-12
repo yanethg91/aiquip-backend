@@ -64,9 +64,7 @@ export class GreaseConsumptionService extends CrudServiceBase<GreaseConsumption>
       gc.consumption150to200 = input.consumption150to200;
       gc.consumptionOver200 = input.consumptionOver200;
 
-      return await transactionManager
-        .getRepository(GreaseConsumption)
-        .save(gc);
+      return await transactionManager.getRepository(GreaseConsumption).save(gc);
     });
   }
 
@@ -92,9 +90,7 @@ export class GreaseConsumptionService extends CrudServiceBase<GreaseConsumption>
 
       reasign(input, gc, ['id', 'equipmentTypeId']);
 
-      return await transactionManager
-        .getRepository(GreaseConsumption)
-        .save(gc);
+      return await transactionManager.getRepository(GreaseConsumption).save(gc);
     });
   }
 
