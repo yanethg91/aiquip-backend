@@ -52,6 +52,24 @@ import { FuelConsumption } from './src/ai-quip/fuel-consumption/entities/fuel-co
 import { GreaseConsumption } from './src/ai-quip/grease-consumption/entities/grease-consumption.entity';
 import { Insumo } from './src/ai-quip/insumo/entities/insumo.entity';
 import { InsumoPrice } from './src/ai-quip/insumo/entities/insumo-price.entity';
+import { PriceParameter } from './src/ai-quip/price-parameter/entities/price-parameter.entity';
+import { RepairCoeff } from './src/ai-quip/repair-coeff/entities/repair-coeff.entity';
+import { TaxType } from './src/ai-quip/tax-type/entities/tax-type.entity';
+import { InsuranceRate } from './src/ai-quip/insurance-rate/entities/insurance-rate.entity';
+import { SalaryGroup } from './src/ai-quip/salary-group/entities/salary-group.entity';
+import { SalaryScale } from './src/ai-quip/salary-scale/entities/salary-scale.entity';
+import { LaborCostRule } from './src/ai-quip/labor-cost-rule/entities/labor-cost-rule.entity';
+import { SocialChargeRule } from './src/ai-quip/social-charge-rule/entities/social-charge-rule.entity';
+import { TaxRule } from './src/ai-quip/tax-rule/entities/tax-rule.entity';
+import { RepairRule } from './src/ai-quip/repair-rule/entities/repair-rule.entity';
+import { FuelCostRule } from './src/ai-quip/fuel-cost-rule/entities/fuel-cost-rule.entity';
+import { OilCostRule } from './src/ai-quip/oil-cost-rule/entities/oil-cost-rule.entity';
+import { GreaseCostRule } from './src/ai-quip/grease-cost-rule/entities/grease-cost-rule.entity';
+import { DepreciationRule } from './src/ai-quip/depreciation-rule/entities/depreciation-rule.entity';
+import { CapitalCostRule } from './src/ai-quip/capital-cost-rule/entities/capital-cost-rule.entity';
+import { ProfitRule } from './src/ai-quip/profit-rule/entities/profit-rule.entity';
+import { EquipmentHourlyCostProfile } from './src/ai-quip/equipment-hourly-cost-profile/entities/equipment-hourly-cost-profile.entity';
+import { EquipmentHourlyCostProfilePartida } from './src/ai-quip/equipment-hourly-cost-profile/entities/equipment-hourly-cost-profile-partida.entity';
 
 export const ENTITIES = [
   CurrentSituation,
@@ -108,4 +126,22 @@ export const ENTITIES = [
   GreaseConsumption,
   Insumo,
   InsumoPrice,
+  PriceParameter,
+  RepairCoeff,
+  TaxType,
+  InsuranceRate,
+  SalaryGroup,
+  SalaryScale,
+  LaborCostRule,
+  SocialChargeRule,
+  TaxRule,
+  RepairRule,
+  FuelCostRule,
+  OilCostRule,
+  GreaseCostRule,
+  DepreciationRule,
+  CapitalCostRule,
+  ProfitRule,
+  EquipmentHourlyCostProfile,
+  EquipmentHourlyCostProfilePartida,
 ];

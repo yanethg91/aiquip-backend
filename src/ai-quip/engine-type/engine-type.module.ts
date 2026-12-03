@@ -4,10 +4,10 @@ import { EngineTypeResolver } from './engine-type.resolver';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { EngineType } from './entities/engine-type.entity';
 import { EngineTypeProfile } from './mapper/engine-type-profile';
-import { DataSourceConnection } from '../../config/type-orm/datasource.module';
+
 
 @Module({
-  imports: [DataSourceConnection, TypeOrmModule.forFeature([EngineType])],
+  imports: [ TypeOrmModule.forFeature([EngineType])],
   providers: [EngineTypeResolver, EngineTypeService, EngineTypeProfile],
 })
 export class EngineTypeModule {}

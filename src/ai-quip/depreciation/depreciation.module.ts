@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { DepreciationService } from './depreciation.service';
 import { DepreciationResolver } from './depreciation.resolver';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DataSourceConnection } from '../../config/type-orm/datasource.module';
+
 import { Depreciation } from './entities/depreciation.entity';
 import { DepreciationProfile } from './mapper/depreciation-profile';
 import { EquipmentService } from '../equipment/equipment.service';
@@ -16,7 +16,7 @@ import { Structure } from '../structure/entities/structure.entity';
 
 @Module({
   imports: [
-    DataSourceConnection,
+    
     TypeOrmModule.forFeature([Depreciation, LegalPerson, Structure]),
   ],
   providers: [

@@ -12,18 +12,19 @@ import {
 } from '@ai-package/nest-common';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
 import { DataSource, EntityManager, In, Repository } from 'typeorm';
+
 import { PaginationWorkflowStatusTransitionDto } from './dto/pagination-workflow-status-transition.dto';
 import { WorkflowStatus } from '../workflow-status/entities/workflow-status.entity';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { CreateWorkflowStatusTransitionDto } from './dto/create-workflow-status-transition.dto';
 
 @Injectable()
 export class WorkflowStatusTransitionService extends CrudServiceBase<WorkflowStatusTransition> {
   constructor(
-    @Inject(DATA_CONNECTION)
+    @Inject(DataSource)
     private connection: DataSource,
     @InjectRepository(WorkflowStatusTransition)
     private readonly workflowStatusTransitionRepository: Repository<WorkflowStatusTransition>,

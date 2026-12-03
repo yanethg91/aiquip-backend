@@ -5,17 +5,18 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { reasign } from '../../config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
+
 import { CreateTechnicalStateInput } from './dto/create-technical-state.input';
 import { TechnicalStatePaginationDtoOut } from './dto/pagination-techical-state.dto';
 import { UpdateTechnicalStateInput } from './dto/update-technical-state.input';
 import { TechnicalState } from './entities/technical-state.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class TechnicalStateService extends CrudServiceBase<TechnicalState> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(TechnicalState));
   }
 

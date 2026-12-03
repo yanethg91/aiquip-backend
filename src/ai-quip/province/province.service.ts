@@ -4,15 +4,16 @@ import {
   PaginateDTO,
   Pagination,
 } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { Province } from './entities/province.entity';
 import { ProvincePaginationDtoOut } from './dto/pagination-province.dto';
 import { CreateProvinceInput } from './dto/create-province.input';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class ProvinceService extends CrudServiceBase<Province> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Province));
   }
 

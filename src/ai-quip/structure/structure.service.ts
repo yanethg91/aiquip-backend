@@ -1,7 +1,8 @@
 import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { DataSource, FindManyOptions, Repository } from 'typeorm';
+
 import { errorNotFoundElement } from '../config/errors/not-found-error';
 import { parseDTO } from '../config/utils/algorithms';
 import { CreateStructureInput } from './dto/create-structure.input';
@@ -15,7 +16,7 @@ export class StructureService {
   private readonly _structureRepository: Repository<Structure>;
 
   constructor(
-    @Inject(DATA_CONNECTION)
+    @Inject(DataSource)
     private connection: DataSource,
   ) {
     this._structureRepository = this.connection.getRepository(Structure);

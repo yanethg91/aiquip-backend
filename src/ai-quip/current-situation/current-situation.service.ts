@@ -5,17 +5,18 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { reasign } from '../../config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
+
 import { CreateCurrentSituationInput } from './dto/create-current-situation.input';
 import { CurrentSituationPaginationDtoOut } from './dto/pagination-current-situation.dto';
 import { UpdateCurrentSituationInput } from './dto/update-current-situation.input';
 import { CurrentSituation } from './entities/current-situation.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class CurrentSituationService extends CrudServiceBase<CurrentSituation> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(CurrentSituation));
   }
 

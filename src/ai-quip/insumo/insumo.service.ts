@@ -7,17 +7,16 @@ import {
 } from '@ai-package/nest-common';
 import { Insumo } from './entities/insumo.entity';
 import { InsumoPrice } from './entities/insumo-price.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
 import { InsumoPaginationDtoOut } from './dto/pagination-insumo.dto';
 import { CreateInsumoPriceInput } from './dto/create-insumo-price.input';
 import { UpdateInsumoInput } from './dto/update-insumo.input';
 import { CreateInsumosBatchInput } from './dto/create-insumos-batch.input';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class InsumoService extends CrudServiceBase<Insumo> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Insumo));
   }
 

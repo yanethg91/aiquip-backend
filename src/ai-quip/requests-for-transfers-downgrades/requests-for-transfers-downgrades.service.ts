@@ -7,9 +7,10 @@ import {
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
 import { DataSource, Repository, SelectQueryBuilder } from 'typeorm';
+
 import { RequestsForTransfersDowngradesPaginationDtoOut } from './dto/requests-for-transfers-downgrades-pagination.dto';
 import { RequestsForTransfersDowngrades } from './entities/requests-for-transfers-downgrades.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { CreateRequestsForTransfersDowngradesInput } from './dto/requests-for-transfers-downgrades-create.input';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 import { ApproveRequestForTransfersDowngradesInput } from './dto/approve-request-for-transfers-downgrades.input';
@@ -24,7 +25,7 @@ import { CurrentSituationTemp } from '../current-situation-temp/entities/current
 @Injectable()
 export class RequestsForTransfersDowngradesService extends CrudServiceBase<RequestsForTransfersDowngrades> {
   constructor(
-    @Inject(DATA_CONNECTION) private connection: DataSource,
+    @Inject(DataSource) private connection: DataSource,
     @InjectRepository(WorkflowStatusTransition)
     private readonly workflowStatusTransitionRepository: Repository<WorkflowStatusTransition>,
     @InjectRepository(TechLowType)

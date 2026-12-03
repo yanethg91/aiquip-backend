@@ -2,19 +2,20 @@ import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { CreateWorkflowStatusInput } from './dto/create-workflow-status.input';
 import { UpdateWorkflowStatusInput } from './dto/update-workflow-status.input';
 import { WorkflowStatus } from './entities/workflow-status.entity';
-import { DataSource } from 'typeorm';
+
 import {
   CrudServiceBase,
   PaginateDTO,
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { PaginationWorkflowStatusDto } from './dto/pagination-workflow-status.dto';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class WorkflowStatusService extends CrudServiceBase<WorkflowStatus> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(WorkflowStatus));
   }
 

@@ -1,13 +1,16 @@
 import { useContainer } from '@nestjs/class-validator';
 import { ValidationPipe } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { WinstonModule } from 'nest-winston';
 import { format, transports } from 'winston';
 import DailyRotateFile from 'winston-daily-rotate-file';
+import * as dotenv from 'dotenv';
 import { AppModule } from './app.module';
-import { DataSourceConfig } from './config/type-orm/datasource.config';
+
+// Load env vars BEFORE creating NestJS app
+dotenv.config({ path: '.env' });
 
 async function bootstrap(): Promise<void> {
   const defaultPort = 8881;
@@ -63,32 +66,8 @@ async function bootstrap(): Promise<void> {
   });
   const config = app.get(ConfigService);
 
-  // Initialize datasource
-  await DataSourceConfig.getConnection(config)
-    .initialize()
-    .then(() => {
-      console.log(
-        `DB initialize at ${process.env.TYPEORM_HOST}:${process.env.TYPEORM_PORT}`,
-      );
-    });
-
-  // DataSourceConfig.getConnection(config).migrations.push(
-  //   ...[
-  //     // new Seed1576405409745(DataSourceConfig.getConnection(config)),
-  //     new Seed1576405409740(DataSourceConfig.getConnection(config)),
-  //     // new Seed1635081287026(DataSourceConfig.getConnection(config)),
-  //   ],
-  // );
-
-  // await DataSourceConfig.getConnection(config).runMigrations();
-
-  // if (config.get('RUN_MIGRATIONS_ON_START') == true)
-  //   await DataSourceConfig.getConnection(config).runMigrations();
-
   useContainer(app.select(AppModule), { fallbackOnErrors: true });
   app.useGlobalPipes(new ValidationPipe());
-  // app.useGlobalFilters(new AllExceptionsFilter());
-
   app.enableCors({
     origin: '*',
   });

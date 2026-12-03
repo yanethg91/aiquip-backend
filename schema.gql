@@ -1503,27 +1503,6 @@ type Brand {
   classifier: [EquipmentClassifier!]!
 }
 
-type FuelType {
-  """id column"""
-  id: String!
-
-  """Entity Creation"""
-  created_at: Date!
-
-  """Entity Update"""
-  updated_at: Date!
-
-  """Entity Delete"""
-  deleted_at: Date!
-  version: Float!
-
-  """Entity Mutable"""
-  is_mutable: Boolean!
-
-  """Nombre"""
-  name: String!
-}
-
 type ModelDto {
   """Model id database column. Type: string"""
   id: String!
@@ -2429,6 +2408,1026 @@ type UomPaginationDtoOut {
   items: [UomDto!]!
 }
 
+type FuelType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre"""
+  name: String!
+}
+
+type Coefficient {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Tipo de coeficiente"""
+  type: CoefficientType!
+
+  """Nombre descriptivo del coeficiente"""
+  name: String!
+
+  """Valor numérico del coeficiente"""
+  value: Float!
+
+  """Descripción / fórmula de aplicación"""
+  description: String
+}
+
+enum CoefficientType {
+  RESIDUAL_VALUE
+  FIRE_INSURANCE_PREMIUM
+  AVERAGE_POWER
+  HANDLING_LOSS
+  MOTOR_OIL
+  MAINTENANCE_REPAIR
+  UTILITY
+}
+
+type GreaseType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre"""
+  name: String!
+
+  """Descripción"""
+  description: String
+}
+
+type Grease {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre de la grasa"""
+  name: String!
+
+  """Tipo de grasa"""
+  greaseType: GreaseType!
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+}
+
+type Fuel {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre del combustible"""
+  name: String!
+
+  """Tipo de combustible"""
+  fuelType: FuelType!
+
+  """Descripción"""
+  description: String
+
+  """Número de octano / referencia"""
+  octaneRating: String
+}
+
+type OilType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre"""
+  name: String!
+
+  """Descripción"""
+  description: String
+}
+
+type Oil {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre del aceite"""
+  name: String!
+
+  """Tipo de aplicación del aceite"""
+  applicationType: OilApplicationType!
+
+  """Tipo de aceite"""
+  oilType: OilType!
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+
+  """Grado de viscosidad (ej: SAE 15W-40)"""
+  viscosityGrade: String
+}
+
+enum OilApplicationType {
+  MOTOR
+  HYDRAULIC
+  TRANSMISSION
+}
+
+type OilConsumptionRange {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Tabla de consumo a la que pertenece"""
+  consumptionTable: OilConsumptionTable!
+
+  """Potencia inferior del rango"""
+  powerInferior: Float!
+
+  """Potencia superior del rango"""
+  powerSuperior: Float!
+
+  """Valor de consumo para este rango"""
+  consumptionValue: Float!
+}
+
+type OilConsumptionTable {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Nombre de la tabla"""
+  name: String!
+
+  """Tipo de tabla (HIDRAULICO o TRANSMISION)"""
+  type: ConsumptionTableType!
+
+  """Rangos de consumo"""
+  ranges: [OilConsumptionRange!]!
+}
+
+"""Tipo de tabla de consumo de aceite"""
+enum ConsumptionTableType {
+  HIDRAULICO
+  TRANSMISION
+}
+
+type InsumoPrice {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Insumo al que pertenece"""
+  insumo: Insumo!
+
+  """Valor del precio"""
+  price: Float!
+
+  """Fecha desde la cual rige el precio"""
+  startDate: String!
+
+  """Indica si es el precio vigente"""
+  isCurrent: Boolean!
+}
+
+type Insumo {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Descripción del insumo"""
+  description: String!
+
+  """Clasificación del insumo"""
+  classification: InsumoClassification!
+
+  """Precio vigente"""
+  currentPrice: Float
+
+  """Historial de precios"""
+  prices: [InsumoPrice!]!
+}
+
+"""Clasificación del insumo"""
+enum InsumoClassification {
+  COMBUSTIBLE
+  GRASA
+  ACEITE_MOTOR
+  ACEITE_HIDRAULICO
+  ACEITE_TRANSMISION
+}
+
+type PriceParameter {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único del parámetro"""
+  code: String!
+
+  """Nombre del parámetro"""
+  name: String!
+
+  """Valor del parámetro"""
+  value: Float!
+
+  """Unidad (ej: $/L, $/kWh, $/kg)"""
+  unit: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Fuente del precio"""
+  source: String
+}
+
+type RepairCoeff {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único del coeficiente"""
+  code: String!
+
+  """Nombre del coeficiente"""
+  name: String!
+
+  """Valor del coeficiente (0.9 o 1.0)"""
+  value: Float!
+
+  """Categoría: TERRESTRE o MARITIMO"""
+  category: RepairCategory!
+}
+
+enum RepairCategory {
+  TERRESTRE
+  MARITIMO
+}
+
+type TaxType {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único del tipo de impuesto"""
+  code: String!
+
+  """Nombre del impuesto"""
+  name: String!
+
+  """Monto anual del impuesto"""
+  annualAmount: Float!
+
+  """Descripción"""
+  description: String
+}
+
+type InsuranceRate {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único de la tasa de seguro"""
+  code: String!
+
+  """Nombre de la tasa de seguro"""
+  name: String!
+
+  """Tasa (ej: 0.03 = 3%)"""
+  rate: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+}
+
+type SalaryGroup {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único del grupo salarial"""
+  code: String!
+
+  """Nombre del grupo salarial"""
+  name: String!
+
+  """Nivel jerárquico (1=básico)"""
+  level: Float!
+
+  """Descripción"""
+  description: String
+}
+
+type SalaryScale {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único de la escala"""
+  code: String!
+
+  """Nombre descriptivo de la escala"""
+  name: String!
+
+  """Grado de la escala salarial (II a XIII)"""
+  grade: SalaryScaleGrade!
+
+  """Tarifa horaria base"""
+  hourlyRate: Float!
+
+  """Incluye cargos: vacaciones, SS, antigüedad"""
+  includesCharges: Boolean!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+}
+
+enum SalaryScaleGrade {
+  II
+  III
+  IV
+  V
+  VI
+  VII
+  VIII
+  IX
+  X
+  XI
+  XII
+  XIII
+}
+
+type LaborCostRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de mano de obra"""
+  name: String!
+
+  """Valor del costo de mano de obra (monto por hora)"""
+  value: Float!
+
+  """Moneda del valor (VES, USD, etc.)"""
+  currency: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla está activa"""
+  isActive: Boolean!
+}
+
+type SocialChargeRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de cargas sociales"""
+  name: String!
+
+  """Porcentaje (ej: 0.15 = 15%)"""
+  percentage: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type TaxRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único de la regla"""
+  code: String!
+
+  """Nombre de la regla de impuesto"""
+  name: String!
+
+  """Monto anual del impuesto"""
+  annualAmount: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla está activa"""
+  isActive: Boolean!
+}
+
+type RepairRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único de la regla"""
+  code: String!
+
+  """Nombre de la regla de reparación"""
+  name: String!
+
+  """Coeficiente de reparación (ej: 0.9 o 1.0)"""
+  coefficient: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla está activa"""
+  isActive: Boolean!
+}
+
+type FuelCostRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de combustible"""
+  name: String!
+
+  """Consumo por hora (litros)"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type OilCostRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de aceite"""
+  name: String!
+
+  """Consumo por hora (litros)"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type GreaseCostRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de grasa"""
+  name: String!
+
+  """Consumo por hora (kg)"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type DepreciationRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único de la regla"""
+  code: String!
+
+  """Nombre de la regla de depreciación"""
+  name: String!
+
+  """Tasa anual de depreciación (ej: 0.10 = 10%)"""
+  annualRate: Float!
+
+  """Valor residual estimado (porcentaje del valor inicial)"""
+  residualValuePercentage: Float!
+
+  """Vida útil estimada en años"""
+  usefulLifeYears: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla está activa"""
+  isActive: Boolean!
+}
+
+type CapitalCostRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de capital"""
+  name: String!
+
+  """Tasa de interés anual (ej: 0.12 = 12%)"""
+  annualInterestRate: Float!
+
+  """Fracción del valor financiada (ej: 0.8 = 80%)"""
+  financedPercentage: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla está activa"""
+  isActive: Boolean!
+}
+
+type ProfitRule {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de utilidad"""
+  name: String!
+
+  """Porcentaje de utilidad (ej: 0.15 = 15%)"""
+  profitMarginPercentage: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type EquipmentHourlyCostProfile {
+  """id column"""
+  id: String!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código único del perfil"""
+  code: String!
+
+  """Nombre descriptivo del perfil"""
+  name: String!
+
+  """Tipo de equipo o maquinaria"""
+  equipmentType: String!
+
+  """Horas anuales de trabajo estimadas"""
+  annualHours: Float!
+
+  """Costo de mano de obra por hora"""
+  laborCostPerHour: Float!
+
+  """Costo de cargas sociales por hora"""
+  socialChargeCostPerHour: Float!
+
+  """Costo de impuestos por hora"""
+  taxCostPerHour: Float!
+
+  """Costo de reparaciones por hora"""
+  repairCostPerHour: Float!
+
+  """Costo de combustible por hora"""
+  fuelCostPerHour: Float!
+
+  """Costo de aceite por hora"""
+  oilCostPerHour: Float!
+
+  """Costo de grasa por hora"""
+  greaseCostPerHour: Float!
+
+  """Costo de depreciación por hora"""
+  depreciationCostPerHour: Float!
+
+  """Costo de capital por hora"""
+  capitalCostPerHour: Float!
+
+  """Utilidad por hora"""
+  profitPerHour: Float!
+
+  """Tarifa horaria total calculada"""
+  totalHourlyRate: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si el perfil está activo"""
+  isActive: Boolean!
+
+  """Regla de costo de mano de obra"""
+  laborCostRule: LaborCostRule
+
+  """Regla de cargas sociales"""
+  socialChargeRule: SocialChargeRule
+
+  """Regla de impuestos"""
+  taxRule: TaxRule
+
+  """Regla de reparaciones"""
+  repairRule: RepairRule
+
+  """Regla de costo de combustible"""
+  fuelCostRule: FuelCostRule
+
+  """Regla de costo de aceite"""
+  oilCostRule: OilCostRule
+
+  """Regla de costo de grasa"""
+  greaseCostRule: GreaseCostRule
+
+  """Regla de depreciación"""
+  depreciationRule: DepreciationRule
+
+  """Regla de costo de capital"""
+  capitalCostRule: CapitalCostRule
+
+  """Regla de utilidad"""
+  profitRule: ProfitRule
+}
+
 type FuelTypeDto {
   """FuelType id database column. Type: string"""
   id: String!
@@ -2546,6 +3545,803 @@ type Roadmap {
   exampleField: Int!
 }
 
+type CoefficientDto {
+  """Coefficient id database column. Type: string"""
+  id: String!
+
+  """Tipo de coeficiente"""
+  type: CoefficientType!
+
+  """Nombre descriptivo del coeficiente"""
+  name: String!
+
+  """Valor numérico del coeficiente"""
+  value: Float!
+
+  """Descripción"""
+  description: String
+}
+
+type CoefficientPaginationDtoOut {
+  count: Float!
+  items: [CoefficientDto!]!
+}
+
+type GreaseTypeDto {
+  """GreaseType id database column. Type: string"""
+  id: String!
+
+  """Nombre"""
+  name: String!
+
+  """Descripción"""
+  description: String
+}
+
+type GreaseTypePaginationDtoOut {
+  count: Float!
+  items: [GreaseTypeDto!]!
+}
+
+type GreaseDto {
+  """ID de la grasa"""
+  id: String!
+
+  """Nombre de la grasa"""
+  name: String!
+
+  """Tipo de grasa"""
+  greaseType: GreaseType!
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+}
+
+type GreasePaginationDtoOut {
+  count: Float!
+  items: [GreaseDto!]!
+}
+
+type FuelDto {
+  """ID del combustible"""
+  id: String!
+
+  """Nombre del combustible"""
+  name: String!
+
+  """Tipo de combustible"""
+  fuelType: FuelType!
+
+  """Descripción"""
+  description: String
+
+  """Número de octano / referencia"""
+  octaneRating: String
+}
+
+type FuelPaginationDtoOut {
+  count: Float!
+  items: [FuelDto!]!
+}
+
+type OilTypeDto {
+  """OilType id database column. Type: string"""
+  id: String!
+
+  """Nombre"""
+  name: String!
+
+  """Descripción"""
+  description: String
+}
+
+type OilTypePaginationDtoOut {
+  count: Float!
+  items: [OilTypeDto!]!
+}
+
+type OilDto {
+  """ID del aceite"""
+  id: String!
+
+  """Nombre del aceite"""
+  name: String!
+
+  """Tipo de aplicación del aceite"""
+  applicationType: OilApplicationType!
+
+  """Tipo de aceite"""
+  oilType: OilType!
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+
+  """Grado de viscosidad"""
+  viscosityGrade: String
+}
+
+type OilPaginationDtoOut {
+  count: Float!
+  items: [OilDto!]!
+}
+
+type FuelConsumptionDto {
+  """ID"""
+  id: String!
+
+  """Descripción"""
+  description: String!
+
+  """Tipo de equipo"""
+  equipmentType: EquipmentType!
+
+  """Valor de consumo"""
+  consumptionValue: Float!
+}
+
+type FuelConsumptionPaginationDtoOut {
+  count: Float!
+  items: [FuelConsumptionDto!]!
+}
+
+type GreaseConsumptionDto {
+  """ID"""
+  id: String!
+
+  """Tipo de equipo"""
+  equipmentType: EquipmentType!
+
+  """Consumo < 100 HP"""
+  consumptionUnder100: Float!
+
+  """Consumo 100-150 HP"""
+  consumption100to150: Float!
+
+  """Consumo 150-200 HP"""
+  consumption150to200: Float!
+
+  """Consumo > 200 HP"""
+  consumptionOver200: Float!
+}
+
+type GreaseConsumptionPaginationDtoOut {
+  count: Float!
+  items: [GreaseConsumptionDto!]!
+}
+
+type OilConsumptionRangeDto {
+  """ID"""
+  id: String!
+
+  """Potencia inferior"""
+  powerInferior: Float!
+
+  """Potencia superior"""
+  powerSuperior: Float!
+
+  """Consumo"""
+  consumptionValue: Float!
+}
+
+type OilConsumptionTableDto {
+  """ID"""
+  id: String!
+
+  """Tipo de tabla"""
+  type: ConsumptionTableType!
+
+  """Rangos de consumo"""
+  ranges: [OilConsumptionRangeDto!]!
+}
+
+type InsumoPriceDto {
+  """ID"""
+  id: String!
+
+  """Valor del precio"""
+  price: Float!
+
+  """Fecha desde la cual rige"""
+  startDate: String!
+
+  """Es precio vigente"""
+  isCurrent: Boolean!
+}
+
+type InsumoDto {
+  """ID"""
+  id: String!
+
+  """Descripción del insumo"""
+  description: String!
+
+  """Clasificación"""
+  classification: InsumoClassification!
+
+  """Precio vigente"""
+  currentPrice: Float
+
+  """Historial de precios"""
+  prices: [InsumoPriceDto!]!
+}
+
+type InsumoPaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de insumos"""
+  items: [InsumoDto!]!
+}
+
+type SalaryScaleDto {
+  """SalaryScale id database column. Type: string"""
+  id: String!
+
+  """Código único de la escala"""
+  code: String!
+
+  """Nombre descriptivo de la escala"""
+  name: String!
+
+  """Grado de la escala salarial (II a XIII)"""
+  grade: SalaryScaleGrade!
+
+  """Tarifa horaria base"""
+  hourlyRate: Float!
+
+  """Incluye cargos: vacaciones, SS, antigüedad"""
+  includesCharges: Boolean!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+}
+
+type SalaryScalePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de escalas salariales"""
+  items: [SalaryScaleDto!]!
+}
+
+type SalaryGroupDto {
+  """SalaryGroup id database column. Type: string"""
+  id: String!
+
+  """Código único del grupo salarial"""
+  code: String!
+
+  """Nombre del grupo salarial"""
+  name: String!
+
+  """Nivel jerárquico (1=básico)"""
+  level: Float!
+
+  """Descripción"""
+  description: String
+}
+
+type SalaryGroupPaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de grupos salariales"""
+  items: [SalaryGroupDto!]!
+}
+
+type InsuranceRateDto {
+  """InsuranceRate id database column. Type: string"""
+  id: String!
+
+  """Código único de la tasa de seguro"""
+  code: String!
+
+  """Nombre de la tasa de seguro"""
+  name: String!
+
+  """Tasa (ej: 0.03 = 3%)"""
+  rate: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+}
+
+type InsuranceRatePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de tasas de seguro"""
+  items: [InsuranceRateDto!]!
+}
+
+type TaxTypeDto {
+  """TaxType id database column. Type: string"""
+  id: String!
+
+  """Código único del tipo de impuesto"""
+  code: String!
+
+  """Nombre del impuesto"""
+  name: String!
+
+  """Monto anual del impuesto"""
+  annualAmount: Float!
+
+  """Descripción"""
+  description: String
+}
+
+type TaxTypePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de tipos de impuesto"""
+  items: [TaxTypeDto!]!
+}
+
+type RepairCoeffDto {
+  """RepairCoeff id database column. Type: string"""
+  id: String!
+
+  """Código único del coeficiente"""
+  code: String!
+
+  """Nombre del coeficiente"""
+  name: String!
+
+  """Valor del coeficiente (0.9 o 1.0)"""
+  value: Float!
+
+  """Categoría: TERRESTRE o MARITIMO"""
+  category: RepairCategory!
+}
+
+type RepairCoeffPaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de coeficientes de reparación"""
+  items: [RepairCoeffDto!]!
+}
+
+type PriceParameterDto {
+  """PriceParameter id database column. Type: string"""
+  id: String!
+
+  """Código único del parámetro"""
+  code: String!
+
+  """Nombre del parámetro"""
+  name: String!
+
+  """Valor del parámetro"""
+  value: Float!
+
+  """Unidad (ej: $/L, $/kWh, $/kg)"""
+  unit: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Fuente del precio"""
+  source: String
+}
+
+type PriceParameterPaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de parámetros de precio"""
+  items: [PriceParameterDto!]!
+}
+
+type LaborCostRuleDto {
+  """LaborCostRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de mano de obra"""
+  name: String!
+
+  """Moneda del valor"""
+  currency: String!
+
+  """Valor de la regla"""
+  value: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type LaborCostRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de costo de mano de obra"""
+  items: [LaborCostRuleDto!]!
+}
+
+type SocialChargeRuleDto {
+  """SocialChargeRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de cargas sociales"""
+  name: String!
+
+  """Porcentaje (ej: 0.15 = 15%)"""
+  percentage: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type SocialChargeRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de cargas sociales"""
+  items: [SocialChargeRuleDto!]!
+}
+
+type TaxRuleDto {
+  """TaxRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de impuesto"""
+  name: String!
+
+  """Monto anual del impuesto"""
+  annualAmount: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type TaxRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de impuesto"""
+  items: [TaxRuleDto!]!
+}
+
+type RepairRuleDto {
+  """RepairRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de reparacion"""
+  name: String!
+
+  """Coeficiente de reparacion"""
+  coefficient: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type RepairRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de reparacion"""
+  items: [RepairRuleDto!]!
+}
+
+type FuelCostRuleDto {
+  """FuelCostRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de combustible"""
+  name: String!
+
+  """Consumo por hora"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type FuelCostRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de costo de combustible"""
+  items: [FuelCostRuleDto!]!
+}
+
+type OilCostRuleDto {
+  """OilCostRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de aceite"""
+  name: String!
+
+  """Consumo por hora"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type OilCostRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de costo de aceite"""
+  items: [OilCostRuleDto!]!
+}
+
+type GreaseCostRuleDto {
+  """GreaseCostRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de grasa"""
+  name: String!
+
+  """Consumo por hora"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type GreaseCostRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de costo de grasa"""
+  items: [GreaseCostRuleDto!]!
+}
+
+type DepreciationRuleDto {
+  """DepreciationRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de depreciacion"""
+  name: String!
+
+  """Tasa anual"""
+  annualRate: Float!
+
+  """Valor residual porcentual"""
+  residualValuePercentage: Float!
+
+  """Vida util en anos"""
+  usefulLifeYears: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type DepreciationRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de depreciacion"""
+  items: [DepreciationRuleDto!]!
+}
+
+type CapitalCostRuleDto {
+  """CapitalCostRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de capital"""
+  name: String!
+
+  """Tasa de interes anual"""
+  annualInterestRate: Float!
+
+  """Fraccion financiada"""
+  financedPercentage: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type CapitalCostRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de costo de capital"""
+  items: [CapitalCostRuleDto!]!
+}
+
+type ProfitRuleDto {
+  """ProfitRule id database column. Type: string"""
+  id: String!
+
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de utilidad"""
+  name: String!
+
+  """Porcentaje de utilidad"""
+  profitMarginPercentage: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean!
+}
+
+type ProfitRulePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de reglas de utilidad"""
+  items: [ProfitRuleDto!]!
+}
+
+type EquipmentHourlyCostProfileDto {
+  """EquipmentHourlyCostProfile id database column. Type: string"""
+  id: String!
+
+  """Código único del perfil"""
+  code: String!
+
+  """Nombre descriptivo del perfil"""
+  name: String!
+
+  """Tipo de equipo o maquinaria"""
+  equipmentType: String!
+
+  """Horas anuales de trabajo estimadas"""
+  annualHours: Float!
+
+  """Costo de mano de obra por hora"""
+  laborCostPerHour: Float!
+
+  """Costo de cargas sociales por hora"""
+  socialChargeCostPerHour: Float!
+
+  """Costo de impuestos por hora"""
+  taxCostPerHour: Float!
+
+  """Costo de reparaciones por hora"""
+  repairCostPerHour: Float!
+
+  """Costo de combustible por hora"""
+  fuelCostPerHour: Float!
+
+  """Costo de aceite por hora"""
+  oilCostPerHour: Float!
+
+  """Costo de grasa por hora"""
+  greaseCostPerHour: Float!
+
+  """Costo de depreciación por hora"""
+  depreciationCostPerHour: Float!
+
+  """Costo de capital por hora"""
+  capitalCostPerHour: Float!
+
+  """Utilidad por hora"""
+  profitPerHour: Float!
+
+  """Tarifa horaria total calculada"""
+  totalHourlyRate: Float!
+
+  """Fecha de vigencia"""
+  effectiveDate: String!
+
+  """Indica si el perfil está activo"""
+  isActive: Boolean!
+}
+
+type EquipmentHourlyCostProfilePaginationDtoOut {
+  """Total de registros"""
+  count: Int!
+
+  """Lista de perfiles de tarifa horaria"""
+  items: [EquipmentHourlyCostProfileDto!]!
+}
+
+type HourlyRateCalculationDetail {
+  concept: String!
+  value: Float!
+  formula: String!
+}
+
+type HourlyRateCalculationResult {
+  laborCostPerHour: Float!
+  socialChargeCostPerHour: Float!
+  taxCostPerHour: Float!
+  repairCostPerHour: Float!
+  fuelCostPerHour: Float!
+  oilCostPerHour: Float!
+  greaseCostPerHour: Float!
+  depreciationCostPerHour: Float!
+  capitalCostPerHour: Float!
+  profitPerHour: Float!
+  totalHourlyRate: Float!
+  calculationDetails: [HourlyRateCalculationDetail!]!
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -2655,6 +4451,57 @@ type Query {
   findAllRegistryC32: [RegistryC32!]!
   findOneRegistryC32(id: String!): RegistryC32!
   roadmap(id: Int!): Roadmap!
+  getCoefficient(paginateDto: PaginateDTO!): CoefficientPaginationDtoOut!
+  findOneCoefficient(id: String!): Coefficient!
+  getGreaseType(paginateDto: PaginateDTO!): GreaseTypePaginationDtoOut!
+  findOneGreaseType(id: String!): GreaseType!
+  getGrease(paginateDto: PaginateDTO!): GreasePaginationDtoOut!
+  findOneGrease(id: String!): Grease!
+  getFuel(paginateDto: PaginateDTO!): FuelPaginationDtoOut!
+  findOneFuel(id: String!): Fuel!
+  getOilType(paginateDto: PaginateDTO!): OilTypePaginationDtoOut!
+  findOneOilType(id: String!): OilType!
+  getOil(paginateDto: PaginateDTO!): OilPaginationDtoOut!
+  findOneOil(id: String!): Oil!
+  getOilConsumptionTables: [OilConsumptionTableDto!]!
+  getFuelConsumption(paginateDto: PaginateDTO!): FuelConsumptionPaginationDtoOut!
+  getGreaseConsumption(paginateDto: PaginateDTO!): GreaseConsumptionPaginationDtoOut!
+  getInsumo(paginateDto: PaginateDTO!): InsumoPaginationDtoOut!
+  getInsumoPrices(insumoId: String!): [InsumoPriceDto!]!
+  getSalaryScale(paginateDto: PaginateDTO!): SalaryScalePaginationDtoOut!
+  findOneSalaryScale(id: String!): SalaryScale!
+  getSalaryGroup(paginateDto: PaginateDTO!): SalaryGroupPaginationDtoOut!
+  findOneSalaryGroup(id: String!): SalaryGroup!
+  getInsuranceRate(paginateDto: PaginateDTO!): InsuranceRatePaginationDtoOut!
+  findOneInsuranceRate(id: String!): InsuranceRate!
+  getTaxType(paginateDto: PaginateDTO!): TaxTypePaginationDtoOut!
+  findOneTaxType(id: String!): TaxType!
+  getRepairCoeff(paginateDto: PaginateDTO!): RepairCoeffPaginationDtoOut!
+  findOneRepairCoeff(id: String!): RepairCoeff!
+  getPriceParameter(paginateDto: PaginateDTO!): PriceParameterPaginationDtoOut!
+  findOnePriceParameter(id: String!): PriceParameter!
+  getLaborCostRule(paginateDto: PaginateDTO!): LaborCostRulePaginationDtoOut!
+  findOneLaborCostRule(id: String!): LaborCostRule!
+  getSocialChargeRule(paginateDto: PaginateDTO!): SocialChargeRulePaginationDtoOut!
+  findOneSocialChargeRule(id: String!): SocialChargeRule!
+  getTaxRule(paginateDto: PaginateDTO!): TaxRulePaginationDtoOut!
+  findOneTaxRule(id: String!): TaxRule!
+  getRepairRule(paginateDto: PaginateDTO!): RepairRulePaginationDtoOut!
+  findOneRepairRule(id: String!): RepairRule!
+  getFuelCostRule(paginateDto: PaginateDTO!): FuelCostRulePaginationDtoOut!
+  findOneFuelCostRule(id: String!): FuelCostRule!
+  getOilCostRule(paginateDto: PaginateDTO!): OilCostRulePaginationDtoOut!
+  findOneOilCostRule(id: String!): OilCostRule!
+  getGreaseCostRule(paginateDto: PaginateDTO!): GreaseCostRulePaginationDtoOut!
+  findOneGreaseCostRule(id: String!): GreaseCostRule!
+  getDepreciationRule(paginateDto: PaginateDTO!): DepreciationRulePaginationDtoOut!
+  findOneDepreciationRule(id: String!): DepreciationRule!
+  getCapitalCostRule(paginateDto: PaginateDTO!): CapitalCostRulePaginationDtoOut!
+  findOneCapitalCostRule(id: String!): CapitalCostRule!
+  getProfitRule(paginateDto: PaginateDTO!): ProfitRulePaginationDtoOut!
+  findOneProfitRule(id: String!): ProfitRule!
+  getEquipmentHourlyCostProfile(paginateDto: PaginateDTO!): EquipmentHourlyCostProfilePaginationDtoOut!
+  findOneEquipmentHourlyCostProfile(id: String!): EquipmentHourlyCostProfile!
 }
 
 input PaginateDTO {
@@ -2887,6 +4734,90 @@ type Mutation {
   createRoadmap(createRoadmapInput: CreateRoadmapInput!): Roadmap!
   updateRoadmap(updateRoadmapInput: UpdateRoadmapInput!): Roadmap!
   removeRoadmap(id: Int!): Roadmap!
+  createCoefficient(createCoefficient: CreateCoefficientInput!): CoefficientDto!
+  updateCoefficient(updateCoefficient: UpdateCoefficientInput!): CoefficientDto!
+  removeCoefficient(ids: [String!]!): Boolean!
+  createGreaseType(createGreaseType: CreateGreaseTypeInput!): GreaseTypeDto!
+  updateGreaseType(updateGreaseType: UpdateGreaseTypeInput!): GreaseTypeDto!
+  removeGreaseType(ids: [String!]!): Boolean!
+  createGrease(createGrease: CreateGreaseInput!): GreaseDto!
+  updateGrease(updateGrease: UpdateGreaseInput!): GreaseDto!
+  removeGrease(ids: [String!]!): Boolean!
+  createFuel(createFuel: CreateFuelInput!): FuelDto!
+  updateFuel(updateFuel: UpdateFuelInput!): FuelDto!
+  removeFuel(ids: [String!]!): Boolean!
+  createOilType(createOilType: CreateOilTypeInput!): OilTypeDto!
+  updateOilType(updateOilType: UpdateOilTypeInput!): OilTypeDto!
+  removeOilType(ids: [String!]!): Boolean!
+  createOil(createOil: CreateOilInput!): OilDto!
+  updateOil(updateOil: UpdateOilInput!): OilDto!
+  removeOil(ids: [String!]!): Boolean!
+  createOilConsumptionRange(input: CreateOilConsumptionRangeInput!): OilConsumptionRangeDto!
+  updateOilConsumptionRange(input: UpdateOilConsumptionRangeInput!): OilConsumptionRangeDto!
+  removeOilConsumptionRange(id: String!): Boolean!
+  createFuelConsumption(createFuelConsumption: CreateFuelConsumptionInput!): FuelConsumptionDto!
+  updateFuelConsumption(updateFuelConsumption: UpdateFuelConsumptionInput!): FuelConsumptionDto!
+  removeFuelConsumption(ids: [String!]!): Boolean!
+  createGreaseConsumption(createGreaseConsumption: CreateGreaseConsumptionInput!): GreaseConsumptionDto!
+  updateGreaseConsumption(updateGreaseConsumption: UpdateGreaseConsumptionInput!): GreaseConsumptionDto!
+  removeGreaseConsumption(ids: [String!]!): Boolean!
+  createInsumosFromNomenclators(input: CreateInsumosBatchInput!): [InsumoDto!]!
+  updateInsumo(updateInsumo: UpdateInsumoInput!): InsumoDto!
+  removeInsumo(ids: [String!]!): Boolean!
+  addInsumoPrice(input: CreateInsumoPriceInput!): InsumoPriceDto!
+  removeInsumoPrice(id: String!): Boolean!
+  createSalaryScale(createSalaryScale: CreateSalaryScaleInput!): SalaryScaleDto!
+  updateSalaryScale(updateSalaryScale: UpdateSalaryScaleInput!): SalaryScaleDto!
+  removeSalaryScale(ids: [String!]!): Boolean!
+  createSalaryGroup(createSalaryGroup: CreateSalaryGroupInput!): SalaryGroupDto!
+  updateSalaryGroup(updateSalaryGroup: UpdateSalaryGroupInput!): SalaryGroupDto!
+  removeSalaryGroup(ids: [String!]!): Boolean!
+  createInsuranceRate(createInsuranceRate: CreateInsuranceRateInput!): InsuranceRateDto!
+  updateInsuranceRate(updateInsuranceRate: UpdateInsuranceRateInput!): InsuranceRateDto!
+  removeInsuranceRate(ids: [String!]!): Boolean!
+  createTaxType(createTaxType: CreateTaxTypeInput!): TaxTypeDto!
+  updateTaxType(updateTaxType: UpdateTaxTypeInput!): TaxTypeDto!
+  removeTaxType(ids: [String!]!): Boolean!
+  createRepairCoeff(createRepairCoeff: CreateRepairCoeffInput!): RepairCoeffDto!
+  updateRepairCoeff(updateRepairCoeff: UpdateRepairCoeffInput!): RepairCoeffDto!
+  removeRepairCoeff(ids: [String!]!): Boolean!
+  createPriceParameter(createPriceParameter: CreatePriceParameterInput!): PriceParameterDto!
+  updatePriceParameter(updatePriceParameter: UpdatePriceParameterInput!): PriceParameterDto!
+  removePriceParameter(ids: [String!]!): Boolean!
+  createLaborCostRule(createLaborCostRule: CreateLaborCostRuleInput!): LaborCostRuleDto!
+  updateLaborCostRule(updateLaborCostRule: UpdateLaborCostRuleInput!): LaborCostRuleDto!
+  removeLaborCostRule(ids: [String!]!): Boolean!
+  createSocialChargeRule(createSocialChargeRule: CreateSocialChargeRuleInput!): SocialChargeRuleDto!
+  updateSocialChargeRule(updateSocialChargeRule: UpdateSocialChargeRuleInput!): SocialChargeRuleDto!
+  removeSocialChargeRule(ids: [String!]!): Boolean!
+  createTaxRule(createTaxRule: CreateTaxRuleInput!): TaxRuleDto!
+  updateTaxRule(updateTaxRule: UpdateTaxRuleInput!): TaxRuleDto!
+  removeTaxRule(ids: [String!]!): Boolean!
+  createRepairRule(createRepairRule: CreateRepairRuleInput!): RepairRuleDto!
+  updateRepairRule(updateRepairRule: UpdateRepairRuleInput!): RepairRuleDto!
+  removeRepairRule(ids: [String!]!): Boolean!
+  createFuelCostRule(createFuelCostRule: CreateFuelCostRuleInput!): FuelCostRuleDto!
+  updateFuelCostRule(updateFuelCostRule: UpdateFuelCostRuleInput!): FuelCostRuleDto!
+  removeFuelCostRule(ids: [String!]!): Boolean!
+  createOilCostRule(createOilCostRule: CreateOilCostRuleInput!): OilCostRuleDto!
+  updateOilCostRule(updateOilCostRule: UpdateOilCostRuleInput!): OilCostRuleDto!
+  removeOilCostRule(ids: [String!]!): Boolean!
+  createGreaseCostRule(createGreaseCostRule: CreateGreaseCostRuleInput!): GreaseCostRuleDto!
+  updateGreaseCostRule(updateGreaseCostRule: UpdateGreaseCostRuleInput!): GreaseCostRuleDto!
+  removeGreaseCostRule(ids: [String!]!): Boolean!
+  createDepreciationRule(createDepreciationRule: CreateDepreciationRuleInput!): DepreciationRuleDto!
+  updateDepreciationRule(updateDepreciationRule: UpdateDepreciationRuleInput!): DepreciationRuleDto!
+  removeDepreciationRule(ids: [String!]!): Boolean!
+  createCapitalCostRule(createCapitalCostRule: CreateCapitalCostRuleInput!): CapitalCostRuleDto!
+  updateCapitalCostRule(updateCapitalCostRule: UpdateCapitalCostRuleInput!): CapitalCostRuleDto!
+  removeCapitalCostRule(ids: [String!]!): Boolean!
+  createProfitRule(createProfitRule: CreateProfitRuleInput!): ProfitRuleDto!
+  updateProfitRule(updateProfitRule: UpdateProfitRuleInput!): ProfitRuleDto!
+  removeProfitRule(ids: [String!]!): Boolean!
+  createEquipmentHourlyCostProfile(createEquipmentHourlyCostProfile: CreateEquipmentHourlyCostProfileInput!): EquipmentHourlyCostProfileDto!
+  updateEquipmentHourlyCostProfile(updateEquipmentHourlyCostProfile: UpdateEquipmentHourlyCostProfileInput!): EquipmentHourlyCostProfileDto!
+  removeEquipmentHourlyCostProfile(ids: [String!]!): Boolean!
+  calculateHourlyRate(input: HourlyRateCalculationInput!): HourlyRateCalculationResult!
 }
 
 input CreateMachineryTypeInput {
@@ -4022,4 +5953,1060 @@ input UpdateRoadmapInput {
   """Example field (placeholder)"""
   exampleField: Int
   id: Int!
+}
+
+input CreateCoefficientInput {
+  """Tipo de coeficiente"""
+  type: CoefficientType!
+
+  """Nombre descriptivo del coeficiente"""
+  name: String!
+
+  """Valor numérico del coeficiente"""
+  value: Float!
+
+  """Descripción"""
+  description: String
+}
+
+input UpdateCoefficientInput {
+  """Tipo de coeficiente"""
+  type: CoefficientType
+
+  """Nombre descriptivo del coeficiente"""
+  name: String
+
+  """Valor numérico del coeficiente"""
+  value: Float
+
+  """Descripción"""
+  description: String
+
+  """Coefficient id database column. Type: string"""
+  id: String!
+}
+
+input CreateGreaseTypeInput {
+  """Nombre"""
+  name: String!
+
+  """Descripción"""
+  description: String
+}
+
+input UpdateGreaseTypeInput {
+  """Nombre"""
+  name: String
+
+  """Descripción"""
+  description: String
+
+  """GreaseType id database column. Type: string"""
+  id: String!
+}
+
+input CreateGreaseInput {
+  """Nombre de la grasa"""
+  name: String!
+
+  """ID del tipo de grasa"""
+  greaseTypeId: String!
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+}
+
+input UpdateGreaseInput {
+  """Nombre de la grasa"""
+  name: String
+
+  """ID del tipo de grasa"""
+  greaseTypeId: String
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+
+  """Grease id database column. Type: string"""
+  id: String!
+}
+
+input CreateFuelInput {
+  """Nombre del combustible"""
+  name: String!
+
+  """ID del tipo de combustible"""
+  fuelTypeId: String!
+
+  """Descripción"""
+  description: String
+
+  """Número de octano / referencia"""
+  octaneRating: String
+}
+
+input UpdateFuelInput {
+  """Nombre del combustible"""
+  name: String
+
+  """ID del tipo de combustible"""
+  fuelTypeId: String
+
+  """Descripción"""
+  description: String
+
+  """Número de octano / referencia"""
+  octaneRating: String
+
+  """Fuel id database column. Type: string"""
+  id: String!
+}
+
+input CreateOilTypeInput {
+  """Nombre"""
+  name: String!
+
+  """Descripción"""
+  description: String
+}
+
+input UpdateOilTypeInput {
+  """Nombre"""
+  name: String
+
+  """Descripción"""
+  description: String
+
+  """OilType id database column. Type: string"""
+  id: String!
+}
+
+input CreateOilInput {
+  """Nombre del aceite"""
+  name: String!
+
+  """Tipo de aplicación del aceite"""
+  applicationType: OilApplicationType!
+
+  """ID del tipo de aceite"""
+  oilTypeId: String!
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+
+  """Grado de viscosidad (ej: SAE 15W-40)"""
+  viscosityGrade: String
+}
+
+input UpdateOilInput {
+  """Nombre del aceite"""
+  name: String
+
+  """Tipo de aplicación del aceite"""
+  applicationType: OilApplicationType
+
+  """ID del tipo de aceite"""
+  oilTypeId: String
+
+  """Descripción"""
+  description: String
+
+  """Fabricante"""
+  manufacturer: String
+
+  """Número de parte / referencia"""
+  partNumber: String
+
+  """Grado de viscosidad (ej: SAE 15W-40)"""
+  viscosityGrade: String
+
+  """Oil id database column. Type: string"""
+  id: String!
+}
+
+input CreateOilConsumptionRangeInput {
+  """ID de la tabla de consumo"""
+  oilConsumptionTableId: String!
+
+  """Potencia inferior del rango"""
+  powerInferior: Float!
+
+  """Potencia superior del rango"""
+  powerSuperior: Float!
+
+  """Valor de consumo para este rango"""
+  consumptionValue: Float!
+}
+
+input UpdateOilConsumptionRangeInput {
+  """ID del rango"""
+  id: String!
+
+  """Potencia inferior del rango"""
+  powerInferior: Float
+
+  """Potencia superior del rango"""
+  powerSuperior: Float
+
+  """Valor de consumo"""
+  consumptionValue: Float
+}
+
+input CreateFuelConsumptionInput {
+  """Descripción del consumo"""
+  description: String!
+
+  """ID del tipo de equipo"""
+  equipmentTypeId: String!
+
+  """Valor de consumo"""
+  consumptionValue: Float!
+}
+
+input UpdateFuelConsumptionInput {
+  """Descripción del consumo"""
+  description: String
+
+  """ID del tipo de equipo"""
+  equipmentTypeId: String
+
+  """Valor de consumo"""
+  consumptionValue: Float
+
+  """FuelConsumption id database column. Type: string"""
+  id: String!
+}
+
+input CreateGreaseConsumptionInput {
+  """ID del tipo de equipo"""
+  equipmentTypeId: String!
+
+  """Consumo < 100 HP"""
+  consumptionUnder100: Float!
+
+  """Consumo 100-150 HP"""
+  consumption100to150: Float!
+
+  """Consumo 150-200 HP"""
+  consumption150to200: Float!
+
+  """Consumo > 200 HP"""
+  consumptionOver200: Float!
+}
+
+input UpdateGreaseConsumptionInput {
+  """ID del tipo de equipo"""
+  equipmentTypeId: String
+
+  """Consumo < 100 HP"""
+  consumptionUnder100: Float
+
+  """Consumo 100-150 HP"""
+  consumption100to150: Float
+
+  """Consumo 150-200 HP"""
+  consumption150to200: Float
+
+  """Consumo > 200 HP"""
+  consumptionOver200: Float
+
+  """GreaseConsumption id database column. Type: string"""
+  id: String!
+}
+
+input CreateInsumosBatchInput {
+  """Lista de insumos a crear"""
+  items: [InsumoItemInput!]!
+}
+
+input InsumoItemInput {
+  """Descripción del insumo"""
+  description: String!
+
+  """Clasificación"""
+  classification: InsumoClassification!
+
+  """Precio inicial"""
+  price: Float
+
+  """Fecha de inicio"""
+  startDate: String
+}
+
+input UpdateInsumoInput {
+  """ID del insumo"""
+  id: String!
+
+  """Descripción del insumo"""
+  description: String
+
+  """Clasificación"""
+  classification: InsumoClassification
+}
+
+input CreateInsumoPriceInput {
+  """ID del insumo"""
+  insumoId: String!
+
+  """Valor del precio"""
+  price: Float!
+
+  """Fecha desde la cual rige (YYYY-MM-DD)"""
+  startDate: String!
+}
+
+input CreateSalaryScaleInput {
+  """Código único de la escala"""
+  code: String!
+
+  """Nombre descriptivo de la escala"""
+  name: String!
+
+  """Grado de la escala salarial (II a XIII)"""
+  grade: SalaryScaleGrade!
+
+  """Tarifa horaria base"""
+  hourlyRate: Float!
+
+  """Incluye cargos: vacaciones, SS, antigüedad"""
+  includesCharges: Boolean! = true
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+}
+
+input UpdateSalaryScaleInput {
+  """Código único de la escala"""
+  code: String
+
+  """Nombre descriptivo de la escala"""
+  name: String
+
+  """Grado de la escala salarial (II a XIII)"""
+  grade: SalaryScaleGrade
+
+  """Tarifa horaria base"""
+  hourlyRate: Float
+
+  """Incluye cargos: vacaciones, SS, antigüedad"""
+  includesCharges: Boolean = true
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """ID de la escala"""
+  id: String!
+}
+
+input CreateSalaryGroupInput {
+  """Código único del grupo salarial"""
+  code: String!
+
+  """Nombre del grupo salarial"""
+  name: String!
+
+  """Nivel jerárquico (1=básico)"""
+  level: Float!
+
+  """Descripción"""
+  description: String
+}
+
+input UpdateSalaryGroupInput {
+  """Código único del grupo salarial"""
+  code: String
+
+  """Nombre del grupo salarial"""
+  name: String
+
+  """Nivel jerárquico (1=básico)"""
+  level: Float
+
+  """Descripción"""
+  description: String
+
+  """ID del grupo"""
+  id: String!
+}
+
+input CreateInsuranceRateInput {
+  """Código único de la tasa de seguro"""
+  code: String!
+
+  """Nombre de la tasa de seguro"""
+  name: String!
+
+  """Tasa (ej: 0.03 = 3%)"""
+  rate: Float!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+}
+
+input UpdateInsuranceRateInput {
+  """Código único de la tasa de seguro"""
+  code: String
+
+  """Nombre de la tasa de seguro"""
+  name: String
+
+  """Tasa (ej: 0.03 = 3%)"""
+  rate: Float
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """ID de la tasa"""
+  id: String!
+}
+
+input CreateTaxTypeInput {
+  """Código único del tipo de impuesto"""
+  code: String!
+
+  """Nombre del impuesto"""
+  name: String!
+
+  """Monto anual del impuesto"""
+  annualAmount: Float!
+
+  """Descripción"""
+  description: String
+}
+
+input UpdateTaxTypeInput {
+  """Código único del tipo de impuesto"""
+  code: String
+
+  """Nombre del impuesto"""
+  name: String
+
+  """Monto anual del impuesto"""
+  annualAmount: Float
+
+  """Descripción"""
+  description: String
+
+  """ID del impuesto"""
+  id: String!
+}
+
+input CreateRepairCoeffInput {
+  """Código único del coeficiente"""
+  code: String!
+
+  """Nombre del coeficiente"""
+  name: String!
+
+  """Valor del coeficiente (0.9 o 1.0)"""
+  value: Float!
+
+  """Categoría: TERRESTRE o MARITIMO"""
+  category: RepairCategory!
+}
+
+input UpdateRepairCoeffInput {
+  """Código único del coeficiente"""
+  code: String
+
+  """Nombre del coeficiente"""
+  name: String
+
+  """Valor del coeficiente (0.9 o 1.0)"""
+  value: Float
+
+  """Categoría: TERRESTRE o MARITIMO"""
+  category: RepairCategory
+
+  """ID del coeficiente"""
+  id: String!
+}
+
+input CreatePriceParameterInput {
+  """Código único del parámetro"""
+  code: String!
+
+  """Nombre del parámetro"""
+  name: String!
+
+  """Valor del parámetro"""
+  value: Float!
+
+  """Unidad (ej: $/L, $/kWh, $/kg)"""
+  unit: String!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Fuente del precio"""
+  source: String
+}
+
+input UpdatePriceParameterInput {
+  """Código único del parámetro"""
+  code: String
+
+  """Nombre del parámetro"""
+  name: String
+
+  """Valor del parámetro"""
+  value: Float
+
+  """Unidad (ej: $/L, $/kWh, $/kg)"""
+  unit: String
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Fuente del precio"""
+  source: String
+
+  """ID del parámetro"""
+  id: String!
+}
+
+input CreateLaborCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de mano de obra"""
+  name: String!
+
+  """Moneda del valor (VES, USD, etc.)"""
+  currency: String! = "VES"
+
+  """Valor de la regla"""
+  value: Float!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateLaborCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de costo de mano de obra"""
+  name: String
+
+  """Moneda del valor (VES, USD, etc.)"""
+  currency: String = "VES"
+
+  """Valor de la regla"""
+  value: Float
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateSocialChargeRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de cargas sociales"""
+  name: String!
+
+  """Porcentaje (ej: 0.15 = 15%)"""
+  percentage: Float!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateSocialChargeRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de cargas sociales"""
+  name: String
+
+  """Porcentaje (ej: 0.15 = 15%)"""
+  percentage: Float
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateTaxRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de impuesto"""
+  name: String!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateTaxRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de impuesto"""
+  name: String
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateRepairRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de reparacion"""
+  name: String!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateRepairRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de reparacion"""
+  name: String
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateFuelCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de combustible"""
+  name: String!
+
+  """Consumo por hora"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String! = "VES"
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateFuelCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de costo de combustible"""
+  name: String
+
+  """Consumo por hora"""
+  consumptionPerHour: Float
+
+  """Precio por unidad"""
+  pricePerUnit: Float
+
+  """Moneda del precio"""
+  currency: String = "VES"
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateOilCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de aceite"""
+  name: String!
+
+  """Consumo por hora"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String! = "VES"
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateOilCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de costo de aceite"""
+  name: String
+
+  """Consumo por hora"""
+  consumptionPerHour: Float
+
+  """Precio por unidad"""
+  pricePerUnit: Float
+
+  """Moneda del precio"""
+  currency: String = "VES"
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateGreaseCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de grasa"""
+  name: String!
+
+  """Consumo por hora"""
+  consumptionPerHour: Float!
+
+  """Precio por unidad"""
+  pricePerUnit: Float!
+
+  """Moneda del precio"""
+  currency: String! = "VES"
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateGreaseCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de costo de grasa"""
+  name: String
+
+  """Consumo por hora"""
+  consumptionPerHour: Float
+
+  """Precio por unidad"""
+  pricePerUnit: Float
+
+  """Moneda del precio"""
+  currency: String = "VES"
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateDepreciationRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de depreciacion"""
+  name: String!
+
+  """Tasa anual (ej: 0.10 = 10%)"""
+  annualRate: Float!
+
+  """Valor residual porcentual"""
+  residualValuePercentage: Float!
+
+  """Vida util en anos"""
+  usefulLifeYears: Float!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateDepreciationRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de depreciacion"""
+  name: String
+
+  """Tasa anual (ej: 0.10 = 10%)"""
+  annualRate: Float
+
+  """Valor residual porcentual"""
+  residualValuePercentage: Float
+
+  """Vida util en anos"""
+  usefulLifeYears: Float
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateCapitalCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de costo de capital"""
+  name: String!
+
+  """Tasa de interes anual (ej: 0.12 = 12%)"""
+  annualInterestRate: Float!
+
+  """Fraccion financiada (ej: 0.8 = 80%)"""
+  financedPercentage: Float!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateCapitalCostRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de costo de capital"""
+  name: String
+
+  """Tasa de interes anual (ej: 0.12 = 12%)"""
+  annualInterestRate: Float
+
+  """Fraccion financiada (ej: 0.8 = 80%)"""
+  financedPercentage: Float
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateProfitRuleInput {
+  """Codigo unico de la regla"""
+  code: String!
+
+  """Nombre de la regla de utilidad"""
+  name: String!
+
+  """Porcentaje de utilidad (ej: 0.15 = 15%)"""
+  profitMarginPercentage: Float!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean! = true
+}
+
+input UpdateProfitRuleInput {
+  """Codigo unico de la regla"""
+  code: String
+
+  """Nombre de la regla de utilidad"""
+  name: String
+
+  """Porcentaje de utilidad (ej: 0.15 = 15%)"""
+  profitMarginPercentage: Float
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si la regla esta activa"""
+  isActive: Boolean = true
+
+  """ID de la regla"""
+  id: String!
+}
+
+input CreateEquipmentHourlyCostProfileInput {
+  """Código único del perfil"""
+  code: String!
+
+  """Nombre descriptivo del perfil"""
+  name: String!
+
+  """Tipo de equipo o maquinaria"""
+  equipmentType: String!
+
+  """Horas anuales de trabajo estimadas"""
+  annualHours: Float!
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String!
+
+  """Indica si el perfil está activo"""
+  isActive: Boolean! = true
+}
+
+input UpdateEquipmentHourlyCostProfileInput {
+  """Código único del perfil"""
+  code: String
+
+  """Nombre descriptivo del perfil"""
+  name: String
+
+  """Tipo de equipo o maquinaria"""
+  equipmentType: String
+
+  """Horas anuales de trabajo estimadas"""
+  annualHours: Float
+
+  """Fecha de vigencia (YYYY-MM-DD)"""
+  effectiveDate: String
+
+  """Indica si el perfil está activo"""
+  isActive: Boolean = true
+
+  """ID del perfil"""
+  id: String!
+}
+
+input HourlyRateCalculationInput {
+  """Costo de mano de obra por hora"""
+  laborCostPerHour: Float
+
+  """ID de la regla de mano de obra (opcional)"""
+  laborCostRuleId: String
+
+  """Costo de cargas sociales por hora"""
+  socialChargeCostPerHour: Float
+
+  """ID de la regla de cargas sociales (opcional)"""
+  socialChargeRuleId: String
+
+  """Costo de impuestos por hora"""
+  taxCostPerHour: Float
+
+  """ID de la regla de impuestos (opcional)"""
+  taxRuleId: String
+
+  """Coeficiente de reparación"""
+  repairCostPerHour: Float
+
+  """ID de la regla de reparación (opcional)"""
+  repairRuleId: String
+
+  """Costo de combustible por hora"""
+  fuelCostPerHour: Float
+
+  """ID de la regla de combustible (opcional)"""
+  fuelCostRuleId: String
+
+  """Costo de aceite por hora"""
+  oilCostPerHour: Float
+
+  """ID de la regla de aceite (opcional)"""
+  oilCostRuleId: String
+
+  """Costo de grasa por hora"""
+  greaseCostPerHour: Float
+
+  """ID de la regla de grasa (opcional)"""
+  greaseCostRuleId: String
+
+  """Costo de depreciación por hora"""
+  depreciationCostPerHour: Float
+
+  """ID de la regla de depreciación (opcional)"""
+  depreciationRuleId: String
+
+  """Costo de capital por hora"""
+  capitalCostPerHour: Float
+
+  """ID de la regla de capital (opcional)"""
+  capitalCostRuleId: String
+
+  """Utilidad por hora"""
+  profitPerHour: Float
+
+  """ID de la regla de utilidad (opcional)"""
+  profitRuleId: String
+
+  """Horas anuales de trabajo"""
+  annualHours: Int!
+
+  """Valor del equipo para cálculo de capital"""
+  equipmentValue: Float
 }

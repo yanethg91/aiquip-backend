@@ -6,16 +6,17 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { OilType } from './entities/oil-type.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { OilTypePaginationDtoOut } from './dto/pagination-oil-type.dto';
 import { CreateOilTypeInput } from './dto/create-oil-type.input';
 import { UpdateOilTypeInput } from './dto/update-oil-type.input';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class OilTypeService extends CrudServiceBase<OilType> {
-  constructor(@Inject(DATA_CONNECTION) private conecction: DataSource) {
+  constructor(@Inject(DataSource) private conecction: DataSource) {
     super(conecction.getRepository(OilType));
   }
 

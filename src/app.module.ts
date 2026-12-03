@@ -65,12 +65,24 @@ import { FuelConsumptionModule } from './ai-quip/fuel-consumption/fuel-consumpti
 import { GreaseConsumptionModule } from './ai-quip/grease-consumption/grease-consumption.module';
 import { OilConsumptionModule } from './ai-quip/oil-consumption/oil-consumption-table.module';
 import { InsumoModule } from './ai-quip/insumo/insumo.module';
-// import { SalaryScaleModule } from './ai-quip/salary-scale/salary-scale.module';
-// import { SalaryGroupModule } from './ai-quip/salary-group/salary-group.module';
-// import { InsuranceRateModule } from './ai-quip/insurance-rate/insurance-rate.module';
-// import { TaxTypeModule } from './ai-quip/tax-type/tax-type.module';
-// import { RepairCoeffModule } from './ai-quip/repair-coeff/repair-coeff.module';
-// import { PriceParameterModule } from './ai-quip/price-parameter/price-parameter.module';
+import { SalaryScaleModule } from './ai-quip/salary-scale/salary-scale.module';
+import { SalaryGroupModule } from './ai-quip/salary-group/salary-group.module';
+import { InsuranceRateModule } from './ai-quip/insurance-rate/insurance-rate.module';
+import { TaxTypeModule } from './ai-quip/tax-type/tax-type.module';
+import { RepairCoeffModule } from './ai-quip/repair-coeff/repair-coeff.module';
+import { PriceParameterModule } from './ai-quip/price-parameter/price-parameter.module';
+import { LaborCostRuleModule } from './ai-quip/labor-cost-rule/labor-cost-rule.module';
+import { SocialChargeRuleModule } from './ai-quip/social-charge-rule/social-charge-rule.module';
+import { TaxRuleModule } from './ai-quip/tax-rule/tax-rule.module';
+import { RepairRuleModule } from './ai-quip/repair-rule/repair-rule.module';
+import { FuelCostRuleModule } from './ai-quip/fuel-cost-rule/fuel-cost-rule.module';
+import { OilCostRuleModule } from './ai-quip/oil-cost-rule/oil-cost-rule.module';
+import { GreaseCostRuleModule } from './ai-quip/grease-cost-rule/grease-cost-rule.module';
+import { DepreciationRuleModule } from './ai-quip/depreciation-rule/depreciation-rule.module';
+import { CapitalCostRuleModule } from './ai-quip/capital-cost-rule/capital-cost-rule.module';
+import { ProfitRuleModule } from './ai-quip/profit-rule/profit-rule.module';
+import { EquipmentHourlyCostProfileModule } from './ai-quip/equipment-hourly-cost-profile/equipment-hourly-cost-profile.module';
+import { CalculationModule } from './ai-quip/calculation-service/calculation.module';
 
 @Module({
   imports: [
@@ -150,12 +162,24 @@ import { InsumoModule } from './ai-quip/insumo/insumo.module';
     FuelConsumptionModule,
     GreaseConsumptionModule,
     InsumoModule,
-    // SalaryScaleModule,
-    // SalaryGroupModule,
-    // InsuranceRateModule,
-    // TaxTypeModule,
-    // RepairCoeffModule,
-    // PriceParameterModule,
+    SalaryScaleModule,
+    SalaryGroupModule,
+    InsuranceRateModule,
+    TaxTypeModule,
+    RepairCoeffModule,
+    PriceParameterModule,
+    LaborCostRuleModule,
+    SocialChargeRuleModule,
+    TaxRuleModule,
+    RepairRuleModule,
+    FuelCostRuleModule,
+    OilCostRuleModule,
+    GreaseCostRuleModule,
+    DepreciationRuleModule,
+    CapitalCostRuleModule,
+    ProfitRuleModule,
+    EquipmentHourlyCostProfileModule,
+    CalculationModule,
   ],
   providers: [
     DateScalar,

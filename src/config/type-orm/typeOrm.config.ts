@@ -18,8 +18,9 @@ export class TypeOrmConfig {
   public static database = (
     configService: ConfigService,
   ): TypeOrmModuleOptions => {
+    const connector = configService.get('TYPEORM_CONNECTOR') ?? 'postgres';
     return {
-      type: configService.get('TYPEORM_CONNECTOR') ?? 'postgres',
+      type: connector as 'postgres',
       ...TypeOrmConfig.base(configService),
       synchronize: configService.get('TYPEORM_SYNCHRONIZE') ?? false,
       migrations: [],

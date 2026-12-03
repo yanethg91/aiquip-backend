@@ -1,0 +1,34 @@
+import { Field, InputType } from '@nestjs/graphql';
+import { AutoMap } from '@automapper/classes';
+import { IsNotEmpty, IsNumber, IsString, MaxLength } from 'class-validator';
+
+@InputType()
+export class CreateProfitRuleInput {
+  @Field({ description: 'Codigo unico de la regla', nullable: false })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @MaxLength(50)
+  code: string;
+
+  @Field({ description: 'Nombre de la regla de utilidad', nullable: false })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  @MaxLength(150)
+  name: string;
+  @Field(() => Number, { description: 'Porcentaje de utilidad (ej: 0.15 = 15%)', nullable: false })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsNumber()
+  profitMarginPercentage: number;
+  @Field(() => String, { description: 'Fecha de vigencia (YYYY-MM-DD)', nullable: false })
+  @AutoMap()
+  @IsNotEmpty()
+  @IsString()
+  effectiveDate: string;
+
+  @Field({ description: 'Indica si la regla esta activa', nullable: false, defaultValue: true })
+  @AutoMap()
+  isActive: boolean;
+}

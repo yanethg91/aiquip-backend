@@ -7,16 +7,17 @@ import {
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { reasign } from '../../config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
+
 import { EquipmentTypePaginationDtoOut } from './dto/pagination-equipment-type.dto';
 import { EquipmentType } from './entities/equipment-type.entity';
 import { EquipmentTypeDto } from './dto/equipment-type.dto';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class EquipmentTypeService extends CrudServiceBase<EquipmentType> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(EquipmentType));
   }
 

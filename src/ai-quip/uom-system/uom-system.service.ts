@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateUomSystemInput } from './dto/create-uom-system.input';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import {
   CrudServiceBase,
   PaginateDTO,
@@ -9,10 +9,11 @@ import {
 } from '@ai-package/nest-common';
 import { UomSystemPaginationDtoOut } from './dto/pagination-uom-system.dto';
 import { UomSystem } from './entities/uom-system.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class UomSystemService extends CrudServiceBase<UomSystem> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(UomSystem));
   }
 

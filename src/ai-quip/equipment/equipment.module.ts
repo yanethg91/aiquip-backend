@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DataSourceConnection } from '../../config/type-orm/datasource.module';
+
 import { EquipmentBattery } from '../equipment-content/equipment-battery/entities/equipment-battery.entity';
 import { EquipmentBatteryService } from '../equipment-content/equipment-battery/equipment-battery.service';
 import { EquipmentEngineService } from '../equipment-content/equipment-engine/equipment-engine.service';
@@ -16,7 +16,7 @@ import { Structure } from '../structure/entities/structure.entity';
 
 @Module({
   imports: [
-    DataSourceConnection,
+    
     TypeOrmModule.forFeature([
       Equipment,
       EquipmentBattery,

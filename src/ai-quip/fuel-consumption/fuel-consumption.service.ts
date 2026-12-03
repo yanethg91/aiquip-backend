@@ -6,17 +6,16 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { FuelConsumption } from './entities/fuel-consumption.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
 import { FuelConsumptionPaginationDtoOut } from './dto/pagination-fuel-consumption.dto';
 import { CreateFuelConsumptionInput } from './dto/create-fuel-consumption.input';
 import { UpdateFuelConsumptionInput } from './dto/update-fuel-consumption.input';
 import { EquipmentType } from '../equipment-type/entities/equipment-type.entity';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class FuelConsumptionService extends CrudServiceBase<FuelConsumption> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(FuelConsumption));
   }
 

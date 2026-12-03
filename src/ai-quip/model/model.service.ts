@@ -5,18 +5,19 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { reasign } from '../../config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
+
 import { CreateModelInput } from './dto/create-model.input';
 import { ModelPaginationDtoOut } from './dto/pagination-model.dto';
 import { UpdateModelInput } from './dto/update-model.input';
 import { Model } from './entities/model.entity';
 import { Brand } from '../brand/entities/brand.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class ModelService extends CrudServiceBase<Model> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Model));
   }
 

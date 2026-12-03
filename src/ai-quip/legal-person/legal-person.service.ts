@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonInput } from './dto/create-legal-person.input';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import {
   DataSource,
   FindManyOptions,
@@ -8,6 +8,7 @@ import {
   Repository,
   SelectQueryBuilder,
 } from 'typeorm';
+
 import { LegalPerson } from './entities/legal-person.entity';
 import {
   AllowedOperation,
@@ -31,7 +32,7 @@ import { RequestsForTransfersDowngrades } from '../requests-for-transfers-downgr
 @Injectable()
 export class LegalPersonService extends CrudServiceBase<LegalPerson> {
   constructor(
-    @Inject(DATA_CONNECTION)
+    @Inject(DataSource)
     private connection: DataSource,
     @InjectRepository(LegalPerson)
     private readonly legalPersonRepository: Repository<LegalPerson>,

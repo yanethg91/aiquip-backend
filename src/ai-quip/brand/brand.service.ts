@@ -7,19 +7,20 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 
-import { DataSource } from 'typeorm';
+
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 import { Brand } from './entities/brand.entity';
 import { Inject, Injectable } from '@nestjs/common';
 import { BrandDto } from './dto/brand.dto';
 import { AllowedOperation } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { reasign } from '../../config/util/algorithm/reasign';
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class BrandService extends CrudServiceBase<Brand> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Brand));
   }
 

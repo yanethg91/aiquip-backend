@@ -6,8 +6,9 @@ import {
   Pagination,
   ValidatorsCustom,
 } from '@ai-package/nest-common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { DataSource, MoreThan, Repository } from 'typeorm';
+
 import { DepreciationPaginationDtoOut } from './dto/pagination-equipment.dto';
 import { Depreciation } from './entities/depreciation.entity';
 import { UpdateDepreciationInput } from './dto/update-depreciation.input';
@@ -18,7 +19,7 @@ import { Cron } from '@nestjs/schedule';
 export class DepreciationService extends CrudServiceBase<Depreciation> {
   public equipmentRepository: Repository<Equipment>;
 
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Depreciation));
     this.equipmentRepository = connection.getRepository(Equipment);
   }

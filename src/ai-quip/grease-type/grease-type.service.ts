@@ -6,16 +6,17 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { GreaseType } from './entities/grease-type.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { GreaseTypePaginationDtoOut } from './dto/pagination-grease-type.dto';
 import { CreateGreaseTypeInput } from './dto/create-grease-type.input';
 import { UpdateGreaseTypeInput } from './dto/update-grease-type.input';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class GreaseTypeService extends CrudServiceBase<GreaseType> {
-  constructor(@Inject(DATA_CONNECTION) private conecction: DataSource) {
+  constructor(@Inject(DataSource) private conecction: DataSource) {
     super(conecction.getRepository(GreaseType));
   }
 

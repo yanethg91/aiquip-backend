@@ -41,3 +41,8 @@ lerna-debug.log*
 .env.env
 
 schema.gql
+src-aiquip-back.zip
+src/ai-quip/equipment-contens.zip
+schema.gql
+create_test_data.py
+schema.gql

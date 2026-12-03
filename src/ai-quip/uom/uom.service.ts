@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateUomInput } from './dto/create-uom.input';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import {
   CrudServiceBase,
   PaginateDTO,
@@ -13,10 +13,11 @@ import { Dimension } from './dto/dimension-uom.dto';
 import { ConverterUomInput } from './dto/converter-uom.input';
 import { ConverterDimensionInput } from './dto/converter-dimension.input';
 import { UomType } from '../uom-type/entities/uom-type.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class UomService extends CrudServiceBase<Uom> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Uom));
   }
 

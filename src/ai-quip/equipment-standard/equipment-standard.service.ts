@@ -14,7 +14,8 @@ import {
 import { EquipmentStandard } from './entities/equipment-standard.entity';
 import { EquipmentStandardPaginationDtoOut } from './dto/pagination-equipment-standard.dto';
 import { DataSource, Repository } from 'typeorm';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
+
 import { Uom } from '../uom/entities/uom.entity';
 import { EquipmentStandardSelectedEquipments } from './entities/equipment-standard-selected-equipments.entity';
 
@@ -22,7 +23,7 @@ import { EquipmentStandardSelectedEquipments } from './entities/equipment-standa
 export class EquipmentStandardService extends CrudServiceBase<EquipmentStandard> {
   public equipmentStandardRepository: Repository<EquipmentStandard>;
 
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(EquipmentStandard));
     this.equipmentStandardRepository =
       connection.getRepository(EquipmentStandard);

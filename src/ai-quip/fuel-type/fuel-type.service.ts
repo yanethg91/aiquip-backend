@@ -6,15 +6,16 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { FuelType } from './entities/fuel-type.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { FuelTypePaginationDtoOut } from './dto/pagination-fuel-type.dto';
 import { CreateFuelTypeInput } from './dto/create-fuel-type.input';
 import { UpdateFuelTypeInput } from './dto/update-fuel-type.input';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 @Injectable()
 export class FuelTypeService extends CrudServiceBase<FuelType> {
-  constructor(@Inject(DATA_CONNECTION) private conecction: DataSource) {
+  constructor(@Inject(DataSource) private conecction: DataSource) {
     super(conecction.getRepository(FuelType));
   }
 

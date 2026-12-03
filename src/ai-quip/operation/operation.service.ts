@@ -2,8 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateOperationInput } from './dto/create-operation.input';
 import { UpdateOperationInput } from './dto/update-operation.input';
 import { Operation } from './entities/operation.entity';
-import { DataSource } from 'typeorm';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
+
 import {
   CrudServiceBase,
   PaginateDTO,
@@ -12,10 +12,11 @@ import {
   reasign,
 } from '@ai-package/nest-common';
 import { OperationPaginationDtoOut } from './dto/pagination-operation.dto';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class OperationService extends CrudServiceBase<Operation> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Operation));
   }
 

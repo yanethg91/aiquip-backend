@@ -7,15 +7,16 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { MachineryType } from './entities/machinery-type.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { MachineryTypePaginationDtoOut } from './dto/pagination-machinary-type.dto';
 import { CreateMachineryTypeInput } from './dto/create-machinery-type.input';
 import { UpdateMachineryTypeInput } from './dto/update-machinery-type.input';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class MachineryTypeService extends CrudServiceBase<MachineryType> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(MachineryType));
   }
 

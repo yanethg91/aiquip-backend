@@ -5,19 +5,20 @@ import {
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
 import { ValidatorsCustom } from '../../common/validators/validators.custom';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { reasign } from '../../config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
+
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { CreateEquipmentGroupInput } from './dto/create-equipment-group.input';
 import { EquipmentGroupDto } from './dto/equipment-group.dto';
 import { EquipmentGroupPaginationDtoOut } from './dto/pagination-equipment-group.dto';
 import { UpdateEquipmentGroupInput } from './dto/update-equipment-group.input';
 import { EquipmentGroup } from './entities/equipment-group.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class EquipmentGroupService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+  constructor(@Inject(DataSource) private connection: DataSource) {}
 
   async findAllPagination(
     paginate: PaginateDTO,

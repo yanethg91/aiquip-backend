@@ -5,18 +5,19 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+
 import { CreateDowngradeComponentStateInput } from './dto/create-downgrade-component-state.input';
 import { DowngradeComponentStateDto } from './dto/downgrade-component-state.dto';
 import { DowngradeComponentStatePaginationDtoOut } from './dto/pagination-downgrade-component-state.dto';
 import { UpdateDowngradeComponentStateInput } from './dto/update-downgrade-component-state.input';
 import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class DowngradeComponentStateService extends CrudServiceBase<DowngradeComponentState> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(DowngradeComponentState));
   }
 

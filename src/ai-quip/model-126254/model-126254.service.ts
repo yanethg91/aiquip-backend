@@ -6,16 +6,17 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Model126254 } from './entities/model-126254.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { Model126254PaginationDtoOut } from './dto/pagination-model-126254.dto';
 import { CreateModel126254Input } from './dto/create-model-126254.input';
 import { UpdateModel126254Input } from './dto/update-model-126254.input';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class Model126254Service extends CrudServiceBase<Model126254> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Model126254));
   }
 

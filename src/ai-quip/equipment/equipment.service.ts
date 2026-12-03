@@ -11,8 +11,8 @@ import {
   Injectable,
   InternalServerErrorException,
 } from '@nestjs/common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { CreateEquipmentBatteryInput } from '../equipment-content/equipment-battery/dto/create-equipment-battery.input';
 import { EquipmentBatteryService } from '../equipment-content/equipment-battery/equipment-battery.service';
 import { CreateEquipmentEngineInput } from '../equipment-content/equipment-engine/dto/create-equipment-engine.input';
@@ -30,11 +30,12 @@ import { EquipmentOperation } from '../../config/util/enums';
 import { EquipmentWheel } from '../equipment-content/equipment-wheel/entities/equipment-wheel.entity';
 import { EquipmentBattery } from '../equipment-content/equipment-battery/entities/equipment-battery.entity';
 import { EquipmentEngine } from '../equipment-content/equipment-engine/entities/equipment-engine.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class EquipmentService extends CrudServiceBase<Equipment> {
   constructor(
-    @Inject(DATA_CONNECTION) private connection: DataSource,
+    @Inject(DataSource) private connection: DataSource,
     private readonly wheelService: EquipmentWheelService,
     private readonly engineService: EquipmentEngineService,
     private readonly batteryService: EquipmentBatteryService,

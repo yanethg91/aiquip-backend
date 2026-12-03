@@ -6,8 +6,9 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { RequestsForTechnicalDowngrades } from './entities/requests-for-technical-downgrades.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { DataSource, Repository, SelectQueryBuilder } from 'typeorm';
+
 import { RequestsForTechnicalDowngradesPaginationDtoOut } from './dto/requests-for-technical-downgrades-pagination.dto';
 import { CreateRequestsForTechnicalDowngradesInput } from './dto/requests-for-technical-downgrades-create-input';
 import { WorkflowStatusTransition } from '../workflow-status-transition/entities/workflow-status-transition.entity';
@@ -23,7 +24,7 @@ import { WorkflowStatus } from '../workflow-status/entities/workflow-status.enti
 @Injectable()
 export class RequestsForTechnicalDowngradesService extends CrudServiceBase<RequestsForTechnicalDowngrades> {
   constructor(
-    @Inject(DATA_CONNECTION) private connection: DataSource,
+    @Inject(DataSource) private connection: DataSource,
     @InjectRepository(WorkflowStatusTransition)
     private readonly workflowStatusRepository: Repository<WorkflowStatusTransition>,
     @InjectRepository(TechLowType)

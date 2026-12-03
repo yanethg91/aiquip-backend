@@ -2,15 +2,16 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CrudServiceBase } from '@ai-package/nest-common';
 import { OilConsumptionTable } from './entities/oil-consumption-table.entity';
 import { OilConsumptionRange } from './entities/oil-consumption-range.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { CreateOilConsumptionRangeInput } from './dto/create-oil-consumption-range.input';
 import { UpdateOilConsumptionRangeInput } from './dto/update-oil-consumption-range.input';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class OilConsumptionTableService extends CrudServiceBase<OilConsumptionTable> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(OilConsumptionTable));
   }
 

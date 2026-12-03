@@ -1,20 +1,21 @@
 import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+
 import { CantDeleteAllElements } from '../../common/error-handler/delete.error';
 import { CreatePersonPositionInput } from './dto/create-person-position.input';
 import { PersonPositionPaginationDtoOut } from './dto/pagination-person-position.dto';
 import { UpdatePersonPositionInput } from './dto/update-person-position.input';
 import { PersonPosition } from './entities/person-position.entity';
 import { ValidatorsCustom } from '../../common/validators/validators.custom';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { DuplicatePersonPositionException } from '../../common/error-handler/duplicate-person-position.error';
 import { Structure } from '../structure/entities/structure.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class PersonPositionService {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {}
+  constructor(@Inject(DataSource) private connection: DataSource) {}
 
   async findAllPagination(
     paginate: PaginateDTO,

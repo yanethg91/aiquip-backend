@@ -5,16 +5,17 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+
 import { CreateEquipmentClassifierInput } from './dto/create-equipment-classifier.input';
 import { EquipmentClassifierPaginationDtoOut } from './dto/paginate-equipment-classifier.dto';
 import { UpdateEquipmentClassifierInput } from './dto/update-equipment-classifier.input';
 import { EquipmentClassifier } from './entities/equipment-classifier.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+import { DataSource } from 'typeorm';
+
 
 @Injectable()
 export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassifier> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(EquipmentClassifier));
   }
 

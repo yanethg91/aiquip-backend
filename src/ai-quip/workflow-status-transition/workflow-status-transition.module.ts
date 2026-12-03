@@ -4,7 +4,7 @@ import { WorkflowStatusTransitionResolver } from './workflow-status-transition.r
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { WorkflowStatusTransition } from './entities/workflow-status-transition.entity';
 import { WorkflowStatus } from '../workflow-status/entities/workflow-status.entity';
-import { DataSourceConnection } from '../../config/type-orm/datasource.module';
+
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
 
@@ -14,7 +14,7 @@ import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
     WorkflowStatusTransitionService,
   ],
   imports: [
-    DataSourceConnection,
+    
     TypeOrmModule.forFeature([
       WorkflowStatusTransition,
       WorkflowStatus,

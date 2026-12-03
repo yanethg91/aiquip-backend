@@ -6,16 +6,17 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 import { Coefficient } from './entities/coefficient.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { CoefficientPaginationDtoOut } from './dto/pagination-coefficient.dto';
 import { CreateCoefficientInput } from './dto/create-coefficient.input';
 import { UpdateCoefficientInput } from './dto/update-coefficient.input';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class CoefficientService extends CrudServiceBase<Coefficient> {
-  constructor(@Inject(DATA_CONNECTION) private conecction: DataSource) {
+  constructor(@Inject(DataSource) private conecction: DataSource) {
     super(conecction.getRepository(Coefficient));
   }
 

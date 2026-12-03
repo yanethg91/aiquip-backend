@@ -4,15 +4,16 @@ import {
   Pagination,
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { CreateCountryInput } from './dto/create-country.dto';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';
 import { Country } from './entities/country.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class CountryService extends CrudServiceBase<Country> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Country));
   }
 

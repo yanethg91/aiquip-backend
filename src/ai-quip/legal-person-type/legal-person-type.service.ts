@@ -1,12 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonTypeInput } from './dto/create-legal-person-type.input';
 import { UpdateLegalPersonTypeInput } from './dto/update-legal-person-type.input';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { LegalPersonTypePaginationDtoOut } from './dto/pagination-legal-person-type.dto';
 import { LegalPersonType } from './entities/legal-person-type.entity';
 import { LegalPersonTypeDto } from './dto/legal-person-type.dto';
 import { reasign } from '../../config/util/algorithm/reasign';
+import { DataSource } from 'typeorm';
 import {
   CrudServiceBase,
   PaginateDTO,
@@ -16,7 +17,7 @@ import {
 
 @Injectable()
 export class LegalPersonTypeService extends CrudServiceBase<LegalPersonType> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(LegalPersonType));
   }
 

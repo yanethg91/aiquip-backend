@@ -1,14 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateFavoriteInput } from './dto/create-favorite.input';
 import { UpdateFavoriteInput } from './dto/update-favorite.input';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
-import { DataSource } from 'typeorm';
+
+
 import { CrudServiceBase } from '@ai-package/nest-common';
 import { Favorite } from './entities/favorite.entity';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class FavoriteService extends CrudServiceBase<Favorite> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(Favorite));
   }
 

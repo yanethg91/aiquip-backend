@@ -3,7 +3,7 @@ import { CreateTechLowTypeInput } from './dto/create-tech-low-type.input';
 import { UpdateTechLowTypeInput } from './dto/update-tech-low-type.input';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TechLowType } from './entities/tech-low-type.entity';
-import { DeleteResult, Repository } from 'typeorm';
+import {DeleteResult, Repository, DataSource} from 'typeorm';
 import { PaginateDTO, Pagination } from '@ai-package/nest-common';
 
 @Injectable()

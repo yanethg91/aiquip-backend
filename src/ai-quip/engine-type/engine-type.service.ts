@@ -7,17 +7,18 @@ import {
 } from '@ai-package/nest-common';
 import { Inject, Injectable } from '@nestjs/common';
 import { reasign } from '../../config/util/algorithm/reasign';
-import { DataSource } from 'typeorm';
+
 import { CreateEngineTypeInput } from './dto/create-engine-type.input';
 import { EngineTypePaginationDtoOut } from './dto/pagination-engine-type.dto';
 import { UpdateEngineTypeInput } from './dto/update-engine-type.input';
 import { EngineType } from './entities/engine-type.entity';
-import { DATA_CONNECTION } from '../../config/type-orm/datasource.module';
+
 import { EngineTypeDto } from './dto/engine-type.dto';
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class EngineTypeService extends CrudServiceBase<EngineType> {
-  constructor(@Inject(DATA_CONNECTION) private connection: DataSource) {
+  constructor(@Inject(DataSource) private connection: DataSource) {
     super(connection.getRepository(EngineType));
   }
 
