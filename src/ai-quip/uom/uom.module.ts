@@ -6,7 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Uom } from './entities/uom.entity';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([Uom])],
+  imports: [TypeOrmModule.forFeature([Uom])],
   providers: [UomResolver, UomService],
 })
 export class UomModule {}

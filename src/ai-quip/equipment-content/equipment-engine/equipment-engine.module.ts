@@ -5,7 +5,7 @@ import { EquipmentEngine } from './entities/equipment-engine.entity';
 import { EquipmentEngineService } from './equipment-engine.service';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([EquipmentEngine])],
+  imports: [TypeOrmModule.forFeature([EquipmentEngine])],
   providers: [EquipmentEngineService],
 })
 export class EquipmentEngineModule {}

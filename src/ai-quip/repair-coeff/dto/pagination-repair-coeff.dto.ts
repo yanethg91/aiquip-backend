@@ -8,7 +8,9 @@ export class RepairCoeffPaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [RepairCoeffDto], { description: 'Lista de coeficientes de reparación' })
+  @Field(() => [RepairCoeffDto], {
+    description: 'Lista de coeficientes de reparación',
+  })
   @AutoMap(() => [RepairCoeffDto])
   items: RepairCoeffDto[];
 }

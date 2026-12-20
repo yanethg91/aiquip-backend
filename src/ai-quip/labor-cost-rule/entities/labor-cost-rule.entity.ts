@@ -12,12 +12,18 @@ export class LaborCostRule extends CBaseEntity {
   code: string;
 
   @Column({ type: 'varchar', length: 150, nullable: false })
-  @Field({ description: 'Nombre de la regla de costo de mano de obra', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de costo de mano de obra',
+    nullable: false,
+  })
   @AutoMap()
   name: string;
 
   @Column({ type: 'float', nullable: false })
-  @Field({ description: 'Valor del costo de mano de obra (monto por hora)', nullable: false })
+  @Field({
+    description: 'Valor del costo de mano de obra (monto por hora)',
+    nullable: false,
+  })
   @AutoMap()
   value: number;
 

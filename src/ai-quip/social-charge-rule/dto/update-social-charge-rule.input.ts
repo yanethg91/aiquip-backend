@@ -4,7 +4,9 @@ import { IsNotEmpty, IsString } from 'class-validator';
 import { CreateSocialChargeRuleInput } from './create-social-charge-rule.input';
 
 @InputType()
-export class UpdateSocialChargeRuleInput extends PartialType(CreateSocialChargeRuleInput) {
+export class UpdateSocialChargeRuleInput extends PartialType(
+  CreateSocialChargeRuleInput,
+) {
   @Field(() => String, { description: 'ID de la regla', nullable: false })
   @AutoMap()
   @IsNotEmpty()

@@ -14,16 +14,24 @@ export class CapitalCostRuleDto {
   @AutoMap()
   code: string;
 
-  @Field({ description: 'Nombre de la regla de costo de capital', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de costo de capital',
+    nullable: false,
+  })
   @AutoMap()
   name: string;
-  @Field(() => Number, { description: 'Tasa de interes anual', nullable: false })
+
+  @Field(() => Number, {
+    description: 'Tasa de interes anual',
+    nullable: false,
+  })
   @AutoMap()
   annualInterestRate: number;
 
   @Field(() => Number, { description: 'Fraccion financiada', nullable: false })
   @AutoMap()
   financedPercentage: number;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

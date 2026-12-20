@@ -7,7 +7,7 @@ import { Model } from './entities/model.entity';
 import { ModelProfile } from './mapper/model-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([Model])],
+  imports: [TypeOrmModule.forFeature([Model])],
   providers: [ModelResolver, ModelService, ModelProfile],
 })
 export class ModelModule {}

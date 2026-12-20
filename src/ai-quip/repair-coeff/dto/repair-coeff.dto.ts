@@ -23,7 +23,9 @@ export class RepairCoeffDto {
   @AutoMap()
   value: number;
 
-  @Field(() => RepairCategory, { description: 'Categoría: TERRESTRE o MARITIMO' })
+  @Field(() => RepairCategory, {
+    description: 'Categoría: TERRESTRE o MARITIMO',
+  })
   @AutoMap()
   category: RepairCategory;
 }

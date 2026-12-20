@@ -7,7 +7,6 @@ import {
 } from '@ai-package/nest-common';
 import { GreaseType } from './entities/grease-type.entity';
 
-
 import { GreaseTypePaginationDtoOut } from './dto/pagination-grease-type.dto';
 import { CreateGreaseTypeInput } from './dto/create-grease-type.input';
 import { UpdateGreaseTypeInput } from './dto/update-grease-type.input';

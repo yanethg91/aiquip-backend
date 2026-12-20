@@ -1,7 +1,9 @@
 import { Field, ObjectType, ID } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
-import { EquipmentHourlyCostProfileDto } from './equipment-hourly-cost-profile.dto';
-import { PartidaOrigen, PartidaGrupo } from '../entities/equipment-hourly-cost-profile-partida.entity';
+import {
+  PartidaOrigen,
+  PartidaGrupo,
+} from '../entities/equipment-hourly-cost-profile-partida.entity';
 
 @ObjectType()
 export class EquipmentHourlyCostProfilePartidaDto {
@@ -13,7 +15,10 @@ export class EquipmentHourlyCostProfilePartidaDto {
   @AutoMap()
   profileId: string;
 
-  @Field(() => PartidaGrupo, { description: 'Grupo I-VI (1-6)', nullable: false })
+  @Field(() => PartidaGrupo, {
+    description: 'Grupo I-VI (1-6)',
+    nullable: false,
+  })
   @AutoMap()
   grupo: PartidaGrupo;
 
@@ -29,43 +34,75 @@ export class EquipmentHourlyCostProfilePartidaDto {
   @AutoMap()
   formula?: string;
 
-  @Field(() => PartidaOrigen, { description: 'Origen del valor: AUTO, MANUAL, CALC, MIX', nullable: false })
+  @Field(() => PartidaOrigen, {
+    description: 'Origen del valor: AUTO, MANUAL, CALC, MIX',
+    nullable: false,
+  })
   @AutoMap()
   origen: PartidaOrigen;
 
-  @Field({ description: 'Primer dato de entrada (ej: consumo/h, precio, %)', nullable: true })
+  @Field({
+    description: 'Primer dato de entrada (ej: consumo/h, precio, %)',
+    nullable: true,
+  })
   @AutoMap()
   valorDato1?: number;
 
-  @Field({ description: 'Segundo dato de entrada (ej: factor carga, % sobre otra partida)', nullable: true })
+  @Field({
+    description:
+      'Segundo dato de entrada (ej: factor carga, % sobre otra partida)',
+    nullable: true,
+  })
   @AutoMap()
   valorDato2?: number;
 
-  @Field({ description: 'Valor intermedio calculado antes de importe final', nullable: true })
+  @Field({
+    description: 'Valor intermedio calculado antes de importe final',
+    nullable: true,
+  })
   @AutoMap()
   valorCalculado?: number;
 
-  @Field({ description: 'Importe final en $/h de esta partida', nullable: false })
+  @Field({
+    description: 'Importe final en $/h de esta partida',
+    nullable: false,
+  })
   @AutoMap()
   importeHora: number;
 
-  @Field(() => ID, { description: 'Referencia a nomenclador de consumo (fuel, oil, grease)', nullable: true })
+  @Field(() => ID, {
+    description: 'Referencia a nomenclador de consumo (fuel, oil, grease)',
+    nullable: true,
+  })
   @AutoMap()
   referenciaNomencladorId?: string;
 
-  @Field(() => ID, { description: 'ID de la regla de costo aplicada (LaborCostRule, FuelCostRule, etc.)', nullable: true })
+  @Field(() => ID, {
+    description:
+      'ID de la regla de costo aplicada (LaborCostRule, FuelCostRule, etc.)',
+    nullable: true,
+  })
   @AutoMap()
   reglaAplicadaId?: string;
 
-  @Field({ description: 'Orden de visualización dentro del grupo', nullable: false })
+  @Field({
+    description: 'Orden de visualización dentro del grupo',
+    nullable: false,
+  })
   @AutoMap()
   orden: number;
 
-  @Field({ description: 'Indica si la partida es visible en UI', nullable: false })
+  @Field({
+    description: 'Indica si la partida es visible en UI',
+    nullable: false,
+  })
   @AutoMap()
   visible: boolean;
 
-  @Field({ description: 'Indica si el usuario puede editar esta partida', nullable: false })
+  @Field({
+    description: 'Indica si el usuario puede editar esta partida',
+    nullable: false,
+  })
   @AutoMap()
   editable: boolean;
 }

@@ -2,7 +2,6 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateFavoriteInput } from './dto/create-favorite.input';
 import { UpdateFavoriteInput } from './dto/update-favorite.input';
 
-
 import { CrudServiceBase } from '@ai-package/nest-common';
 import { Favorite } from './entities/favorite.entity';
 import { DataSource } from 'typeorm';

@@ -9,7 +9,6 @@ import { EquipmentStandardSelectedEquipments } from './entities/equipment-standa
 
 @Module({
   imports: [
-    
     TypeOrmModule.forFeature([
       EquipmentStandard,
       EquipmentStandardSelectedEquipments,

@@ -12,7 +12,6 @@ import {
   InternalServerErrorException,
 } from '@nestjs/common';
 
-
 import { CreateEquipmentBatteryInput } from '../equipment-content/equipment-battery/dto/create-equipment-battery.input';
 import { EquipmentBatteryService } from '../equipment-content/equipment-battery/equipment-battery.service';
 import { CreateEquipmentEngineInput } from '../equipment-content/equipment-engine/dto/create-equipment-engine.input';

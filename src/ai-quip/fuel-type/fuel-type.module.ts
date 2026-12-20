@@ -7,7 +7,7 @@ import { FuelType } from './entities/fuel-type.entity';
 import { FuelTypeProfile } from './mapper/fuel-type-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([FuelType])],
+  imports: [TypeOrmModule.forFeature([FuelType])],
   providers: [FuelTypeResolver, FuelTypeService, FuelTypeProfile],
 })
 export class FuelTypeModule {}

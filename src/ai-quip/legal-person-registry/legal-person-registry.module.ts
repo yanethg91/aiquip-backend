@@ -6,10 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { LegalPersonRegistry } from './entities/legal-person-registry.entity';
 
 @Module({
-  imports: [
-    
-    TypeOrmModule.forFeature([LegalPersonRegistry]),
-  ],
+  imports: [TypeOrmModule.forFeature([LegalPersonRegistry])],
 
   providers: [LegalPersonRegistryResolver, LegalPersonRegistryService],
 })

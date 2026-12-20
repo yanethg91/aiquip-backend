@@ -17,7 +17,10 @@ export class RepairRule extends CBaseEntity {
   name: string;
 
   @Column({ type: 'float', nullable: false })
-  @Field({ description: 'Coeficiente de reparación (ej: 0.9 o 1.0)', nullable: false })
+  @Field({
+    description: 'Coeficiente de reparación (ej: 0.9 o 1.0)',
+    nullable: false,
+  })
   @AutoMap()
   coefficient: number;
 

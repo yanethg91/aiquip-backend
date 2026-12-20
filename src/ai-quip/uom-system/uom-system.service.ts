@@ -1,7 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateUomSystemInput } from './dto/create-uom-system.input';
 
-
 import {
   CrudServiceBase,
   PaginateDTO,

@@ -7,7 +7,11 @@ import { DepreciationRuleProfile } from './mapper/depreciation-rule-profile';
 
 @Module({
   imports: [TypeOrmModule.forFeature([DepreciationRule])],
-  providers: [DepreciationRuleService, DepreciationRuleResolver, DepreciationRuleProfile],
+  providers: [
+    DepreciationRuleService,
+    DepreciationRuleResolver,
+    DepreciationRuleProfile,
+  ],
   exports: [DepreciationRuleService],
 })
 export class DepreciationRuleModule {}

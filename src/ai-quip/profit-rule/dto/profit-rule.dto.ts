@@ -17,9 +17,14 @@ export class ProfitRuleDto {
   @Field({ description: 'Nombre de la regla de utilidad', nullable: false })
   @AutoMap()
   name: string;
-  @Field(() => Number, { description: 'Porcentaje de utilidad', nullable: false })
+
+  @Field(() => Number, {
+    description: 'Porcentaje de utilidad',
+    nullable: false,
+  })
   @AutoMap()
   profitMarginPercentage: number;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

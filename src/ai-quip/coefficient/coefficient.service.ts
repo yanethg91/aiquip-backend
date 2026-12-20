@@ -7,7 +7,6 @@ import {
 } from '@ai-package/nest-common';
 import { Coefficient } from './entities/coefficient.entity';
 
-
 import { CoefficientPaginationDtoOut } from './dto/pagination-coefficient.dto';
 import { CreateCoefficientInput } from './dto/create-coefficient.input';
 import { UpdateCoefficientInput } from './dto/update-coefficient.input';

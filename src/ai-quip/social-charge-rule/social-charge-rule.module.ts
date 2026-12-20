@@ -7,7 +7,11 @@ import { SocialChargeRuleProfile } from './mapper/social-charge-rule-profile';
 
 @Module({
   imports: [TypeOrmModule.forFeature([SocialChargeRule])],
-  providers: [SocialChargeRuleService, SocialChargeRuleResolver, SocialChargeRuleProfile],
+  providers: [
+    SocialChargeRuleService,
+    SocialChargeRuleResolver,
+    SocialChargeRuleProfile,
+  ],
   exports: [SocialChargeRuleService],
 })
 export class SocialChargeRuleModule {}

@@ -7,7 +7,6 @@ import {
 } from '@ai-package/nest-common';
 import { Oil } from './entities/oil.entity';
 
-
 import { OilPaginationDtoOut } from './dto/pagination-oil.dto';
 import { CreateOilInput } from './dto/create-oil.input';
 import { UpdateOilInput } from './dto/update-oil.input';

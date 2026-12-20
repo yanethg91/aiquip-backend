@@ -7,7 +7,7 @@ import { MachineryTypeService } from './machinery-type.service';
 import { MachineryTypeProfile } from './map/machinery-type-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([MachineryType])],
+  imports: [TypeOrmModule.forFeature([MachineryType])],
   providers: [
     MachineryTypeResolver,
     MachineryTypeService,

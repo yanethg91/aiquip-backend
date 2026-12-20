@@ -14,7 +14,6 @@ import { TechLowType } from '../tech-low-type/entities/tech-low-type.entity';
     WorkflowStatusTransitionService,
   ],
   imports: [
-    
     TypeOrmModule.forFeature([
       WorkflowStatusTransition,
       WorkflowStatus,

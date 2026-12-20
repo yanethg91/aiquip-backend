@@ -7,7 +7,7 @@ import { OilType } from './entities/oil-type.entity';
 import { OilTypeProfile } from './mapper/oil-type-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([OilType])],
+  imports: [TypeOrmModule.forFeature([OilType])],
   providers: [OilTypeResolver, OilTypeService, OilTypeProfile],
 })
 export class OilTypeModule {}

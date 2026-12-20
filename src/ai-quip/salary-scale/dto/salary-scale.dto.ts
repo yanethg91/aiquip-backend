@@ -19,7 +19,9 @@ export class SalaryScaleDto {
   @AutoMap()
   name: string;
 
-  @Field(() => SalaryScaleGrade, { description: 'Grado de la escala salarial (II a XIII)' })
+  @Field(() => SalaryScaleGrade, {
+    description: 'Grado de la escala salarial (II a XIII)',
+  })
   @AutoMap()
   grade: SalaryScaleGrade;
 

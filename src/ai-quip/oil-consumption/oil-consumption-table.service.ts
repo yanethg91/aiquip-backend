@@ -3,7 +3,6 @@ import { CrudServiceBase } from '@ai-package/nest-common';
 import { OilConsumptionTable } from './entities/oil-consumption-table.entity';
 import { OilConsumptionRange } from './entities/oil-consumption-range.entity';
 
-
 import { CreateOilConsumptionRangeInput } from './dto/create-oil-consumption-range.input';
 import { UpdateOilConsumptionRangeInput } from './dto/update-oil-consumption-range.input';
 import { reasign } from '../../config/util/algorithm/reasign';

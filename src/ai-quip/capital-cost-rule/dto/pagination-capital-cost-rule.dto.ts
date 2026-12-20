@@ -8,7 +8,9 @@ export class CapitalCostRulePaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [CapitalCostRuleDto], { description: 'Lista de reglas de costo de capital' })
+  @Field(() => [CapitalCostRuleDto], {
+    description: 'Lista de reglas de costo de capital',
+  })
   @AutoMap(() => [CapitalCostRuleDto])
   items: CapitalCostRuleDto[];
 }

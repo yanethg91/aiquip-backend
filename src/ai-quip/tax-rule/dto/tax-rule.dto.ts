@@ -17,9 +17,14 @@ export class TaxRuleDto {
   @Field({ description: 'Nombre de la regla de impuesto', nullable: false })
   @AutoMap()
   name: string;
-  @Field(() => Number, { description: 'Monto anual del impuesto', nullable: false })
+
+  @Field(() => Number, {
+    description: 'Monto anual del impuesto',
+    nullable: false,
+  })
   @AutoMap()
   annualAmount: number;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

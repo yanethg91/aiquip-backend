@@ -35,9 +35,7 @@ export class TaxTypeService extends CrudServiceBase<TaxType> {
       take,
       searchFields,
       sortField,
-      this.connection
-        .getRepository(TaxType)
-        .createQueryBuilder('taxType'),
+      this.connection.getRepository(TaxType).createQueryBuilder('taxType'),
       orSearchFields,
       select,
       reports,
@@ -52,9 +50,7 @@ export class TaxTypeService extends CrudServiceBase<TaxType> {
     });
   }
 
-  async createTaxType(
-    createTaxType: CreateTaxTypeInput,
-  ): Promise<TaxType> {
+  async createTaxType(createTaxType: CreateTaxTypeInput): Promise<TaxType> {
     return await this.connection.transaction(async (transactionManager) => {
       return await transactionManager
         .getRepository(TaxType)
@@ -62,9 +58,7 @@ export class TaxTypeService extends CrudServiceBase<TaxType> {
     });
   }
 
-  async updateTaxType(
-    updateTaxType: UpdateTaxTypeInput,
-  ): Promise<TaxType> {
+  async updateTaxType(updateTaxType: UpdateTaxTypeInput): Promise<TaxType> {
     return await this.connection.transaction(async (transactionManager) => {
       const onDB = await transactionManager
         .getRepository(TaxType)

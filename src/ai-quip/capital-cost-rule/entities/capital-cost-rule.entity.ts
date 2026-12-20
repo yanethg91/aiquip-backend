@@ -12,17 +12,26 @@ export class CapitalCostRule extends CBaseEntity {
   code: string;
 
   @Column({ type: 'varchar', length: 150, nullable: false })
-  @Field({ description: 'Nombre de la regla de costo de capital', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de costo de capital',
+    nullable: false,
+  })
   @AutoMap()
   name: string;
 
   @Column({ type: 'float', nullable: false })
-  @Field({ description: 'Tasa de interés anual (ej: 0.12 = 12%)', nullable: false })
+  @Field({
+    description: 'Tasa de interés anual (ej: 0.12 = 12%)',
+    nullable: false,
+  })
   @AutoMap()
   annualInterestRate: number;
 
   @Column({ type: 'float', nullable: false })
-  @Field({ description: 'Fracción del valor financiada (ej: 0.8 = 80%)', nullable: false })
+  @Field({
+    description: 'Fracción del valor financiada (ej: 0.8 = 80%)',
+    nullable: false,
+  })
   @AutoMap()
   financedPercentage: number;
 

@@ -5,9 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Operation } from './entities/operation.entity';
 import { OperationProfile } from './mapper/operation-profile';
 
-
 @Module({
-  imports: [ TypeOrmModule.forFeature([Operation])],
+  imports: [TypeOrmModule.forFeature([Operation])],
   providers: [OperationResolver, OperationService, OperationProfile],
 })
 export class OperationModule {}

@@ -7,7 +7,11 @@ import { InsuranceRateProfile } from './mapper/insurance-rate-profile';
 
 @Module({
   imports: [TypeOrmModule.forFeature([InsuranceRate])],
-  providers: [InsuranceRateService, InsuranceRateResolver, InsuranceRateProfile],
+  providers: [
+    InsuranceRateService,
+    InsuranceRateResolver,
+    InsuranceRateProfile,
+  ],
   exports: [InsuranceRateService],
 })
 export class InsuranceRateModule {}

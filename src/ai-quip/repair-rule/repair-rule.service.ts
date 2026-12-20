@@ -1,5 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CrudServiceBase, PaginateDTO, Pagination, ValidatorsCustom } from '@ai-package/nest-common';
+import {
+  CrudServiceBase,
+  PaginateDTO,
+  Pagination,
+  ValidatorsCustom,
+} from '@ai-package/nest-common';
 import { RepairRule } from './entities/repair-rule.entity';
 import { DataSource } from 'typeorm';
 import { RepairRulePaginationDtoOut } from './dto/pagination-repair-rule.dto';
@@ -13,26 +18,57 @@ export class RepairRuleService extends CrudServiceBase<RepairRule> {
     super(connection.getRepository(RepairRule));
   }
 
-  async findAllPagination(paginate: PaginateDTO): Promise<RepairRulePaginationDtoOut> {
-    const { skip, take, searchFields, sortField, orSearchFields, select, reports } = paginate;
-    return await Pagination.paginate(skip, take, searchFields, sortField, this.connection.getRepository(RepairRule).createQueryBuilder('repair-rule'), orSearchFields, select, reports);
+  async findAllPagination(
+    paginate: PaginateDTO,
+  ): Promise<RepairRulePaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      this.connection
+        .getRepository(RepairRule)
+        .createQueryBuilder('repair-rule'),
+      orSearchFields,
+      select,
+      reports,
+    );
   }
 
   async findOne(id: string): Promise<RepairRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager.getRepository(RepairRule).findOne({ where: { id } });
+      return await transactionManager
+        .getRepository(RepairRule)
+        .findOne({ where: { id } });
     });
   }
 
-  async createRepairRule(createRepairRule: CreateRepairRuleInput): Promise<RepairRule> {
+  async createRepairRule(
+    createRepairRule: CreateRepairRuleInput,
+  ): Promise<RepairRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager.getRepository(RepairRule).save(createRepairRule);
+      return await transactionManager
+        .getRepository(RepairRule)
+        .save(createRepairRule);
     });
   }
 
-  async updateRepairRule(updateRepairRule: UpdateRepairRuleInput): Promise<RepairRule> {
+  async updateRepairRule(
+    updateRepairRule: UpdateRepairRuleInput,
+  ): Promise<RepairRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      const onDB = await transactionManager.getRepository(RepairRule).findOneOrFail({ where: { id: updateRepairRule.id } });
+      const onDB = await transactionManager
+        .getRepository(RepairRule)
+        .findOneOrFail({ where: { id: updateRepairRule.id } });
       reasign(updateRepairRule, onDB, ['id']);
       return await transactionManager.getRepository(RepairRule).save(onDB);
     });
@@ -42,7 +78,9 @@ export class RepairRuleService extends CrudServiceBase<RepairRule> {
     ValidatorsCustom.emptyArray(ids);
     const leftId: RepairRule[] = await this.findByIds(ids, true);
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
-    await this.connection.getRepository(RepairRule).delete(leftId.map((data) => data.id));
+    await this.connection
+      .getRepository(RepairRule)
+      .delete(leftId.map((data) => data.id));
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
     return true;
   }

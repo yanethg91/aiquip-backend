@@ -7,10 +7,7 @@ import { InsumoPrice } from './entities/insumo-price.entity';
 import { InsumoProfile } from './mapper/insumo-profile';
 
 @Module({
-  imports: [
-    
-    TypeOrmModule.forFeature([Insumo, InsumoPrice]),
-  ],
+  imports: [TypeOrmModule.forFeature([Insumo, InsumoPrice])],
   providers: [InsumoResolver, InsumoService, InsumoProfile],
 })
 export class InsumoModule {}

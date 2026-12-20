@@ -17,7 +17,10 @@ export class TaxType extends CBaseEntity {
   name: string;
 
   @Column({ type: 'float', nullable: false })
-  @Field(() => Number, { description: 'Monto anual del impuesto', nullable: false })
+  @Field(() => Number, {
+    description: 'Monto anual del impuesto',
+    nullable: false,
+  })
   @AutoMap()
   annualAmount: number;
 

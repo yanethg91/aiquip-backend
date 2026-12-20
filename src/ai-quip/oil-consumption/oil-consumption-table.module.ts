@@ -8,7 +8,6 @@ import { OilConsumptionProfile } from './mapper/oil-consumption-profile';
 
 @Module({
   imports: [
-    
     TypeOrmModule.forFeature([OilConsumptionTable, OilConsumptionRange]),
   ],
   providers: [

@@ -1,6 +1,8 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-export class CreateEquipmentHourlyCostProfilePartida1796062911932 implements MigrationInterface {
+export class CreateEquipmentHourlyCostProfilePartida1796062911932
+  implements MigrationInterface
+{
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
       CREATE TABLE "equipment_hourly_cost_profile_partida" (

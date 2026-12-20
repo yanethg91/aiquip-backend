@@ -7,7 +7,11 @@ import { CapitalCostRuleProfile } from './mapper/capital-cost-rule-profile';
 
 @Module({
   imports: [TypeOrmModule.forFeature([CapitalCostRule])],
-  providers: [CapitalCostRuleService, CapitalCostRuleResolver, CapitalCostRuleProfile],
+  providers: [
+    CapitalCostRuleService,
+    CapitalCostRuleResolver,
+    CapitalCostRuleProfile,
+  ],
   exports: [CapitalCostRuleService],
 })
 export class CapitalCostRuleModule {}

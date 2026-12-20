@@ -3,7 +3,6 @@ import { CreateOperationInput } from './dto/create-operation.input';
 import { UpdateOperationInput } from './dto/update-operation.input';
 import { Operation } from './entities/operation.entity';
 
-
 import {
   CrudServiceBase,
   PaginateDTO,

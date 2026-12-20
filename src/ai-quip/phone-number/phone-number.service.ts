@@ -3,7 +3,7 @@ import { CreatePhoneNumberInput } from './dto/create-phone-number.input';
 import { UpdatePhoneNumberInput } from './dto/update-phone-number.input';
 import { InjectRepository } from '@nestjs/typeorm';
 import { PhoneNumber } from './entities/phone-number.entity';
-import {getRepository, Repository, DataSource} from 'typeorm';
+import { getRepository, Repository } from 'typeorm';
 import { LegalPersonService } from '../legal-person/legal-person.service';
 import {
   AllowedOperation,

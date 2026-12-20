@@ -11,12 +11,16 @@ export class CreateFuelCostRuleInput {
   @MaxLength(50)
   code: string;
 
-  @Field({ description: 'Nombre de la regla de costo de combustible', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de costo de combustible',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()
   @MaxLength(150)
   name: string;
+
   @Field(() => Number, { description: 'Consumo por hora', nullable: false })
   @AutoMap()
   @IsNotEmpty()
@@ -29,19 +33,31 @@ export class CreateFuelCostRuleInput {
   @IsNumber()
   pricePerUnit: number;
 
-  @Field({ description: 'Moneda del precio', nullable: false, defaultValue: 'VES' })
+  @Field({
+    description: 'Moneda del precio',
+    nullable: false,
+    defaultValue: 'VES',
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()
   @MaxLength(10)
   currency: string;
-  @Field(() => String, { description: 'Fecha de vigencia (YYYY-MM-DD)', nullable: false })
+
+  @Field(() => String, {
+    description: 'Fecha de vigencia (YYYY-MM-DD)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()
   effectiveDate: string;
 
-  @Field({ description: 'Indica si la regla esta activa', nullable: false, defaultValue: true })
+  @Field({
+    description: 'Indica si la regla esta activa',
+    nullable: false,
+    defaultValue: true,
+  })
   @AutoMap()
   isActive: boolean;
 }

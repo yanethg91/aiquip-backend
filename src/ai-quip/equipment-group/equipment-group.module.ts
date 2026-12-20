@@ -7,7 +7,7 @@ import { EquipmentGroup } from './entities/equipment-group.entity';
 import { EquipmentGroupProfile } from './mapper/equipment-group-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([EquipmentGroup])],
+  imports: [TypeOrmModule.forFeature([EquipmentGroup])],
   providers: [
     EquipmentGroupResolver,
     EquipmentGroupService,

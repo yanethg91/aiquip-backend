@@ -4,7 +4,6 @@ import {
   IsEnum,
   IsNotEmpty,
   IsNumber,
-  IsOptional,
   IsString,
   MaxLength,
 } from 'class-validator';
@@ -41,12 +40,19 @@ export class CreateSalaryScaleInput {
   @IsNumber()
   hourlyRate: number;
 
-  @Field({ description: 'Incluye cargos: vacaciones, SS, antigüedad', nullable: false, defaultValue: true })
+  @Field({
+    description: 'Incluye cargos: vacaciones, SS, antigüedad',
+    nullable: false,
+    defaultValue: true,
+  })
   @AutoMap()
   @IsNotEmpty()
   includesCharges: boolean;
 
-  @Field(() => String, { description: 'Fecha de vigencia (YYYY-MM-DD)', nullable: false })
+  @Field(() => String, {
+    description: 'Fecha de vigencia (YYYY-MM-DD)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()

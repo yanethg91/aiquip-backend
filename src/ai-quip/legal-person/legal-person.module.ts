@@ -13,7 +13,6 @@ import { Structure } from '../structure/entities/structure.entity';
 
 @Module({
   imports: [
-    
     TypeOrmModule.forFeature([LegalPerson, Structure]),
     forwardRef(() => LegalPersonRegistryModule),
     forwardRef(() => LegalPersonTypeModule),

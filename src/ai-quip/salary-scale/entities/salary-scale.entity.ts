@@ -54,7 +54,10 @@ export class SalaryScale extends CBaseEntity {
   hourlyRate: number;
 
   @Column({ type: 'boolean', default: true, nullable: false })
-  @Field({ description: 'Incluye cargos: vacaciones, SS, antigüedad', nullable: false })
+  @Field({
+    description: 'Incluye cargos: vacaciones, SS, antigüedad',
+    nullable: false,
+  })
   @AutoMap()
   includesCharges: boolean;
 

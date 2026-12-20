@@ -5,12 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DowngradeComponentState } from './entities/downgrade-component-state.entity';
 import { DowngradeComponentStateProfile } from './mapper/downgrade-component-state-profile';
 
-
 @Module({
-  imports: [
-    
-    TypeOrmModule.forFeature([DowngradeComponentState]),
-  ],
+  imports: [TypeOrmModule.forFeature([DowngradeComponentState])],
   providers: [
     DowngradeComponentStateResolver,
     DowngradeComponentStateService,

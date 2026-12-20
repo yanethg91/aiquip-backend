@@ -1,6 +1,12 @@
 import { Field, InputType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 @InputType()
 export class CreateTaxTypeInput {
@@ -18,7 +24,10 @@ export class CreateTaxTypeInput {
   @MaxLength(150)
   name: string;
 
-  @Field(() => Number, { description: 'Monto anual del impuesto', nullable: false })
+  @Field(() => Number, {
+    description: 'Monto anual del impuesto',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsNumber()

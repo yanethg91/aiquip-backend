@@ -8,7 +8,9 @@ export class SocialChargeRulePaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [SocialChargeRuleDto], { description: 'Lista de reglas de cargas sociales' })
+  @Field(() => [SocialChargeRuleDto], {
+    description: 'Lista de reglas de cargas sociales',
+  })
   @AutoMap(() => [SocialChargeRuleDto])
   items: SocialChargeRuleDto[];
 }

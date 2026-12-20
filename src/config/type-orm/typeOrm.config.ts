@@ -1,6 +1,7 @@
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { DataSourceOptions } from 'typeorm';
 import { ENTITIES } from '../../../entites';
+import { AddMNT_REP_BAL1796062911933 } from '../../migrations/1796062911933-AddMNT_REP_BAL';
 import { ConfigService } from '@nestjs/config';
 
 export class TypeOrmConfig {
@@ -23,7 +24,7 @@ export class TypeOrmConfig {
       type: connector as 'postgres',
       ...TypeOrmConfig.base(configService),
       synchronize: configService.get('TYPEORM_SYNCHRONIZE') ?? false,
-      migrations: [],
+      migrations: [AddMNT_REP_BAL1796062911933],
       logger: 'advanced-console',
       migrationsRun: false,
       migrationsTableName:

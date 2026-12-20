@@ -41,7 +41,8 @@ export class EquipmentHourlyCostProfileResolver {
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('equipment_hourly_cost_profile_create')
   async createEquipmentHourlyCostProfile(
-    @Args('createEquipmentHourlyCostProfile') input: CreateEquipmentHourlyCostProfileInput,
+    @Args('createEquipmentHourlyCostProfile')
+    input: CreateEquipmentHourlyCostProfileInput,
   ): Promise<EquipmentHourlyCostProfileDto> {
     return this.mapper.map(
       await this.service.createEquipmentHourlyCostProfile(input),
@@ -54,7 +55,8 @@ export class EquipmentHourlyCostProfileResolver {
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('equipment_hourly_cost_profile_update')
   async updateEquipmentHourlyCostProfile(
-    @Args('updateEquipmentHourlyCostProfile') input: UpdateEquipmentHourlyCostProfileInput,
+    @Args('updateEquipmentHourlyCostProfile')
+    input: UpdateEquipmentHourlyCostProfileInput,
   ): Promise<EquipmentHourlyCostProfileDto> {
     return this.mapper.map(
       await this.service.updateEquipmentHourlyCostProfile(input),

@@ -14,40 +14,61 @@ import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => DepreciationRule)
 export class DepreciationRuleResolver {
-  constructor(private readonly service: DepreciationRuleService, @InjectMapper() private readonly mapper: Mapper) {}
+  constructor(
+    private readonly service: DepreciationRuleService,
+    @InjectMapper() private readonly mapper: Mapper,
+  ) {}
 
   @Query(() => DepreciationRulePaginationDtoOut)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('depreciation_rule_list')
-  async getDepreciationRule(@Args('paginateDto') pagination: PaginateDTO): Promise<DepreciationRulePaginationDtoOut> {
+  async getDepreciationRule(
+    @Args('paginateDto') pagination: PaginateDTO,
+  ): Promise<DepreciationRulePaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => DepreciationRule)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('depreciation_rule_one')
-  async findOneDepreciationRule(@Args('id', { type: () => String }) id: string): Promise<DepreciationRule> {
+  async findOneDepreciationRule(
+    @Args('id', { type: () => String }) id: string,
+  ): Promise<DepreciationRule> {
     return await this.service.findOne(id);
   }
 
   @Mutation(() => DepreciationRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('depreciation_rule_create')
-  async createDepreciationRule(@Args('createDepreciationRule') input: CreateDepreciationRuleInput): Promise<DepreciationRuleDto> {
-    return this.mapper.map(await this.service.createDepreciationRule(input), DepreciationRule, DepreciationRuleDto);
+  async createDepreciationRule(
+    @Args('createDepreciationRule') input: CreateDepreciationRuleInput,
+  ): Promise<DepreciationRuleDto> {
+    return this.mapper.map(
+      await this.service.createDepreciationRule(input),
+      DepreciationRule,
+      DepreciationRuleDto,
+    );
   }
 
   @Mutation(() => DepreciationRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('depreciation_rule_update')
-  async updateDepreciationRule(@Args('updateDepreciationRule') input: UpdateDepreciationRuleInput): Promise<DepreciationRuleDto> {
-    return this.mapper.map(await this.service.updateDepreciationRule(input), DepreciationRule, DepreciationRuleDto);
+  async updateDepreciationRule(
+    @Args('updateDepreciationRule') input: UpdateDepreciationRuleInput,
+  ): Promise<DepreciationRuleDto> {
+    return this.mapper.map(
+      await this.service.updateDepreciationRule(input),
+      DepreciationRule,
+      DepreciationRuleDto,
+    );
   }
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('depreciation_rule_delete')
-  async removeDepreciationRule(@Args('ids', { type: () => [String] }) input: string[]): Promise<boolean> {
+  async removeDepreciationRule(
+    @Args('ids', { type: () => [String] }) input: string[],
+  ): Promise<boolean> {
     await this.service.removeDepreciationRule(input);
     return true;
   }

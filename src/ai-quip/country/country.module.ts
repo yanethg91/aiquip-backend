@@ -6,7 +6,7 @@ import { CountryService } from './country.service';
 import { Country } from './entities/country.entity';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([Country])],
+  imports: [TypeOrmModule.forFeature([Country])],
   providers: [CountryResolver, CountryService],
 })
 export class CountryModule {}

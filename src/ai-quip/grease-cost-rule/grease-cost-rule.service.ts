@@ -1,5 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CrudServiceBase, PaginateDTO, Pagination, ValidatorsCustom } from '@ai-package/nest-common';
+import {
+  CrudServiceBase,
+  PaginateDTO,
+  Pagination,
+  ValidatorsCustom,
+} from '@ai-package/nest-common';
 import { GreaseCostRule } from './entities/grease-cost-rule.entity';
 import { DataSource } from 'typeorm';
 import { GreaseCostRulePaginationDtoOut } from './dto/pagination-grease-cost-rule.dto';
@@ -13,26 +18,57 @@ export class GreaseCostRuleService extends CrudServiceBase<GreaseCostRule> {
     super(connection.getRepository(GreaseCostRule));
   }
 
-  async findAllPagination(paginate: PaginateDTO): Promise<GreaseCostRulePaginationDtoOut> {
-    const { skip, take, searchFields, sortField, orSearchFields, select, reports } = paginate;
-    return await Pagination.paginate(skip, take, searchFields, sortField, this.connection.getRepository(GreaseCostRule).createQueryBuilder('grease-cost-rule'), orSearchFields, select, reports);
+  async findAllPagination(
+    paginate: PaginateDTO,
+  ): Promise<GreaseCostRulePaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      this.connection
+        .getRepository(GreaseCostRule)
+        .createQueryBuilder('grease-cost-rule'),
+      orSearchFields,
+      select,
+      reports,
+    );
   }
 
   async findOne(id: string): Promise<GreaseCostRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager.getRepository(GreaseCostRule).findOne({ where: { id } });
+      return await transactionManager
+        .getRepository(GreaseCostRule)
+        .findOne({ where: { id } });
     });
   }
 
-  async createGreaseCostRule(createGreaseCostRule: CreateGreaseCostRuleInput): Promise<GreaseCostRule> {
+  async createGreaseCostRule(
+    createGreaseCostRule: CreateGreaseCostRuleInput,
+  ): Promise<GreaseCostRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager.getRepository(GreaseCostRule).save(createGreaseCostRule);
+      return await transactionManager
+        .getRepository(GreaseCostRule)
+        .save(createGreaseCostRule);
     });
   }
 
-  async updateGreaseCostRule(updateGreaseCostRule: UpdateGreaseCostRuleInput): Promise<GreaseCostRule> {
+  async updateGreaseCostRule(
+    updateGreaseCostRule: UpdateGreaseCostRuleInput,
+  ): Promise<GreaseCostRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      const onDB = await transactionManager.getRepository(GreaseCostRule).findOneOrFail({ where: { id: updateGreaseCostRule.id } });
+      const onDB = await transactionManager
+        .getRepository(GreaseCostRule)
+        .findOneOrFail({ where: { id: updateGreaseCostRule.id } });
       reasign(updateGreaseCostRule, onDB, ['id']);
       return await transactionManager.getRepository(GreaseCostRule).save(onDB);
     });
@@ -42,7 +78,9 @@ export class GreaseCostRuleService extends CrudServiceBase<GreaseCostRule> {
     ValidatorsCustom.emptyArray(ids);
     const leftId: GreaseCostRule[] = await this.findByIds(ids, true);
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
-    await this.connection.getRepository(GreaseCostRule).delete(leftId.map((data) => data.id));
+    await this.connection
+      .getRepository(GreaseCostRule)
+      .delete(leftId.map((data) => data.id));
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
     return true;
   }

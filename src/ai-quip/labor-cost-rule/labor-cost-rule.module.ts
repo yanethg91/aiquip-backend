@@ -7,7 +7,11 @@ import { LaborCostRuleProfile } from './mapper/labor-cost-rule-profile';
 
 @Module({
   imports: [TypeOrmModule.forFeature([LaborCostRule])],
-  providers: [LaborCostRuleService, LaborCostRuleResolver, LaborCostRuleProfile],
+  providers: [
+    LaborCostRuleService,
+    LaborCostRuleResolver,
+    LaborCostRuleProfile,
+  ],
   exports: [LaborCostRuleService],
 })
 export class LaborCostRuleModule {}

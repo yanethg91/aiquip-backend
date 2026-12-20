@@ -1,5 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CrudServiceBase, PaginateDTO, Pagination, ValidatorsCustom } from '@ai-package/nest-common';
+import {
+  CrudServiceBase,
+  PaginateDTO,
+  Pagination,
+  ValidatorsCustom,
+} from '@ai-package/nest-common';
 import { CapitalCostRule } from './entities/capital-cost-rule.entity';
 import { DataSource } from 'typeorm';
 import { CapitalCostRulePaginationDtoOut } from './dto/pagination-capital-cost-rule.dto';
@@ -13,26 +18,57 @@ export class CapitalCostRuleService extends CrudServiceBase<CapitalCostRule> {
     super(connection.getRepository(CapitalCostRule));
   }
 
-  async findAllPagination(paginate: PaginateDTO): Promise<CapitalCostRulePaginationDtoOut> {
-    const { skip, take, searchFields, sortField, orSearchFields, select, reports } = paginate;
-    return await Pagination.paginate(skip, take, searchFields, sortField, this.connection.getRepository(CapitalCostRule).createQueryBuilder('capital-cost-rule'), orSearchFields, select, reports);
+  async findAllPagination(
+    paginate: PaginateDTO,
+  ): Promise<CapitalCostRulePaginationDtoOut> {
+    const {
+      skip,
+      take,
+      searchFields,
+      sortField,
+      orSearchFields,
+      select,
+      reports,
+    } = paginate;
+    return await Pagination.paginate(
+      skip,
+      take,
+      searchFields,
+      sortField,
+      this.connection
+        .getRepository(CapitalCostRule)
+        .createQueryBuilder('capital-cost-rule'),
+      orSearchFields,
+      select,
+      reports,
+    );
   }
 
   async findOne(id: string): Promise<CapitalCostRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager.getRepository(CapitalCostRule).findOne({ where: { id } });
+      return await transactionManager
+        .getRepository(CapitalCostRule)
+        .findOne({ where: { id } });
     });
   }
 
-  async createCapitalCostRule(createCapitalCostRule: CreateCapitalCostRuleInput): Promise<CapitalCostRule> {
+  async createCapitalCostRule(
+    createCapitalCostRule: CreateCapitalCostRuleInput,
+  ): Promise<CapitalCostRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      return await transactionManager.getRepository(CapitalCostRule).save(createCapitalCostRule);
+      return await transactionManager
+        .getRepository(CapitalCostRule)
+        .save(createCapitalCostRule);
     });
   }
 
-  async updateCapitalCostRule(updateCapitalCostRule: UpdateCapitalCostRuleInput): Promise<CapitalCostRule> {
+  async updateCapitalCostRule(
+    updateCapitalCostRule: UpdateCapitalCostRuleInput,
+  ): Promise<CapitalCostRule> {
     return await this.connection.transaction(async (transactionManager) => {
-      const onDB = await transactionManager.getRepository(CapitalCostRule).findOneOrFail({ where: { id: updateCapitalCostRule.id } });
+      const onDB = await transactionManager
+        .getRepository(CapitalCostRule)
+        .findOneOrFail({ where: { id: updateCapitalCostRule.id } });
       reasign(updateCapitalCostRule, onDB, ['id']);
       return await transactionManager.getRepository(CapitalCostRule).save(onDB);
     });
@@ -42,7 +78,9 @@ export class CapitalCostRuleService extends CrudServiceBase<CapitalCostRule> {
     ValidatorsCustom.emptyArray(ids);
     const leftId: CapitalCostRule[] = await this.findByIds(ids, true);
     ValidatorsCustom.errorCantElementDeleteEmpty(leftId);
-    await this.connection.getRepository(CapitalCostRule).delete(leftId.map((data) => data.id));
+    await this.connection
+      .getRepository(CapitalCostRule)
+      .delete(leftId.map((data) => data.id));
     ValidatorsCustom.errorCantDeleteAllElements(ids, leftId);
     return true;
   }

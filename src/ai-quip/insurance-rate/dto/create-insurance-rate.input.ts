@@ -1,6 +1,6 @@
 import { Field, InputType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
-import { IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsString, MaxLength } from 'class-validator';
 
 @InputType()
 export class CreateInsuranceRateInput {
@@ -24,7 +24,10 @@ export class CreateInsuranceRateInput {
   @IsNumber()
   rate: number;
 
-  @Field(() => String, { description: 'Fecha de vigencia (YYYY-MM-DD)', nullable: false })
+  @Field(() => String, {
+    description: 'Fecha de vigencia (YYYY-MM-DD)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()

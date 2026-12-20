@@ -16,7 +16,6 @@ import { Structure } from '../structure/entities/structure.entity';
 
 @Module({
   imports: [
-    
     TypeOrmModule.forFeature([
       Equipment,
       EquipmentBattery,

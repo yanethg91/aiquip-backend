@@ -7,7 +7,11 @@ import { GreaseCostRuleProfile } from './mapper/grease-cost-rule-profile';
 
 @Module({
   imports: [TypeOrmModule.forFeature([GreaseCostRule])],
-  providers: [GreaseCostRuleService, GreaseCostRuleResolver, GreaseCostRuleProfile],
+  providers: [
+    GreaseCostRuleService,
+    GreaseCostRuleResolver,
+    GreaseCostRuleProfile,
+  ],
   exports: [GreaseCostRuleService],
 })
 export class GreaseCostRuleModule {}

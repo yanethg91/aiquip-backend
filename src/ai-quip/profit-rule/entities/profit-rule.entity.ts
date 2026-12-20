@@ -17,7 +17,10 @@ export class ProfitRule extends CBaseEntity {
   name: string;
 
   @Column({ type: 'float', nullable: false })
-  @Field({ description: 'Porcentaje de utilidad (ej: 0.15 = 15%)', nullable: false })
+  @Field({
+    description: 'Porcentaje de utilidad (ej: 0.15 = 15%)',
+    nullable: false,
+  })
   @AutoMap()
   profitMarginPercentage: number;
 

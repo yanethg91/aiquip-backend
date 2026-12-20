@@ -7,7 +7,7 @@ import { TechnicalState } from './entities/technical-state.entity';
 import { TechnicalStateProfile } from './mapper/technical-state-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([TechnicalState])],
+  imports: [TypeOrmModule.forFeature([TechnicalState])],
   providers: [
     TechnicalStateResolver,
     TechnicalStateService,

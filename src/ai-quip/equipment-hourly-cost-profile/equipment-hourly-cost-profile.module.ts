@@ -7,8 +7,17 @@ import { EquipmentHourlyCostProfileResolver } from './equipment-hourly-cost-prof
 import { EquipmentHourlyCostProfileProfile } from './mapper/equipment-hourly-cost-profile-profile';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([EquipmentHourlyCostProfile, EquipmentHourlyCostProfilePartida])],
-  providers: [EquipmentHourlyCostProfileService, EquipmentHourlyCostProfileResolver, EquipmentHourlyCostProfileProfile],
+  imports: [
+    TypeOrmModule.forFeature([
+      EquipmentHourlyCostProfile,
+      EquipmentHourlyCostProfilePartida,
+    ]),
+  ],
+  providers: [
+    EquipmentHourlyCostProfileService,
+    EquipmentHourlyCostProfileResolver,
+    EquipmentHourlyCostProfileProfile,
+  ],
   exports: [EquipmentHourlyCostProfileService],
 })
 export class EquipmentHourlyCostProfileModule {}

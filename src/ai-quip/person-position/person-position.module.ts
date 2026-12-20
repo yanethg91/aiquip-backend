@@ -8,10 +8,7 @@ import { PersonPositionProfile } from './mapper/person-position-profile';
 import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 
 @Module({
-  imports: [
-    
-    TypeOrmModule.forFeature([PersonPosition, LegalPerson]),
-  ],
+  imports: [TypeOrmModule.forFeature([PersonPosition, LegalPerson])],
   providers: [
     PersonPositionResolver,
     PersonPositionService,

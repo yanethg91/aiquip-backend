@@ -9,7 +9,6 @@ import { WorkflowStatusTransition } from '../workflow-status-transition/entities
 @Module({
   providers: [WorkflowStatusResolver, WorkflowStatusService],
   imports: [
-    
     TypeOrmModule.forFeature([WorkflowStatus, WorkflowStatusTransition]),
   ],
 })

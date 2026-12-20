@@ -7,7 +7,6 @@ import {
   ValidatorsCustom,
 } from '@ai-package/nest-common';
 
-
 import { BrandPaginationDtoOut } from './dto/pagination-brand.dto';
 import { Brand } from './entities/brand.entity';
 import { Inject, Injectable } from '@nestjs/common';

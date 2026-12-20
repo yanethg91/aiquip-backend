@@ -8,7 +8,9 @@ export class PriceParameterPaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [PriceParameterDto], { description: 'Lista de parámetros de precio' })
+  @Field(() => [PriceParameterDto], {
+    description: 'Lista de parámetros de precio',
+  })
   @AutoMap(() => [PriceParameterDto])
   items: PriceParameterDto[];
 }

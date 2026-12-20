@@ -14,40 +14,61 @@ import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => RepairRule)
 export class RepairRuleResolver {
-  constructor(private readonly service: RepairRuleService, @InjectMapper() private readonly mapper: Mapper) {}
+  constructor(
+    private readonly service: RepairRuleService,
+    @InjectMapper() private readonly mapper: Mapper,
+  ) {}
 
   @Query(() => RepairRulePaginationDtoOut)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('repair_rule_list')
-  async getRepairRule(@Args('paginateDto') pagination: PaginateDTO): Promise<RepairRulePaginationDtoOut> {
+  async getRepairRule(
+    @Args('paginateDto') pagination: PaginateDTO,
+  ): Promise<RepairRulePaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => RepairRule)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('repair_rule_one')
-  async findOneRepairRule(@Args('id', { type: () => String }) id: string): Promise<RepairRule> {
+  async findOneRepairRule(
+    @Args('id', { type: () => String }) id: string,
+  ): Promise<RepairRule> {
     return await this.service.findOne(id);
   }
 
   @Mutation(() => RepairRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('repair_rule_create')
-  async createRepairRule(@Args('createRepairRule') input: CreateRepairRuleInput): Promise<RepairRuleDto> {
-    return this.mapper.map(await this.service.createRepairRule(input), RepairRule, RepairRuleDto);
+  async createRepairRule(
+    @Args('createRepairRule') input: CreateRepairRuleInput,
+  ): Promise<RepairRuleDto> {
+    return this.mapper.map(
+      await this.service.createRepairRule(input),
+      RepairRule,
+      RepairRuleDto,
+    );
   }
 
   @Mutation(() => RepairRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('repair_rule_update')
-  async updateRepairRule(@Args('updateRepairRule') input: UpdateRepairRuleInput): Promise<RepairRuleDto> {
-    return this.mapper.map(await this.service.updateRepairRule(input), RepairRule, RepairRuleDto);
+  async updateRepairRule(
+    @Args('updateRepairRule') input: UpdateRepairRuleInput,
+  ): Promise<RepairRuleDto> {
+    return this.mapper.map(
+      await this.service.updateRepairRule(input),
+      RepairRule,
+      RepairRuleDto,
+    );
   }
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('repair_rule_delete')
-  async removeRepairRule(@Args('ids', { type: () => [String] }) input: string[]): Promise<boolean> {
+  async removeRepairRule(
+    @Args('ids', { type: () => [String] }) input: string[],
+  ): Promise<boolean> {
     await this.service.removeRepairRule(input);
     return true;
   }

@@ -17,12 +17,18 @@ export class DepreciationRule extends CBaseEntity {
   name: string;
 
   @Column({ type: 'float', nullable: false })
-  @Field({ description: 'Tasa anual de depreciación (ej: 0.10 = 10%)', nullable: false })
+  @Field({
+    description: 'Tasa anual de depreciación (ej: 0.10 = 10%)',
+    nullable: false,
+  })
   @AutoMap()
   annualRate: number;
 
   @Column({ type: 'float', nullable: false })
-  @Field({ description: 'Valor residual estimado (porcentaje del valor inicial)', nullable: false })
+  @Field({
+    description: 'Valor residual estimado (porcentaje del valor inicial)',
+    nullable: false,
+  })
   @AutoMap()
   residualValuePercentage: number;
 

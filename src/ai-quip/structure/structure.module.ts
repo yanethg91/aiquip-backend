@@ -8,7 +8,6 @@ import { StructureService } from './structure.service';
 
 @Module({
   imports: [
-    
     TypeOrmModule.forFeature([Structure]),
     forwardRef(() => LegalPersonModule),
   ],

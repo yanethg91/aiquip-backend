@@ -14,40 +14,61 @@ import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => FuelCostRule)
 export class FuelCostRuleResolver {
-  constructor(private readonly service: FuelCostRuleService, @InjectMapper() private readonly mapper: Mapper) {}
+  constructor(
+    private readonly service: FuelCostRuleService,
+    @InjectMapper() private readonly mapper: Mapper,
+  ) {}
 
   @Query(() => FuelCostRulePaginationDtoOut)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('fuel_cost_rule_list')
-  async getFuelCostRule(@Args('paginateDto') pagination: PaginateDTO): Promise<FuelCostRulePaginationDtoOut> {
+  async getFuelCostRule(
+    @Args('paginateDto') pagination: PaginateDTO,
+  ): Promise<FuelCostRulePaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => FuelCostRule)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('fuel_cost_rule_one')
-  async findOneFuelCostRule(@Args('id', { type: () => String }) id: string): Promise<FuelCostRule> {
+  async findOneFuelCostRule(
+    @Args('id', { type: () => String }) id: string,
+  ): Promise<FuelCostRule> {
     return await this.service.findOne(id);
   }
 
   @Mutation(() => FuelCostRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('fuel_cost_rule_create')
-  async createFuelCostRule(@Args('createFuelCostRule') input: CreateFuelCostRuleInput): Promise<FuelCostRuleDto> {
-    return this.mapper.map(await this.service.createFuelCostRule(input), FuelCostRule, FuelCostRuleDto);
+  async createFuelCostRule(
+    @Args('createFuelCostRule') input: CreateFuelCostRuleInput,
+  ): Promise<FuelCostRuleDto> {
+    return this.mapper.map(
+      await this.service.createFuelCostRule(input),
+      FuelCostRule,
+      FuelCostRuleDto,
+    );
   }
 
   @Mutation(() => FuelCostRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('fuel_cost_rule_update')
-  async updateFuelCostRule(@Args('updateFuelCostRule') input: UpdateFuelCostRuleInput): Promise<FuelCostRuleDto> {
-    return this.mapper.map(await this.service.updateFuelCostRule(input), FuelCostRule, FuelCostRuleDto);
+  async updateFuelCostRule(
+    @Args('updateFuelCostRule') input: UpdateFuelCostRuleInput,
+  ): Promise<FuelCostRuleDto> {
+    return this.mapper.map(
+      await this.service.updateFuelCostRule(input),
+      FuelCostRule,
+      FuelCostRuleDto,
+    );
   }
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('fuel_cost_rule_delete')
-  async removeFuelCostRule(@Args('ids', { type: () => [String] }) input: string[]): Promise<boolean> {
+  async removeFuelCostRule(
+    @Args('ids', { type: () => [String] }) input: string[],
+  ): Promise<boolean> {
     await this.service.removeFuelCostRule(input);
     return true;
   }

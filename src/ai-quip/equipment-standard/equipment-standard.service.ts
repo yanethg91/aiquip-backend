@@ -15,7 +15,6 @@ import { EquipmentStandard } from './entities/equipment-standard.entity';
 import { EquipmentStandardPaginationDtoOut } from './dto/pagination-equipment-standard.dto';
 import { DataSource, Repository } from 'typeorm';
 
-
 import { Uom } from '../uom/entities/uom.entity';
 import { EquipmentStandardSelectedEquipments } from './entities/equipment-standard-selected-equipments.entity';
 

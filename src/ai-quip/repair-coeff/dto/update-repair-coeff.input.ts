@@ -4,7 +4,9 @@ import { IsNotEmpty, IsString } from 'class-validator';
 import { CreateRepairCoeffInput } from './create-repair-coeff.input';
 
 @InputType()
-export class UpdateRepairCoeffInput extends PartialType(CreateRepairCoeffInput) {
+export class UpdateRepairCoeffInput extends PartialType(
+  CreateRepairCoeffInput,
+) {
   @Field(() => String, { description: 'ID del coeficiente', nullable: false })
   @AutoMap()
   @IsNotEmpty()

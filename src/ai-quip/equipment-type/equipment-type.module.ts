@@ -7,7 +7,7 @@ import { EquipmentType } from './entities/equipment-type.entity';
 import { EquipmentTypeProfile } from './mapper/equipment-type-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([EquipmentType])],
+  imports: [TypeOrmModule.forFeature([EquipmentType])],
   providers: [
     EquipmentTypeResolver,
     EquipmentTypeService,

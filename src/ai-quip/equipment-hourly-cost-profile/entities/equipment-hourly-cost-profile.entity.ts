@@ -104,13 +104,19 @@ export class EquipmentHourlyCostProfile extends CBaseEntity {
 
   @ManyToOne(() => LaborCostRule)
   @JoinColumn({ name: 'labor_cost_rule_id' })
-  @Field(() => LaborCostRule, { nullable: true, description: 'Regla de costo de mano de obra' })
+  @Field(() => LaborCostRule, {
+    nullable: true,
+    description: 'Regla de costo de mano de obra',
+  })
   @AutoMap()
   laborCostRule?: LaborCostRule;
 
   @ManyToOne(() => SocialChargeRule)
   @JoinColumn({ name: 'social_charge_rule_id' })
-  @Field(() => SocialChargeRule, { nullable: true, description: 'Regla de cargas sociales' })
+  @Field(() => SocialChargeRule, {
+    nullable: true,
+    description: 'Regla de cargas sociales',
+  })
   @AutoMap()
   socialChargeRule?: SocialChargeRule;
 
@@ -122,37 +128,55 @@ export class EquipmentHourlyCostProfile extends CBaseEntity {
 
   @ManyToOne(() => RepairRule)
   @JoinColumn({ name: 'repair_rule_id' })
-  @Field(() => RepairRule, { nullable: true, description: 'Regla de reparaciones' })
+  @Field(() => RepairRule, {
+    nullable: true,
+    description: 'Regla de reparaciones',
+  })
   @AutoMap()
   repairRule?: RepairRule;
 
   @ManyToOne(() => FuelCostRule)
   @JoinColumn({ name: 'fuel_cost_rule_id' })
-  @Field(() => FuelCostRule, { nullable: true, description: 'Regla de costo de combustible' })
+  @Field(() => FuelCostRule, {
+    nullable: true,
+    description: 'Regla de costo de combustible',
+  })
   @AutoMap()
   fuelCostRule?: FuelCostRule;
 
   @ManyToOne(() => OilCostRule)
   @JoinColumn({ name: 'oil_cost_rule_id' })
-  @Field(() => OilCostRule, { nullable: true, description: 'Regla de costo de aceite' })
+  @Field(() => OilCostRule, {
+    nullable: true,
+    description: 'Regla de costo de aceite',
+  })
   @AutoMap()
   oilCostRule?: OilCostRule;
 
   @ManyToOne(() => GreaseCostRule)
   @JoinColumn({ name: 'grease_cost_rule_id' })
-  @Field(() => GreaseCostRule, { nullable: true, description: 'Regla de costo de grasa' })
+  @Field(() => GreaseCostRule, {
+    nullable: true,
+    description: 'Regla de costo de grasa',
+  })
   @AutoMap()
   greaseCostRule?: GreaseCostRule;
 
   @ManyToOne(() => DepreciationRule)
   @JoinColumn({ name: 'depreciation_rule_id' })
-  @Field(() => DepreciationRule, { nullable: true, description: 'Regla de depreciación' })
+  @Field(() => DepreciationRule, {
+    nullable: true,
+    description: 'Regla de depreciación',
+  })
   @AutoMap()
   depreciationRule?: DepreciationRule;
 
   @ManyToOne(() => CapitalCostRule)
   @JoinColumn({ name: 'capital_cost_rule_id' })
-  @Field(() => CapitalCostRule, { nullable: true, description: 'Regla de costo de capital' })
+  @Field(() => CapitalCostRule, {
+    nullable: true,
+    description: 'Regla de costo de capital',
+  })
   @AutoMap()
   capitalCostRule?: CapitalCostRule;
 
@@ -162,11 +186,18 @@ export class EquipmentHourlyCostProfile extends CBaseEntity {
   @AutoMap()
   profitRule?: ProfitRule;
 
-  @OneToMany(() => EquipmentHourlyCostProfilePartida, (partida) => partida.profile, {
-    cascade: true,
-    eager: false,
+  @OneToMany(
+    () => EquipmentHourlyCostProfilePartida,
+    (partida) => partida.profile,
+    {
+      cascade: true,
+      eager: false,
+    },
+  )
+  @Field(() => [EquipmentHourlyCostProfilePartida], {
+    nullable: true,
+    description: 'Partidas de cálculo PRECONS II (21 partidas)',
   })
-  @Field(() => [EquipmentHourlyCostProfilePartida], { nullable: true, description: 'Partidas de cálculo PRECONS II (21 partidas)' })
   @AutoMap()
   partidas?: EquipmentHourlyCostProfilePartida[];
 }

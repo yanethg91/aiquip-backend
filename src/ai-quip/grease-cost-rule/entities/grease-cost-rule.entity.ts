@@ -12,7 +12,10 @@ export class GreaseCostRule extends CBaseEntity {
   code: string;
 
   @Column({ type: 'varchar', length: 150, nullable: false })
-  @Field({ description: 'Nombre de la regla de costo de grasa', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de costo de grasa',
+    nullable: false,
+  })
   @AutoMap()
   name: string;
 

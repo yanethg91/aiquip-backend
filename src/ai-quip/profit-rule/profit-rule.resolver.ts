@@ -14,40 +14,61 @@ import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => ProfitRule)
 export class ProfitRuleResolver {
-  constructor(private readonly service: ProfitRuleService, @InjectMapper() private readonly mapper: Mapper) {}
+  constructor(
+    private readonly service: ProfitRuleService,
+    @InjectMapper() private readonly mapper: Mapper,
+  ) {}
 
   @Query(() => ProfitRulePaginationDtoOut)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('profit_rule_list')
-  async getProfitRule(@Args('paginateDto') pagination: PaginateDTO): Promise<ProfitRulePaginationDtoOut> {
+  async getProfitRule(
+    @Args('paginateDto') pagination: PaginateDTO,
+  ): Promise<ProfitRulePaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => ProfitRule)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('profit_rule_one')
-  async findOneProfitRule(@Args('id', { type: () => String }) id: string): Promise<ProfitRule> {
+  async findOneProfitRule(
+    @Args('id', { type: () => String }) id: string,
+  ): Promise<ProfitRule> {
     return await this.service.findOne(id);
   }
 
   @Mutation(() => ProfitRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('profit_rule_create')
-  async createProfitRule(@Args('createProfitRule') input: CreateProfitRuleInput): Promise<ProfitRuleDto> {
-    return this.mapper.map(await this.service.createProfitRule(input), ProfitRule, ProfitRuleDto);
+  async createProfitRule(
+    @Args('createProfitRule') input: CreateProfitRuleInput,
+  ): Promise<ProfitRuleDto> {
+    return this.mapper.map(
+      await this.service.createProfitRule(input),
+      ProfitRule,
+      ProfitRuleDto,
+    );
   }
 
   @Mutation(() => ProfitRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('profit_rule_update')
-  async updateProfitRule(@Args('updateProfitRule') input: UpdateProfitRuleInput): Promise<ProfitRuleDto> {
-    return this.mapper.map(await this.service.updateProfitRule(input), ProfitRule, ProfitRuleDto);
+  async updateProfitRule(
+    @Args('updateProfitRule') input: UpdateProfitRuleInput,
+  ): Promise<ProfitRuleDto> {
+    return this.mapper.map(
+      await this.service.updateProfitRule(input),
+      ProfitRule,
+      ProfitRuleDto,
+    );
   }
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('profit_rule_delete')
-  async removeProfitRule(@Args('ids', { type: () => [String] }) input: string[]): Promise<boolean> {
+  async removeProfitRule(
+    @Args('ids', { type: () => [String] }) input: string[],
+  ): Promise<boolean> {
     await this.service.removeProfitRule(input);
     return true;
   }

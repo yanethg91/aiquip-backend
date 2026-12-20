@@ -8,7 +8,9 @@ export class LaborCostRulePaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [LaborCostRuleDto], { description: 'Lista de reglas de costo de mano de obra' })
+  @Field(() => [LaborCostRuleDto], {
+    description: 'Lista de reglas de costo de mano de obra',
+  })
   @AutoMap(() => [LaborCostRuleDto])
   items: LaborCostRuleDto[];
 }

@@ -2,7 +2,6 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateLegalPersonRegistryInput } from './dto/create-legal-person-registry.input';
 import { UpdateLegalPersonRegistryInput } from './dto/update-legal-person-registry.input';
 
-
 import { LegalPersonRegistryPaginationDtoOut } from './dto/pagination-legal-person-registry.dto';
 import { LegalPersonRegistry } from './entities/legal-person-registry.entity';
 import { LegalPersonRegistryDto } from './dto/legal-person-registry.dto';

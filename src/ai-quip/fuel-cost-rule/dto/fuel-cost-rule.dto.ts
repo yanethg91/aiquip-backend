@@ -14,9 +14,13 @@ export class FuelCostRuleDto {
   @AutoMap()
   code: string;
 
-  @Field({ description: 'Nombre de la regla de costo de combustible', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de costo de combustible',
+    nullable: false,
+  })
   @AutoMap()
   name: string;
+
   @Field(() => Number, { description: 'Consumo por hora', nullable: false })
   @AutoMap()
   consumptionPerHour: number;
@@ -28,6 +32,7 @@ export class FuelCostRuleDto {
   @Field({ description: 'Moneda del precio', nullable: false })
   @AutoMap()
   currency: string;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

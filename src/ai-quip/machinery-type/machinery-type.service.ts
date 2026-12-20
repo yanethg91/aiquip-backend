@@ -8,7 +8,6 @@ import {
 } from '@ai-package/nest-common';
 import { MachineryType } from './entities/machinery-type.entity';
 
-
 import { MachineryTypePaginationDtoOut } from './dto/pagination-machinary-type.dto';
 import { CreateMachineryTypeInput } from './dto/create-machinery-type.input';
 import { UpdateMachineryTypeInput } from './dto/update-machinery-type.input';

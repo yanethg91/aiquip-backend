@@ -7,7 +7,7 @@ import { GreaseType } from './entities/grease-type.entity';
 import { GreaseTypeProfile } from './mapper/grease-type-profile';
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([GreaseType])],
+  imports: [TypeOrmModule.forFeature([GreaseType])],
   providers: [GreaseTypeResolver, GreaseTypeService, GreaseTypeProfile],
 })
 export class GreaseTypeModule {}

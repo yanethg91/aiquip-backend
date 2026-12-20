@@ -12,7 +12,6 @@ import { UpdateEquipmentClassifierInput } from './dto/update-equipment-classifie
 import { EquipmentClassifier } from './entities/equipment-classifier.entity';
 import { DataSource } from 'typeorm';
 
-
 @Injectable()
 export class EquipmentClassifierService extends CrudServiceBase<EquipmentClassifier> {
   constructor(@Inject(DataSource) private connection: DataSource) {

@@ -5,12 +5,8 @@ import { EquipmentClassifierProfile } from './mapper/equipment-classifier-profil
 import { EquipmentClassifier } from './entities/equipment-classifier.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-
 @Module({
-  imports: [
-    
-    TypeOrmModule.forFeature([EquipmentClassifier]),
-  ],
+  imports: [TypeOrmModule.forFeature([EquipmentClassifier])],
   providers: [
     EquipmentClassifierResolver,
     EquipmentClassifierService,

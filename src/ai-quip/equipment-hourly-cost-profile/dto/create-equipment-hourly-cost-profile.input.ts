@@ -11,11 +11,17 @@ import {
   IsArray,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { PartidaOrigen, PartidaGrupo } from '../entities/equipment-hourly-cost-profile-partida.entity';
+import {
+  PartidaOrigen,
+  PartidaGrupo,
+} from '../entities/equipment-hourly-cost-profile-partida.entity';
 
 @InputType()
 export class CreatePartidaInput {
-  @Field(() => PartidaGrupo, { description: 'Grupo I-VI (1-6)', nullable: false })
+  @Field(() => PartidaGrupo, {
+    description: 'Grupo I-VI (1-6)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   grupo: PartidaGrupo;
@@ -39,7 +45,10 @@ export class CreatePartidaInput {
   @IsString()
   formula?: string;
 
-  @Field(() => PartidaOrigen, { description: 'Origen del valor: AUTO, MANUAL, CALC, MIX', nullable: false })
+  @Field(() => PartidaOrigen, {
+    description: 'Origen del valor: AUTO, MANUAL, CALC, MIX',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   origen: PartidaOrigen;
@@ -68,19 +77,29 @@ export class CreatePartidaInput {
   @IsNumber()
   importeHora: number;
 
-  @Field(() => String, { description: 'Referencia a nomenclador de consumo', nullable: true })
+  @Field(() => String, {
+    description: 'Referencia a nomenclador de consumo',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
   referenciaNomencladorId?: string;
 
-  @Field(() => String, { description: 'ID de la regla de costo aplicada', nullable: true })
+  @Field(() => String, {
+    description: 'ID de la regla de costo aplicada',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
   reglaAplicadaId?: string;
 
-  @Field({ description: 'Orden de visualización', nullable: false, defaultValue: 0 })
+  @Field({
+    description: 'Orden de visualización',
+    nullable: false,
+    defaultValue: 0,
+  })
   @AutoMap()
   @IsOptional()
   @IsNumber()
@@ -91,7 +110,11 @@ export class CreatePartidaInput {
   @IsOptional()
   visible?: boolean;
 
-  @Field({ description: 'Editable por usuario', nullable: false, defaultValue: false })
+  @Field({
+    description: 'Editable por usuario',
+    nullable: false,
+    defaultValue: false,
+  })
   @AutoMap()
   @IsOptional()
   editable?: boolean;
@@ -120,31 +143,47 @@ export class CreateEquipmentHourlyCostProfileInput {
   @MaxLength(100)
   equipmentType: string;
 
-  @Field(() => Number, { description: 'Horas anuales de trabajo estimadas', nullable: false })
+  @Field(() => Number, {
+    description: 'Horas anuales de trabajo estimadas',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsNumber()
   annualHours: number;
 
-  @Field(() => String, { description: 'Fecha de vigencia (YYYY-MM-DD)', nullable: false })
+  @Field(() => String, {
+    description: 'Fecha de vigencia (YYYY-MM-DD)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()
   effectiveDate: string;
 
-  @Field({ description: 'Indica si el perfil está activo', nullable: false, defaultValue: true })
+  @Field({
+    description: 'Indica si el perfil está activo',
+    nullable: false,
+    defaultValue: true,
+  })
   @AutoMap()
   @IsNotEmpty()
   isActive: boolean;
 
   // Rule IDs opcionales para cálculo automático desde reglas
-  @Field(() => String, { description: 'Regla de costo de mano de obra', nullable: true })
+  @Field(() => String, {
+    description: 'Regla de costo de mano de obra',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
   laborCostRuleId?: string;
 
-  @Field(() => String, { description: 'Regla de cargas sociales', nullable: true })
+  @Field(() => String, {
+    description: 'Regla de cargas sociales',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
@@ -162,19 +201,28 @@ export class CreateEquipmentHourlyCostProfileInput {
   @IsUUID()
   repairRuleId?: string;
 
-  @Field(() => String, { description: 'Regla de costo de combustible', nullable: true })
+  @Field(() => String, {
+    description: 'Regla de costo de combustible',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
   fuelCostRuleId?: string;
 
-  @Field(() => String, { description: 'Regla de costo de aceite', nullable: true })
+  @Field(() => String, {
+    description: 'Regla de costo de aceite',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
   oilCostRuleId?: string;
 
-  @Field(() => String, { description: 'Regla de costo de grasa', nullable: true })
+  @Field(() => String, {
+    description: 'Regla de costo de grasa',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
@@ -186,7 +234,10 @@ export class CreateEquipmentHourlyCostProfileInput {
   @IsUUID()
   depreciationRuleId?: string;
 
-  @Field(() => String, { description: 'Regla de costo de capital', nullable: true })
+  @Field(() => String, {
+    description: 'Regla de costo de capital',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsUUID()
@@ -199,7 +250,10 @@ export class CreateEquipmentHourlyCostProfileInput {
   profitRuleId?: string;
 
   // Partidas opcionales (si se envían, se guardan como snapshot)
-  @Field(() => [CreatePartidaInput], { description: 'Partidas de cálculo PRECONS II (21 partidas)', nullable: true })
+  @Field(() => [CreatePartidaInput], {
+    description: 'Partidas de cálculo PRECONS II (21 partidas)',
+    nullable: true,
+  })
   @AutoMap()
   @IsOptional()
   @IsArray()

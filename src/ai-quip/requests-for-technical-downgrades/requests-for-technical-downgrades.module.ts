@@ -15,7 +15,6 @@ import { CurrentSituation } from '../current-situation/entities/current-situatio
 
 @Module({
   imports: [
-    
     TypeOrmModule.forFeature([
       RequestsForTechnicalDowngrades,
       WorkflowStatusTransition,

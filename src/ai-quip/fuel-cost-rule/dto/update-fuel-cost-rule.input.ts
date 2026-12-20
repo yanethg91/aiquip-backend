@@ -4,7 +4,9 @@ import { IsNotEmpty, IsString } from 'class-validator';
 import { CreateFuelCostRuleInput } from './create-fuel-cost-rule.input';
 
 @InputType()
-export class UpdateFuelCostRuleInput extends PartialType(CreateFuelCostRuleInput) {
+export class UpdateFuelCostRuleInput extends PartialType(
+  CreateFuelCostRuleInput,
+) {
   @Field(() => String, { description: 'ID de la regla', nullable: false })
   @AutoMap()
   @IsNotEmpty()

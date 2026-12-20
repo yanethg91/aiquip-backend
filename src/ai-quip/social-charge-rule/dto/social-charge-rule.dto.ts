@@ -14,12 +14,20 @@ export class SocialChargeRuleDto {
   @AutoMap()
   code: string;
 
-  @Field({ description: 'Nombre de la regla de cargas sociales', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de cargas sociales',
+    nullable: false,
+  })
   @AutoMap()
   name: string;
-  @Field(() => Number, { description: 'Porcentaje (ej: 0.15 = 15%)', nullable: false })
+
+  @Field(() => Number, {
+    description: 'Porcentaje (ej: 0.15 = 15%)',
+    nullable: false,
+  })
   @AutoMap()
   percentage: number;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

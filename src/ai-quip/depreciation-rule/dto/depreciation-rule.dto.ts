@@ -17,17 +17,22 @@ export class DepreciationRuleDto {
   @Field({ description: 'Nombre de la regla de depreciacion', nullable: false })
   @AutoMap()
   name: string;
+
   @Field(() => Number, { description: 'Tasa anual', nullable: false })
   @AutoMap()
   annualRate: number;
 
-  @Field(() => Number, { description: 'Valor residual porcentual', nullable: false })
+  @Field(() => Number, {
+    description: 'Valor residual porcentual',
+    nullable: false,
+  })
   @AutoMap()
   residualValuePercentage: number;
 
   @Field(() => Number, { description: 'Vida util en anos', nullable: false })
   @AutoMap()
   usefulLifeYears: number;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

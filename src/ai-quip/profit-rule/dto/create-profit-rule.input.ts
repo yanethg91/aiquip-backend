@@ -17,18 +17,30 @@ export class CreateProfitRuleInput {
   @IsString()
   @MaxLength(150)
   name: string;
-  @Field(() => Number, { description: 'Porcentaje de utilidad (ej: 0.15 = 15%)', nullable: false })
+
+  @Field(() => Number, {
+    description: 'Porcentaje de utilidad (ej: 0.15 = 15%)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsNumber()
   profitMarginPercentage: number;
-  @Field(() => String, { description: 'Fecha de vigencia (YYYY-MM-DD)', nullable: false })
+
+  @Field(() => String, {
+    description: 'Fecha de vigencia (YYYY-MM-DD)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()
   effectiveDate: string;
 
-  @Field({ description: 'Indica si la regla esta activa', nullable: false, defaultValue: true })
+  @Field({
+    description: 'Indica si la regla esta activa',
+    nullable: false,
+    defaultValue: true,
+  })
   @AutoMap()
   isActive: boolean;
 }

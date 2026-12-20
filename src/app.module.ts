@@ -35,6 +35,7 @@ import { UomTypeModule } from './ai-quip/uom-type/uom-type.module';
 import { UomModule } from './ai-quip/uom/uom.module';
 import { apollo } from './config/graphql/apollo';
 import { DateScalar } from './config/graphql/date.scalars';
+import { JsonScalar } from './config/graphql/json.scalars';
 import { HealthCheckModule } from './config/health-check/health-check.module';
 import { TypeOrmConfig } from './config/type-orm/typeOrm.config';
 import { FuelTypeModule } from './ai-quip/fuel-type/fuel-type.module';
@@ -83,6 +84,25 @@ import { CapitalCostRuleModule } from './ai-quip/capital-cost-rule/capital-cost-
 import { ProfitRuleModule } from './ai-quip/profit-rule/profit-rule.module';
 import { EquipmentHourlyCostProfileModule } from './ai-quip/equipment-hourly-cost-profile/equipment-hourly-cost-profile.module';
 import { CalculationModule } from './ai-quip/calculation-service/calculation.module';
+import { Mtp12Module } from './ai-quip/mtp12/mtp12.module';
+import { Mtp42Module } from './ai-quip/mtp4-2/mtp4-2.module';
+import { Mtp5Module } from './ai-quip/mtp5/mtp5.module';
+import { Mtp6Module } from './ai-quip/mtp6/mtp6.module';
+import { Mtp10Module } from './ai-quip/mtp10/mtp10.module';
+import { Mtp11Module } from './ai-quip/mtp11/mtp11.module';
+import { Mtp13Module } from './ai-quip/mtp13/mtp13.module';
+import { Mtp1Module } from './ai-quip/mtp1/mtp1.module';
+import { Mtp8Module } from './ai-quip/mtp8/mtp8.module';
+import { Mtp9Module } from './ai-quip/mtp9/mtp9.module';
+import { Nt1Module } from './ai-quip/sitall/nt1/nt1.module';
+import { Nt2Module } from './ai-quip/sitall/nt2/nt2.module';
+import { Nt3Module } from './ai-quip/sitall/nt3/nt3.module';
+import { Nt4Module } from './ai-quip/sitall/nt4/nt4.module';
+import { T4Module } from './ai-quip/sitall/t4/t4.module';
+import { BalanceModel1Module } from './ai-quip/balance/model1/balance-model1.module';
+import { BalanceModel2Module } from './ai-quip/balance/model2/balance-model2.module';
+import { BalanceC39Module } from './ai-quip/balance/c39/balance-c39.module';
+import { BalanceValidationModule } from './ai-quip/balance/validation/balance-validation.module';
 
 @Module({
   imports: [
@@ -180,9 +200,29 @@ import { CalculationModule } from './ai-quip/calculation-service/calculation.mod
     ProfitRuleModule,
     EquipmentHourlyCostProfileModule,
     CalculationModule,
+    Mtp12Module,
+    Mtp42Module,
+    Mtp5Module,
+    Mtp6Module,
+    Mtp10Module,
+    Mtp11Module,
+    Mtp13Module,
+    Mtp1Module,
+    Mtp8Module,
+    Mtp9Module,
+    Nt1Module,
+    Nt2Module,
+    Nt3Module,
+    Nt4Module,
+    T4Module,
+    BalanceModel1Module,
+    BalanceModel2Module,
+    BalanceC39Module,
+    BalanceValidationModule,
   ],
   providers: [
     DateScalar,
+    JsonScalar,
     {
       provide: APP_GUARD,
       useClass: PermissionsGuard,

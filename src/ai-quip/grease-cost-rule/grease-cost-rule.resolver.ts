@@ -14,40 +14,61 @@ import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => GreaseCostRule)
 export class GreaseCostRuleResolver {
-  constructor(private readonly service: GreaseCostRuleService, @InjectMapper() private readonly mapper: Mapper) {}
+  constructor(
+    private readonly service: GreaseCostRuleService,
+    @InjectMapper() private readonly mapper: Mapper,
+  ) {}
 
   @Query(() => GreaseCostRulePaginationDtoOut)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('grease_cost_rule_list')
-  async getGreaseCostRule(@Args('paginateDto') pagination: PaginateDTO): Promise<GreaseCostRulePaginationDtoOut> {
+  async getGreaseCostRule(
+    @Args('paginateDto') pagination: PaginateDTO,
+  ): Promise<GreaseCostRulePaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => GreaseCostRule)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('grease_cost_rule_one')
-  async findOneGreaseCostRule(@Args('id', { type: () => String }) id: string): Promise<GreaseCostRule> {
+  async findOneGreaseCostRule(
+    @Args('id', { type: () => String }) id: string,
+  ): Promise<GreaseCostRule> {
     return await this.service.findOne(id);
   }
 
   @Mutation(() => GreaseCostRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('grease_cost_rule_create')
-  async createGreaseCostRule(@Args('createGreaseCostRule') input: CreateGreaseCostRuleInput): Promise<GreaseCostRuleDto> {
-    return this.mapper.map(await this.service.createGreaseCostRule(input), GreaseCostRule, GreaseCostRuleDto);
+  async createGreaseCostRule(
+    @Args('createGreaseCostRule') input: CreateGreaseCostRuleInput,
+  ): Promise<GreaseCostRuleDto> {
+    return this.mapper.map(
+      await this.service.createGreaseCostRule(input),
+      GreaseCostRule,
+      GreaseCostRuleDto,
+    );
   }
 
   @Mutation(() => GreaseCostRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('grease_cost_rule_update')
-  async updateGreaseCostRule(@Args('updateGreaseCostRule') input: UpdateGreaseCostRuleInput): Promise<GreaseCostRuleDto> {
-    return this.mapper.map(await this.service.updateGreaseCostRule(input), GreaseCostRule, GreaseCostRuleDto);
+  async updateGreaseCostRule(
+    @Args('updateGreaseCostRule') input: UpdateGreaseCostRuleInput,
+  ): Promise<GreaseCostRuleDto> {
+    return this.mapper.map(
+      await this.service.updateGreaseCostRule(input),
+      GreaseCostRule,
+      GreaseCostRuleDto,
+    );
   }
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('grease_cost_rule_delete')
-  async removeGreaseCostRule(@Args('ids', { type: () => [String] }) input: string[]): Promise<boolean> {
+  async removeGreaseCostRule(
+    @Args('ids', { type: () => [String] }) input: string[],
+  ): Promise<boolean> {
     await this.service.removeGreaseCostRule(input);
     return true;
   }

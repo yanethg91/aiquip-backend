@@ -33,7 +33,10 @@ export class EquipmentHourlyCostProfilePartida extends CBaseEntity {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'profile_id' })
-  @Field(() => EquipmentHourlyCostProfile, { nullable: true, description: 'Perfil de tarifa horaria' })
+  @Field(() => EquipmentHourlyCostProfile, {
+    nullable: true,
+    description: 'Perfil de tarifa horaria',
+  })
   @AutoMap()
   profile?: EquipmentHourlyCostProfile;
 
@@ -63,52 +66,84 @@ export class EquipmentHourlyCostProfilePartida extends CBaseEntity {
     name: 'origen',
     default: PartidaOrigen.MANUAL,
   })
-  @Field(() => PartidaOrigen, { description: 'Origen del valor: AUTO, MANUAL, CALC, MIX', nullable: false })
+  @Field(() => PartidaOrigen, {
+    description: 'Origen del valor: AUTO, MANUAL, CALC, MIX',
+    nullable: false,
+  })
   @AutoMap()
   origen: PartidaOrigen;
 
   @Column({ type: 'float', name: 'valor_dato_1', nullable: true })
-  @Field({ description: 'Primer dato de entrada (ej: consumo/h, precio, %)', nullable: true })
+  @Field({
+    description: 'Primer dato de entrada (ej: consumo/h, precio, %)',
+    nullable: true,
+  })
   @AutoMap()
   valorDato1?: number;
 
   @Column({ type: 'float', name: 'valor_dato_2', nullable: true })
-  @Field({ description: 'Segundo dato de entrada (ej: factor carga, % sobre otra partida)', nullable: true })
+  @Field({
+    description:
+      'Segundo dato de entrada (ej: factor carga, % sobre otra partida)',
+    nullable: true,
+  })
   @AutoMap()
   valorDato2?: number;
 
   @Column({ type: 'float', name: 'valor_calculado', nullable: true })
-  @Field({ description: 'Valor intermedio calculado antes de importe final', nullable: true })
+  @Field({
+    description: 'Valor intermedio calculado antes de importe final',
+    nullable: true,
+  })
   @AutoMap()
   valorCalculado?: number;
 
   @Column({ type: 'float', name: 'importe_hora', default: 0 })
-  @Field({ description: 'Importe final en $/h de esta partida', nullable: false })
+  @Field({
+    description: 'Importe final en $/h de esta partida',
+    nullable: false,
+  })
   @AutoMap()
   importeHora: number;
 
   @Column({ type: 'uuid', name: 'referencia_nomenclador_id', nullable: true })
-  @Field(() => ID, { description: 'Referencia a nomenclador de consumo (fuel, oil, grease)', nullable: true })
+  @Field(() => ID, {
+    description: 'Referencia a nomenclador de consumo (fuel, oil, grease)',
+    nullable: true,
+  })
   @AutoMap()
   referenciaNomencladorId?: string;
 
   @Column({ type: 'uuid', name: 'regla_aplicada_id', nullable: true })
-  @Field(() => ID, { description: 'ID de la regla de costo aplicada (LaborCostRule, FuelCostRule, etc.)', nullable: true })
+  @Field(() => ID, {
+    description:
+      'ID de la regla de costo aplicada (LaborCostRule, FuelCostRule, etc.)',
+    nullable: true,
+  })
   @AutoMap()
   reglaAplicadaId?: string;
 
   @Column({ type: 'int', name: 'orden', default: 0 })
-  @Field({ description: 'Orden de visualización dentro del grupo', nullable: false })
+  @Field({
+    description: 'Orden de visualización dentro del grupo',
+    nullable: false,
+  })
   @AutoMap()
   orden: number;
 
   @Column({ type: 'boolean', name: 'visible', default: true })
-  @Field({ description: 'Indica si la partida es visible en UI', nullable: false })
+  @Field({
+    description: 'Indica si la partida es visible en UI',
+    nullable: false,
+  })
   @AutoMap()
   visible: boolean;
 
   @Column({ type: 'boolean', name: 'editable', default: false })
-  @Field({ description: 'Indica si el usuario puede editar esta partida', nullable: false })
+  @Field({
+    description: 'Indica si el usuario puede editar esta partida',
+    nullable: false,
+  })
   @AutoMap()
   editable: boolean;
 }

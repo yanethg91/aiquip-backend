@@ -6,10 +6,7 @@ import { GreaseConsumption } from './entities/grease-consumption.entity';
 import { GreaseConsumptionProfile } from './mapper/grease-consumption-profile';
 
 @Module({
-  imports: [
-    
-    TypeOrmModule.forFeature([GreaseConsumption]),
-  ],
+  imports: [TypeOrmModule.forFeature([GreaseConsumption])],
   providers: [
     GreaseConsumptionResolver,
     GreaseConsumptionService,

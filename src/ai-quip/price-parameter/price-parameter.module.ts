@@ -7,7 +7,11 @@ import { PriceParameterProfile } from './mapper/price-parameter-profile';
 
 @Module({
   imports: [TypeOrmModule.forFeature([PriceParameter])],
-  providers: [PriceParameterService, PriceParameterResolver, PriceParameterProfile],
+  providers: [
+    PriceParameterService,
+    PriceParameterResolver,
+    PriceParameterProfile,
+  ],
   exports: [PriceParameterService],
 })
 export class PriceParameterModule {}

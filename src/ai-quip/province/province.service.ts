@@ -5,7 +5,6 @@ import {
   Pagination,
 } from '@ai-package/nest-common';
 
-
 import { Province } from './entities/province.entity';
 import { ProvincePaginationDtoOut } from './dto/pagination-province.dto';
 import { CreateProvinceInput } from './dto/create-province.input';

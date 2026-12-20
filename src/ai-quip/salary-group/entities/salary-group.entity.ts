@@ -17,7 +17,10 @@ export class SalaryGroup extends CBaseEntity {
   name: string;
 
   @Column({ type: 'int', nullable: false })
-  @Field(() => Number, { description: 'Nivel jerárquico (1=básico)', nullable: false })
+  @Field(() => Number, {
+    description: 'Nivel jerárquico (1=básico)',
+    nullable: false,
+  })
   @AutoMap()
   level: number;
 

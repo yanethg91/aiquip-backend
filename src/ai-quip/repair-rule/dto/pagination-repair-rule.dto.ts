@@ -8,7 +8,9 @@ export class RepairRulePaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [RepairRuleDto], { description: 'Lista de reglas de reparacion' })
+  @Field(() => [RepairRuleDto], {
+    description: 'Lista de reglas de reparacion',
+  })
   @AutoMap(() => [RepairRuleDto])
   items: RepairRuleDto[];
 }

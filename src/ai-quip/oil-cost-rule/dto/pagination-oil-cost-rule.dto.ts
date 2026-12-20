@@ -8,7 +8,9 @@ export class OilCostRulePaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [OilCostRuleDto], { description: 'Lista de reglas de costo de aceite' })
+  @Field(() => [OilCostRuleDto], {
+    description: 'Lista de reglas de costo de aceite',
+  })
   @AutoMap(() => [OilCostRuleDto])
   items: OilCostRuleDto[];
 }

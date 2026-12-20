@@ -15,10 +15,7 @@ import { LegalPerson } from '../legal-person/entities/legal-person.entity';
 import { Structure } from '../structure/entities/structure.entity';
 
 @Module({
-  imports: [
-    
-    TypeOrmModule.forFeature([Depreciation, LegalPerson, Structure]),
-  ],
+  imports: [TypeOrmModule.forFeature([Depreciation, LegalPerson, Structure])],
   providers: [
     DepreciationResolver,
     DepreciationService,

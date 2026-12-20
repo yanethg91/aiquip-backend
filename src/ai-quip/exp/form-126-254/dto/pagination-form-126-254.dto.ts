@@ -1,0 +1,17 @@
+import { Field, InputType } from '@nestjs/graphql';
+import { IsOptional, IsString, MaxLength, IsInt } from 'class-validator';
+import { PaginateArgs } from '../../../config/pagination/dto/paginate.args';
+
+@InputType()
+export class PaginationForm126_254Dto extends PaginateArgs {
+  @Field({ nullable: true })
+  @IsOptional()
+  @IsInt()
+  year?: number;
+
+  @Field({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  equipmentCode?: string;
+}

@@ -24,7 +24,10 @@ export class CreateSalaryGroupInput {
   @MaxLength(150)
   name: string;
 
-  @Field(() => Number, { description: 'Nivel jerárquico (1=básico)', nullable: false })
+  @Field(() => Number, {
+    description: 'Nivel jerárquico (1=básico)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsNumber()

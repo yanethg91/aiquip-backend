@@ -12,7 +12,7 @@ registerEnumType(OilApplicationType, {
 });
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([Oil])],
+  imports: [TypeOrmModule.forFeature([Oil])],
   providers: [OilResolver, OilService, OilProfile],
 })
 export class OilModule {}

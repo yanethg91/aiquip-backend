@@ -17,9 +17,14 @@ export class RepairRuleDto {
   @Field({ description: 'Nombre de la regla de reparacion', nullable: false })
   @AutoMap()
   name: string;
-  @Field(() => Number, { description: 'Coeficiente de reparacion', nullable: false })
+
+  @Field(() => Number, {
+    description: 'Coeficiente de reparacion',
+    nullable: false,
+  })
   @AutoMap()
   coefficient: number;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

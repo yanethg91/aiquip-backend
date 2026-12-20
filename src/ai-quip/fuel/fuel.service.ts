@@ -7,7 +7,6 @@ import {
 } from '@ai-package/nest-common';
 import { Fuel } from './entities/fuel.entity';
 
-
 import { FuelPaginationDtoOut } from './dto/pagination-fuel.dto';
 import { CreateFuelInput } from './dto/create-fuel.input';
 import { UpdateFuelInput } from './dto/update-fuel.input';

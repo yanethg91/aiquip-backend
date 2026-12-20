@@ -14,15 +14,21 @@ export class LaborCostRuleDto {
   @AutoMap()
   code: string;
 
-  @Field({ description: 'Nombre de la regla de costo de mano de obra', nullable: false })
+  @Field({
+    description: 'Nombre de la regla de costo de mano de obra',
+    nullable: false,
+  })
   @AutoMap()
   name: string;
+
   @Field({ description: 'Moneda del valor', nullable: false })
   @AutoMap()
   currency: string;
+
   @Field(() => Number, { description: 'Valor de la regla', nullable: false })
   @AutoMap()
   value: number;
+
   @Field(() => String, { description: 'Fecha de vigencia', nullable: false })
   @AutoMap()
   effectiveDate: string;

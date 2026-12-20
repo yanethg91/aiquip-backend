@@ -17,13 +17,20 @@ export class CreateDepreciationRuleInput {
   @IsString()
   @MaxLength(150)
   name: string;
-  @Field(() => Number, { description: 'Tasa anual (ej: 0.10 = 10%)', nullable: false })
+
+  @Field(() => Number, {
+    description: 'Tasa anual (ej: 0.10 = 10%)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsNumber()
   annualRate: number;
 
-  @Field(() => Number, { description: 'Valor residual porcentual', nullable: false })
+  @Field(() => Number, {
+    description: 'Valor residual porcentual',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsNumber()
@@ -33,13 +40,21 @@ export class CreateDepreciationRuleInput {
   @AutoMap()
   @IsNotEmpty()
   usefulLifeYears: number;
-  @Field(() => String, { description: 'Fecha de vigencia (YYYY-MM-DD)', nullable: false })
+
+  @Field(() => String, {
+    description: 'Fecha de vigencia (YYYY-MM-DD)',
+    nullable: false,
+  })
   @AutoMap()
   @IsNotEmpty()
   @IsString()
   effectiveDate: string;
 
-  @Field({ description: 'Indica si la regla esta activa', nullable: false, defaultValue: true })
+  @Field({
+    description: 'Indica si la regla esta activa',
+    nullable: false,
+    defaultValue: true,
+  })
   @AutoMap()
   isActive: boolean;
 }

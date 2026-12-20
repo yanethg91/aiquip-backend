@@ -7,7 +7,6 @@ import {
 } from '@ai-package/nest-common';
 import { Model126254 } from './entities/model-126254.entity';
 
-
 import { Model126254PaginationDtoOut } from './dto/pagination-model-126254.dto';
 import { CreateModel126254Input } from './dto/create-model-126254.input';
 import { UpdateModel126254Input } from './dto/update-model-126254.input';

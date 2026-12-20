@@ -8,7 +8,9 @@ export class DepreciationRulePaginationDtoOut {
   @AutoMap()
   count: number;
 
-  @Field(() => [DepreciationRuleDto], { description: 'Lista de reglas de depreciacion' })
+  @Field(() => [DepreciationRuleDto], {
+    description: 'Lista de reglas de depreciacion',
+  })
   @AutoMap(() => [DepreciationRuleDto])
   items: DepreciationRuleDto[];
 }

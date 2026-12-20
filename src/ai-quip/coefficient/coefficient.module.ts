@@ -12,7 +12,7 @@ registerEnumType(CoefficientType, {
 });
 
 @Module({
-  imports: [ TypeOrmModule.forFeature([Coefficient])],
+  imports: [TypeOrmModule.forFeature([Coefficient])],
   providers: [CoefficientResolver, CoefficientService, CoefficientProfile],
 })
 export class CoefficientModule {}

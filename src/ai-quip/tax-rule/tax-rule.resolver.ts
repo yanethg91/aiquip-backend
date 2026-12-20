@@ -14,40 +14,61 @@ import { UseGuards } from '@nestjs/common';
 
 @Resolver(() => TaxRule)
 export class TaxRuleResolver {
-  constructor(private readonly service: TaxRuleService, @InjectMapper() private readonly mapper: Mapper) {}
+  constructor(
+    private readonly service: TaxRuleService,
+    @InjectMapper() private readonly mapper: Mapper,
+  ) {}
 
   @Query(() => TaxRulePaginationDtoOut)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('tax_rule_list')
-  async getTaxRule(@Args('paginateDto') pagination: PaginateDTO): Promise<TaxRulePaginationDtoOut> {
+  async getTaxRule(
+    @Args('paginateDto') pagination: PaginateDTO,
+  ): Promise<TaxRulePaginationDtoOut> {
     return await this.service.findAllPagination(pagination);
   }
 
   @Query(() => TaxRule)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('tax_rule_one')
-  async findOneTaxRule(@Args('id', { type: () => String }) id: string): Promise<TaxRule> {
+  async findOneTaxRule(
+    @Args('id', { type: () => String }) id: string,
+  ): Promise<TaxRule> {
     return await this.service.findOne(id);
   }
 
   @Mutation(() => TaxRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('tax_rule_create')
-  async createTaxRule(@Args('createTaxRule') input: CreateTaxRuleInput): Promise<TaxRuleDto> {
-    return this.mapper.map(await this.service.createTaxRule(input), TaxRule, TaxRuleDto);
+  async createTaxRule(
+    @Args('createTaxRule') input: CreateTaxRuleInput,
+  ): Promise<TaxRuleDto> {
+    return this.mapper.map(
+      await this.service.createTaxRule(input),
+      TaxRule,
+      TaxRuleDto,
+    );
   }
 
   @Mutation(() => TaxRuleDto)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('tax_rule_update')
-  async updateTaxRule(@Args('updateTaxRule') input: UpdateTaxRuleInput): Promise<TaxRuleDto> {
-    return this.mapper.map(await this.service.updateTaxRule(input), TaxRule, TaxRuleDto);
+  async updateTaxRule(
+    @Args('updateTaxRule') input: UpdateTaxRuleInput,
+  ): Promise<TaxRuleDto> {
+    return this.mapper.map(
+      await this.service.updateTaxRule(input),
+      TaxRule,
+      TaxRuleDto,
+    );
   }
 
   @Mutation(() => Boolean)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('tax_rule_delete')
-  async removeTaxRule(@Args('ids', { type: () => [String] }) input: string[]): Promise<boolean> {
+  async removeTaxRule(
+    @Args('ids', { type: () => [String] }) input: string[],
+  ): Promise<boolean> {
     await this.service.removeTaxRule(input);
     return true;
   }
