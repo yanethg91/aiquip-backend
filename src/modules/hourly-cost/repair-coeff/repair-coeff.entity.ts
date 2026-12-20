@@ -31,9 +31,4 @@ export class RepairCoeff {
   @Column('text', { nullable: true })
   @Field(() => String, { nullable: true })
   category: string;
-
-  @Column('simple-enum', { enum: CategoryEnum, nullable: true })
-  @Field(() => CategoryEnum, { nullable: true })
-  category: CategoryEnum;
-
 }

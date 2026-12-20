@@ -17,7 +17,30 @@ export class TransferDowngradeService extends PaginatedCrudService<TransferDowng
 
   async approve(ids: string[], securityUserData?: any): Promise<boolean> {
     const state = await this.findStateByFragment('Aprobada');
-    await this.repo.update({ id: In(ids) }, { approvalDate: new Date(), state: state?.id ?? null } as any);
+    const requests = await this.repo.find({ where: { id: In(ids) }, relations: ['equipment', 'receivingLegalPerson'] });
+    for (const r of requests) {
+      r.approvalDate = new Date();
+      if (state) r.state = state;
+      await this.repo.save(r);
+      // RF-INV-15: el traslado aprobado reubica el equipo en la entidad receptora
+      if (r.equipment && r.receivingLegalPerson) {
+        const mgr = this.repo.manager;
+        const eqRepo = mgr.getRepository('Equipment');
+        const eq = await eqRepo.findOne({ where: { id: r.equipment.id } });
+        if (eq) {
+          eq.legalPerson = r.receivingLegalPerson;
+          await eqRepo.save(eq);
+        }
+        await mgr.getRepository('AuditLog').save({
+          action: 'TRANSFER_APPROVED',
+          entityCode: 'equipment',
+          tableName: 'equipment',
+          recordId: r.equipment.id,
+          newValues: { receivingLegalPersonId: r.receivingLegalPerson.id } as any,
+          createdAt: new Date(),
+        }).catch(() => null);
+      }
+    }
     return true;
   }
 
@@ -25,6 +48,7 @@ export class TransferDowngradeService extends PaginatedCrudService<TransferDowng
     const state = await this.findStateByFragment('Denegada');
     const requests = await this.repo.find({ where: { id: In(ids) } });
     for (const r of requests) {
+      r.approvalDate = new Date();
       if (state) r.state = state;
     }
     await this.repo.save(requests);

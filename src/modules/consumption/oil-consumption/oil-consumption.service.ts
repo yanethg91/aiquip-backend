@@ -22,7 +22,7 @@ export class OilConsumptionService {
     const { oilConsumptionTableId, ...rest } = input;
     const entity: any = { ...rest };
     if (oilConsumptionTableId) entity.oilConsumptionTable = { id: oilConsumptionTableId };
-    return this.rangeRepo.save(this.rangeRepo.create(entity));
+    return this.rangeRepo.save(this.rangeRepo.create(entity) as any);
   }
 
   async updateRange(input: any): Promise<OilConsumptionRange> {

@@ -27,6 +27,11 @@ export class TransferDowngradeRequest {
   @Field(() => Date, { nullable: true })
   requestDate: Date;
 
+  /** Fecha de resolución (RF-INV-15): se registra al aprobar o denegar la solicitud. */
+  @Column('datetime', { nullable: true })
+  @Field(() => Date, { nullable: true })
+  approvalDate: Date;
+
   @Column('decimal', { precision: 18, scale: 2, nullable: true })
   @Field(() => Number, { nullable: true })
   saleValue: number;

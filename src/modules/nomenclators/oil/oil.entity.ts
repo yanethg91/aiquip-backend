@@ -47,8 +47,4 @@ export class Oil {
   @Field(() => OilType, { nullable: true })
   oilType: OilType;
 
-  @Column('simple-enum', { enum: ApplicationTypeEnum, nullable: true })
-  @Field(() => ApplicationTypeEnum, { nullable: true })
-  applicationType: ApplicationTypeEnum;
-
 }

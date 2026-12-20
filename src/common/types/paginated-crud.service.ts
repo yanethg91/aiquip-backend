@@ -58,19 +58,19 @@ export abstract class PaginatedCrudService<T extends { id?: any }> {
 
     switch (op) {
       case AllowedOperation.CONTAINS:
-        where(`${column}::text ILIKE :${pname}`, null, { [pname]: `%${first}%` });
+        where(`LOWER(CAST(${column} AS VARCHAR)) LIKE LOWER(:${pname})`, null, { [pname]: `%${first}%` });
         break;
       case AllowedOperation.NOT_CONTAINS:
-        where(`COALESCE(${column}::text, '') NOT ILIKE :${pname}`, null, { [pname]: `%${first}%` });
+        where(`COALESCE(LOWER(CAST(${column} AS VARCHAR)), '') NOT LIKE LOWER(:${pname})`, null, { [pname]: `%${first}%` });
         break;
       case AllowedOperation.STARTS_WITH:
-        where(`${column}::text ILIKE :${pname}`, null, { [pname]: `${first}%` });
+        where(`LOWER(CAST(${column} AS VARCHAR)) LIKE LOWER(:${pname})`, null, { [pname]: `${first}%` });
         break;
       case AllowedOperation.ENDS_WITH:
-        where(`${column}::text ILIKE :${pname}`, null, { [pname]: `%${first}` });
+        where(`LOWER(CAST(${column} AS VARCHAR)) LIKE LOWER(:${pname})`, null, { [pname]: `%${first}` });
         break;
       case AllowedOperation.EQUALS_IGNORE_CASE:
-        where(`LOWER(${column}::text) = LOWER(:${pname})`, null, { [pname]: first });
+        where(`LOWER(CAST(${column} AS VARCHAR)) = LOWER(:${pname})`, null, { [pname]: first });
         break;
       case AllowedOperation.EQ:
         where(`${column} = :${pname}`, null, { [pname]: first });
@@ -183,18 +183,41 @@ export abstract class PaginatedCrudService<T extends { id?: any }> {
   }
 
   async create(input: Partial<T>): Promise<T> {
-    const entity = this.repo.create(input as any);
+    const entity = this.repo.create(this.normalizeRelations(input as any) as any);
     return this.repo.save(entity);
   }
 
   async update(input: any): Promise<T> {
     const { id, ...rest } = input;
-    await this.repo.update(id, rest);
+    await this.repo.update(id, this.normalizeRelations(rest) as any);
     return this.repo.findOne({ where: { id } });
   }
 
   async remove(ids: any[]): Promise<boolean> {
+    if (!ids || (Array.isArray(ids) && ids.length === 0)) return false;
     await this.repo.delete(ids as any);
     return true;
+  }
+
+  /**
+   * Convierte campos `xxxId` del input en la relación `xxx: { id }` cuando la
+   * entidad declara `@ManyToOne` con `@JoinColumn({ name: 'xxxId' })`.
+   * Sin esto, los ids de relación se pierden al guardar (bug detectado en QA).
+   */
+  protected normalizeRelations(input: Record<string, any>): Record<string, any> {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return input;
+    const out: Record<string, any> = { ...input };
+    const relations: any[] = (this.repo?.metadata?.relations as any[]) ?? [];
+    for (const rel of relations) {
+      const keyId = `${rel.propertyName}Id`;
+      if (out[keyId] !== undefined) {
+        const val = out[keyId];
+        if (val !== null) {
+          out[rel.propertyName] = typeof val === 'object' ? val : { id: val };
+        }
+        delete out[keyId];
+      }
+    }
+    return out;
   }
 }

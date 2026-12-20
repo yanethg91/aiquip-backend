@@ -45,8 +45,4 @@ export class SalaryScale {
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 
-  @Column('simple-enum', { enum: GradeEnum, nullable: true })
-  @Field(() => GradeEnum, { nullable: true })
-  grade: GradeEnum;
-
 }

@@ -385,7 +385,7 @@ input CreateEquipmentInput {
   adqValue: Float
   classifier: String
   currentSituation: String
-  documentIds: [String]!
+  documentIds: [String!]
   downgradeDate: String
   downgradeType: String
   fundamental: Float
@@ -1426,6 +1426,7 @@ type FindOneCombinedOutput {
   fundamental: Float
   id: ID
   legalPerson: LegalPerson
+  machinaryType: MachineryType
   machineryType: MachineryType
   manofactureYear: Float
   model: Model
@@ -3232,6 +3233,7 @@ type TransferDowngradePage {
 type TransferDowngradeRequest {
   applicantContRol: String
   applicantDirectorRol: String
+  approvalDate: DateTime
   capRepair: Boolean
   downgradeType: TransferDowngradeType
   equipment: Equipment
@@ -3476,7 +3478,7 @@ input UpdateEquipmentInput {
   adqValue: Float
   classifier: String
   currentSituation: String
-  documentIds: [String]!
+  documentIds: [String!]
   downgradeDate: String
   downgradeType: String
   fundamental: Float

@@ -98,7 +98,7 @@ export class CreateEquipmentInput {
   @Field(() => String, { nullable: true })
   downgradeType?: string;
 
-  @Field(() => [String], { nullable: 'items' })
+  @Field(() => [String], { nullable: true })
   documentIds?: string[];
 }
 

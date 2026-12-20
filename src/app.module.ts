@@ -123,13 +123,8 @@ import { BalanceValidationModule } from './modules/records/balance-validation/ba
       sortSchema: true,
       playground: true,
       introspection: true,
-      uploads: false,
       csrfPrevention: false,
       context: ({ req }) => ({ req }),
-      cors: {
-        origin: true,
-        credentials: true,
-      },
     }),
     AuthModule,
     UomModule,

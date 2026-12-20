@@ -90,8 +90,8 @@ export class LegalPersonResolver {
           relations: ['legalPerson'],
         });
         if (structure?.parentId) {
-          const parent = await this.structureService['repo'].findOne({ where: { id: structure.parentId } });
-          lp.structure = { parent: { id: parent?.legalPersonId ?? structure.parentId } };
+          const parent = await this.structureService['repo'].findOne({ where: { id: structure.parentId }, relations: ['legalPerson'] });
+          lp.structure = { parent: { id: (parent as any)?.legalPerson?.id ?? structure.parentId } };
         } else if (structure) {
           lp.structure = { parent: null };
         } else {

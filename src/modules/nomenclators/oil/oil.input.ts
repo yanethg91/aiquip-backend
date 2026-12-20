@@ -18,8 +18,6 @@ export class CreateOilInput {
   viscosityGrade?: string;
   @Field(() => String, { nullable: true, description: 'id de OilType' })
   oilTypeId?: string;
-  @Field(() => ApplicationTypeEnum, { nullable: true })
-  applicationType?: ApplicationTypeEnum;
 }
 
 @InputType()
@@ -40,6 +38,4 @@ export class UpdateOilInput {
   viscosityGrade?: string;
   @Field(() => String, { nullable: true, description: 'id de OilType' })
   oilTypeId?: string;
-  @Field(() => ApplicationTypeEnum, { nullable: true })
-  applicationType?: ApplicationTypeEnum;
 }

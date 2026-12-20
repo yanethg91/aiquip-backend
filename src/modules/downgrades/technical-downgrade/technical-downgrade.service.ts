@@ -19,14 +19,32 @@ export class TechnicalDowngradeService extends PaginatedCrudService<TechnicalDow
   async approve(ids: string[], securityUserData?: any): Promise<boolean> {
     const state = await this.findStateByFragment('Aprobada');
     const approver = securityUserData?.fullName ?? securityUserData?.firstName ?? null;
-    const requests = await this.repo.find({ where: { id: In(ids) } });
+    const requests = await this.repo.find({ where: { id: In(ids) }, relations: ['equipment'] });
+    const mgr = this.repo.manager;
     for (const r of requests) {
       r.approvalDate = new Date();
       if (state) r.state = state;
       r.approvedByName = approver;
       r.approvedByPosition = securityUserData?.roles?.[0]?.name ?? null;
+      await this.repo.save(r);
+      // RF-INV-16: la baja técnica aprobada retira el equipo del activo
+      if (r.equipment) {
+        await mgr.getRepository('Equipment').update(r.equipment.id, {
+          isDecommissioned: true,
+          sDecommissioned: true,
+          downgradeDate: r.stoppageDate ?? new Date(),
+          downgradeType: 'TECNICA',
+        });
+        await mgr.getRepository('AuditLog').save({
+          action: 'TECHNICAL_DOWNGRADE_APPROVED',
+          entityCode: 'equipment',
+          tableName: 'equipment',
+          recordId: r.equipment.id,
+          newValues: { isDecommissioned: true } as any,
+          createdAt: new Date(),
+        }).catch(() => null);
+      }
     }
-    await this.repo.save(requests);
     return true;
   }
 

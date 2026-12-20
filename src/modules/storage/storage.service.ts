@@ -22,7 +22,6 @@ export class StorageService {
 
   async upload(file: any, bucket: string): Promise<StoredFile> {
     const { createReadStream, filename, mimetype } = await file.promise ?? file;
-    const id = this.repo.create({} as any).id ?? undefined;
     const storedId = filename.replace(/[^a-zA-Z0-9._-]/g, '_');
     const filePath = path.join(this.dirFor(bucket), storedId);
     await new Promise<void>((resolve, reject) => {
@@ -39,7 +38,7 @@ export class StorageService {
       mimeType: mimetype,
       size: fs.existsSync(filePath) ? fs.statSync(filePath).size : 0,
       createdAt: new Date(),
-    } as any);
+    });
     return this.repo.save(entity);
   }
 

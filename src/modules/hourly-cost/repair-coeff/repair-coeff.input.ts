@@ -12,8 +12,6 @@ export class CreateRepairCoeffInput {
   value?: number;
   @Field(() => String, { nullable: true })
   category?: string;
-  @Field(() => CategoryEnum, { nullable: true })
-  category?: CategoryEnum;
 }
 
 @InputType()
@@ -28,6 +26,4 @@ export class UpdateRepairCoeffInput {
   value?: number;
   @Field(() => String, { nullable: true })
   category?: string;
-  @Field(() => CategoryEnum, { nullable: true })
-  category?: CategoryEnum;
 }

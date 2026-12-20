@@ -60,6 +60,7 @@ export class EquipmentHourlyCostProfileService extends PaginatedCrudService<Equi
     });
     const saved = await this.repo.save(profile);
     if (partidas?.length) await this.savePartidas(saved.id, partidas);
+    saved.partidas = (await this.partidaRepo.find({ where: { profile: { id: saved.id } }, order: { orden: 'ASC' } })) ?? [];
     return saved;
   }
 
@@ -70,7 +71,11 @@ export class EquipmentHourlyCostProfileService extends PaginatedCrudService<Equi
       await this.partidaRepo.delete({ profile: { id } });
       await this.savePartidas(id, partidas);
     }
-    return this.repo.findOne({ where: { id } });
+    const profile = await this.repo.findOne({ where: { id } });
+    if (profile) {
+      profile.partidas = (await this.partidaRepo.find({ where: { profile: { id } }, order: { orden: 'ASC' } })) ?? [];
+    }
+    return profile;
   }
 
   private async savePartidas(profileId: string, partidas: any[]) {
@@ -96,7 +101,7 @@ export class EquipmentHourlyCostProfileService extends PaginatedCrudService<Equi
     if (!equipment) throw new NotFoundException(`Equipment ${input.equipmentId} not found`);
 
     const annualHours = input.annualHours > 0 ? input.annualHours : 2496; // 2240 h FHB base + margen
-    const rules = await this.loadRules();
+    const rules = await this.loadRules(input);
 
     // ===== Datos de entrada =====
     const equipmentValue = input.equipmentValue ?? equipment.price ?? equipment.adqValue ?? 0;
@@ -281,25 +286,33 @@ export class EquipmentHourlyCostProfileService extends PaginatedCrudService<Equi
     };
   }
 
-  /** Carga las reglas vigentes de los nomencladores de tarifa horaria. */
-  private async loadRules() {
+  /** Carga las reglas vigentes de los nomencladores de tarifa horaria.
+   *  Si el input indica una regla concreta (*RuleId), se usa esa; si no, la última vigente. */
+  private async loadRules(input?: any) {
     const mgr = this.repo.manager;
-    const latest = <T extends { effectiveDate?: Date; isActive?: boolean }>(rows: T[]): T | null =>
+    const latest = (rows: any[]): any =>
       rows && rows.length
         ? rows
-            .filter((r) => r.isActive !== false)
-            .sort((a, b) => new Date(b.effectiveDate ?? 0).getTime() - new Date(a.effectiveDate ?? 0).getTime())[0] ?? rows[0]
+            .filter((r: any) => r.isActive !== false)
+            .sort((a: any, b: any) => new Date(b.effectiveDate ?? 0).getTime() - new Date(a.effectiveDate ?? 0).getTime())[0] ?? rows[0]
         : null;
-    const fuel = latest(await mgr.find('FuelCostRule'));
-    const oil = latest(await mgr.find('OilCostRule'));
-    const grease = latest(await mgr.find('GreaseCostRule'));
-    const labor = latest(await mgr.find('LaborCostRule'));
-    const social = latest(await mgr.find('SocialChargeRule'));
-    const tax = latest(await mgr.find('TaxRule'));
-    const repair = latest(await mgr.find('RepairRule'));
-    const capital = latest(await mgr.find('CapitalCostRule'));
-    const profit = latest(await mgr.find('ProfitRule'));
-    const insurance = latest(await mgr.find('InsuranceRate'));
+    const pick = async (entity: string, idKey?: string) => {
+      if (idKey && input?.[idKey]) {
+        const found = await mgr.findOne(entity, { where: { id: input[idKey] } });
+        if (found) return found;
+      }
+      return latest(await mgr.find(entity));
+    };
+    const fuel = await pick('FuelCostRule', 'fuelCostRuleId');
+    const oil = await pick('OilCostRule', 'oilCostRuleId');
+    const grease = await pick('GreaseCostRule', 'greaseCostRuleId');
+    const labor = await pick('LaborCostRule', 'laborCostRuleId');
+    const social = await pick('SocialChargeRule', 'socialChargeRuleId');
+    const tax = await pick('TaxRule', 'taxRuleId');
+    const repair = await pick('RepairRule', 'repairRuleId');
+    const capital = await pick('CapitalCostRule', 'capitalCostRuleId');
+    const profit = await pick('ProfitRule', 'profitRuleId');
+    const insurance = await pick('InsuranceRate', 'insuranceRateId');
     const priceParamsRows = await mgr.find('PriceParameter');
     const priceParams: Record<string, number> = {};
     for (const p of priceParamsRows as any[]) {

@@ -21,10 +21,13 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     super(repo, 'equipment');
   }
 
-  async findPaginated(dto?: PaginateDTO, legalPersonId?: string | null) {
-    const extras = [];
+  async findPaginated(dto?: PaginateDTO, legalPersonId?: string | null, extraFilter?: ((qb: any) => void) | null) {
+    const extras: ((qb: any) => void)[] = [];
     if (legalPersonId) {
       extras.push((qb) => qb.andWhere('equipment.legalPersonId = :legalPersonId', { legalPersonId }));
+    }
+    if (extraFilter) {
+      extras.push(extraFilter as any);
     }
     return this.findAllPagination(dto, extras);
   }
@@ -62,11 +65,8 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     batteries: any[],
     engines: any[],
   ): Promise<Equipment> {
-    const dep = this.depreciationService['repo'].create({} as any);
-    await this.depreciationService['repo'].save(dep);
     const equipment = this.repo.create({
       ...this.toColumns(input),
-      depreciation: dep,
       isDecommissioned: input.isDecommissioned ?? false,
       sDecommissioned: input.isDecommissioned ?? false,
       downgradeDate: input.downgradeDate ?? null,
@@ -76,21 +76,24 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     const saved = await this.repo.save(equipment);
 
     if (wheels?.length) {
-      await this.wheelRepo.save(wheels.map((w) => this.wheelRepo.create({ ...w, equipment: saved })));
+      await this.wheelRepo.save(wheels.map((w) => this.wheelRepo.create({ ...w, equipment: saved })) as any);
     }
     if (batteries?.length) {
-      await this.batteryRepo.save(batteries.map((b) => this.batteryRepo.create({ ...b, equipment: saved })));
+      await this.batteryRepo.save(batteries.map((b) => this.batteryRepo.create({ ...b, equipment: saved })) as any);
     }
     if (engines?.length) {
       for (const e of engines) {
         const eng: any = { serialNumber: e.serialNumber, brandModel: e.brandModel, power: e.power, equipment: saved };
-        if (e.engineType) eng.engineTypeId = e.engineType;
-        if (e.uom) eng.uomId = e.uom;
+        if (e.engineType) eng.engineType = { id: e.engineType };
+        if (e.uom) eng.uom = { id: e.uom };
         await this.engineRepo.save(this.engineRepo.create(eng));
       }
     }
-    // Calcular depreciación inicial con la tasa oficial (RF-INV-09)
-    await this.depreciationService.recalculate(saved, this.yearsFromStartUp(saved));
+    // Calcular depreciación inicial con la tasa oficial (RF-INV-09) y vincularla
+    const dep = await this.depreciationService.recalculate(saved, this.yearsFromStartUp(saved));
+    if (dep?.id) {
+      await this.repo.update(saved.id, { depreciation: { id: dep.id } } as any);
+    }
     return this.findOneById(saved.id);
   }
 
@@ -115,13 +118,13 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     if (wheels) {
       await this.wheelRepo.delete({ equipment: { id } });
       if (wheels.length) {
-        await this.wheelRepo.save(wheels.map((w) => this.wheelRepo.create({ ...w, equipment: { id } })));
+        await this.wheelRepo.save(wheels.map((w) => this.wheelRepo.create({ ...w, equipment: { id } })) as any);
       }
     }
     if (batteries) {
       await this.batteryRepo.delete({ equipment: { id } });
       if (batteries.length) {
-        await this.batteryRepo.save(batteries.map((b) => this.batteryRepo.create({ ...b, equipment: { id } })));
+        await this.batteryRepo.save(batteries.map((b) => this.batteryRepo.create({ ...b, equipment: { id } })) as any);
       }
     }
     if (engines) {
@@ -136,12 +139,16 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
       }
     }
     const updated = await this.findOneById(id);
-    await this.depreciationService.recalculate(updated, this.yearsFromStartUp(updated));
+    const dep2 = await this.depreciationService.recalculate(updated, this.yearsFromStartUp(updated));
+    if (dep2?.id) {
+      await this.repo.update(id, { depreciation: { id: dep2.id } } as any);
+    }
     return this.findOneById(id);
   }
 
   /** RF-INV-20: eliminar solo con baja aprobada, dejando traza permanente. */
   async removeEquipment(ids: string[]): Promise<boolean> {
+    if (!ids?.length) return false;
     const equipment = await this.repo.find({ where: { id: In(ids) } });
     for (const eq of equipment) {
       if (!eq.isDecommissioned) {
@@ -153,6 +160,29 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     await this.engineRepo.delete({ equipment: { id: In(ids) } } as any);
     await this.batteryRepo.delete({ equipment: { id: In(ids) } } as any);
     await this.wheelRepo.delete({ equipment: { id: In(ids) } } as any);
+    const mgr = this.repo.manager;
+    // Desvincular la depreciación del equipo antes de eliminarla (FK equipments.depreciationId)
+    await this.repo.update({ id: In(ids) } as any, { depreciation: null } as any).catch(() => null);
+    // La depreciación es dato derivado del equipo: se elimina con él
+    await mgr.createQueryBuilder()
+      .delete()
+      .from('depreciations')
+      .where('"equipmentId" IN (:...ids)', { ids })
+      .execute()
+      .catch(() => null);
+    // Las solicitudes de baja/traslado son la traza permanente: se desvinculan, no se borran
+    for (const target of ['TechnicalDowngradeRequest', 'TransferDowngradeRequest']) {
+      try {
+        const reqRepo = mgr.getRepository(target);
+        const reqs = await reqRepo.find({ where: { equipment: { id: In(ids) } } } as any);
+        for (const r of reqs) {
+          (r as any).equipment = null;
+          await reqRepo.save(r);
+        }
+      } catch {
+        // si no hay registros enlazados no hay nada que desvincular
+      }
+    }
     await this.repo.delete(ids);
     return true;
   }
@@ -182,6 +212,13 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     for (const k of direct) {
       if (input[k] !== undefined && input[k] !== null) cols[k] = input[k];
     }
+    if (input.initialValue !== undefined && input.initialValue !== null) {
+      // El frontend envía initialValue como texto; la columna es numérica
+      const n = Number(input.initialValue);
+      cols.initialValue = Number.isFinite(n) ? n : null;
+    }
+    // El frontend envía IDs sueltos para las relaciones: mapear al objeto relación
+    // (TypeORM descarta las propiedades *_Id que no están declaradas en la entidad)
     const relMap = {
       classifier: 'classifierId',
       uomPF: 'uomPFId',
@@ -192,18 +229,12 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
       province: 'provinceId',
       legalPerson: 'legalPersonId',
     };
-    for (const [k, col] of Object.entries(relMap)) {
-      if (input[k] !== undefined && input[k] !== null) cols[col] = input[k];
+    for (const [rel, idKey] of Object.entries(relMap)) {
+      const raw = input[rel] ?? input[idKey];
+      if (raw !== undefined && raw !== null) {
+        cols[rel] = typeof raw === 'object' ? raw : { id: raw };
+      }
     }
-    // El frontend envía IDs sueltos para las relaciones
-    if (input.classifierId) cols.classifierId = input.classifierId;
-    if (input.uomPFId) cols.uomPFId = input.uomPFId;
-    if (input.uomWId) cols.uomWId = input.uomWId;
-    if (input.uomWGId) cols.uomWGId = input.uomWGId;
-    if (input.currentSituationId) cols.currentSituationId = input.currentSituationId;
-    if (input.technicalStateId) cols.technicalStateId = input.technicalStateId;
-    if (input.provinceId) cols.provinceId = input.provinceId;
-    if (input.legalPersonId) cols.legalPersonId = input.legalPersonId;
     return cols;
   }
 }

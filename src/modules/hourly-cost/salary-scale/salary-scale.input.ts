@@ -16,8 +16,6 @@ export class CreateSalaryScaleInput {
   includesCharges?: boolean;
   @Field(() => Date, { nullable: true })
   effectiveDate?: Date;
-  @Field(() => GradeEnum, { nullable: true })
-  grade?: GradeEnum;
 }
 
 @InputType()
@@ -36,6 +34,4 @@ export class UpdateSalaryScaleInput {
   includesCharges?: boolean;
   @Field(() => Date, { nullable: true })
   effectiveDate?: Date;
-  @Field(() => GradeEnum, { nullable: true })
-  grade?: GradeEnum;
 }

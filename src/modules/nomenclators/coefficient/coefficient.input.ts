@@ -12,8 +12,6 @@ export class CreateCoefficientInput {
   value?: number;
   @Field(() => String, { nullable: true })
   description?: string;
-  @Field(() => TypeEnum, { nullable: true })
-  type?: TypeEnum;
 }
 
 @InputType()
@@ -28,6 +26,4 @@ export class UpdateCoefficientInput {
   value?: number;
   @Field(() => String, { nullable: true })
   description?: string;
-  @Field(() => TypeEnum, { nullable: true })
-  type?: TypeEnum;
 }

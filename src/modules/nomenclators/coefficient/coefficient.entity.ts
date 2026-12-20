@@ -37,8 +37,4 @@ export class Coefficient {
   @Field(() => String, { nullable: true })
   description: string;
 
-  @Column('simple-enum', { enum: TypeEnum, nullable: true })
-  @Field(() => TypeEnum, { nullable: true })
-  type: TypeEnum;
-
 }
