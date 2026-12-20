@@ -1,0 +1,362 @@
+[
+ {
+  "name": "CountryModule",
+  "path": "modules/nomenclators/country/country.module"
+ },
+ {
+  "name": "ProvinceModule",
+  "path": "modules/nomenclators/province/province.module"
+ },
+ {
+  "name": "MunicipalityModule",
+  "path": "modules/nomenclators/municipality/municipality.module"
+ },
+ {
+  "name": "LegalPersonRegistryModule",
+  "path": "modules/nomenclators/legal-person-registry/legal-person-registry.module"
+ },
+ {
+  "name": "EquipmentGroupModule",
+  "path": "modules/nomenclators/equipment-group/equipment-group.module"
+ },
+ {
+  "name": "EquipmentTypeModule",
+  "path": "modules/nomenclators/equipment-type/equipment-type.module"
+ },
+ {
+  "name": "MachineryTypeModule",
+  "path": "modules/nomenclators/machinery-type/machinery-type.module"
+ },
+ {
+  "name": "EngineTypeModule",
+  "path": "modules/nomenclators/engine-type/engine-type.module"
+ },
+ {
+  "name": "CurrentSituationModule",
+  "path": "modules/nomenclators/current-situation/current-situation.module"
+ },
+ {
+  "name": "TechnicalStateModule",
+  "path": "modules/nomenclators/technical-state/technical-state.module"
+ },
+ {
+  "name": "BrandModule",
+  "path": "modules/nomenclators/brand/brand.module"
+ },
+ {
+  "name": "ModelModule",
+  "path": "modules/nomenclators/model/model.module"
+ },
+ {
+  "name": "DowngradeComponentModule",
+  "path": "modules/nomenclators/downgrade-component/downgrade-component.module"
+ },
+ {
+  "name": "DowngradeComponentStateModule",
+  "path": "modules/nomenclators/downgrade-component-state/downgrade-component-state.module"
+ },
+ {
+  "name": "OperationModule",
+  "path": "modules/nomenclators/operation/operation.module"
+ },
+ {
+  "name": "FuelTypeModule",
+  "path": "modules/nomenclators/fuel-type/fuel-type.module"
+ },
+ {
+  "name": "FuelModule",
+  "path": "modules/nomenclators/fuel/fuel.module"
+ },
+ {
+  "name": "OilTypeModule",
+  "path": "modules/nomenclators/oil-type/oil-type.module"
+ },
+ {
+  "name": "OilModule",
+  "path": "modules/nomenclators/oil/oil.module"
+ },
+ {
+  "name": "GreaseTypeModule",
+  "path": "modules/nomenclators/grease-type/grease-type.module"
+ },
+ {
+  "name": "GreaseModule",
+  "path": "modules/nomenclators/grease/grease.module"
+ },
+ {
+  "name": "CoefficientModule",
+  "path": "modules/nomenclators/coefficient/coefficient.module"
+ },
+ {
+  "name": "Model126254Module",
+  "path": "modules/nomenclators/model-126254/model126254.module"
+ },
+ {
+  "name": "UserRoleModule",
+  "path": "modules/infra/user-role/user-role.module"
+ },
+ {
+  "name": "NotificationModule",
+  "path": "modules/infra/notification/notification.module"
+ },
+ {
+  "name": "AuditLogModule",
+  "path": "modules/infra/audit-log/audit-log.module"
+ },
+ {
+  "name": "DigitalExpedienteModule",
+  "path": "modules/infra/digital-expediente/digital-expediente.module"
+ },
+ {
+  "name": "ReportConfigModule",
+  "path": "modules/infra/report-config/report-config.module"
+ },
+ {
+  "name": "ReportFavoriteModule",
+  "path": "modules/reports/report-favorite/report-favorite.module"
+ },
+ {
+  "name": "CapitalCostRuleModule",
+  "path": "modules/hourly-cost/capital-cost-rule/capital-cost-rule.module"
+ },
+ {
+  "name": "DepreciationRuleModule",
+  "path": "modules/hourly-cost/depreciation-rule/depreciation-rule.module"
+ },
+ {
+  "name": "FuelCostRuleModule",
+  "path": "modules/hourly-cost/fuel-cost-rule/fuel-cost-rule.module"
+ },
+ {
+  "name": "GreaseCostRuleModule",
+  "path": "modules/hourly-cost/grease-cost-rule/grease-cost-rule.module"
+ },
+ {
+  "name": "OilCostRuleModule",
+  "path": "modules/hourly-cost/oil-cost-rule/oil-cost-rule.module"
+ },
+ {
+  "name": "LaborCostRuleModule",
+  "path": "modules/hourly-cost/labor-cost-rule/labor-cost-rule.module"
+ },
+ {
+  "name": "ProfitRuleModule",
+  "path": "modules/hourly-cost/profit-rule/profit-rule.module"
+ },
+ {
+  "name": "RepairRuleModule",
+  "path": "modules/hourly-cost/repair-rule/repair-rule.module"
+ },
+ {
+  "name": "SocialChargeRuleModule",
+  "path": "modules/hourly-cost/social-charge-rule/social-charge-rule.module"
+ },
+ {
+  "name": "TaxRuleModule",
+  "path": "modules/hourly-cost/tax-rule/tax-rule.module"
+ },
+ {
+  "name": "InsuranceRateModule",
+  "path": "modules/hourly-cost/insurance-rate/insurance-rate.module"
+ },
+ {
+  "name": "TaxTypeModule",
+  "path": "modules/hourly-cost/tax-type/tax-type.module"
+ },
+ {
+  "name": "RepairCoeffModule",
+  "path": "modules/hourly-cost/repair-coeff/repair-coeff.module"
+ },
+ {
+  "name": "SalaryGroupModule",
+  "path": "modules/hourly-cost/salary-group/salary-group.module"
+ },
+ {
+  "name": "SalaryScaleModule",
+  "path": "modules/hourly-cost/salary-scale/salary-scale.module"
+ },
+ {
+  "name": "PriceParameterModule",
+  "path": "modules/hourly-cost/price-parameter/price-parameter.module"
+ },
+ {
+  "name": "FuelConsumptionModule",
+  "path": "modules/consumption/fuel-consumption/fuel-consumption.module"
+ },
+ {
+  "name": "GreaseConsumptionModule",
+  "path": "modules/consumption/grease-consumption/grease-consumption.module"
+ },
+ {
+  "name": "AnalysisC35Module",
+  "path": "modules/records/analysis-c35/analysis-c35.module"
+ },
+ {
+  "name": "AnalysisC37Module",
+  "path": "modules/records/analysis-c37/analysis-c37.module"
+ },
+ {
+  "name": "AnalysisC38OneModule",
+  "path": "modules/records/analysis-c38-1/analysis-c38-one.module"
+ },
+ {
+  "name": "AnalysisC38TwoModule",
+  "path": "modules/records/analysis-c38-2/analysis-c38-two.module"
+ },
+ {
+  "name": "Form126204Module",
+  "path": "modules/records/form-126-204/form126204.module"
+ },
+ {
+  "name": "Form126241Module",
+  "path": "modules/records/form-126-241/form126241.module"
+ },
+ {
+  "name": "Form126254Module",
+  "path": "modules/records/form-126-254/form126254.module"
+ },
+ {
+  "name": "ProductionC33Module",
+  "path": "modules/records/production-c33/production-c33.module"
+ },
+ {
+  "name": "UtilizationC34Module",
+  "path": "modules/records/utilization-c34/utilization-c34.module"
+ },
+ {
+  "name": "WorkOrderC32AModule",
+  "path": "modules/records/work-order-c32a/work-order-c32-a.module"
+ },
+ {
+  "name": "TariffModule",
+  "path": "modules/records/tariff/tariff.module"
+ },
+ {
+  "name": "TireBatteryModule",
+  "path": "modules/records/tire-battery/tire-battery.module"
+ },
+ {
+  "name": "HistoricalSeriesModule",
+  "path": "modules/records/historical-series/historical-series.module"
+ },
+ {
+  "name": "IndicatorDashboardModule",
+  "path": "modules/records/indicator-dashboard/indicator-dashboard.module"
+ },
+ {
+  "name": "InvComponentModule",
+  "path": "modules/records/inv-component/inv-component.module"
+ },
+ {
+  "name": "InvTechnicalSheetModule",
+  "path": "modules/records/inv-technical-sheet/inv-technical-sheet.module"
+ },
+ {
+  "name": "InvTransferModule",
+  "path": "modules/records/inv-transfer/inv-transfer.module"
+ },
+ {
+  "name": "InvOperatorAssignmentModule",
+  "path": "modules/records/inv-operator-assignment/inv-operator-assignment.module"
+ },
+ {
+  "name": "InvDepreciationModule",
+  "path": "modules/records/inv-depreciation/inv-depreciation.module"
+ },
+ {
+  "name": "InvDecommissioningDocumentModule",
+  "path": "modules/records/inv-decommissioning-document/inv-decommissioning-document.module"
+ },
+ {
+  "name": "InvDecommissioningRequestModule",
+  "path": "modules/records/inv-decommissioning-request/inv-decommissioning-request.module"
+ },
+ {
+  "name": "InvDecommissioningTransferRequestModule",
+  "path": "modules/records/inv-decommissioning-transfer-request/inv-decommissioning-transfer-request.module"
+ },
+ {
+  "name": "InvEquipmentModule",
+  "path": "modules/records/inv-equipment/inv-equipment.module"
+ },
+ {
+  "name": "InvWeeklyParalysisModule",
+  "path": "modules/records/inv-weekly-paralysis/inv-weekly-paralysis.module"
+ },
+ {
+  "name": "Mtp1Module",
+  "path": "modules/records/mtp1/mtp1.module"
+ },
+ {
+  "name": "Mtp42Module",
+  "path": "modules/records/mtp42/mtp42.module"
+ },
+ {
+  "name": "Mtp5Module",
+  "path": "modules/records/mtp5/mtp5.module"
+ },
+ {
+  "name": "Mtp6Module",
+  "path": "modules/records/mtp6/mtp6.module"
+ },
+ {
+  "name": "Mtp8Module",
+  "path": "modules/records/mtp8/mtp8.module"
+ },
+ {
+  "name": "Mtp9Module",
+  "path": "modules/records/mtp9/mtp9.module"
+ },
+ {
+  "name": "Mtp10Module",
+  "path": "modules/records/mtp10/mtp10.module"
+ },
+ {
+  "name": "Mtp11Module",
+  "path": "modules/records/mtp11/mtp11.module"
+ },
+ {
+  "name": "Mtp12Module",
+  "path": "modules/records/mtp12/mtp12.module"
+ },
+ {
+  "name": "Mtp13Module",
+  "path": "modules/records/mtp13/mtp13.module"
+ },
+ {
+  "name": "Nt1Module",
+  "path": "modules/records/nt1/nt1.module"
+ },
+ {
+  "name": "Nt2Module",
+  "path": "modules/records/nt2/nt2.module"
+ },
+ {
+  "name": "Nt3Module",
+  "path": "modules/records/nt3/nt3.module"
+ },
+ {
+  "name": "Nt4Module",
+  "path": "modules/records/nt4/nt4.module"
+ },
+ {
+  "name": "T4Module",
+  "path": "modules/records/t4/t4.module"
+ },
+ {
+  "name": "BalanceModel1Module",
+  "path": "modules/records/balance-model1/balance-model1.module"
+ },
+ {
+  "name": "BalanceModel2Module",
+  "path": "modules/records/balance-model2/balance-model2.module"
+ },
+ {
+  "name": "BalanceC39Module",
+  "path": "modules/records/balance-c39/balance-c39.module"
+ },
+ {
+  "name": "BalanceValidationModule",
+  "path": "modules/records/balance-validation/balance-validation.module"
+ }
+]

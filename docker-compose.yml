@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aiquip
+      POSTGRES_PASSWORD: aiquip
+      POSTGRES_DB: aiquip
+    ports:
+      - '5432:5432'
+    volumes:
+      - aiquip-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aiquip']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: aiquip
+      DB_PASSWORD: aiquip
+      DB_NAME: aiquip
+      PORT: 8888
+      JWT_SECRET: aiquip-super-secret-change-me
+      AUTH_REQUIRED: 'false'
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: admin123
+    ports:
+      - '8888:8888'
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  aiquip-pgdata:

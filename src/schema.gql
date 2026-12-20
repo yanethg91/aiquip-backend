@@ -1,0 +1,4277 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+enum AllowedOperation {
+  CONTAINS
+  ENDS_WITH
+  EQ
+  EQUALS_IGNORE_CASE
+  GT
+  GTE
+  IN
+  IS
+  LT
+  LTE
+  NEQ
+  NOT_CONTAINS
+  NOT_IN
+  STARTS_WITH
+}
+
+type AnalysisC35 {
+  brigade: String
+  chargeableTimeByEquipment: JSON
+  chargeableTimeByWork: JSON
+  horizontalBalancing: JSON
+  id: ID!
+  month: String
+  tariffApplied: Float
+  verticalBalancing: JSON
+  year: String
+}
+
+type AnalysisC35Page {
+  count: Int!
+  items: [AnalysisC35]!
+}
+
+type AnalysisC37 {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type AnalysisC37Page {
+  count: Int!
+  items: [AnalysisC37]!
+}
+
+type AnalysisC38One {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type AnalysisC38OnePage {
+  count: Int!
+  items: [AnalysisC38One]!
+}
+
+type AnalysisC38Two {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type AnalysisC38TwoPage {
+  count: Int!
+  items: [AnalysisC38Two]!
+}
+
+input ApproveRequestForTransfersDowngradesInput {
+  ids: [String!]!
+  securityUserData: JSON
+}
+
+input ApproveTechnicalDowngradesInput {
+  ids: [String!]!
+  securityUserData: JSON
+}
+
+type AuditLog {
+  action: String
+  createdAt: DateTime
+  entityCode: String
+  id: ID!
+  newValues: JSON
+  oldValues: JSON
+  recordId: String
+  tableName: String
+  userId: String
+}
+
+type AuditLogPage {
+  count: Int!
+  items: [AuditLog]!
+}
+
+type BalanceC39 {
+  data: JSON
+  id: ID!
+}
+
+type BalanceC39Page {
+  count: Int!
+  items: [BalanceC39]!
+}
+
+type BalanceModel1 {
+  data: JSON
+  id: ID!
+}
+
+type BalanceModel1Page {
+  count: Int!
+  items: [BalanceModel1]!
+}
+
+type BalanceModel2 {
+  data: JSON
+  id: ID!
+}
+
+type BalanceModel2Page {
+  count: Int!
+  items: [BalanceModel2]!
+}
+
+type BalanceValidation {
+  data: JSON
+  id: ID!
+}
+
+type BalanceValidationPage {
+  count: Int!
+  items: [BalanceValidation]!
+}
+
+type Brand {
+  id: ID!
+  name: String
+}
+
+type BrandPage {
+  count: Int!
+  items: [Brand]!
+}
+
+type CapitalCostRule {
+  annualInterestRate: Float
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+type CapitalCostRulePage {
+  count: Int!
+  items: [CapitalCostRule]!
+}
+
+type Coefficient {
+  description: String
+  id: ID!
+  name: String
+  type: String
+  value: Float
+}
+
+type CoefficientPage {
+  count: Int!
+  items: [Coefficient]!
+}
+
+enum ConsumptionTableType {
+  HIDRAULICO
+  TRANSMISION
+}
+
+type Country {
+  code: String
+  codeIsoAlpha3: String
+  codeM49: String
+  id: ID!
+  name: String
+}
+
+type CountryPage {
+  count: Int!
+  items: [Country]!
+}
+
+input CreateAnalysisC35Input {
+  brigade: String
+  chargeableTimeByEquipment: JSON
+  chargeableTimeByWork: JSON
+  horizontalBalancing: JSON
+  month: String
+  tariffApplied: Float
+  verticalBalancing: JSON
+  year: String
+}
+
+input CreateAnalysisC37Input {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateAnalysisC38OneInput {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateAnalysisC38TwoInput {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateAuditLogInput {
+  action: String
+  createdAt: DateTime
+  entityCode: String
+  newValues: JSON
+  oldValues: JSON
+  recordId: String
+  tableName: String
+  userId: String
+}
+
+input CreateBalanceC39Input {
+  data: JSON
+}
+
+input CreateBalanceModel1Input {
+  data: JSON
+}
+
+input CreateBalanceModel2Input {
+  data: JSON
+}
+
+input CreateBalanceValidationInput {
+  data: JSON
+}
+
+input CreateBrandInput {
+  name: String
+}
+
+input CreateCapitalCostRuleInput {
+  annualInterestRate: Float
+  code: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+}
+
+input CreateCoefficientInput {
+  description: String
+  name: String
+  type: String
+  value: Float
+}
+
+input CreateCountryInput {
+  code: String
+  codeIsoAlpha3: String
+  codeM49: String
+  name: String
+}
+
+input CreateCurrentSituationInput {
+  initials: String
+  name: String
+}
+
+input CreateDepreciationInput {
+  accumulatedDepreciation: Float
+  bookValue: Float
+  equipmentId: String
+  initialValue: Float
+  rateDepreciation: Float
+  residualValue: Float
+}
+
+input CreateDepreciationRuleInput {
+  annualRate: Float
+  code: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+}
+
+input CreateDigitalExpedienteInput {
+  documentNumber: String
+  documentType: String
+  entityCode: String
+  filePath: String
+  year: String
+}
+
+input CreateDowngradeComponentInput {
+  description: String
+  name: String
+}
+
+input CreateDowngradeComponentStateInput {
+  name: String
+}
+
+input CreateEngineTypeInput {
+  initials: String
+  name: String
+}
+
+input CreateEquipmentBatteryInput {
+  amount: Float
+  amperage: String
+  voltage: String
+}
+
+input CreateEquipmentClassifierInput {
+  brandId: String
+  c32: Boolean
+  code: String
+  countryId: String
+  equipmentTypeId: String
+  machineryTypeId: String
+  modelId: String
+  rutePaper: Boolean
+  serial: String
+  simpleRutePaper: Boolean
+  tuition: String
+}
+
+input CreateEquipmentEngineInput {
+  brandModel: String
+  engineType: String
+  power: Float
+  serialNumber: String
+  uom: String
+}
+
+input CreateEquipmentGroupInput {
+  code: String
+  initials: String
+  name: String
+}
+
+input CreateEquipmentHourlyCostProfileInput {
+  annualHours: Float
+  capitalCostPerHour: Float
+  code: String
+  depreciationCostPerHour: Float
+  effectiveDate: String
+  equipmentType: String
+  fuelCostPerHour: Float
+  greaseCostPerHour: Float
+  isActive: Boolean
+  laborCostPerHour: Float
+  name: String
+  oilCostPerHour: Float
+  partidas: JSON
+  profitPerHour: Float
+  repairCostPerHour: Float
+  socialChargeCostPerHour: Float
+  taxCostPerHour: Float
+  totalHourlyRate: Float
+}
+
+input CreateEquipmentInput {
+  adqValue: Float
+  classifier: String
+  currentSituation: String
+  documentIds: [String]!
+  downgradeDate: String
+  downgradeType: String
+  fundamental: Float
+  initialValue: String
+  isBlocked: Boolean
+  isDecommissioned: Boolean
+  legalPerson: String
+  manofactureYear: Float
+  noInventary: String
+  observation: String
+  original: Boolean
+  price: Float
+  province: String
+  sNumber: String
+  startUp: Float
+  tankCapacity: String
+  technicalState: String
+  tuition: String
+  uomPF: String
+  uomW: String
+  uomWG: String
+  useLife: Float
+  vin: String
+  weigth: Float
+  weigthG: Float
+}
+
+input CreateEquipmentStandardInput {
+  capacity: String
+  code: String
+  operationDescription: String
+  selectedEquipments: [String]
+  type: String
+  uomId: String
+}
+
+input CreateEquipmentTypeInput {
+  code: String
+
+  """id de EquipmentGroup"""
+  equipmentGroupId: String
+  initials: String
+  name: String
+  selectedToBalance: Boolean
+}
+
+input CreateEquipmentWheelInput {
+  amount: Float
+  measure: String
+  rin: String
+}
+
+input CreateForm126204Input {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateForm126241Input {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateForm126254Input {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateFuelConsumptionInput {
+  brigade: String
+  consumptionValue: Float
+  data: JSON
+  description: String
+  entityCode: String
+
+  """id de EquipmentType"""
+  equipmentTypeId: String
+  month: String
+  year: String
+}
+
+input CreateFuelCostRuleInput {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+input CreateFuelInput {
+  description: String
+
+  """id de FuelType"""
+  fuelTypeId: String
+  name: String
+  octaneRating: String
+}
+
+input CreateFuelTypeInput {
+  name: String
+}
+
+input CreateGreaseConsumptionInput {
+  consumption100to150: Float
+  consumption150to200: Float
+  consumptionOver200: Float
+  consumptionUnder100: Float
+
+  """id de EquipmentType"""
+  equipmentTypeId: String
+}
+
+input CreateGreaseCostRuleInput {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+input CreateGreaseInput {
+  description: String
+
+  """id de GreaseType"""
+  greaseTypeId: String
+  manufacturer: String
+  name: String
+  partNumber: String
+}
+
+input CreateGreaseTypeInput {
+  description: String
+  name: String
+}
+
+input CreateHistoricalSeriesInput {
+  data: JSON
+  entityCode: String
+  indicator: String
+  value: Float
+  year: String
+}
+
+input CreateIndicatorDashboardInput {
+  data: JSON
+  entityCode: String
+  indicatorName: String
+  target: Float
+  value: Float
+  year: String
+}
+
+input CreateInsumoItemInput {
+  classification: String
+  description: String
+  price: Float
+  startDate: String
+}
+
+input CreateInsumoPriceInput {
+  insumoId: ID!
+  price: Float!
+  startDate: String!
+}
+
+input CreateInsumosBatchInput {
+  items: [CreateInsumoItemInput]
+}
+
+input CreateInsuranceRateInput {
+  code: String
+  effectiveDate: DateTime
+  name: String
+  rate: Float
+}
+
+input CreateInvComponentInput {
+  componentSerial: String
+  componentState: String
+  componentType: String
+  data: JSON
+  deliveryDate: DateTime
+  entityCode: String
+  sigla: String
+}
+
+input CreateInvDecommissioningDocumentInput {
+  content: String
+  data: JSON
+  documentDate: DateTime
+  documentType: String
+  entityCode: String
+  filePath: String
+  sigla: String
+}
+
+input CreateInvDecommissioningRequestInput {
+  approvalDate: DateTime
+  approverName: String
+  attachments: String
+  cause: String
+  components: String
+  data: JSON
+  entityCode: String
+  requestDate: DateTime
+  sigla: String
+  status: String
+}
+
+input CreateInvDecommissioningTransferRequestInput {
+  approvalDate: DateTime
+  approverName: String
+  data: JSON
+  entityCode: String
+  reason: String
+  requestDate: DateTime
+  sigla: String
+  status: String
+  transferVariant: String
+}
+
+input CreateInvDepreciationInput {
+  accumulatedDepreciation: Float
+  appraisalValue: Float
+  data: JSON
+  entityCode: String
+  initialValue: Float
+  majorRepairCost: Float
+  sigla: String
+  year: String
+}
+
+input CreateInvEquipmentInput {
+  chassisNumber: String
+  data: JSON
+  entityCode: String
+  inventoryNumber: String
+  motorSerial: String
+  serialNumber: String
+  sigla: String
+  uaNumber: String
+}
+
+input CreateInvOperatorAssignmentInput {
+  data: JSON
+  entityCode: String
+  fromDate: DateTime
+  laborFile: String
+  operatorName: String
+  toDate: DateTime
+}
+
+input CreateInvTechnicalSheetInput {
+  baseParameters: JSON
+  data: JSON
+  entityCode: String
+  motorBrand: String
+  motorModel: String
+  motorPower: Float
+  motorSerial: String
+  sigla: String
+}
+
+input CreateInvTransferInput {
+  data: JSON
+  entityCode: String
+  fromCompany: String
+  fromUeb: String
+  sigla: String
+  toCompany: String
+  toUeb: String
+  transferType: String
+}
+
+input CreateInvWeeklyParalysisInput {
+  activePark: Float
+  data: JSON
+  entityCode: String
+  paralyzedInventory: Float
+  totalInventory: Float
+  typeCode: String
+  weekNumber: Float
+  year: String
+}
+
+input CreateLaborCostRuleInput {
+  code: String
+  currency: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+  value: Float
+}
+
+input CreateLegalPersonInput {
+  address: String
+  initials: String
+  municipalityId: String
+  name: String
+  nitCode: String
+  parentId: String
+  registryCode: String
+  registryId: String
+  titular: String
+}
+
+input CreateLegalPersonRegistryInput {
+  name: String
+  nitCode: String
+  observation: String
+  reeupCode: String
+  registryType: String
+}
+
+input CreateMachineryTypeInput {
+  name: String
+}
+
+input CreateModel126254Input {
+  description: String
+  item: String
+
+  """id de Uom"""
+  uomId: String
+}
+
+input CreateModelInput {
+  """id de Brand"""
+  brandId: String
+  code: String
+  name: String
+}
+
+input CreateMtp1Input {
+  approvedBy: String
+  approvedDate: DateTime
+  estimatedCurrentYear: JSON
+  estimatedPlanYear: JSON
+  firstSemesterCurrent: JSON
+  pendingRGs: JSON
+  planYear: String
+  plannedServices: JSON
+  previousTwoYears: JSON
+  sigla: String
+  status: StatusEnum
+}
+
+input CreateMtp5Input {
+  data: JSON
+}
+
+input CreateMtp6Input {
+  data: JSON
+}
+
+input CreateMtp8Input {
+  data: JSON
+}
+
+input CreateMtp9Input {
+  data: JSON
+}
+
+input CreateMtp10Input {
+  data: JSON
+}
+
+input CreateMtp11Input {
+  data: JSON
+}
+
+input CreateMtp12Input {
+  data: JSON
+}
+
+input CreateMtp13Input {
+  data: JSON
+}
+
+input CreateMtp42Input {
+  data: JSON
+}
+
+input CreateMunicipalityInput {
+  name: String
+
+  """id de Province"""
+  provinceId: String
+}
+
+input CreateNotificationInput {
+  message: String
+  read: Boolean
+  title: String
+  type: String
+  userId: String
+}
+
+input CreateNt1Input {
+  data: JSON
+}
+
+input CreateNt2Input {
+  data: JSON
+}
+
+input CreateNt3Input {
+  data: JSON
+}
+
+input CreateNt4Input {
+  data: JSON
+}
+
+input CreateOilConsumptionRangeInput {
+  consumptionValue: Float
+  oilConsumptionTableId: String
+  powerInferior: Float
+  powerSuperior: Float
+}
+
+input CreateOilCostRuleInput {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+input CreateOilInput {
+  applicationType: String
+  description: String
+  manufacturer: String
+  name: String
+
+  """id de OilType"""
+  oilTypeId: String
+  partNumber: String
+  viscosityGrade: String
+}
+
+input CreateOilTypeInput {
+  description: String
+  name: String
+}
+
+input CreateOperationInput {
+  code: String
+  description: String
+  name: String
+
+  """id de Uom"""
+  uomId: String
+}
+
+input CreatePersonPositionInput {
+  email: String
+  legalPersonId: String
+  name: String
+  phone: String
+  position: String
+  visible: Boolean
+}
+
+input CreatePriceParameterInput {
+  code: String
+  effectiveDate: DateTime
+  name: String
+  source: String
+  unit: String
+  value: Float
+}
+
+input CreateProductionC33Input {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateProfitRuleInput {
+  code: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+  profitMarginPercentage: Float
+}
+
+input CreateProvinceInput {
+  """id de Country"""
+  countryId: String
+  name: String
+}
+
+input CreateRepairCoeffInput {
+  category: String
+  code: String
+  name: String
+  value: Float
+}
+
+input CreateRepairRuleInput {
+  code: String
+  coefficient: Float
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+}
+
+input CreateReportConfigInput {
+  entityCode: String
+  isActive: Boolean
+  reportName: String
+  reportType: String
+}
+
+input CreateReportFavoriteInput {
+  default: Boolean
+  filterBy: JSON
+  groupBy: JSON
+  name: String
+  public: Boolean
+}
+
+input CreateSalaryGroupInput {
+  code: String
+  description: String
+  level: Float
+  name: String
+}
+
+input CreateSalaryScaleInput {
+  code: String
+  effectiveDate: DateTime
+  grade: String
+  hourlyRate: Float
+  includesCharges: Boolean
+  name: String
+}
+
+input CreateSocialChargeRuleInput {
+  code: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+  percentage: Float
+}
+
+input CreateStructureInput {
+  attendedById: String
+  legalPersonId: String
+  name: String
+  organizationId: String
+  parentId: String
+}
+
+input CreateT4Input {
+  data: JSON
+}
+
+input CreateTariffInput {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+input CreateTaxRuleInput {
+  annualAmount: Float
+  code: String
+  effectiveDate: DateTime
+  isActive: Boolean
+  name: String
+}
+
+input CreateTaxTypeInput {
+  annualAmount: Float
+  code: String
+  description: String
+  name: String
+}
+
+input CreateTechnicalDowngradeInput {
+  attBasicParams: JSON
+  commissionConclusions: String
+  description: String
+  destination: String
+  economicEvaluation: String
+  equipmentId: String
+  estimatedRepairCost: Float
+  otherBasicParams: JSON
+  repairsNumber: Float
+  requestDate: String
+  stoppageDate: String
+  techEvaluation: String
+  techLowTypeId: String
+  techParams: JSON
+}
+
+input CreateTechnicalStateInput {
+  initials: String
+  name: String
+}
+
+input CreateTireBatteryInput {
+  brigade: String
+  data: JSON
+  entityCode: String
+  month: String
+  year: String
+}
+
+input CreateTransferDowngradeInput {
+  applicantContRol: String
+  applicantDirectorRol: String
+  capRepair: Boolean
+  downgradeTypeId: String
+  equipmentId: String
+  interestedContRol: String
+  interestedDirectorRol: String
+  issuingLegalPersonId: String
+  provinceId: String
+  reason: String
+  receivingLegalPersonId: String
+  replacement: Boolean
+  requestDate: String
+  saleValue: Float
+}
+
+input CreateUomInput {
+  description: String
+  name: String
+  symbol: String
+  uomSystemId: String
+}
+
+input CreateUserRoleInput {
+  entityCode: String
+  isActive: Boolean
+  role: String
+  userName: String
+}
+
+input CreateUtilizationC34Input {
+  brigade: String
+  data: JSON
+  month: String
+  year: String
+}
+
+type CreateWfsTransitionResult {
+  createdCount: Float!
+  existingTechLowTypeIds: [ID]
+  message: String
+  skippedCount: Float!
+  success: Boolean!
+}
+
+input CreateWorkOrderC32AInput {
+  brigade: String
+  data: JSON
+  entityCode: String
+  month: String
+  year: String
+}
+
+input CreateWorkflowStatusInput {
+  name: String!
+  typeId: Int!
+}
+
+input CreateWorkflowStatusTransitionInput {
+  finalWorkflowStatus: String
+  initialWorkflowStatus: String
+  legalPersons: [String]
+  techDischarge: Boolean
+  techLowTypes: [String]
+  transfAnotherOsde: Boolean
+  transfExtStructure: Boolean
+  transfStructureSameOsde: Boolean
+  transfUebSameStructure: Boolean
+}
+
+type CurrentSituation {
+  id: ID!
+  initials: String
+  name: String
+}
+
+type CurrentSituationPage {
+  count: Int!
+  items: [CurrentSituation]!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input DenyRequestForTransfersDowngradesInput {
+  ids: [String!]!
+  securityUserData: JSON
+}
+
+input DenyTechnicalDowngradesInput {
+  ids: [String!]!
+  securityUserData: JSON
+}
+
+type Depreciation {
+  accumulatedDepreciation: Float
+  bookValue: Float
+  equipment: Equipment
+  equipmentId: String
+  id: ID!
+  initialValue: Float
+  rateDepreciation: Float
+  residualValue: Float
+}
+
+type DepreciationList {
+  count: Float
+  items: [Depreciation]
+}
+
+type DepreciationPage {
+  count: Int!
+  items: [Depreciation]!
+}
+
+type DepreciationRule {
+  annualRate: Float
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+type DepreciationRulePage {
+  count: Int!
+  items: [DepreciationRule]!
+}
+
+type DigitalExpediente {
+  documentNumber: String
+  documentType: String
+  entityCode: String
+  filePath: String
+  id: ID!
+  year: String
+}
+
+type DigitalExpedientePage {
+  count: Int!
+  items: [DigitalExpediente]!
+}
+
+type DowngradeComponent {
+  description: String
+  id: ID!
+  name: String
+}
+
+type DowngradeComponentPage {
+  count: Int!
+  items: [DowngradeComponent]!
+}
+
+type DowngradeComponentState {
+  id: ID!
+  name: String
+}
+
+type DowngradeComponentStatePage {
+  count: Int!
+  items: [DowngradeComponentState]!
+}
+
+type EngineType {
+  id: ID!
+  initials: String
+  name: String
+}
+
+type EngineTypePage {
+  count: Int!
+  items: [EngineType]!
+}
+
+type Equipment {
+  adqValue: Float
+  amperage: String
+  brandModelE: String
+  classifier: EquipmentClassifier
+  currentSituation: CurrentSituation
+  depreciation: Depreciation
+  documentIds: [String]
+  downgradeDate: DateTime
+  downgradeType: String
+  equipmentBattery: [EquipmentBattery]
+  equipmentBrand: String
+  equipmentCode: String
+  equipmentEngine: [EquipmentEngine]
+  equipmentModel: String
+  equipmentType: String
+  equipmentWheel: [EquipmentWheel]
+  extent: String
+  fundamental: Float
+  hourlyPerformanceStandardM2: Float
+  hourlyPerformanceStandardX: Float
+  hourlyTimeStandardM2: Float
+  hourlyTimeStandardX: Float
+  id: ID!
+  indexKm: Float
+  indexM2: Float
+  initialValue: Float
+  isBlocked: Boolean
+  isDecommissioned: Boolean
+  legalPerson: LegalPerson
+  manofactureYear: Float
+  noInventary: String
+  observation: String
+  original: Boolean
+  power: Float
+  powerUom: Uom
+  price: Float
+  province: Province
+  quantityB: String
+  quantityT: String
+  rin: String
+  sDecommissioned: Boolean
+  sNumber: String
+  sNumberE: String
+  serial: String
+  startUp: Float
+  tankCapacity: String
+  technicalState: TechnicalState
+  tuition: String
+  uomPF: Uom
+  uomW: Uom
+  uomWG: Uom
+  useLife: Float
+  vin: String
+  voltage: String
+  weigth: Float
+  weigthG: Float
+}
+
+type EquipmentBattery {
+  amount: Float
+  amperage: String
+  equipment: Equipment
+  id: ID!
+  voltage: String
+}
+
+type EquipmentClassifier {
+  brand: Brand
+  c32: Boolean
+  code: String
+  country: Country
+  equipmentType: EquipmentType
+  id: ID!
+  machineryType: MachineryType
+  model: Model
+  rutePaper: Boolean
+  serial: String
+  simpleRutePaper: Boolean
+  tuition: String
+}
+
+type EquipmentClassifierPage {
+  count: Int!
+  items: [EquipmentClassifier]!
+}
+
+type EquipmentEngine {
+  brandModel: String
+  engineType: EngineType
+  equipment: Equipment
+  id: ID!
+  power: Float
+  serialNumber: String
+  uom: Uom
+}
+
+type EquipmentGroup {
+  code: String
+  id: ID!
+  initials: String
+  name: String
+}
+
+type EquipmentGroupPage {
+  count: Int!
+  items: [EquipmentGroup]!
+}
+
+type EquipmentHourlyCostProfile {
+  annualHours: Float
+  capitalCostPerHour: Float
+  code: String
+  depreciationCostPerHour: Float
+  effectiveDate: DateTime
+  equipmentType: String
+  fuelCostPerHour: Float
+  greaseCostPerHour: Float
+  id: ID!
+  isActive: Boolean
+  laborCostPerHour: Float
+  name: String
+  oilCostPerHour: Float
+  partidas: [EquipmentHourlyCostProfilePartida]!
+  powerHp: Float
+  powerKw: Float
+  price: Float
+  profitPerHour: Float
+  repairCostPerHour: Float
+  socialChargeCostPerHour: Float
+  taxCostPerHour: Float
+  totalHourlyRate: Float
+}
+
+type EquipmentHourlyCostProfilePage {
+  count: Int!
+  items: [EquipmentHourlyCostProfile]!
+}
+
+type EquipmentHourlyCostProfilePartida {
+  editable: Boolean
+  formula: String
+  grupo: Float
+  id: ID!
+  importeHora: Float
+  nombre: String
+  numero: Float
+  orden: Float
+  origen: PartidaOrigen
+  profile: EquipmentHourlyCostProfile
+  referenciaNomencladorId: String
+  reglaAplicadaId: String
+  valorCalculado: Float
+  valorDato1: Float
+  valorDato2: Float
+  visible: Boolean
+}
+
+type EquipmentList {
+  count: Float
+  items: [Equipment]
+}
+
+type EquipmentPage {
+  count: Int!
+  items: [Equipment]!
+}
+
+type EquipmentStandard {
+  capacity: String
+  code: String
+  id: ID!
+  operationDescription: String
+  selectedEquipments: [Equipment]!
+  type: String
+  uom: Uom
+}
+
+type EquipmentStandardPage {
+  capacity: String
+  code: String
+  count: Int
+  id: ID
+  items: [EquipmentStandard]
+  operationDescription: String
+  selectedEquipments: [Equipment]
+  type: String
+  uom: Uom
+}
+
+type EquipmentType {
+  code: String
+  equipmentGroup: EquipmentGroup
+  id: ID!
+  initials: String
+  name: String
+  selectedToBalance: Boolean
+}
+
+type EquipmentTypePage {
+  count: Int!
+  items: [EquipmentType]!
+}
+
+type EquipmentWheel {
+  amount: Float
+  equipment: Equipment
+  id: ID!
+  measure: String
+  rin: String
+}
+
+input FilterOperation {
+  leftFilter: SearchFilter
+  leftOperation: FilterOperation
+
+  """and | or"""
+  operationUnion: String
+  rightFilter: SearchFilter
+  rightOperation: FilterOperation
+}
+
+type FindOneCombinedOutput {
+  adqValue: Float
+  amperage: String
+  brand: Brand
+  brandModelE: String
+  c32: Boolean
+  classifier: EquipmentClassifier
+  code: String
+  codeM49: String
+  country: Country
+  countryId: String
+  currentSituation: CurrentSituation
+  equipmentType: EquipmentType
+  extent: String
+  fundamental: Float
+  id: ID
+  legalPerson: LegalPerson
+  machineryType: MachineryType
+  manofactureYear: Float
+  model: Model
+  name: String
+  noInventary: String
+  observation: String
+  original: Boolean
+  power: Float
+  powerUom: Uom
+  price: Float
+  province: Province
+  quantityB: String
+  quantityT: String
+  rin: String
+  rutePaper: Boolean
+  sNumber: String
+  sNumberE: String
+  serial: String
+  simpleRutePaper: Boolean
+  startUp: Float
+  tankCapacity: String
+  technicalState: TechnicalState
+  tuition: String
+  uomPF: Uom
+  uomW: Uom
+  uomWG: Uom
+  useLife: Float
+  vin: String
+  voltage: String
+  weigth: Float
+  weigthG: Float
+}
+
+type Form126204 {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type Form126204Page {
+  count: Int!
+  items: [Form126204]!
+}
+
+type Form126241 {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type Form126241Page {
+  count: Int!
+  items: [Form126241]!
+}
+
+type Form126254 {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type Form126254Page {
+  count: Int!
+  items: [Form126254]!
+}
+
+type Fuel {
+  description: String
+  fuelType: FuelType
+  id: ID!
+  name: String
+  octaneRating: String
+}
+
+type FuelConsumption {
+  brigade: String
+  consumptionValue: Float
+  data: JSON
+  description: String
+  entityCode: String
+  equipmentType: EquipmentType
+  id: ID!
+  month: String
+  year: String
+}
+
+type FuelConsumptionPage {
+  count: Int!
+  items: [FuelConsumption]!
+}
+
+type FuelCostRule {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+type FuelCostRulePage {
+  count: Int!
+  items: [FuelCostRule]!
+}
+
+type FuelPage {
+  count: Int!
+  items: [Fuel]!
+}
+
+type FuelType {
+  id: ID!
+  name: String
+}
+
+type FuelTypePage {
+  count: Int!
+  items: [FuelType]!
+}
+
+type Grease {
+  description: String
+  greaseType: GreaseType
+  id: ID!
+  manufacturer: String
+  name: String
+  partNumber: String
+}
+
+type GreaseConsumption {
+  consumption100to150: Float
+  consumption150to200: Float
+  consumptionOver200: Float
+  consumptionUnder100: Float
+  equipmentType: EquipmentType
+  id: ID!
+}
+
+type GreaseConsumptionPage {
+  count: Int!
+  items: [GreaseConsumption]!
+}
+
+type GreaseCostRule {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+type GreaseCostRulePage {
+  count: Int!
+  items: [GreaseCostRule]!
+}
+
+type GreasePage {
+  count: Int!
+  items: [Grease]!
+}
+
+type GreaseType {
+  description: String
+  id: ID!
+  name: String
+}
+
+type GreaseTypePage {
+  count: Int!
+  items: [GreaseType]!
+}
+
+type HistoricalSeries {
+  data: JSON
+  entityCode: String
+  id: ID!
+  indicator: String
+  value: Float
+  year: String
+}
+
+type HistoricalSeriesPage {
+  count: Int!
+  items: [HistoricalSeries]!
+}
+
+type HourlyRateCalculationDetail {
+  concept: String!
+  formula: String!
+  value: Float!
+}
+
+input HourlyRateCalculationInput {
+  annualHours: Float!
+  availabilityFactor: Float
+  capitalCostPerHour: Float
+  capitalCostRuleId: String
+  depreciationCostPerHour: Float
+  depreciationRuleId: String
+  equipmentId: ID!
+  equipmentValue: Float
+  fuelCostPerHour: Float
+  fuelCostRuleId: String
+  greaseCostPerHour: Float
+  greaseCostRuleId: String
+  laborCostPerHour: Float
+  laborCostRuleId: String
+  manualOverrides: [ManualOverrideInput]
+  oilCostPerHour: Float
+  oilCostRuleId: String
+  period: String
+  profitPerHour: Float
+  profitRuleId: String
+  repairCostPerHour: Float
+  repairRuleId: String
+  socialChargeCostPerHour: Float
+  socialChargeRuleId: String
+  taxCostPerHour: Float
+  taxRuleId: String
+  utilizationFactor: Float
+}
+
+type HourlyRateCalculationResult {
+  calculationDetails: [HourlyRateCalculationDetail!]!
+  capitalCostPerHour: Float!
+  depreciationCostPerHour: Float!
+  fuelCostPerHour: Float!
+  greaseCostPerHour: Float!
+  laborCostPerHour: Float!
+  oilCostPerHour: Float!
+  partidas: [PartidaCalculationResult!]!
+  profitPerHour: Float!
+  repairCostPerHour: Float!
+  socialChargeCostPerHour: Float!
+  subtotales: SubtotalesType!
+  taxCostPerHour: Float!
+  totalHourlyRate: Float!
+}
+
+input IPaginateDTO {
+  skip: Float
+  take: Float
+}
+
+type IndicatorDashboard {
+  data: JSON
+  entityCode: String
+  id: ID!
+  indicatorName: String
+  target: Float
+  value: Float
+  year: String
+}
+
+type IndicatorDashboardPage {
+  count: Int!
+  items: [IndicatorDashboard]!
+}
+
+type Insumo {
+  classification: InsumoClassification
+  currentPrice: Float
+  description: String
+  id: ID!
+}
+
+enum InsumoClassification {
+  ACEITE_HIDRAULICO
+  ACEITE_MOTOR
+  ACEITE_TRANSMISION
+  COMBUSTIBLE
+  GRASA
+}
+
+type InsumoPage {
+  count: Int!
+  items: [Insumo]!
+}
+
+type InsumoPrice {
+  endDate: DateTime
+  id: ID!
+  insumo: Insumo
+  insumoId: String
+  isCurrent: Boolean
+  price: Float
+  startDate: DateTime
+}
+
+type InsuranceRate {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  name: String
+  rate: Float
+}
+
+type InsuranceRatePage {
+  count: Int!
+  items: [InsuranceRate]!
+}
+
+type InvComponent {
+  componentSerial: String
+  componentState: String
+  componentType: String
+  data: JSON
+  deliveryDate: DateTime
+  entityCode: String
+  id: ID!
+  sigla: String
+}
+
+type InvComponentPage {
+  count: Int!
+  items: [InvComponent]!
+}
+
+type InvDecommissioningDocument {
+  content: String
+  data: JSON
+  documentDate: DateTime
+  documentType: String
+  entityCode: String
+  filePath: String
+  id: ID!
+  sigla: String
+}
+
+type InvDecommissioningDocumentPage {
+  count: Int!
+  items: [InvDecommissioningDocument]!
+}
+
+type InvDecommissioningRequest {
+  approvalDate: DateTime
+  approverName: String
+  attachments: String
+  cause: String
+  components: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  requestDate: DateTime
+  sigla: String
+  status: String
+}
+
+type InvDecommissioningRequestPage {
+  count: Int!
+  items: [InvDecommissioningRequest]!
+}
+
+type InvDecommissioningTransferRequest {
+  approvalDate: DateTime
+  approverName: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  reason: String
+  requestDate: DateTime
+  sigla: String
+  status: String
+  transferVariant: String
+}
+
+type InvDecommissioningTransferRequestPage {
+  count: Int!
+  items: [InvDecommissioningTransferRequest]!
+}
+
+type InvDepreciation {
+  accumulatedDepreciation: Float
+  appraisalValue: Float
+  data: JSON
+  entityCode: String
+  id: ID!
+  initialValue: Float
+  majorRepairCost: Float
+  sigla: String
+  year: String
+}
+
+type InvDepreciationPage {
+  count: Int!
+  items: [InvDepreciation]!
+}
+
+type InvEquipment {
+  chassisNumber: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  inventoryNumber: String
+  motorSerial: String
+  serialNumber: String
+  sigla: String
+  uaNumber: String
+}
+
+type InvEquipmentPage {
+  count: Int!
+  items: [InvEquipment]!
+}
+
+type InvOperatorAssignment {
+  data: JSON
+  entityCode: String
+  fromDate: DateTime
+  id: ID!
+  laborFile: String
+  operatorName: String
+  toDate: DateTime
+}
+
+type InvOperatorAssignmentPage {
+  count: Int!
+  items: [InvOperatorAssignment]!
+}
+
+type InvTechnicalSheet {
+  baseParameters: JSON
+  data: JSON
+  entityCode: String
+  id: ID!
+  motorBrand: String
+  motorModel: String
+  motorPower: Float
+  motorSerial: String
+  sigla: String
+}
+
+type InvTechnicalSheetPage {
+  count: Int!
+  items: [InvTechnicalSheet]!
+}
+
+type InvTransfer {
+  data: JSON
+  entityCode: String
+  fromCompany: String
+  fromUeb: String
+  id: ID!
+  sigla: String
+  toCompany: String
+  toUeb: String
+  transferType: String
+}
+
+type InvTransferPage {
+  count: Int!
+  items: [InvTransfer]!
+}
+
+type InvWeeklyParalysis {
+  activePark: Float
+  data: JSON
+  entityCode: String
+  id: ID!
+  paralyzedInventory: Float
+  totalInventory: Float
+  typeCode: String
+  weekNumber: Float
+  year: String
+}
+
+type InvWeeklyParalysisPage {
+  count: Int!
+  items: [InvWeeklyParalysis]!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
+
+type LaborCostRule {
+  code: String
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  value: Float
+}
+
+type LaborCostRulePage {
+  count: Int!
+  items: [LaborCostRule]!
+}
+
+type LegalPerson {
+  address: String
+  id: ID!
+  initials: String
+  municipality: Municipality
+  name: String
+  nitCode: String
+  parentId: String
+  registry: LegalPersonRegistry
+  registryCode: String
+  structure: StructureLink
+  titular: String
+}
+
+type LegalPersonPage {
+  count: Int!
+  items: [LegalPerson]!
+}
+
+type LegalPersonRegistry {
+  id: ID!
+  name: String
+  nitCode: String
+  observation: String
+  reeupCode: String
+  registryType: String
+}
+
+type LegalPersonRegistryPage {
+  count: Int!
+  items: [LegalPersonRegistry]!
+}
+
+type LegalPersonWithEquipmentCount {
+  equipmentCount: Float
+  id: ID
+  name: String
+  parentName: String
+}
+
+input LoginInput {
+  password: String!
+  username: String!
+}
+
+type LoginResult {
+  token: String!
+  user: User
+}
+
+type MachineryType {
+  id: ID!
+  name: String
+}
+
+type MachineryTypePage {
+  count: Int!
+  items: [MachineryType]!
+}
+
+input ManualOverrideInput {
+  partidaNumero: Float!
+  valorDato1: Float
+  valorDato2: Float
+}
+
+type MinioFileOutput {
+  document: String
+}
+
+type Model {
+  brand: Brand
+  code: String
+  id: ID!
+  name: String
+}
+
+type Model126254 {
+  description: String
+  id: ID!
+  item: String
+  uom: Uom
+}
+
+type Model126254Page {
+  count: Int!
+  items: [Model126254]!
+}
+
+type ModelPage {
+  count: Int!
+  items: [Model]!
+}
+
+type Mtp1 {
+  approvedBy: String
+  approvedDate: DateTime
+  createdAt: DateTime
+  estimatedCurrentYear: JSON
+  estimatedPlanYear: JSON
+  firstSemesterCurrent: JSON
+  id: ID!
+  pendingRGs: JSON
+  planYear: String
+  plannedServices: JSON
+  previousTwoYears: JSON
+  sigla: String
+  status: StatusEnum
+  updatedAt: DateTime
+}
+
+type Mtp1Page {
+  count: Int!
+  items: [Mtp1]!
+}
+
+type Mtp5 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp5Page {
+  count: Int!
+  items: [Mtp5]!
+}
+
+type Mtp6 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp6Page {
+  count: Int!
+  items: [Mtp6]!
+}
+
+type Mtp8 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp8Page {
+  count: Int!
+  items: [Mtp8]!
+}
+
+type Mtp9 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp9Page {
+  count: Int!
+  items: [Mtp9]!
+}
+
+type Mtp10 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp10Page {
+  count: Int!
+  items: [Mtp10]!
+}
+
+type Mtp11 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp11Page {
+  count: Int!
+  items: [Mtp11]!
+}
+
+type Mtp12 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp12Page {
+  count: Int!
+  items: [Mtp12]!
+}
+
+type Mtp13 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp13Page {
+  count: Int!
+  items: [Mtp13]!
+}
+
+type Mtp42 {
+  data: JSON
+  id: ID!
+}
+
+type Mtp42Page {
+  count: Int!
+  items: [Mtp42]!
+}
+
+type Municipality {
+  id: ID!
+  name: String
+  province: Province
+}
+
+type MunicipalityPage {
+  count: Int!
+  items: [Municipality]!
+}
+
+type Mutation {
+  addInsumoPrice(input: CreateInsumoPriceInput!): InsumoPrice!
+  approveRequestForTechnicalDowngrades(requestForTechnicalDowngrades: ApproveTechnicalDowngradesInput!): Boolean!
+  approveTransfersRequestForTransfersDowngrades(requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!): Boolean!
+  calculateHourlyRate(input: HourlyRateCalculationInput!): HourlyRateCalculationResult!
+  createAnalysisC35(input: CreateAnalysisC35Input!): AnalysisC35!
+  createAnalysisC37(input: CreateAnalysisC37Input!): AnalysisC37!
+  createAnalysisC38_1(input: CreateAnalysisC38OneInput!): AnalysisC38One!
+  createAnalysisC38_2(input: CreateAnalysisC38TwoInput!): AnalysisC38Two!
+  createAuditLog(createAuditLog: CreateAuditLogInput!): AuditLog!
+  createBalanceC39(input: CreateBalanceC39Input!): BalanceC39!
+  createBalanceModel1(input: CreateBalanceModel1Input!): BalanceModel1!
+  createBalanceModel2(input: CreateBalanceModel2Input!): BalanceModel2!
+  createBalanceValidation(input: CreateBalanceValidationInput!): BalanceValidation!
+  createBrand(createBrand: CreateBrandInput!): Brand!
+  createCapitalCostRule(createCapitalCostRule: CreateCapitalCostRuleInput!): CapitalCostRule!
+  createCoefficient(createCoefficient: CreateCoefficientInput!): Coefficient!
+  createCountry(createCountry: CreateCountryInput!): Country!
+  createCurrentSituation(createCurrentSituation: CreateCurrentSituationInput!): CurrentSituation!
+  createDepreciation(createDepreciation: CreateDepreciationInput!): Boolean!
+  createDepreciationRule(createDepreciationRule: CreateDepreciationRuleInput!): DepreciationRule!
+  createDigitalExpediente(createDigitalExpediente: CreateDigitalExpedienteInput!): DigitalExpediente!
+  createDowngradeComponent(createDowngradeComponent: CreateDowngradeComponentInput!): DowngradeComponent!
+  createDowngradeComponentState(createDowngradeComponentState: CreateDowngradeComponentStateInput!): DowngradeComponentState!
+  createEngineType(createEngineType: CreateEngineTypeInput!): EngineType!
+  createEquipment(createEquipment: CreateEquipmentInput!, equipmentBattery: [CreateEquipmentBatteryInput], equipmentEngine: [CreateEquipmentEngineInput], equipmentWheel: [CreateEquipmentWheelInput]): Equipment!
+  createEquipmentClassifier(input: CreateEquipmentClassifierInput!): EquipmentClassifier!
+  createEquipmentGroup(createEquipmentGroup: CreateEquipmentGroupInput!): EquipmentGroup!
+  createEquipmentHourlyCostProfile(createEquipmentHourlyCostProfile: CreateEquipmentHourlyCostProfileInput!): EquipmentHourlyCostProfile!
+  createEquipmentStandard(createEquipmentStandardInput: CreateEquipmentStandardInput!): Boolean!
+  createEquipmentType(createEquipmentType: CreateEquipmentTypeInput!): EquipmentType!
+  createFavorite(createFavoriteInput: CreateReportFavoriteInput!): ReportFavorite!
+  createForm126_204(input: CreateForm126204Input!): Form126204!
+  createForm126_241(input: CreateForm126241Input!): Form126241!
+  createForm126_254(input: CreateForm126254Input!): Form126254!
+  createFuel(createFuel: CreateFuelInput!): Fuel!
+  createFuelConsumption(createFuelConsumption: CreateFuelConsumptionInput!): FuelConsumption!
+  createFuelCostRule(createFuelCostRule: CreateFuelCostRuleInput!): FuelCostRule!
+  createFuelType(createFuelType: CreateFuelTypeInput!): FuelType!
+  createGrease(createGrease: CreateGreaseInput!): Grease!
+  createGreaseConsumption(createGreaseConsumption: CreateGreaseConsumptionInput!): GreaseConsumption!
+  createGreaseCostRule(createGreaseCostRule: CreateGreaseCostRuleInput!): GreaseCostRule!
+  createGreaseType(createGreaseType: CreateGreaseTypeInput!): GreaseType!
+  createHistoricalSeries(input: CreateHistoricalSeriesInput!): HistoricalSeries!
+  createIndicatorDashboard(input: CreateIndicatorDashboardInput!): IndicatorDashboard!
+  createInsumosFromNomenclators(input: CreateInsumosBatchInput!): [Insumo]
+  createInsuranceRate(createInsuranceRate: CreateInsuranceRateInput!): InsuranceRate!
+  createInvComponent(input: CreateInvComponentInput!): InvComponent!
+  createInvDecommissioningDocument(input: CreateInvDecommissioningDocumentInput!): InvDecommissioningDocument!
+  createInvDecommissioningRequest(input: CreateInvDecommissioningRequestInput!): InvDecommissioningRequest!
+  createInvDecommissioningTransferRequest(input: CreateInvDecommissioningTransferRequestInput!): InvDecommissioningTransferRequest!
+  createInvDepreciation(input: CreateInvDepreciationInput!): InvDepreciation!
+  createInvEquipment(input: CreateInvEquipmentInput!): InvEquipment!
+  createInvOperatorAssignment(input: CreateInvOperatorAssignmentInput!): InvOperatorAssignment!
+  createInvTechnicalSheet(input: CreateInvTechnicalSheetInput!): InvTechnicalSheet!
+  createInvTransfer(input: CreateInvTransferInput!): InvTransfer!
+  createInvWeeklyParalysis(input: CreateInvWeeklyParalysisInput!): InvWeeklyParalysis!
+  createLaborCostRule(createLaborCostRule: CreateLaborCostRuleInput!): LaborCostRule!
+  createLegalPerson(input: CreateLegalPersonInput!): LegalPerson!
+  createLegalPersonRegistry(createLegalPersonRegistry: CreateLegalPersonRegistryInput!): LegalPersonRegistry!
+  createMachineryType(createMachineryType: CreateMachineryTypeInput!): MachineryType!
+  createModel(createModel: CreateModelInput!): Model!
+  createModel126254(createModel126254: CreateModel126254Input!): Model126254!
+  createMtp1(input: CreateMtp1Input!): Mtp1!
+  createMtp5(input: CreateMtp5Input!): Mtp5!
+  createMtp6(input: CreateMtp6Input!): Mtp6!
+  createMtp8(input: CreateMtp8Input!): Mtp8!
+  createMtp9(input: CreateMtp9Input!): Mtp9!
+  createMtp10(input: CreateMtp10Input!): Mtp10!
+  createMtp11(input: CreateMtp11Input!): Mtp11!
+  createMtp12(input: CreateMtp12Input!): Mtp12!
+  createMtp13(input: CreateMtp13Input!): Mtp13!
+  createMtp42(input: CreateMtp42Input!): Mtp42!
+  createMunicipality(createMunicipality: CreateMunicipalityInput!): Municipality!
+  createNotification(createNotification: CreateNotificationInput!): Notification!
+  createNt1(input: CreateNt1Input!): Nt1!
+  createNt2(input: CreateNt2Input!): Nt2!
+  createNt3(input: CreateNt3Input!): Nt3!
+  createNt4(input: CreateNt4Input!): Nt4!
+  createOil(createOil: CreateOilInput!): Oil!
+  createOilConsumptionRange(input: CreateOilConsumptionRangeInput!): OilConsumptionRange!
+  createOilCostRule(createOilCostRule: CreateOilCostRuleInput!): OilCostRule!
+  createOilType(createOilType: CreateOilTypeInput!): OilType!
+  createOperation(createOperation: CreateOperationInput, createOperationInput: CreateOperationInput): Operation!
+  createPersonPosition(createPersonPosition: CreatePersonPositionInput!): PersonPosition!
+  createPriceParameter(createPriceParameter: CreatePriceParameterInput!): PriceParameter!
+  createProductionC33(input: CreateProductionC33Input!): ProductionC33!
+  createProfitRule(createProfitRule: CreateProfitRuleInput!): ProfitRule!
+  createProvince(createProvince: CreateProvinceInput!): Province!
+  createRepairCoeff(createRepairCoeff: CreateRepairCoeffInput!): RepairCoeff!
+  createRepairRule(createRepairRule: CreateRepairRuleInput!): RepairRule!
+  createReportConfig(createReportConfig: CreateReportConfigInput!): ReportConfig!
+  createRequestForTechnicalDowngrade(createRequestForTechnicalDowngradeInput: CreateTechnicalDowngradeInput!): TechnicalDowngradeRequest!
+  createRequestForTransferDowngrade(createRequestForTransferDowngradeInput: CreateTransferDowngradeInput!): TransferDowngradeRequest!
+  createSalaryGroup(createSalaryGroup: CreateSalaryGroupInput!): SalaryGroup!
+  createSalaryScale(createSalaryScale: CreateSalaryScaleInput!): SalaryScale!
+  createSocialChargeRule(createSocialChargeRule: CreateSocialChargeRuleInput!): SocialChargeRule!
+  createStructure(createStructure: CreateStructureInput!): Structure!
+  createT4(input: CreateT4Input!): T4!
+  createTariff(input: CreateTariffInput!): Tariff!
+  createTaxRule(createTaxRule: CreateTaxRuleInput!): TaxRule!
+  createTaxType(createTaxType: CreateTaxTypeInput!): TaxType!
+  createTechnicalState(createTechnicalState: CreateTechnicalStateInput!): TechnicalState!
+  createTireBattery(input: CreateTireBatteryInput!): TireBattery!
+  createUom(input: CreateUomInput!): Uom!
+  createUserRole(createUserRole: CreateUserRoleInput!): UserRole!
+  createUtilizationC34(input: CreateUtilizationC34Input!): UtilizationC34!
+  createWFSTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): CreateWfsTransitionResult!
+  createWorkOrderC32A(input: CreateWorkOrderC32AInput!): WorkOrderC32A!
+  createWorkflowStatus(createWorkflowStatusInput: CreateWorkflowStatusInput!): Boolean!
+  createWorkflowStatusTransition(createWorkflowStatusTransitionInput: CreateWorkflowStatusTransitionInput!): WorkflowStatusTransition
+  deleteAnalysisC35(id: [ID!]!): Boolean!
+  deleteAnalysisC37(id: [ID!]!): Boolean!
+  deleteAnalysisC38_1(id: [ID!]!): Boolean!
+  deleteAnalysisC38_2(id: [ID!]!): Boolean!
+  deleteAuditLog(id: [ID!]): Boolean!
+  deleteBalanceC39(id: [ID!]!): Boolean!
+  deleteBalanceModel1(id: [ID!]!): Boolean!
+  deleteBalanceModel2(id: [ID!]!): Boolean!
+  deleteBalanceValidation(id: [ID!]!): Boolean!
+  deleteCountry(id: [ID!]): Boolean!
+  deleteDigitalExpediente(id: [ID!]): Boolean!
+  deleteForm126_204(id: [ID!]!): Boolean!
+  deleteForm126_241(id: [ID!]!): Boolean!
+  deleteForm126_254(id: [ID!]!): Boolean!
+  deleteFuelConsumption(id: [ID!]): Boolean!
+  deleteHistoricalSeries(id: [ID!]!): Boolean!
+  deleteIndicatorDashboard(id: [ID!]!): Boolean!
+  deleteInvComponent(id: [ID!]!): Boolean!
+  deleteInvDecommissioningDocument(id: [ID!]!): Boolean!
+  deleteInvDecommissioningRequest(id: [ID!]!): Boolean!
+  deleteInvDecommissioningTransferRequest(id: [ID!]!): Boolean!
+  deleteInvDepreciation(id: [ID!]!): Boolean!
+  deleteInvEquipment(id: [ID!]!): Boolean!
+  deleteInvOperatorAssignment(id: [ID!]!): Boolean!
+  deleteInvTechnicalSheet(id: [ID!]!): Boolean!
+  deleteInvTransfer(id: [ID!]!): Boolean!
+  deleteInvWeeklyParalysis(id: [ID!]!): Boolean!
+  deleteLegalPerson(ids: [ID!]): Boolean!
+  deleteLegalPersonRegistry(id: [ID!]): Boolean!
+  deleteMtp1(id: [ID!]!): Boolean!
+  deleteMtp5(id: [ID!]!): Boolean!
+  deleteMtp6(id: [ID!]!): Boolean!
+  deleteMtp8(id: [ID!]!): Boolean!
+  deleteMtp9(id: [ID!]!): Boolean!
+  deleteMtp10(id: [ID!]!): Boolean!
+  deleteMtp11(id: [ID!]!): Boolean!
+  deleteMtp12(id: [ID!]!): Boolean!
+  deleteMtp13(id: [ID!]!): Boolean!
+  deleteMtp42(id: [ID!]!): Boolean!
+  deleteMunicipality(id: [ID!]): Boolean!
+  deleteNotification(id: [ID!]): Boolean!
+  deleteNt1(id: [ID!]!): Boolean!
+  deleteNt2(id: [ID!]!): Boolean!
+  deleteNt3(id: [ID!]!): Boolean!
+  deleteNt4(id: [ID!]!): Boolean!
+  deleteOperation(id: [ID!]): Boolean!
+  deleteProductionC33(id: [ID!]!): Boolean!
+  deleteProvince(id: [ID!]): Boolean!
+  deleteReportConfig(id: [ID!]): Boolean!
+  deleteStructure(ids: [ID!]): Boolean!
+  deleteT4(id: [ID!]!): Boolean!
+  deleteTariff(id: [ID!]!): Boolean!
+  deleteTireBattery(id: [ID!]!): Boolean!
+  deleteUom(ids: [ID!]): Boolean!
+  deleteUserRole(id: [ID!]): Boolean!
+  deleteUtilizationC34(id: [ID!]!): Boolean!
+  deleteWorkOrderC32A(id: [ID!]!): Boolean!
+  deleteWorkflowStatusTransitions(ids: [ID!]): Boolean!
+  denyRequestForTechnicalDowngrades(requestForTechnicalDowngrades: DenyTechnicalDowngradesInput!): Boolean!
+  denyRequestForTransferDowngrades(requestForTransfersDowngrades: DenyRequestForTransfersDowngradesInput!): Boolean!
+  generateReport(input: ReportInput!): ReportOutput!
+  login(input: LoginInput!): LoginResult
+  registerUser(input: RegisterInput!): User!
+  removeBrand(ids: [ID!]): Boolean!
+  removeCapitalCostRule(ids: [ID!]): Boolean!
+  removeCoefficient(ids: [ID!]): Boolean!
+  removeCurrentSituation(ids: [ID!]): Boolean!
+  removeDepreciationRule(ids: [ID!]): Boolean!
+  removeDowngradeComponent(ids: [ID!]): Boolean!
+  removeDowngradeComponentState(ids: [ID!]): Boolean!
+  removeEngineType(ids: [ID!]): Boolean!
+  removeEquipment(ids: [ID!]): Boolean!
+  removeEquipmentClassifier(ids: [ID!]): Boolean!
+  removeEquipmentGroup(ids: [ID!]): Boolean!
+  removeEquipmentHourlyCostProfile(ids: [ID!]): Boolean!
+  removeEquipmentStandard(ids: [ID!]): Boolean!
+  removeEquipmentType(ids: [ID!]): Boolean!
+  removeFavorite(id: ID!): Boolean!
+  removeFuel(ids: [ID!]): Boolean!
+  removeFuelConsumption(ids: [ID!]): Boolean!
+  removeFuelCostRule(ids: [ID!]): Boolean!
+  removeFuelType(ids: [ID!]): Boolean!
+  removeGrease(ids: [ID!]): Boolean!
+  removeGreaseConsumption(ids: [ID!]): Boolean!
+  removeGreaseCostRule(ids: [ID!]): Boolean!
+  removeGreaseType(ids: [ID!]): Boolean!
+  removeInsumo(ids: [ID!]): Boolean!
+  removeInsumoPrice(id: ID!): Boolean!
+  removeInsuranceRate(ids: [ID!]): Boolean!
+  removeLaborCostRule(ids: [ID!]): Boolean!
+  removeMachineryType(ids: [ID!]): Boolean!
+  removeModel(ids: [ID!]): Boolean!
+  removeModel126254(ids: [ID!]): Boolean!
+  removeOil(ids: [ID!]): Boolean!
+  removeOilConsumptionRange(id: ID!): Boolean!
+  removeOilCostRule(ids: [ID!]): Boolean!
+  removeOilType(ids: [ID!]): Boolean!
+  removeOperation(ids: [ID!]): Boolean!
+  removePersonPosition(ids: [ID!], legalPersonId: ID): Boolean!
+  removePriceParameter(ids: [ID!]): Boolean!
+  removeProfitRule(ids: [ID!]): Boolean!
+  removeRepairCoeff(ids: [ID!]): Boolean!
+  removeRepairRule(ids: [ID!]): Boolean!
+  removeRequestsForTechnicalDowngrades(ids: [ID!]): Boolean!
+  removeRequestsForTransfersDowngrades(ids: [ID!]): Boolean!
+  removeSalaryGroup(ids: [ID!]): Boolean!
+  removeSalaryScale(ids: [ID!]): Boolean!
+  removeSocialChargeRule(ids: [ID!]): Boolean!
+  removeTaxRule(ids: [ID!]): Boolean!
+  removeTaxType(ids: [ID!]): Boolean!
+  removeTechnicalState(ids: [ID!]): Boolean!
+  removeWorkflowStatus(ids: [ID!]): Boolean!
+  updateAnalysisC35(input: UpdateAnalysisC35Input!): AnalysisC35!
+  updateAnalysisC37(input: UpdateAnalysisC37Input!): AnalysisC37!
+  updateAnalysisC38_1(input: UpdateAnalysisC38OneInput!): AnalysisC38One!
+  updateAnalysisC38_2(input: UpdateAnalysisC38TwoInput!): AnalysisC38Two!
+  updateAuditLog(updateAuditLog: UpdateAuditLogInput!): AuditLog!
+  updateBalanceC39(input: UpdateBalanceC39Input!): BalanceC39!
+  updateBalanceModel1(input: UpdateBalanceModel1Input!): BalanceModel1!
+  updateBalanceModel2(input: UpdateBalanceModel2Input!): BalanceModel2!
+  updateBalanceValidation(input: UpdateBalanceValidationInput!): BalanceValidation!
+  updateBrand(updateBrand: UpdateBrandInput!): Brand!
+  updateCapitalCostRule(updateCapitalCostRule: UpdateCapitalCostRuleInput!): CapitalCostRule!
+  updateCoefficient(updateCoefficient: UpdateCoefficientInput!): Coefficient!
+  updateCountry(updateCountry: UpdateCountryInput!): Country!
+  updateCurrentSituation(updateCurrentSituation: UpdateCurrentSituationInput!): CurrentSituation!
+  updateDepreciation(updateDepreciation: UpdateDepreciationInput!): Boolean!
+  updateDepreciationRule(updateDepreciationRule: UpdateDepreciationRuleInput!): DepreciationRule!
+  updateDigitalExpediente(updateDigitalExpediente: UpdateDigitalExpedienteInput!): DigitalExpediente!
+  updateDowngradeComponent(updateDowngradeComponent: UpdateDowngradeComponentInput!): DowngradeComponent!
+  updateDowngradeComponentState(updateDowngradeComponentState: UpdateDowngradeComponentStateInput!): DowngradeComponentState!
+  updateEngineType(updateEngineType: UpdateEngineTypeInput!): EngineType!
+  updateEquipment(equipmentBattery: [CreateEquipmentBatteryInput], equipmentEngine: [CreateEquipmentEngineInput], equipmentWheel: [CreateEquipmentWheelInput], updateEquipment: UpdateEquipmentInput!): Equipment!
+  updateEquipmentClassifier(input: UpdateEquipmentClassifierInput!): EquipmentClassifier!
+  updateEquipmentGroup(updateEquipmentGroup: UpdateEquipmentGroupInput!): EquipmentGroup!
+  updateEquipmentHourlyCostProfile(updateEquipmentHourlyCostProfile: UpdateEquipmentHourlyCostProfileInput!): EquipmentHourlyCostProfile!
+  updateEquipmentStandard(updateEquipmentStandardInput: UpdateEquipmentStandardInput!): Boolean!
+  updateEquipmentType(updateEquipmentType: UpdateEquipmentTypeInput!): EquipmentType!
+  updateFavorite(updateFavoriteInput: UpdateReportFavoriteInput!): ReportFavorite!
+  updateForm126_204(input: UpdateForm126204Input!): Form126204!
+  updateForm126_241(input: UpdateForm126241Input!): Form126241!
+  updateForm126_254(input: UpdateForm126254Input!): Form126254!
+  updateFuel(updateFuel: UpdateFuelInput!): Fuel!
+  updateFuelConsumption(updateFuelConsumption: UpdateFuelConsumptionInput!): FuelConsumption!
+  updateFuelCostRule(updateFuelCostRule: UpdateFuelCostRuleInput!): FuelCostRule!
+  updateFuelType(updateFuelType: UpdateFuelTypeInput!): FuelType!
+  updateGrease(updateGrease: UpdateGreaseInput!): Grease!
+  updateGreaseConsumption(updateGreaseConsumption: UpdateGreaseConsumptionInput!): GreaseConsumption!
+  updateGreaseCostRule(updateGreaseCostRule: UpdateGreaseCostRuleInput!): GreaseCostRule!
+  updateGreaseType(updateGreaseType: UpdateGreaseTypeInput!): GreaseType!
+  updateHistoricalSeries(input: UpdateHistoricalSeriesInput!): HistoricalSeries!
+  updateIndicatorDashboard(input: UpdateIndicatorDashboardInput!): IndicatorDashboard!
+  updateInsumo(updateInsumo: UpdateInsumoInput!): Insumo
+  updateInsuranceRate(updateInsuranceRate: UpdateInsuranceRateInput!): InsuranceRate!
+  updateInvComponent(input: UpdateInvComponentInput!): InvComponent!
+  updateInvDecommissioningDocument(input: UpdateInvDecommissioningDocumentInput!): InvDecommissioningDocument!
+  updateInvDecommissioningRequest(input: UpdateInvDecommissioningRequestInput!): InvDecommissioningRequest!
+  updateInvDecommissioningTransferRequest(input: UpdateInvDecommissioningTransferRequestInput!): InvDecommissioningTransferRequest!
+  updateInvDepreciation(input: UpdateInvDepreciationInput!): InvDepreciation!
+  updateInvEquipment(input: UpdateInvEquipmentInput!): InvEquipment!
+  updateInvOperatorAssignment(input: UpdateInvOperatorAssignmentInput!): InvOperatorAssignment!
+  updateInvTechnicalSheet(input: UpdateInvTechnicalSheetInput!): InvTechnicalSheet!
+  updateInvTransfer(input: UpdateInvTransferInput!): InvTransfer!
+  updateInvWeeklyParalysis(input: UpdateInvWeeklyParalysisInput!): InvWeeklyParalysis!
+  updateLaborCostRule(updateLaborCostRule: UpdateLaborCostRuleInput!): LaborCostRule!
+  updateLegalPerson(input: UpdateLegalPersonInput!): LegalPerson!
+  updateLegalPersonRegistry(updateLegalPersonRegistry: UpdateLegalPersonRegistryInput!): LegalPersonRegistry!
+  updateMachineryType(updateMachineryType: UpdateMachineryTypeInput!): MachineryType!
+  updateModel(updateModel: UpdateModelInput!): Model!
+  updateModel126254(updateModel126254: UpdateModel126254Input!): Model126254!
+  updateMtp1(input: UpdateMtp1Input!): Mtp1!
+  updateMtp5(input: UpdateMtp5Input!): Mtp5!
+  updateMtp6(input: UpdateMtp6Input!): Mtp6!
+  updateMtp8(input: UpdateMtp8Input!): Mtp8!
+  updateMtp9(input: UpdateMtp9Input!): Mtp9!
+  updateMtp10(input: UpdateMtp10Input!): Mtp10!
+  updateMtp11(input: UpdateMtp11Input!): Mtp11!
+  updateMtp12(input: UpdateMtp12Input!): Mtp12!
+  updateMtp13(input: UpdateMtp13Input!): Mtp13!
+  updateMtp42(input: UpdateMtp42Input!): Mtp42!
+  updateMunicipality(updateMunicipality: UpdateMunicipalityInput!): Municipality!
+  updateNotification(updateNotification: UpdateNotificationInput!): Notification!
+  updateNt1(input: UpdateNt1Input!): Nt1!
+  updateNt2(input: UpdateNt2Input!): Nt2!
+  updateNt3(input: UpdateNt3Input!): Nt3!
+  updateNt4(input: UpdateNt4Input!): Nt4!
+  updateOil(updateOil: UpdateOilInput!): Oil!
+  updateOilConsumptionRange(input: UpdateOilConsumptionRangeInput!): OilConsumptionRange!
+  updateOilCostRule(updateOilCostRule: UpdateOilCostRuleInput!): OilCostRule!
+  updateOilType(updateOilType: UpdateOilTypeInput!): OilType!
+  updateOperation(updateOperation: UpdateOperationInput, updateOperationInput: UpdateOperationInput): Operation!
+  updatePersonPosition(updatePersonPosition: UpdatePersonPositionInput!): PersonPosition!
+  updatePriceParameter(updatePriceParameter: UpdatePriceParameterInput!): PriceParameter!
+  updateProductionC33(input: UpdateProductionC33Input!): ProductionC33!
+  updateProfitRule(updateProfitRule: UpdateProfitRuleInput!): ProfitRule!
+  updateProvince(updateProvince: UpdateProvinceInput!): Province!
+  updateRepairCoeff(updateRepairCoeff: UpdateRepairCoeffInput!): RepairCoeff!
+  updateRepairRule(updateRepairRule: UpdateRepairRuleInput!): RepairRule!
+  updateReportConfig(updateReportConfig: UpdateReportConfigInput!): ReportConfig!
+  updateRequestForTransferDowngrade(downgradeRequestId: String!, equipmentID: String!): Equipment
+  updateRequestTechnicalDowngrade(downgradeRequestId: String!, equipmentID: String!): Equipment
+  updateSalaryGroup(updateSalaryGroup: UpdateSalaryGroupInput!): SalaryGroup!
+  updateSalaryScale(updateSalaryScale: UpdateSalaryScaleInput!): SalaryScale!
+  updateSocialChargeRule(updateSocialChargeRule: UpdateSocialChargeRuleInput!): SocialChargeRule!
+  updateStructure(updateStructure: UpdateStructureInput!): Structure!
+  updateT4(input: UpdateT4Input!): T4!
+  updateTariff(input: UpdateTariffInput!): Tariff!
+  updateTaxRule(updateTaxRule: UpdateTaxRuleInput!): TaxRule!
+  updateTaxType(updateTaxType: UpdateTaxTypeInput!): TaxType!
+  updateTechnicalState(updateTechnicalState: UpdateTechnicalStateInput!): TechnicalState!
+  updateTireBattery(input: UpdateTireBatteryInput!): TireBattery!
+  updateUom(input: UpdateUomInput!): Uom!
+  updateUserRole(updateUserRole: UpdateUserRoleInput!): UserRole!
+  updateUtilizationC34(input: UpdateUtilizationC34Input!): UtilizationC34!
+  updateWorkOrderC32A(input: UpdateWorkOrderC32AInput!): WorkOrderC32A!
+  updateWorkflowStatus(updateWorkflowStatusInput: UpdateWorkflowStatusInput!): Boolean!
+  updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): WorkflowStatusTransition
+  uploadFile(bucket: String, uploadFile: Upload!): StorageFileOutput
+  uploadMultipleFile(bucket: String, uploadFile: [Upload!]!): StorageFileOutput
+}
+
+type NomencladorConsumo {
+  consumoHora: Float
+  equipmentType: String
+  id: ID
+  nombre: String
+  precioUnitario: Float
+  ranges: [NomencladorRange]
+  tipo: String
+  unidadMedida: String
+}
+
+type NomencladorRange {
+  consumptionPerHour: Float
+  maxPower: Float
+  minPower: Float
+  pricePerUnit: Float
+  uom: String
+}
+
+type NomencladorRef {
+  consumoHora: Float
+  id: ID
+  nombre: String
+  precioUnitario: Float
+  tipo: String
+  unidadMedida: String
+}
+
+type Notification {
+  id: ID!
+  message: String
+  read: Boolean
+  title: String
+  type: String
+  userId: String
+}
+
+type NotificationPage {
+  count: Int!
+  items: [Notification]!
+}
+
+type Nt1 {
+  data: JSON
+  id: ID!
+}
+
+type Nt1Page {
+  count: Int!
+  items: [Nt1]!
+}
+
+type Nt2 {
+  data: JSON
+  id: ID!
+}
+
+type Nt2Page {
+  count: Int!
+  items: [Nt2]!
+}
+
+type Nt3 {
+  data: JSON
+  id: ID!
+}
+
+type Nt3Page {
+  count: Int!
+  items: [Nt3]!
+}
+
+type Nt4 {
+  data: JSON
+  id: ID!
+}
+
+type Nt4Page {
+  count: Int!
+  items: [Nt4]!
+}
+
+type Oil {
+  applicationType: String
+  description: String
+  id: ID!
+  manufacturer: String
+  name: String
+  oilType: OilType
+  partNumber: String
+  viscosityGrade: String
+}
+
+type OilConsumptionRange {
+  consumptionValue: Float
+  id: ID!
+  oilConsumptionTable: OilConsumptionTable
+  powerInferior: Float
+  powerSuperior: Float
+}
+
+type OilConsumptionTable {
+  id: ID!
+  ranges: [OilConsumptionRange]!
+  type: ConsumptionTableType
+}
+
+type OilCostRule {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+type OilCostRulePage {
+  count: Int!
+  items: [OilCostRule]!
+}
+
+type OilPage {
+  count: Int!
+  items: [Oil]!
+}
+
+type OilType {
+  description: String
+  id: ID!
+  name: String
+}
+
+type OilTypePage {
+  count: Int!
+  items: [OilType]!
+}
+
+type Operation {
+  code: String
+  description: String
+  id: ID!
+  name: String
+  uom: Uom
+}
+
+type OperationPage {
+  count: Int!
+  items: [Operation]!
+}
+
+type PageMetaStructure {
+  totalItems: Float!
+  totalPages: Float!
+}
+
+input PaginateDTO {
+  datasetId: Int
+  distinctOn: [String!]
+  filterOperation: FilterOperation
+  orSearchFields: [SearchFilter!]
+  reports: Boolean
+  searchFields: [SearchFilter!]
+  select: [Select!]
+  skip: Int
+  sortField: Sorting
+  take: Int
+}
+
+type PartidaCalculationResult {
+  editable: Boolean!
+  formula: String!
+  grupo: Float
+  importeHora: Float!
+  nombre: String!
+  nomencladorRef: NomencladorRef
+  numero: Float!
+  origen: String
+  valorDato1: Float
+  valorDato2: Float
+}
+
+enum PartidaOrigen {
+  AUTO
+  CALC
+  MANUAL
+  MIX
+}
+
+type PersonPosition {
+  email: String
+  id: ID!
+  legalPerson: LegalPerson
+  name: String
+  phone: String
+  position: String
+  visible: Boolean
+}
+
+type PersonPositionPage {
+  count: Int!
+  items: [PersonPosition]!
+}
+
+type PersonRefOutput {
+  id: ID
+  name: String
+  position: String
+}
+
+type PriceParameter {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  name: String
+  source: String
+  unit: String
+  value: Float
+}
+
+type PriceParameterPage {
+  count: Int!
+  items: [PriceParameter]!
+}
+
+type ProductionC33 {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type ProductionC33Page {
+  count: Int!
+  items: [ProductionC33]!
+}
+
+type ProfitRule {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  profitMarginPercentage: Float
+}
+
+type ProfitRulePage {
+  count: Int!
+  items: [ProfitRule]!
+}
+
+type Province {
+  country: Country
+  id: ID!
+  name: String
+}
+
+type ProvincePage {
+  count: Int!
+  items: [Province]!
+}
+
+type Query {
+  analysisC35Records(paginationDto: PaginateDTO): AnalysisC35Page!
+  analysisC37Records(paginationDto: PaginateDTO): AnalysisC37Page!
+  analysisC38_1Records(paginationDto: PaginateDTO): AnalysisC38OnePage!
+  analysisC38_2Records(paginationDto: PaginateDTO): AnalysisC38TwoPage!
+  auditLogs(paginationDto: PaginateDTO): AuditLogPage!
+  balanceC3901(paginationDto: PaginateDTO): BalanceC39Page!
+  balanceModel1Records(paginationDto: PaginateDTO): BalanceModel1Page!
+  balanceModel2Records(paginationDto: PaginateDTO): BalanceModel2Page!
+  balanceValidations(paginationDto: PaginateDTO): BalanceValidationPage!
+  checkDirectChildNacionById(id: String!): Boolean!
+  digitalExpedientes(paginationDto: PaginateDTO): DigitalExpedientePage!
+  existsEquipmentStandardByCode(code: String!, excludedId: String): Boolean!
+  findAllByBrandId(brandId: String, paginationDto: PaginateDTO): ModelPage!
+  findAllEquipmentStandardPagination(paginationDto: PaginateDTO): EquipmentStandardPage!
+  findAllEquipmentsByLegalPerson(includeChilds: Boolean, legalPersonIds: [String!], paginationDto: PaginateDTO): EquipmentList!
+  findAllExceptNation(paginationDto: PaginateDTO): LegalPersonPage!
+  findAllFavoriteDto(paginationDto: PaginateDTO): ReportFavoritePage!
+  findAllPaginateLPBranchRequestsTransferTechnicalDowngrades(id: String!, paginationDto: PaginateDTO, requestType: String): TransferDowngradePage!
+  findAllPaginatedTechLowTypes(paginationDto: PaginateDTO): TechLowTypePage!
+  findAllPaginatedWorkflowStatus(paginationDto: PaginateDTO): WorkflowStatusPage!
+  findAllPaginatedWorkflowStatusTransitions(paginationDto: PaginateDTO): WorkflowStatusTransitionPage!
+  findAllPaginationLegalPerson(paginationDto: PaginateDTO): LegalPersonPage!
+  findAllPaginationStructure(page: IPaginateDTO): StructurePaginated!
+  findAllPersonPositionPaginationWithDescendants(legalPersonId: String, paginationDto: PaginateDTO): PersonPositionPage!
+  findAllStructures(paginationDto: PaginateDTO): LegalPersonPage!
+  findAllTechLowType: [TechLowType]
+  findAllTransferDischargeRequests(includeChildren: Boolean, legalPersonIds: [String!], paginationDto: PaginateDTO, requestType: String): TransferDowngradePage!
+  findDirectChildNacionFromBranch(id: String!): LegalPerson
+  findEquipmentStandardByIds(ids: [String!]!): [EquipmentStandard]
+  findLegalPersonInmediateChilds(legalPersonId: String!): [LegalPerson]
+  findLegalPersonOrganismParent(legalPersonId: String!): LegalPerson
+  findOne(id: String!): FindOneCombinedOutput
+  findOneByEquipmentId(equipmentId: String!): Depreciation
+  findOneByOperationDescription(operationDescription: String!): EquipmentStandard
+  findOneByTechLowName(name: String!): RequestForDowngradeState
+  findOneEquipmentStandard(id: String, paginateDto: PaginateDTO): EquipmentStandardPage!
+  findOneLegalPersonById(id: String!): LegalPerson
+  findOneTechLowTypeByTypeId(typeId: Int!): TechLowType
+  findOneWorkflowStatusByTypeId(typeId: Int!): WorkflowStatus
+  findRequestForDowngradeStateById(id: String!): RequestForDowngradeState
+  findTransferDowngradeTypeById(id: String!): TransferDowngradeType
+  findTransferDowngradeTypeByName(name: String!): TransferDowngradeType
+  form126_204Records(paginationDto: PaginateDTO): Form126204Page!
+  form126_241Records(paginationDto: PaginateDTO): Form126241Page!
+  form126_254Records(paginationDto: PaginateDTO): Form126254Page!
+  fuelConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
+  fuelConsumptionRecords(paginationDto: PaginateDTO): FuelConsumptionPage!
+  getBrand(paginationDto: PaginateDTO): BrandPage!
+  getCapitalCostRule(paginateDto: PaginateDTO): CapitalCostRulePage!
+  getCoefficient(paginateDto: PaginateDTO): CoefficientPage!
+  getCountry(paginationDto: PaginateDTO): CountryPage!
+  getCountryCodeByName(name: String!): String
+  getCurrentSituation(paginationDto: PaginateDTO): CurrentSituationPage!
+  getDepreciation(paginationDto: PaginateDTO): DepreciationPage!
+  getDepreciationByLegalPersonIds(includeChildrens: Boolean, legalPersonIds: [String!], paginationDto: PaginateDTO): DepreciationList!
+  getDepreciationRule(paginateDto: PaginateDTO): DepreciationRulePage!
+  getDowngradeComponent(paginationDto: PaginateDTO): DowngradeComponentPage!
+  getDowngradeComponentState(paginationDto: PaginateDTO): DowngradeComponentStatePage!
+  getEngineType(paginationDto: PaginateDTO): EngineTypePage!
+  getEquipment(legalPersonId: String, paginationDto: PaginateDTO): EquipmentPage!
+  getEquipmentById(id: ID!): Equipment
+  getEquipmentClassifier(paginationDto: PaginateDTO): EquipmentClassifierPage!
+  getEquipmentGroup(paginationDto: PaginateDTO): EquipmentGroupPage!
+  getEquipmentHourlyCostProfile(paginateDto: PaginateDTO): EquipmentHourlyCostProfilePage!
+  getEquipmentType(paginateDto: PaginateDTO, paginationDto: PaginateDTO): EquipmentTypePage!
+  getEquipmentTypeCodeByName(name: String!): String
+  getEquipmentsByEquipmentType(legalPersonIds: [String!]): [Equipment]
+  getEquipmentsEmptyEngineSerialNumber(includeChildrens: Boolean, legalPersonIds: [String!]): [Equipment]
+  getEquipmentsReport415(legalPersonIds: [String!]): [Equipment]
+  getEquipmentsWithEngineWithoutSerialNumber(includeChildrens: Boolean, legalPersonIds: [String!]): EquipmentList
+  getEquipmentsWithRepeatedInventoryNumber(legalPersonIds: [String!]): [Equipment]
+  getEquipmentsWithoutSerialNumber(includeChildrens: Boolean, legalPersonIds: [String!]): EquipmentList
+  getEquipmentsWithoutTuition(includeChildrens: Boolean, legalPersonIds: [String!]): EquipmentList
+  getFuel(paginateDto: PaginateDTO): FuelPage!
+  getFuelConsumption(paginateDto: PaginateDTO, paginationDto: PaginateDTO): FuelConsumptionPage!
+  getFuelCostRule(paginateDto: PaginateDTO): FuelCostRulePage!
+  getFuelType(paginateDto: PaginateDTO): FuelTypePage!
+  getGrease(paginateDto: PaginateDTO): GreasePage!
+  getGreaseConsumption(paginateDto: PaginateDTO): GreaseConsumptionPage!
+  getGreaseCostRule(paginateDto: PaginateDTO): GreaseCostRulePage!
+  getGreaseType(paginateDto: PaginateDTO): GreaseTypePage!
+  getInsumo(paginateDto: PaginateDTO): InsumoPage!
+  getInsumoPrices(insumoId: String!): [InsumoPrice]
+  getInsuranceRate(paginateDto: PaginateDTO): InsuranceRatePage!
+  getLaborCostRule(paginateDto: PaginateDTO): LaborCostRulePage!
+  getLegalPersonRegistry(paginationDto: PaginateDTO): LegalPersonRegistryPage!
+  getMachineryType(paginationDto: PaginateDTO): MachineryTypePage!
+  getManyLegalPeopleNames(ids: [String!]!): [String]
+  getMinioFile(bucket: String, id: String!): MinioFileOutput
+  getModel(paginationDto: PaginateDTO): ModelPage!
+  getModel126254(paginateDto: PaginateDTO): Model126254Page!
+  getModelCodeByName(name: String!): String
+  getMotorsWithoutSerialNumber(includeChildrens: Boolean, legalPersonIds: [String!]): EquipmentList
+  getOil(paginateDto: PaginateDTO): OilPage!
+  getOilConsumptionTables: [OilConsumptionTable]
+  getOilCostRule(paginateDto: PaginateDTO): OilCostRulePage!
+  getOilType(paginateDto: PaginateDTO): OilTypePage!
+  getOneEquipment(legalPersonId: String, paginationDto: PaginateDTO): EquipmentPage!
+  getOperations(paginationDto: PaginateDTO): OperationPage!
+  getPersonPosition(paginationDto: PaginateDTO): PersonPositionPage!
+  getPriceParameter(paginateDto: PaginateDTO): PriceParameterPage!
+  getProfitRule(paginateDto: PaginateDTO): ProfitRulePage!
+  getProvince(paginationDto: PaginateDTO): ProvincePage!
+  getRepairCoeff(paginateDto: PaginateDTO): RepairCoeffPage!
+  getRepairRule(paginateDto: PaginateDTO): RepairRulePage!
+  getRequestForDowngradeState(paginationDto: PaginateDTO): RequestForDowngradeStatePage!
+  getRequestsForTechnicalDowngrades(paginationDto: PaginateDTO): TechnicalDowngradePage!
+  getRequestsForTransfersDowngrades(paginationDto: PaginateDTO): TransferDowngradePage!
+  getSalaryGroup(paginateDto: PaginateDTO): SalaryGroupPage!
+  getSalaryScale(paginateDto: PaginateDTO): SalaryScalePage!
+  getSocialChargeRule(paginateDto: PaginateDTO): SocialChargeRulePage!
+  getTaxRule(paginateDto: PaginateDTO): TaxRulePage!
+  getTaxType(paginateDto: PaginateDTO): TaxTypePage!
+  getTechnicalState(paginationDto: PaginateDTO): TechnicalStatePage!
+  getTransferDowngradeType(paginationDto: PaginateDTO): TransferDowngradeTypePage!
+  getUom(paginationDto: PaginateDTO): UomPage!
+  greaseConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
+  historicalSeries(paginationDto: PaginateDTO): HistoricalSeriesPage!
+  indicatorDashboards(paginationDto: PaginateDTO): IndicatorDashboardPage!
+  invComponentRecords(paginationDto: PaginateDTO): InvComponentPage!
+  invDecommissioningDocumentRecords(paginationDto: PaginateDTO): InvDecommissioningDocumentPage!
+  invDecommissioningRequestRecords(paginationDto: PaginateDTO): InvDecommissioningRequestPage!
+  invDecommissioningTransferRequestRecords(paginationDto: PaginateDTO): InvDecommissioningTransferRequestPage!
+  invDepreciationRecords(paginationDto: PaginateDTO): InvDepreciationPage!
+  invEquipmentRecords(paginationDto: PaginateDTO): InvEquipmentPage!
+  invOperatorAssignmentRecords(paginationDto: PaginateDTO): InvOperatorAssignmentPage!
+  invTechnicalSheetRecords(paginationDto: PaginateDTO): InvTechnicalSheetPage!
+  invTransferRecords(paginationDto: PaginateDTO): InvTransferPage!
+  invWeeklyParalysisRecords(paginationDto: PaginateDTO): InvWeeklyParalysisPage!
+  legalPersonsWithEquipmentCount(ids: [String!]!, includeChilds: Boolean): [LegalPersonWithEquipmentCount]
+  me: User
+  mtp1Plans(paginationDto: PaginateDTO): Mtp1Page!
+  mtp5Aggregates(paginationDto: PaginateDTO): Mtp5Page!
+  mtp6Records(paginationDto: PaginateDTO): Mtp6Page!
+  mtp8SpareParts(paginationDto: PaginateDTO): Mtp8Page!
+  mtp9Reports(paginationDto: PaginateDTO): Mtp9Page!
+  mtp10Warnings(paginationDto: PaginateDTO): Mtp10Page!
+  mtp11Logbook(paginationDto: PaginateDTO): Mtp11Page!
+  mtp12Norms(paginationDto: PaginateDTO): Mtp12Page!
+  mtp13Records(paginationDto: PaginateDTO): Mtp13Page!
+  mtp42Records(paginationDto: PaginateDTO): Mtp42Page!
+  municipality(paginationDto: PaginateDTO): MunicipalityPage!
+  notifications(paginationDto: PaginateDTO): NotificationPage!
+  nt1Receptions(paginationDto: PaginateDTO): Nt1Page!
+  nt2WorkOrders(paginationDto: PaginateDTO): Nt2Page!
+  nt3Registers(paginationDto: PaginateDTO): Nt3Page!
+  nt4ProductionOrders(paginationDto: PaginateDTO): Nt4Page!
+  oilConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
+  organizationIdByLegalPerson(legalPersonId: String!): String
+  productionC33Records(paginationDto: PaginateDTO): ProductionC33Page!
+  reportConfigs(paginationDto: PaginateDTO): ReportConfigPage!
+  t4Tags(paginationDto: PaginateDTO): T4Page!
+  tariffRecords(paginationDto: PaginateDTO): TariffPage!
+  tireBatteryRecords(paginationDto: PaginateDTO): TireBatteryPage!
+  userRoles(paginationDto: PaginateDTO): UserRolePage!
+  users(paginationDto: PaginateDTO): UserPage!
+  utilizationC34Records(paginationDto: PaginateDTO): UtilizationC34Page!
+  workOrderC32ARecords(paginationDto: PaginateDTO): WorkOrderC32APage!
+}
+
+input RegisterInput {
+  email: String
+  fullName: String
+  legalPersonId: String
+  password: String!
+  role: String
+  username: String!
+}
+
+type RepairCoeff {
+  category: String
+  code: String
+  id: ID!
+  name: String
+  value: Float
+}
+
+type RepairCoeffPage {
+  count: Int!
+  items: [RepairCoeff]!
+}
+
+type RepairRule {
+  code: String
+  coefficient: Float
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+type RepairRulePage {
+  count: Int!
+  items: [RepairRule]!
+}
+
+type ReportConfig {
+  entityCode: String
+  id: ID!
+  isActive: Boolean
+  reportName: String
+  reportType: String
+}
+
+type ReportConfigPage {
+  count: Int!
+  items: [ReportConfig]!
+}
+
+type ReportFavorite {
+  default: Boolean
+  filterBy: JSON
+  groupBy: JSON
+  id: ID!
+  name: String
+  public: Boolean
+}
+
+type ReportFavoritePage {
+  count: Int!
+  items: [ReportFavorite]!
+}
+
+input ReportInput {
+  data: String
+  fileName: String!
+}
+
+type ReportOutput {
+  pdf: String
+  xls: String
+}
+
+type RequestForDowngradeState {
+  downgradeType: TransferDowngradeType
+  id: ID!
+  name: String
+  state: WorkflowStatus
+  typeId: Float
+}
+
+type RequestForDowngradeStatePage {
+  count: Int!
+  items: [RequestForDowngradeState]!
+}
+
+type SalaryGroup {
+  code: String
+  description: String
+  id: ID!
+  level: Float
+  name: String
+}
+
+type SalaryGroupPage {
+  count: Int!
+  items: [SalaryGroup]!
+}
+
+type SalaryScale {
+  code: String
+  effectiveDate: DateTime
+  grade: String
+  hourlyRate: Float
+  id: ID!
+  includesCharges: Boolean
+  name: String
+}
+
+type SalaryScalePage {
+  count: Int!
+  items: [SalaryScale]!
+}
+
+input SearchFilter {
+  """Campo a filtrar (soporta rutas anidadas: classifier.brand.name)"""
+  field: String!
+  filterDataBetween: String
+  operation: AllowedOperation!
+
+  """Valores del filtro"""
+  values: [String!]
+}
+
+input Select {
+  alias: String
+
+  """Ruta alias.campo"""
+  key: String!
+}
+
+type SocialChargeRule {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  percentage: Float
+}
+
+type SocialChargeRulePage {
+  count: Int!
+  items: [SocialChargeRule]!
+}
+
+input Sorting {
+  desc: Boolean
+  selector: String!
+}
+
+enum StatusEnum {
+  APPROVED
+  DRAFT
+  EXECUTED
+}
+
+type StorageFileOutput {
+  id: ID
+}
+
+type Structure {
+  attendedById: String
+  id: ID!
+  legalPerson: LegalPerson
+  name: String
+  organizationId: String
+  parentId: String
+}
+
+type StructureLink {
+  parent: StructureParentLink
+}
+
+type StructurePaginated {
+  items: [Structure]!
+  meta: PageMetaStructure!
+}
+
+type StructureParentLink {
+  id: ID
+}
+
+type SubtotalesType {
+  costoDirecto: Float!
+  costoParada: Float!
+  especial: Float!
+  gastosIndirectos: Float!
+  manoDeObra: Float!
+  mantenimiento: Float!
+  operacion: Float!
+  posesion: Float!
+  utilidad: Float!
+}
+
+type T4 {
+  data: JSON
+  id: ID!
+}
+
+type T4Page {
+  count: Int!
+  items: [T4]!
+}
+
+type Tariff {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type TariffPage {
+  count: Int!
+  items: [Tariff]!
+}
+
+type TaxRule {
+  annualAmount: Float
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+type TaxRulePage {
+  count: Int!
+  items: [TaxRule]!
+}
+
+type TaxType {
+  annualAmount: Float
+  code: String
+  description: String
+  id: ID!
+  name: String
+}
+
+type TaxTypePage {
+  count: Int!
+  items: [TaxType]!
+}
+
+type TechLowType {
+  id: ID!
+  name: String
+  typeId: Float
+}
+
+type TechLowTypePage {
+  count: Int!
+  items: [TechLowType]!
+}
+
+type TechnicalDowngradePage {
+  count: Int!
+  items: [TechnicalDowngradeRequest]!
+}
+
+type TechnicalDowngradeRequest {
+  approvalDate: DateTime
+  approvedBy: PersonRefOutput
+  approvedByName: String
+  approvedByPosition: String
+  attBasicParams: JSON
+  commissionConclusions: String
+  commissionPresident: String
+  commissionPresidentDate: DateTime
+  description: String
+  destination: String
+  economicDirector: String
+  economicDirectorDate: DateTime
+  economicEvaluation: String
+  equipment: Equipment
+  equipmentDirector: String
+  equipmentDirectorDate: DateTime
+  estimatedRepairCost: Float
+  generalDirector: String
+  generalDirectorDate: DateTime
+  id: ID!
+  madeBy: PersonRefOutput
+  madeByName: String
+  madeByPosition: String
+  otherBasicParams: JSON
+  repairsNumber: Float
+  reparationEntityDirector: String
+  reparationEntityDirectorDate: DateTime
+  requestDate: DateTime
+  state: RequestForDowngradeState
+  stoppageDate: DateTime
+  techEvaluation: String
+  techLowType: TechLowType
+  techParams: JSON
+  updatedDate: DateTime
+}
+
+type TechnicalState {
+  id: ID!
+  initials: String
+  name: String
+}
+
+type TechnicalStatePage {
+  count: Int!
+  items: [TechnicalState]!
+}
+
+type TireBattery {
+  brigade: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  month: String
+  year: String
+}
+
+type TireBatteryPage {
+  count: Int!
+  items: [TireBattery]!
+}
+
+type TransferDowngradePage {
+  count: Int!
+  items: [TransferDowngradeRequest]!
+}
+
+type TransferDowngradeRequest {
+  applicantContRol: String
+  applicantDirectorRol: String
+  capRepair: Boolean
+  downgradeType: TransferDowngradeType
+  equipment: Equipment
+  id: ID!
+  interestedContRol: String
+  interestedDirectorRol: String
+  issuingLegalPerson: LegalPerson
+  province: Province
+  reason: String
+  receivingLegalPerson: LegalPerson
+  replacement: Boolean
+  requestDate: DateTime
+  requestNumber: Float
+  saleValue: Float
+  state: RequestForDowngradeState
+}
+
+type TransferDowngradeType {
+  id: ID!
+  name: String
+  typeId: Float
+}
+
+type TransferDowngradeTypePage {
+  count: Int!
+  items: [TransferDowngradeType]!
+}
+
+type Uom {
+  description: String
+  id: ID!
+  name: String
+  symbol: String
+  uomSystem: UomSystem
+}
+
+type UomPage {
+  count: Int!
+  items: [Uom]!
+}
+
+type UomSystem {
+  id: ID!
+  initials: String
+  name: String
+}
+
+input UpdateAnalysisC35Input {
+  brigade: String
+  chargeableTimeByEquipment: JSON
+  chargeableTimeByWork: JSON
+  horizontalBalancing: JSON
+  id: ID!
+  month: String
+  tariffApplied: Float
+  verticalBalancing: JSON
+  year: String
+}
+
+input UpdateAnalysisC37Input {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateAnalysisC38OneInput {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateAnalysisC38TwoInput {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateAuditLogInput {
+  action: String
+  createdAt: DateTime
+  entityCode: String
+  id: ID!
+  newValues: JSON
+  oldValues: JSON
+  recordId: String
+  tableName: String
+  userId: String
+}
+
+input UpdateBalanceC39Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateBalanceModel1Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateBalanceModel2Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateBalanceValidationInput {
+  data: JSON
+  id: ID!
+}
+
+input UpdateBrandInput {
+  id: ID!
+  name: String
+}
+
+input UpdateCapitalCostRuleInput {
+  annualInterestRate: Float
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+input UpdateCoefficientInput {
+  description: String
+  id: ID!
+  name: String
+  type: String
+  value: Float
+}
+
+input UpdateCountryInput {
+  code: String
+  codeIsoAlpha3: String
+  codeM49: String
+  id: ID!
+  name: String
+}
+
+input UpdateCurrentSituationInput {
+  id: ID!
+  initials: String
+  name: String
+}
+
+input UpdateDepreciationInput {
+  accumulatedDepreciation: Float
+  bookValue: Float
+  equipmentId: String
+  id: String!
+  initialValue: Float
+  rateDepreciation: Float
+  residualValue: Float
+}
+
+input UpdateDepreciationRuleInput {
+  annualRate: Float
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+input UpdateDigitalExpedienteInput {
+  documentNumber: String
+  documentType: String
+  entityCode: String
+  filePath: String
+  id: ID!
+  year: String
+}
+
+input UpdateDowngradeComponentInput {
+  description: String
+  id: ID!
+  name: String
+}
+
+input UpdateDowngradeComponentStateInput {
+  id: ID!
+  name: String
+}
+
+input UpdateEngineTypeInput {
+  id: ID!
+  initials: String
+  name: String
+}
+
+input UpdateEquipmentClassifierInput {
+  brandId: String
+  c32: Boolean
+  code: String
+  countryId: String
+  equipmentTypeId: String
+  id: ID!
+  machineryTypeId: String
+  modelId: String
+  rutePaper: Boolean
+  serial: String
+  simpleRutePaper: Boolean
+  tuition: String
+}
+
+input UpdateEquipmentGroupInput {
+  code: String
+  id: ID!
+  initials: String
+  name: String
+}
+
+input UpdateEquipmentHourlyCostProfileInput {
+  annualHours: Float
+  capitalCostPerHour: Float
+  code: String
+  depreciationCostPerHour: Float
+  effectiveDate: String
+  equipmentType: String
+  fuelCostPerHour: Float
+  greaseCostPerHour: Float
+  id: ID!
+  isActive: Boolean
+  laborCostPerHour: Float
+  name: String
+  oilCostPerHour: Float
+  partidas: JSON
+  profitPerHour: Float
+  repairCostPerHour: Float
+  socialChargeCostPerHour: Float
+  taxCostPerHour: Float
+  totalHourlyRate: Float
+}
+
+input UpdateEquipmentInput {
+  adqValue: Float
+  classifier: String
+  currentSituation: String
+  documentIds: [String]!
+  downgradeDate: String
+  downgradeType: String
+  fundamental: Float
+  id: ID!
+  initialValue: String
+  isBlocked: Boolean
+  isDecommissioned: Boolean
+  legalPerson: String
+  manofactureYear: Float
+  noInventary: String
+  observation: String
+  original: Boolean
+  price: Float
+  province: String
+  sNumber: String
+  startUp: Float
+  tankCapacity: String
+  technicalState: String
+  tuition: String
+  uomPF: String
+  uomW: String
+  uomWG: String
+  useLife: Float
+  vin: String
+  weigth: Float
+  weigthG: Float
+}
+
+input UpdateEquipmentStandardInput {
+  capacity: String
+  code: String
+  id: ID!
+  operationDescription: String
+  selectedEquipments: [String!]
+  type: String
+  uomId: String
+}
+
+input UpdateEquipmentTypeInput {
+  code: String
+
+  """id de EquipmentGroup"""
+  equipmentGroupId: String
+  id: ID!
+  initials: String
+  name: String
+  selectedToBalance: Boolean
+}
+
+input UpdateForm126204Input {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateForm126241Input {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateForm126254Input {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateFuelConsumptionInput {
+  brigade: String
+  consumptionValue: Float
+  data: JSON
+  description: String
+  entityCode: String
+
+  """id de EquipmentType"""
+  equipmentTypeId: String
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateFuelCostRuleInput {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+input UpdateFuelInput {
+  description: String
+
+  """id de FuelType"""
+  fuelTypeId: String
+  id: ID!
+  name: String
+  octaneRating: String
+}
+
+input UpdateFuelTypeInput {
+  id: ID!
+  name: String
+}
+
+input UpdateGreaseConsumptionInput {
+  consumption100to150: Float
+  consumption150to200: Float
+  consumptionOver200: Float
+  consumptionUnder100: Float
+
+  """id de EquipmentType"""
+  equipmentTypeId: String
+  id: ID!
+}
+
+input UpdateGreaseCostRuleInput {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+input UpdateGreaseInput {
+  description: String
+
+  """id de GreaseType"""
+  greaseTypeId: String
+  id: ID!
+  manufacturer: String
+  name: String
+  partNumber: String
+}
+
+input UpdateGreaseTypeInput {
+  description: String
+  id: ID!
+  name: String
+}
+
+input UpdateHistoricalSeriesInput {
+  data: JSON
+  entityCode: String
+  id: ID!
+  indicator: String
+  value: Float
+  year: String
+}
+
+input UpdateIndicatorDashboardInput {
+  data: JSON
+  entityCode: String
+  id: ID!
+  indicatorName: String
+  target: Float
+  value: Float
+  year: String
+}
+
+input UpdateInsumoInput {
+  classification: String
+  description: String
+  id: ID!
+}
+
+input UpdateInsuranceRateInput {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  name: String
+  rate: Float
+}
+
+input UpdateInvComponentInput {
+  componentSerial: String
+  componentState: String
+  componentType: String
+  data: JSON
+  deliveryDate: DateTime
+  entityCode: String
+  id: ID!
+  sigla: String
+}
+
+input UpdateInvDecommissioningDocumentInput {
+  content: String
+  data: JSON
+  documentDate: DateTime
+  documentType: String
+  entityCode: String
+  filePath: String
+  id: ID!
+  sigla: String
+}
+
+input UpdateInvDecommissioningRequestInput {
+  approvalDate: DateTime
+  approverName: String
+  attachments: String
+  cause: String
+  components: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  requestDate: DateTime
+  sigla: String
+  status: String
+}
+
+input UpdateInvDecommissioningTransferRequestInput {
+  approvalDate: DateTime
+  approverName: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  reason: String
+  requestDate: DateTime
+  sigla: String
+  status: String
+  transferVariant: String
+}
+
+input UpdateInvDepreciationInput {
+  accumulatedDepreciation: Float
+  appraisalValue: Float
+  data: JSON
+  entityCode: String
+  id: ID!
+  initialValue: Float
+  majorRepairCost: Float
+  sigla: String
+  year: String
+}
+
+input UpdateInvEquipmentInput {
+  chassisNumber: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  inventoryNumber: String
+  motorSerial: String
+  serialNumber: String
+  sigla: String
+  uaNumber: String
+}
+
+input UpdateInvOperatorAssignmentInput {
+  data: JSON
+  entityCode: String
+  fromDate: DateTime
+  id: ID!
+  laborFile: String
+  operatorName: String
+  toDate: DateTime
+}
+
+input UpdateInvTechnicalSheetInput {
+  baseParameters: JSON
+  data: JSON
+  entityCode: String
+  id: ID!
+  motorBrand: String
+  motorModel: String
+  motorPower: Float
+  motorSerial: String
+  sigla: String
+}
+
+input UpdateInvTransferInput {
+  data: JSON
+  entityCode: String
+  fromCompany: String
+  fromUeb: String
+  id: ID!
+  sigla: String
+  toCompany: String
+  toUeb: String
+  transferType: String
+}
+
+input UpdateInvWeeklyParalysisInput {
+  activePark: Float
+  data: JSON
+  entityCode: String
+  id: ID!
+  paralyzedInventory: Float
+  totalInventory: Float
+  typeCode: String
+  weekNumber: Float
+  year: String
+}
+
+input UpdateLaborCostRuleInput {
+  code: String
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  value: Float
+}
+
+input UpdateLegalPersonInput {
+  address: String
+  id: ID!
+  initials: String
+  municipalityId: String
+  name: String
+  nitCode: String
+  parentId: String
+  registryCode: String
+  registryId: String
+  titular: String
+}
+
+input UpdateLegalPersonRegistryInput {
+  id: ID!
+  name: String
+  nitCode: String
+  observation: String
+  reeupCode: String
+  registryType: String
+}
+
+input UpdateMachineryTypeInput {
+  id: ID!
+  name: String
+}
+
+input UpdateModel126254Input {
+  description: String
+  id: ID!
+  item: String
+
+  """id de Uom"""
+  uomId: String
+}
+
+input UpdateModelInput {
+  """id de Brand"""
+  brandId: String
+  code: String
+  id: ID!
+  name: String
+}
+
+input UpdateMtp1Input {
+  approvedBy: String
+  approvedDate: DateTime
+  estimatedCurrentYear: JSON
+  estimatedPlanYear: JSON
+  firstSemesterCurrent: JSON
+  id: ID!
+  pendingRGs: JSON
+  planYear: String
+  plannedServices: JSON
+  previousTwoYears: JSON
+  sigla: String
+  status: StatusEnum
+}
+
+input UpdateMtp5Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp6Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp8Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp9Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp10Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp11Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp12Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp13Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMtp42Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateMunicipalityInput {
+  id: ID!
+  name: String
+
+  """id de Province"""
+  provinceId: String
+}
+
+input UpdateNotificationInput {
+  id: ID!
+  message: String
+  read: Boolean
+  title: String
+  type: String
+  userId: String
+}
+
+input UpdateNt1Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateNt2Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateNt3Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateNt4Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateOilConsumptionRangeInput {
+  consumptionValue: Float
+  id: ID!
+  oilConsumptionTableId: String
+  powerInferior: Float
+  powerSuperior: Float
+}
+
+input UpdateOilCostRuleInput {
+  code: String
+  consumptionPerHour: Float
+  currency: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  pricePerUnit: Float
+}
+
+input UpdateOilInput {
+  applicationType: String
+  description: String
+  id: ID!
+  manufacturer: String
+  name: String
+
+  """id de OilType"""
+  oilTypeId: String
+  partNumber: String
+  viscosityGrade: String
+}
+
+input UpdateOilTypeInput {
+  description: String
+  id: ID!
+  name: String
+}
+
+input UpdateOperationInput {
+  code: String
+  description: String
+  id: ID!
+  name: String
+
+  """id de Uom"""
+  uomId: String
+}
+
+input UpdatePersonPositionInput {
+  email: String
+  id: ID!
+  legalPersonId: String
+  name: String
+  phone: String
+  position: String
+  visible: Boolean
+}
+
+input UpdatePriceParameterInput {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  name: String
+  source: String
+  unit: String
+  value: Float
+}
+
+input UpdateProductionC33Input {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateProfitRuleInput {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  profitMarginPercentage: Float
+}
+
+input UpdateProvinceInput {
+  """id de Country"""
+  countryId: String
+  id: ID!
+  name: String
+}
+
+input UpdateRepairCoeffInput {
+  category: String
+  code: String
+  id: ID!
+  name: String
+  value: Float
+}
+
+input UpdateRepairRuleInput {
+  code: String
+  coefficient: Float
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+input UpdateReportConfigInput {
+  entityCode: String
+  id: ID!
+  isActive: Boolean
+  reportName: String
+  reportType: String
+}
+
+input UpdateReportFavoriteInput {
+  default: Boolean
+  filterBy: JSON
+  groupBy: JSON
+  id: ID!
+  name: String
+  public: Boolean
+}
+
+input UpdateSalaryGroupInput {
+  code: String
+  description: String
+  id: ID!
+  level: Float
+  name: String
+}
+
+input UpdateSalaryScaleInput {
+  code: String
+  effectiveDate: DateTime
+  grade: String
+  hourlyRate: Float
+  id: ID!
+  includesCharges: Boolean
+  name: String
+}
+
+input UpdateSocialChargeRuleInput {
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+  percentage: Float
+}
+
+input UpdateStructureInput {
+  attendedById: String
+  id: ID!
+  legalPersonId: String
+  name: String
+  organizationId: String
+  parentId: String
+}
+
+input UpdateT4Input {
+  data: JSON
+  id: ID!
+}
+
+input UpdateTariffInput {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateTaxRuleInput {
+  annualAmount: Float
+  code: String
+  effectiveDate: DateTime
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+input UpdateTaxTypeInput {
+  annualAmount: Float
+  code: String
+  description: String
+  id: ID!
+  name: String
+}
+
+input UpdateTechnicalStateInput {
+  id: ID!
+  initials: String
+  name: String
+}
+
+input UpdateTireBatteryInput {
+  brigade: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateUomInput {
+  description: String
+  id: ID!
+  name: String
+  symbol: String
+}
+
+input UpdateUserRoleInput {
+  entityCode: String
+  id: ID!
+  isActive: Boolean
+  role: String
+  userName: String
+}
+
+input UpdateUtilizationC34Input {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateWorkOrderC32AInput {
+  brigade: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  month: String
+  year: String
+}
+
+input UpdateWorkflowStatusInput {
+  id: ID!
+  name: String
+  typeId: Int
+}
+
+input UpdateWorkflowStatusTransitionInput {
+  finalWorkflowStatus: String
+  id: ID!
+  initialWorkflowStatus: String
+  techDischarge: Boolean
+  transfAnotherOsde: Boolean
+  transfExtStructure: Boolean
+  transfStructureSameOsde: Boolean
+  transfUebSameStructure: Boolean
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+type User {
+  createdAt: DateTime
+  email: String
+  fullName: String
+  id: ID!
+  isActive: Boolean
+  legalPersonId: String
+  role: String
+  username: String!
+}
+
+type UserPage {
+  count: Int!
+  items: [User]!
+}
+
+type UserRole {
+  entityCode: String
+  id: ID!
+  isActive: Boolean
+  role: String
+  userName: String
+}
+
+type UserRolePage {
+  count: Int!
+  items: [UserRole]!
+}
+
+type UtilizationC34 {
+  brigade: String
+  data: JSON
+  id: ID!
+  month: String
+  year: String
+}
+
+type UtilizationC34Page {
+  count: Int!
+  items: [UtilizationC34]!
+}
+
+type WorkOrderC32A {
+  brigade: String
+  data: JSON
+  entityCode: String
+  id: ID!
+  month: String
+  year: String
+}
+
+type WorkOrderC32APage {
+  count: Int!
+  items: [WorkOrderC32A]!
+}
+
+type WorkflowStatus {
+  id: ID!
+  name: String
+  typeId: Float
+}
+
+type WorkflowStatusPage {
+  count: Int!
+  items: [WorkflowStatus]!
+}
+
+type WorkflowStatusTransition {
+  finalWorkflowStatus: WorkflowStatus
+  id: ID!
+  initialWorkflowStatus: WorkflowStatus
+  legalPersons: [LegalPerson]!
+  techDischarge: Boolean
+  techLowTypes: [TechLowType]!
+  transfAnotherOsde: Boolean
+  transfExtStructure: Boolean
+  transfStructureSameOsde: Boolean
+  transfUebSameStructure: Boolean
+}
+
+type WorkflowStatusTransitionPage {
+  count: Int!
+  items: [WorkflowStatusTransition]!
+}
