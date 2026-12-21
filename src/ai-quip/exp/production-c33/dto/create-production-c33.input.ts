@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, InputType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsNumber,
@@ -61,7 +60,7 @@ export class CreateProductionC33Input {
   @IsNumber()
   percentageCompliance?: number;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Totales mensuales por causal',
     nullable: true,
   })

@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 import { CreateTariffInput } from './create-tariff.input';
 import { GeneralMessages } from '../../../../config/util/messages/general.messages';
@@ -36,7 +35,7 @@ export class UpdateTariffInput extends PartialType(CreateTariffInput) {
   @MaxLength(50)
   equipmentType?: string;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: '15 columnas de la tarifa horaria',
     nullable: true,
   })

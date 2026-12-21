@@ -5293,6 +5293,370 @@ type PaginateOutBalanceC3903 {
   items: [BalanceC3903Dto!]
 }
 
+type InvComponentDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  componentType: Json!
+  componentSerial: String
+  componentState: String
+  deliveryDate: Date
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvComponent {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvComponentDto!]
+}
+
+type InvDecommissioningDocumentDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  documentType: String!
+  content: String
+  documentDate: Date!
+  filePath: String
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvDecommissioningDocument {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvDecommissioningDocumentDto!]
+}
+
+type InvDecommissioningRequestDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  cause: String!
+  components: String
+  attachments: String
+  status: Json!
+  requestDate: Date!
+  approverName: String
+  approvalDate: Date
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvDecommissioningRequest {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvDecommissioningRequestDto!]
+}
+
+type InvDecommissioningTransferRequestDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  transferVariant: String!
+  reason: String
+  status: Json!
+  requestDate: Date!
+  approverName: String
+  approvalDate: Date
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvDecommissioningTransferRequest {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvDecommissioningTransferRequestDto!]
+}
+
+type InvDepreciationDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  year: String!
+  initialValue: Float!
+  appraisalValue: Float!
+  majorRepairCost: Float!
+  accumulatedDepreciation: Float!
+  annualRate: Float!
+  bookValue: Float!
+  residualValue: Float!
+  isCalculated: Boolean!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvDepreciation {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvDepreciationDto!]
+}
+
+type InvEquipmentDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  inventoryNumber: String!
+  uaNumber: String
+  serialNumber: String
+  motorSerial: String
+  chassisNumber: String
+  manufactureYear: Float
+  exploitationDate: Date
+  uebCode: String
+  collectiveCode: String
+  costCenterCode: String
+  gpsNumber: String
+  status: Json!
+  isActive: Boolean!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvEquipment {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvEquipmentDto!]
+}
+
+type InvOperatorAssignmentDto {
+  id: String!
+  entityCode: String!
+  operatorName: String!
+  laborFile: String
+  fromDate: Date!
+  toDate: Date
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvOperatorAssignment {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvOperatorAssignmentDto!]
+}
+
+type InvTechnicalSheetDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  baseParameters: Json
+  motorBrand: String
+  motorModel: String
+  motorPower: Float
+  motorSerial: String
+  consumptionIndex: Float!
+  complexity: String
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvTechnicalSheet {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvTechnicalSheetDto!]
+}
+
+type InvTransferDto {
+  id: String!
+  entityCode: String!
+  sigla: String!
+  transferType: String!
+  fromUeb: String
+  toUeb: String
+  fromCompany: String
+  toCompany: String
+  transferDate: Date!
+  mtp42Reference: String
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvTransfer {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvTransferDto!]
+}
+
+type InvWeeklyParalysisDto {
+  id: String!
+  entityCode: String!
+  typeCode: String!
+  weekNumber: Float!
+  year: String!
+  totalInventory: Float!
+  paralyzedInventory: Float!
+  activePark: Float!
+  inventoryValue: Float!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutInvWeeklyParalysis {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [InvWeeklyParalysisDto!]
+}
+
+type AuditLogDto {
+  id: String!
+  entityType: String!
+  entityId: String!
+  action: String!
+  oldValues: Json
+  newValues: Json
+  userId: String!
+  timestamp: Date!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutAuditLog {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [AuditLogDto!]
+}
+
+type DigitalExpedienteDto {
+  id: String!
+  equipmentSigla: String!
+  category: String!
+  documentType: String!
+  documentData: Json!
+  documentVersion: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutDigitalExpediente {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [DigitalExpedienteDto!]
+}
+
+type HistoricalSeriesDto {
+  id: String!
+  entityCode: String!
+  year: String!
+  periodType: String!
+  seriesType: String!
+  values: Json!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutHistoricalSeries {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [HistoricalSeriesDto!]
+}
+
+type IndicatorDashboardDto {
+  id: String!
+  indicatorCode: String!
+  value: Float!
+  period: String!
+  entityCode: String!
+  year: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutIndicatorDashboard {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [IndicatorDashboardDto!]
+}
+
+type NotificationDto {
+  id: String!
+  type: String!
+  title: String!
+  message: String!
+  entityCode: String
+  year: String
+  readStatus: Boolean!
+  targetUser: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutNotification {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [NotificationDto!]
+}
+
+type ReportConfigDto {
+  id: String!
+  entityCode: String!
+  year: String!
+  periodType: String!
+  reportType: String!
+  selectedFields: [String!]
+  criteria: Json
+  ordering: Json
+  filters: Json
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutReportConfig {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [ReportConfigDto!]
+}
+
+type UserRoleDto {
+  id: String!
+  roleName: String!
+  level: String!
+  permissions: [String!]!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutUserRole {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [UserRoleDto!]
+}
+
 """Date custom scalar type"""
 scalar Date
 
@@ -5300,6 +5664,57 @@ scalar Date
 scalar Json
 
 type Query {
+  invComponentRecords(args: PaginationInvComponentDto): PaginateOutInvComponent!
+  invComponentRecord(id: ID!): InvComponentDto
+  invComponentByEntity(entityCode: String!): [InvComponentDto!]!
+  invDecommissioningDocumentRecords(args: PaginationInvDecommissioningDocumentDto): PaginateOutInvDecommissioningDocument!
+  invDecommissioningDocumentRecord(id: ID!): InvDecommissioningDocumentDto
+  invDecommissioningDocumentByEntity(entityCode: String!): [InvDecommissioningDocumentDto!]!
+  invDecommissioningRequestRecords(args: PaginationInvDecommissioningRequestDto): PaginateOutInvDecommissioningRequest!
+  invDecommissioningRequestRecord(id: ID!): InvDecommissioningRequestDto
+  invDecommissioningRequestByEntity(entityCode: String!): [InvDecommissioningRequestDto!]!
+  invDecommissioningTransferRequestRecords(args: PaginationInvDecommissioningTransferRequestDto): PaginateOutInvDecommissioningTransferRequest!
+  invDecommissioningTransferRequestRecord(id: ID!): InvDecommissioningTransferRequestDto
+  invDecommissioningTransferRequestByEntity(entityCode: String!): [InvDecommissioningTransferRequestDto!]!
+  invDepreciationRecords(args: PaginationInvDepreciationDto): PaginateOutInvDepreciation!
+  invDepreciationRecord(id: ID!): InvDepreciationDto
+  invDepreciationByEntityAndYear(entityCode: String!, year: String!): [InvDepreciationDto!]!
+  invEquipmentRecords(args: PaginationInvEquipmentDto): PaginateOutInvEquipment!
+  invEquipmentRecord(id: ID!): InvEquipmentDto
+  invEquipmentByEntity(entityCode: String!): [InvEquipmentDto!]!
+  invOperatorAssignmentRecords(args: PaginationInvOperatorAssignmentDto): PaginateOutInvOperatorAssignment!
+  invOperatorAssignmentRecord(id: ID!): InvOperatorAssignmentDto
+  invOperatorAssignmentByEntity(entityCode: String!): [InvOperatorAssignmentDto!]!
+  invTechnicalSheetRecords(args: PaginationInvTechnicalSheetDto): PaginateOutInvTechnicalSheet!
+  invTechnicalSheetRecord(id: ID!): InvTechnicalSheetDto
+  invTechnicalSheetBySigla(sigla: String!): InvTechnicalSheetDto
+  invTransferRecords(args: PaginationInvTransferDto): PaginateOutInvTransfer!
+  invTransferRecord(id: ID!): InvTransferDto
+  invTransferByEntity(entityCode: String!): [InvTransferDto!]!
+  invWeeklyParalysisRecords(args: PaginationInvWeeklyParalysisDto): PaginateOutInvWeeklyParalysis!
+  invWeeklyParalysisRecord(id: ID!): InvWeeklyParalysisDto
+  invWeeklyParalysisByEntityAndYear(entityCode: String!, year: String!): [InvWeeklyParalysisDto!]!
+  auditLogs(args: PaginationAuditLogDto): PaginateOutAuditLog!
+  auditLog(id: ID!): AuditLogDto
+  auditLogsByEntityAndYear(entityCode: String!, year: String!): [AuditLogDto!]!
+  digitalExpedientes(args: PaginationDigitalExpedienteDto): PaginateOutDigitalExpediente!
+  digitalExpediente(id: ID!): DigitalExpedienteDto
+  digitalExpedientesByEntityAndYear(entityCode: String!, year: String!): [DigitalExpedienteDto!]!
+  historicalSeries(args: PaginationHistoricalSeriesDto): PaginateOutHistoricalSeries!
+  historicalSerie(id: ID!): HistoricalSeriesDto
+  historicalSeriesByEntityAndYear(entityCode: String!, year: String!): [HistoricalSeriesDto!]!
+  indicatorDashboards(args: PaginationIndicatorDashboardDto): PaginateOutIndicatorDashboard!
+  indicatorDashboard(id: ID!): IndicatorDashboardDto
+  indicatorDashboardsByEntityAndYear(entityCode: String!, year: String!): [IndicatorDashboardDto!]!
+  notifications(args: PaginationNotificationDto): PaginateOutNotification!
+  notification(id: ID!): NotificationDto
+  notificationsByEntityAndYear(entityCode: String!, year: String!): [NotificationDto!]!
+  reportConfigs(args: PaginationReportConfigDto): PaginateOutReportConfig!
+  reportConfig(id: ID!): ReportConfigDto
+  reportConfigsByEntityAndYear(entityCode: String!, year: String!): [ReportConfigDto!]!
+  userRoles(args: PaginationUserRoleDto): PaginateOutUserRole!
+  userRole(id: ID!): UserRoleDto
+  userRolesByEntityAndYear(entityCode: String!, year: String!): [UserRoleDto!]!
   getMachineryType(paginationDto: PaginateDTO!): MachineryTypePaginationDtoOut!
   getPersonPosition(paginationDto: PaginateDTO!): PersonPositionPaginationDtoOut!
   findAllPersonPositionPaginationWithDescendants(paginationDto: PaginateDTO!, legalPersonId: String!): PersonPositionPaginationDtoOut!
@@ -5541,6 +5956,270 @@ type Query {
   balanceC3903(args: PaginationBalanceC3903Dto): PaginateOutBalanceC3903!
   validateBalanceCrossChecks(entityCode: String!, year: String!): String!
   balanceValidations(entityCode: String!, year: String!): [BalanceValidation!]!
+}
+
+input PaginationInvComponentDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  sigla: String
+  componentType: Json
+}
+
+input PaginationInvDecommissioningDocumentDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  sigla: String
+  documentType: String
+}
+
+input PaginationInvDecommissioningRequestDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  sigla: String
+  status: Json
+}
+
+input PaginationInvDecommissioningTransferRequestDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  sigla: String
+  status: Json
+}
+
+input PaginationInvDepreciationDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  equipmentCode: String
+  entityCode: String
+  sigla: String
+  year: String
+  depreciationType: Json
+}
+
+input PaginationInvEquipmentDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  sigla: String
+  status: Json
+  isActive: Boolean
+}
+
+input PaginationInvOperatorAssignmentDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  equipmentCode: String
+  entityCode: String
+  sigla: String
+  isActive: Boolean
+}
+
+input PaginationInvTechnicalSheetDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  equipmentCode: String
+  entityCode: String
+  sigla: String
+  manufacturer: String
+  model: String
+}
+
+input PaginationInvTransferDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  sigla: String
+}
+
+input PaginationInvWeeklyParalysisDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  typeCode: String
+  year: String
+}
+
+input PaginationAuditLogDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityType: String
+  entityId: String
+  action: String
+  userId: String
+}
+
+input PaginationDigitalExpedienteDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  equipmentSigla: String
+  category: String
+  documentType: String
+}
+
+input PaginationHistoricalSeriesDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  year: String
+  periodType: String
+  seriesType: String
+}
+
+input PaginationIndicatorDashboardDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  indicatorCode: String
+  period: String
+  entityCode: String
+  year: String
+}
+
+input PaginationNotificationDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  year: String
+  type: String
+  readStatus: Boolean
+}
+
+input PaginationReportConfigDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  year: String
+  periodType: String
+  reportType: String
+}
+
+input PaginationUserRoleDto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  roleName: String
+  level: String
 }
 
 input PaginateDTO {
@@ -5991,6 +6670,57 @@ input PaginationBalanceC3903Dto {
 }
 
 type Mutation {
+  createInvComponent(input: CreateInvComponentInput!): InvComponentDto!
+  updateInvComponent(input: UpdateInvComponentInput!): InvComponentDto!
+  deleteInvComponent(id: ID!): Boolean!
+  createInvDecommissioningDocument(input: CreateInvDecommissioningDocumentInput!): InvDecommissioningDocumentDto!
+  updateInvDecommissioningDocument(input: UpdateInvDecommissioningDocumentInput!): InvDecommissioningDocumentDto!
+  deleteInvDecommissioningDocument(id: ID!): Boolean!
+  createInvDecommissioningRequest(input: CreateInvDecommissioningRequestInput!): InvDecommissioningRequestDto!
+  updateInvDecommissioningRequest(input: UpdateInvDecommissioningRequestInput!): InvDecommissioningRequestDto!
+  deleteInvDecommissioningRequest(id: ID!): Boolean!
+  createInvDecommissioningTransferRequest(input: CreateInvDecommissioningTransferRequestInput!): InvDecommissioningTransferRequestDto!
+  updateInvDecommissioningTransferRequest(input: UpdateInvDecommissioningTransferRequestInput!): InvDecommissioningTransferRequestDto!
+  deleteInvDecommissioningTransferRequest(id: ID!): Boolean!
+  createInvDepreciation(input: CreateInvDepreciationInput!): InvDepreciationDto!
+  updateInvDepreciation(input: UpdateInvDepreciationInput!): InvDepreciationDto!
+  deleteInvDepreciation(id: ID!): Boolean!
+  createInvEquipment(input: CreateInvEquipmentInput!): InvEquipmentDto!
+  updateInvEquipment(input: UpdateInvEquipmentInput!): InvEquipmentDto!
+  deleteInvEquipment(id: ID!): Boolean!
+  createInvOperatorAssignment(input: CreateInvOperatorAssignmentInput!): InvOperatorAssignmentDto!
+  updateInvOperatorAssignment(input: UpdateInvOperatorAssignmentInput!): InvOperatorAssignmentDto!
+  deleteInvOperatorAssignment(id: ID!): Boolean!
+  createInvTechnicalSheet(input: CreateInvTechnicalSheetInput!): InvTechnicalSheetDto!
+  updateInvTechnicalSheet(input: UpdateInvTechnicalSheetInput!): InvTechnicalSheetDto!
+  deleteInvTechnicalSheet(id: ID!): Boolean!
+  createInvTransfer(input: CreateInvTransferInput!): InvTransferDto!
+  updateInvTransfer(input: UpdateInvTransferInput!): InvTransferDto!
+  deleteInvTransfer(id: ID!): Boolean!
+  createInvWeeklyParalysis(input: CreateInvWeeklyParalysisInput!): InvWeeklyParalysisDto!
+  updateInvWeeklyParalysis(input: UpdateInvWeeklyParalysisInput!): InvWeeklyParalysisDto!
+  deleteInvWeeklyParalysis(id: ID!): Boolean!
+  createAuditLog(input: CreateAuditLogInput!): AuditLogDto!
+  updateAuditLog(input: UpdateAuditLogInput!): AuditLogDto!
+  deleteAuditLog(id: ID!): Boolean!
+  createDigitalExpediente(input: CreateDigitalExpedienteInput!): DigitalExpedienteDto!
+  updateDigitalExpediente(input: UpdateDigitalExpedienteInput!): DigitalExpedienteDto!
+  deleteDigitalExpediente(id: ID!): Boolean!
+  createHistoricalSeries(input: CreateHistoricalSeriesInput!): HistoricalSeriesDto!
+  updateHistoricalSeries(input: UpdateHistoricalSeriesInput!): HistoricalSeriesDto!
+  deleteHistoricalSeries(id: ID!): Boolean!
+  createIndicatorDashboard(input: CreateIndicatorDashboardInput!): IndicatorDashboardDto!
+  updateIndicatorDashboard(input: UpdateIndicatorDashboardInput!): IndicatorDashboardDto!
+  deleteIndicatorDashboard(id: ID!): Boolean!
+  createNotification(input: CreateNotificationInput!): NotificationDto!
+  updateNotification(input: UpdateNotificationInput!): NotificationDto!
+  deleteNotification(id: ID!): Boolean!
+  createReportConfig(input: CreateReportConfigInput!): ReportConfigDto!
+  updateReportConfig(input: UpdateReportConfigInput!): ReportConfigDto!
+  deleteReportConfig(id: ID!): Boolean!
+  createUserRole(input: CreateUserRoleInput!): UserRoleDto!
+  updateUserRole(input: UpdateUserRoleInput!): UserRoleDto!
+  deleteUserRole(id: ID!): Boolean!
   createMachineryType(createMachineryType: CreateMachineryTypeInput!): MachineryTypeDto!
   updateMachineryType(updateMachineryType: UpdateMachineryTypeInput!): MachineryType!
   removeMachineryType(ids: [String!]!): Boolean!
@@ -6235,6 +6965,381 @@ type Mutation {
   calculateDiffAndRatio(entityCode: String!, year: String!): BalanceModel2Dto!
   updateBalanceModel2(input: UpdateBalanceModel2Input!): BalanceModel2Dto!
   deleteBalanceModel2(id: ID!): Boolean!
+}
+
+input CreateInvComponentInput {
+  entityCode: String!
+  sigla: String!
+  componentType: Json!
+  componentSerial: String
+  componentState: String
+  deliveryDate: String
+}
+
+input UpdateInvComponentInput {
+  entityCode: String
+  sigla: String
+  componentType: Json
+  componentSerial: String
+  componentState: String
+  deliveryDate: String
+  id: String!
+}
+
+input CreateInvDecommissioningDocumentInput {
+  entityCode: String!
+  sigla: String!
+  documentType: String!
+  content: String
+  documentDate: String!
+  filePath: String
+}
+
+input UpdateInvDecommissioningDocumentInput {
+  entityCode: String
+  sigla: String
+  documentType: String
+  content: String
+  documentDate: String
+  filePath: String
+  id: String!
+}
+
+input CreateInvDecommissioningRequestInput {
+  entityCode: String!
+  sigla: String!
+  cause: String!
+  components: String
+  attachments: String
+  status: Json!
+  requestDate: String!
+  approverName: String
+  approvalDate: String
+}
+
+input UpdateInvDecommissioningRequestInput {
+  entityCode: String
+  sigla: String
+  cause: String
+  components: String
+  attachments: String
+  status: Json
+  requestDate: String
+  approverName: String
+  approvalDate: String
+  id: String!
+}
+
+input CreateInvDecommissioningTransferRequestInput {
+  entityCode: String!
+  sigla: String!
+  transferVariant: String!
+  reason: String
+  status: Json!
+  requestDate: String!
+  approverName: String
+  approvalDate: String
+}
+
+input UpdateInvDecommissioningTransferRequestInput {
+  entityCode: String
+  sigla: String
+  transferVariant: String
+  reason: String
+  status: Json
+  requestDate: String
+  approverName: String
+  approvalDate: String
+  id: String!
+}
+
+input CreateInvDepreciationInput {
+  entityCode: String!
+  sigla: String!
+  year: String!
+  initialValue: Float!
+  appraisalValue: Float!
+  majorRepairCost: Float!
+  accumulatedDepreciation: Float!
+  annualRate: Float!
+  bookValue: Float!
+  residualValue: Float!
+  isCalculated: Boolean! = false
+}
+
+input UpdateInvDepreciationInput {
+  entityCode: String
+  sigla: String
+  year: String
+  initialValue: Float
+  appraisalValue: Float
+  majorRepairCost: Float
+  accumulatedDepreciation: Float
+  annualRate: Float
+  bookValue: Float
+  residualValue: Float
+  isCalculated: Boolean = false
+  id: String!
+}
+
+input CreateInvEquipmentInput {
+  entityCode: String!
+  sigla: String!
+  inventoryNumber: String!
+  uaNumber: String
+  serialNumber: String
+  motorSerial: String
+  chassisNumber: String
+  manufactureYear: Float
+  exploitationDate: String
+  uebCode: String
+  collectiveCode: String
+  costCenterCode: String
+  gpsNumber: String
+  status: Json!
+  isActive: Boolean! = true
+}
+
+input UpdateInvEquipmentInput {
+  entityCode: String
+  sigla: String
+  inventoryNumber: String
+  uaNumber: String
+  serialNumber: String
+  motorSerial: String
+  chassisNumber: String
+  manufactureYear: Float
+  exploitationDate: String
+  uebCode: String
+  collectiveCode: String
+  costCenterCode: String
+  gpsNumber: String
+  status: Json
+  isActive: Boolean = true
+  id: String!
+}
+
+input CreateInvOperatorAssignmentInput {
+  equipmentCode: String!
+  operatorName: String!
+  laborFile: String
+  fromDate: String!
+  toDate: String
+  entityCode: String!
+  isActive: Boolean
+}
+
+input UpdateInvOperatorAssignmentInput {
+  equipmentCode: String
+  operatorName: String
+  laborFile: String
+  fromDate: String
+  toDate: String
+  entityCode: String
+  isActive: Boolean
+  id: String!
+}
+
+input CreateInvTechnicalSheetInput {
+  entityCode: String!
+  sigla: String!
+  baseParameters: Json
+  motorBrand: String
+  motorModel: String
+  motorPower: Float
+  motorSerial: String
+  consumptionIndex: Float!
+  complexity: String
+}
+
+input UpdateInvTechnicalSheetInput {
+  entityCode: String
+  sigla: String
+  baseParameters: Json
+  motorBrand: String
+  motorModel: String
+  motorPower: Float
+  motorSerial: String
+  consumptionIndex: Float
+  complexity: String
+  id: String!
+}
+
+input CreateInvTransferInput {
+  entityCode: String!
+  sigla: String!
+  transferType: String!
+  fromUeb: String
+  toUeb: String
+  fromCompany: String
+  toCompany: String
+  transferDate: String!
+  mtp42Reference: String
+}
+
+input UpdateInvTransferInput {
+  entityCode: String
+  sigla: String
+  transferType: String
+  fromUeb: String
+  toUeb: String
+  fromCompany: String
+  toCompany: String
+  transferDate: String
+  mtp42Reference: String
+  id: String!
+}
+
+input CreateInvWeeklyParalysisInput {
+  entityCode: String!
+  typeCode: String!
+  weekNumber: Float!
+  year: String!
+  totalInventory: Float! = 0
+  paralyzedInventory: Float! = 0
+  activePark: Float! = 0
+  inventoryValue: Float! = 0
+}
+
+input UpdateInvWeeklyParalysisInput {
+  entityCode: String
+  typeCode: String
+  weekNumber: Float
+  year: String
+  totalInventory: Float = 0
+  paralyzedInventory: Float = 0
+  activePark: Float = 0
+  inventoryValue: Float = 0
+  id: String!
+}
+
+input CreateAuditLogInput {
+  entityType: String!
+  entityId: String!
+  action: String!
+  oldValues: String
+  newValues: String
+  userId: String!
+  timestamp: Date!
+}
+
+input UpdateAuditLogInput {
+  entityType: String
+  entityId: String
+  action: String
+  oldValues: String
+  newValues: String
+  userId: String
+  timestamp: Date
+  id: String!
+}
+
+input CreateDigitalExpedienteInput {
+  equipmentSigla: String!
+  category: String!
+  documentType: String!
+  documentData: String!
+  documentVersion: String!
+}
+
+input UpdateDigitalExpedienteInput {
+  equipmentSigla: String
+  category: String
+  documentType: String
+  documentData: String
+  documentVersion: String
+  id: String!
+}
+
+input CreateHistoricalSeriesInput {
+  entityCode: String!
+  year: String!
+  periodType: String!
+  seriesType: String!
+  values: String!
+}
+
+input UpdateHistoricalSeriesInput {
+  entityCode: String
+  year: String
+  periodType: String
+  seriesType: String
+  values: String
+  id: String!
+}
+
+input CreateIndicatorDashboardInput {
+  indicatorCode: String!
+  value: Int!
+  period: String!
+  entityCode: String!
+  year: String!
+}
+
+input UpdateIndicatorDashboardInput {
+  indicatorCode: String
+  value: Int
+  period: String
+  entityCode: String
+  year: String
+  id: String!
+}
+
+input CreateNotificationInput {
+  type: String!
+  title: String!
+  message: String!
+  entityCode: String
+  year: String
+  readStatus: Boolean
+  targetUser: String!
+}
+
+input UpdateNotificationInput {
+  type: String
+  title: String
+  message: String
+  entityCode: String
+  year: String
+  readStatus: Boolean
+  targetUser: String
+  id: String!
+}
+
+input CreateReportConfigInput {
+  entityCode: String!
+  year: String!
+  periodType: String!
+  reportType: String!
+  selectedFields: [String!]
+  criteria: String
+  ordering: String
+  filters: String
+}
+
+input UpdateReportConfigInput {
+  entityCode: String
+  year: String
+  periodType: String
+  reportType: String
+  selectedFields: [String!]
+  criteria: String
+  ordering: String
+  filters: String
+  id: String!
+}
+
+input CreateUserRoleInput {
+  roleName: String!
+  level: String!
+  permissions: [String!]!
+}
+
+input UpdateUserRoleInput {
+  roleName: String
+  level: String
+  permissions: [String!]
+  id: String!
 }
 
 input CreateMachineryTypeInput {

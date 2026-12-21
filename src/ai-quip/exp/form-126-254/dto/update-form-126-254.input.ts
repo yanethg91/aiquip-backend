@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsOptional,
@@ -40,7 +39,7 @@ export class UpdateForm126_254Input extends PartialType(
   @MaxLength(50)
   equipmentCode?: string;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: '33 indicadores del formulario 126-254',
     nullable: true,
   })

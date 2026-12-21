@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, InputType, PartialType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsNumber,
@@ -44,7 +43,7 @@ export class UpdateAnalysisC35Input extends PartialType(
   @MaxLength(50)
   brigade?: string;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Tiempo cargable por trabajo',
     nullable: true,
   })
@@ -52,7 +51,7 @@ export class UpdateAnalysisC35Input extends PartialType(
   @IsOptional()
   chargeableTimeByWork?: any;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Tiempo cargable por equipo',
     nullable: true,
   })
@@ -66,12 +65,12 @@ export class UpdateAnalysisC35Input extends PartialType(
   @IsNumber()
   tariffApplied?: number;
 
-  @Field(() => JsonScalar, { description: 'Balanceo vertical', nullable: true })
+  @Field(() => Object, { description: 'Balanceo vertical', nullable: true })
   @AutoMap()
   @IsOptional()
   verticalBalancing?: any;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Balanceo horizontal',
     nullable: true,
   })

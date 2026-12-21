@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, InputType, PartialType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsOptional,
@@ -62,7 +61,7 @@ export class UpdateForm126_204Input extends PartialType(
   @IsNumber()
   fhe?: number;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Columnas 1-11 del formulario',
     nullable: true,
   })

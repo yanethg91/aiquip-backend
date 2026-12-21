@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, InputType, PartialType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsNumber,
@@ -43,7 +42,7 @@ export class UpdateAnalysisC38_2Input extends PartialType(
   @IsNumber()
   shiftCoefficient?: number;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Indicadores porcentuales sobre FHE',
     nullable: true,
   })

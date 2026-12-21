@@ -103,6 +103,23 @@ import { BalanceModel1Module } from './ai-quip/balance/model1/balance-model1.mod
 import { BalanceModel2Module } from './ai-quip/balance/model2/balance-model2.module';
 import { BalanceC39Module } from './ai-quip/balance/c39/balance-c39.module';
 import { BalanceValidationModule } from './ai-quip/balance/validation/balance-validation.module';
+import { InvComponentModule } from './ai-quip/inv/inv-component.module';
+import { InvDecommissioningDocumentModule } from './ai-quip/inv/inv-decommissioning-document.module';
+import { InvDecommissioningRequestModule } from './ai-quip/inv/inv-decommissioning-request.module';
+import { InvDecommissioningTransferRequestModule } from './ai-quip/inv/inv-decommissioning-transfer-request.module';
+import { InvDepreciationModule } from './ai-quip/inv/inv-depreciation.module';
+import { InvEquipmentModule } from './ai-quip/inv/inv-equipment.module';
+import { InvOperatorAssignmentModule } from './ai-quip/inv/inv-operator-assignment.module';
+import { InvTechnicalSheetModule } from './ai-quip/inv/inv-technical-sheet.module';
+import { InvTransferModule } from './ai-quip/inv/inv-transfer.module';
+import { InvWeeklyParalysisModule } from './ai-quip/inv/inv-weekly-paralysis.module';
+import { AuditLogModule } from './ai-quip/inf/audit-log.module';
+import { DigitalExpedienteModule } from './ai-quip/inf/digital-expediente.module';
+import { HistoricalSeriesModule } from './ai-quip/inf/historical-series.module';
+import { IndicatorDashboardModule } from './ai-quip/inf/indicator-dashboard.module';
+import { NotificationModule } from './ai-quip/inf/notification.module';
+import { ReportConfigModule } from './ai-quip/inf/report-config.module';
+import { UserRoleModule } from './ai-quip/inf/user-role.module';
 
 @Module({
   imports: [
@@ -125,6 +142,25 @@ import { BalanceValidationModule } from './ai-quip/balance/validation/balance-va
     AutomapperModule.forRoot({
       strategyInitializer: classes(),
     }),
+    // Inventario tecnico (inv) e infraestructura/reportes (inf)
+    InvComponentModule,
+    InvDecommissioningDocumentModule,
+    InvDecommissioningRequestModule,
+    InvDecommissioningTransferRequestModule,
+    InvDepreciationModule,
+    InvEquipmentModule,
+    InvOperatorAssignmentModule,
+    InvTechnicalSheetModule,
+    InvTransferModule,
+    InvWeeklyParalysisModule,
+    AuditLogModule,
+    DigitalExpedienteModule,
+    HistoricalSeriesModule,
+    IndicatorDashboardModule,
+    NotificationModule,
+    ReportConfigModule,
+    UserRoleModule,
+
     MachineryTypeModule,
     PersonPositionModule,
     EngineTypeModule,

@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, InputType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsNumber,
@@ -55,7 +54,7 @@ export class CreateUtilizationC34Input {
   @IsNumber()
   totalHoursProductive?: number;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Columnas 1 a 15 de la utilización horaria',
     nullable: true,
   })
@@ -63,7 +62,7 @@ export class CreateUtilizationC34Input {
   @IsOptional()
   columns1To15?: any;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Revisiones lógico-aritméticas',
     nullable: true,
   })

@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, InputType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsNumber,
@@ -64,7 +63,7 @@ export class CreateAnalysisC38_1Input {
   @IsNumber()
   mto?: number;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Interrupciones con claves oficiales',
     nullable: true,
   })

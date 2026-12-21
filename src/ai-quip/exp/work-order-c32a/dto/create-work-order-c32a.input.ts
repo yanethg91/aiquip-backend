@@ -1,6 +1,5 @@
 import { AutoMap } from '@automapper/classes';
 import { Field, Float, InputType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../../config/graphql/json.scalars';
 import {
   IsNotEmpty,
   IsNumber,
@@ -67,7 +66,7 @@ export class CreateWorkOrderC32AInput {
   @MaxLength(50)
   chapilla: string;
 
-  @Field(() => JsonScalar, {
+  @Field(() => Object, {
     description: 'Operaciones (hasta 7)',
     nullable: true,
   })

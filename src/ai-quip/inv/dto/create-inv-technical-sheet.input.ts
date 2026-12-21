@@ -1,5 +1,4 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { JsonScalar } from '../../../config/graphql/json.scalars';
 import { IsOptional, IsString, MaxLength, IsInt, Min } from 'class-validator';
 
 @InputType()
@@ -14,7 +13,7 @@ export class CreateInvTechnicalSheetInput {
   @MaxLength(50)
   sigla: string;
 
-  @Field(() => JsonScalar, { nullable: true })
+  @Field(() => Object, { nullable: true })
   @IsOptional()
   baseParameters?: any;
 
