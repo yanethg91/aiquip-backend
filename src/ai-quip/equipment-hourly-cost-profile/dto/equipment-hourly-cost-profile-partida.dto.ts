@@ -1,7 +1,7 @@
+import { PartidaOrigenEnum } from '../../calculation-service/dto/calculation.dto';
 import { Field, ObjectType, ID } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
 import {
-  PartidaOrigen,
   PartidaGrupo,
 } from '../entities/equipment-hourly-cost-profile-partida.entity';
 
@@ -34,12 +34,12 @@ export class EquipmentHourlyCostProfilePartidaDto {
   @AutoMap()
   formula?: string;
 
-  @Field(() => PartidaOrigen, {
+  @Field(() => PartidaOrigenEnum, {
     description: 'Origen del valor: AUTO, MANUAL, CALC, MIX',
     nullable: false,
   })
   @AutoMap()
-  origen: PartidaOrigen;
+  origen: PartidaOrigenEnum;
 
   @Field({
     description: 'Primer dato de entrada (ej: consumo/h, precio, %)',

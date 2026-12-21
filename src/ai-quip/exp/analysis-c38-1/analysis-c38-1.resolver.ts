@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { AnalysisC38_1Service } from './analysis-c38-1.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { AnalysisC38_1DtoPaginateOutDto } from './dto/analysisc38_1dto-paginate-out.dto';
 
 @Resolver(() => AnalysisC38_1Dto)
 @UseGuards(PermissionsGuard)
@@ -28,7 +29,7 @@ export class AnalysisC38_1Resolver {
   @PERMISSIONS('analysis_c38_1_list')
   async analysisC38_1Records(
     @Args('args', { nullable: true }) args: PaginationAnalysisC38_1Dto,
-  ): Promise<PaginateOutDto<AnalysisC38_1Dto>> {
+  ): Promise<AnalysisC38_1DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationAnalysisC38_1Dto());
   }
 

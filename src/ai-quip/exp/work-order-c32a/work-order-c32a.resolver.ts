@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { WorkOrderC32AService } from './work-order-c32a.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { WorkOrderC32ADtoPaginateOutDto } from './dto/workorderc32adto-paginate-out.dto';
 
 @Resolver(() => WorkOrderC32ADto)
 @UseGuards(PermissionsGuard)
@@ -29,7 +30,7 @@ export class WorkOrderC32AResolver {
   async workOrderC32ARecords(
     @Args('args', { nullable: true })
     args: PaginationWorkOrderC32ADto,
-  ): Promise<PaginateOutDto<WorkOrderC32ADto>> {
+  ): Promise<WorkOrderC32ADtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationWorkOrderC32ADto());
   }
 

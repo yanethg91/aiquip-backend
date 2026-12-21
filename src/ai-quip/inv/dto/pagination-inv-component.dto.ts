@@ -1,9 +1,9 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { PaginateArgs } from '../../config/pagination/dto/paginate.args';
+import { PaginateInput } from '../../config/pagination/dto/paginate.args';
 import { IsOptional, IsString, MaxLength, IsEnum } from 'class-validator';
 
 @InputType()
-export class PaginationInvComponentDto extends PaginateArgs {
+export class PaginationInvComponentDto extends PaginateInput {
   @Field({ nullable: true })
   @IsOptional()
   @IsString()

@@ -347,7 +347,7 @@ export class MtpCycleService {
           const existingWarning = await this.mtp10Repo.findOne({
             where: {
               sigla: record.sigla,
-              serviceToExecute: nextService.serviceCode,
+              serviceToExecute: nextService.serviceCode as any,
               status: 'PENDING',
             },
           });
@@ -358,11 +358,7 @@ export class MtpCycleService {
               workshop: 'PENDING_ASSIGNMENT', // Would be determined by equipment location
               plannedDate: estimatedDate,
               workOrderNumber: `AUTO-${record.sigla}-${Date.now()}`,
-              serviceToExecute: nextService.isRG
-                ? 'REPAIR'
-                : nextService.isMaintenance
-                ? 'MTL'
-                : 'MTL',
+              serviceToExecute: (nextService.isRG ? 'REPAIR' : 'MTL') as any,
               kmCycle: record.semester === '1' ? 0 : undefined, // Would come from equipment
               coincidentLubrications: nextService.coincidentServices,
               previousRGCount: nextService.isRG ? 1 : 0, // Would come from history
@@ -373,7 +369,7 @@ export class MtpCycleService {
               status: 'PENDING',
             } as any);
 
-            const saved = await this.mtp10Repo.save(warning);
+            const saved = (await this.mtp10Repo.save(warning)) as unknown as Mtp10Warning;
             warnings.push(saved);
           }
         }

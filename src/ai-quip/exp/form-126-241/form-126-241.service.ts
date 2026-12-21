@@ -6,7 +6,7 @@ import { Form126_241Dto } from './dto/form-126-241.dto';
 import { CreateForm126_241Input } from './dto/create-form-126-241.input';
 import { UpdateForm126_241Input } from './dto/update-form-126-241.input';
 import { PaginationForm126_241Dto } from './dto/pagination-form-126-241.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { Form126_241DtoPaginateOutDto } from './dto/form126_241dto-paginate-out.dto';
 
 @Injectable()
 export class Form126_241Service {
@@ -17,13 +17,13 @@ export class Form126_241Service {
 
   async create(input: CreateForm126_241Input): Promise<Form126_241Dto> {
     const entity = this.repository.create(input as Form126_241);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Form126_241;
     return Form126_241Dto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationForm126_241Dto,
-  ): Promise<PaginateOutDto<Form126_241Dto>> {
+  ): Promise<Form126_241DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('f');
 
     if (args.year) {
@@ -46,7 +46,7 @@ export class Form126_241Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => Form126_241Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new Form126_241DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -82,7 +82,7 @@ export class Form126_241Service {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Form126_241;
     return Form126_241Dto.fromEntity(saved);
   }
 

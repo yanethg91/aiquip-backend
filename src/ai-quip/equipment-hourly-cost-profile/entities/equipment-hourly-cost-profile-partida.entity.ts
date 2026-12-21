@@ -1,15 +1,9 @@
-import { Field, ObjectType, ID } from '@nestjs/graphql';
+import { Field, ObjectType, ID, registerEnumType } from '@nestjs/graphql';
 import { Column, Entity, ManyToOne, JoinColumn, Index } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
 import { EquipmentHourlyCostProfile } from './equipment-hourly-cost-profile.entity';
-
-export enum PartidaOrigen {
-  AUTO = 'AUTO',
-  MANUAL = 'MANUAL',
-  CALC = 'CALC',
-  MIX = 'MIX',
-}
+import { PartidaOrigenEnum } from '../../calculation-service/dto/calculation.dto';
 
 export enum PartidaGrupo {
   POSESION = 1,
@@ -19,6 +13,8 @@ export enum PartidaGrupo {
   MANO_DE_OBRA = 5,
   CALCULOS = 6,
 }
+
+registerEnumType(PartidaGrupo, { name: 'PartidaGrupo' });
 
 @ObjectType()
 @Entity({ name: 'equipment_hourly_cost_profile_partida' })
@@ -62,16 +58,16 @@ export class EquipmentHourlyCostProfilePartida extends CBaseEntity {
 
   @Column({
     type: 'enum',
-    enum: PartidaOrigen,
+    enum: PartidaOrigenEnum,
     name: 'origen',
-    default: PartidaOrigen.MANUAL,
+    default: PartidaOrigenEnum.MANUAL,
   })
-  @Field(() => PartidaOrigen, {
+  @Field(() => PartidaOrigenEnum, {
     description: 'Origen del valor: AUTO, MANUAL, CALC, MIX',
     nullable: false,
   })
   @AutoMap()
-  origen: PartidaOrigen;
+  origen: PartidaOrigenEnum;
 
   @Column({ type: 'float', name: 'valor_dato_1', nullable: true })
   @Field({

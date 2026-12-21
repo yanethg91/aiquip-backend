@@ -7,6 +7,7 @@ import { PaginationInvWeeklyParalysisDto } from './dto/pagination-inv-weekly-par
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvWeeklyParalysisService } from './inv-weekly-paralysis.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvWeeklyParalysisDtoPaginateOutDto } from './dto/invweeklyparalysisdto-paginate-out.dto';
 
 @Resolver(() => InvWeeklyParalysisDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class InvWeeklyParalysisResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvWeeklyParalysisDtoPaginateOutDto)
   async invWeeklyParalysisRecords(
     @Args('args', { nullable: true }) args: PaginationInvWeeklyParalysisDto,
-  ): Promise<PaginateOutDto<InvWeeklyParalysisDto>> {
+  ): Promise<InvWeeklyParalysisDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationInvWeeklyParalysisDto());
   }
 

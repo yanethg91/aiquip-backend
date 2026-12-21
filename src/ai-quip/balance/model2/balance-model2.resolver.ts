@@ -7,6 +7,7 @@ import { PaginationBalanceModel2Dto } from './dto/pagination-balance-model2.dto'
 import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { BalanceModel2Service } from './balance-model2.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
+import { BalanceModel2DtoPaginateOutDto } from './dto/balancemodel2dto-paginate-out.dto';
 
 @Resolver(() => BalanceModel2Dto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class BalanceModel2Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => BalanceModel2DtoPaginateOutDto)
   async balanceModel2Records(
     @Args('args', { nullable: true }) args: PaginationBalanceModel2Dto,
-  ): Promise<PaginateOutDto<BalanceModel2Dto>> {
+  ): Promise<BalanceModel2DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationBalanceModel2Dto());
   }
 

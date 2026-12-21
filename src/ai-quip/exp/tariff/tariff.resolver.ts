@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { TariffService } from './tariff.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { TariffDtoPaginateOutDto } from './dto/tariffdto-paginate-out.dto';
 
 @Resolver(() => TariffDto)
 @UseGuards(PermissionsGuard)
@@ -28,7 +29,7 @@ export class TariffResolver {
   @PERMISSIONS('tariff_list')
   async tariffRecords(
     @Args('args', { nullable: true }) args: PaginationTariffDto,
-  ): Promise<PaginateOutDto<TariffDto>> {
+  ): Promise<TariffDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationTariffDto());
   }
 

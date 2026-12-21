@@ -10,7 +10,9 @@ import { BalanceC3903Dto } from './dto/balance-c39-03.dto';
 import { PaginationBalanceC3901Dto } from './dto/pagination-balance-c39-01.dto';
 import { PaginationBalanceC3902Dto } from './dto/pagination-balance-c39-02.dto';
 import { PaginationBalanceC3903Dto } from './dto/pagination-balance-c39-03.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { BalanceC3901DtoPaginateOutDto } from './dto/balancec3901dto-paginate-out.dto';
+import { BalanceC3902DtoPaginateOutDto } from './dto/balancec3902dto-paginate-out.dto';
+import { BalanceC3903DtoPaginateOutDto } from './dto/balancec3903dto-paginate-out.dto';
 @Injectable()
 export class BalanceC39Service {
   constructor(
@@ -24,7 +26,7 @@ export class BalanceC39Service {
 
   async findAllC3901(
     args: PaginationBalanceC3901Dto,
-  ): Promise<PaginateOutDto<BalanceC3901Dto>> {
+  ): Promise<BalanceC3901DtoPaginateOutDto> {
     const qb = this.c3901Repo.createQueryBuilder('c3901');
 
     if (args.entityCode) {
@@ -49,7 +51,7 @@ export class BalanceC39Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => BalanceC3901Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new BalanceC3901DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -59,7 +61,7 @@ export class BalanceC39Service {
 
   async findAllC3902(
     args: PaginationBalanceC3902Dto,
-  ): Promise<PaginateOutDto<BalanceC3902Dto>> {
+  ): Promise<BalanceC3902DtoPaginateOutDto> {
     const qb = this.c3902Repo.createQueryBuilder('c3902');
 
     if (args.entityCode) {
@@ -76,7 +78,7 @@ export class BalanceC39Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => BalanceC3902Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new BalanceC3902DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -86,7 +88,7 @@ export class BalanceC39Service {
 
   async findAllC3903(
     args: PaginationBalanceC3903Dto,
-  ): Promise<PaginateOutDto<BalanceC3903Dto>> {
+  ): Promise<BalanceC3903DtoPaginateOutDto> {
     const qb = this.c3903Repo.createQueryBuilder('c3903');
 
     if (args.entityCode) {
@@ -114,7 +116,7 @@ export class BalanceC39Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => BalanceC3903Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new BalanceC3903DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,

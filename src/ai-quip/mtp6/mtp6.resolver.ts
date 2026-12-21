@@ -1,12 +1,14 @@
-import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
+import { Args, ID, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
 import { Mtp6Dto } from './dto/mtp6.dto';
 import { CreateMtp6Input } from './dto/create-mtp6.input';
 import { UpdateMtp6Input } from './dto/update-mtp6.input';
 import { PaginationMtp6Dto } from './dto/pagination-mtp6.dto';
-import { PaginateOutDto } from '../../../config/pagination/dto/paginate-out.dto';
+import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { Mtp6CycleServiceDto } from './dto/mtp6-cycle-service.dto';
 import { Mtp6Service } from './mtp6.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Mtp6DtoPaginateOutDto } from './dto/mtp6dto-paginate-out.dto';
 
 @Resolver(() => Mtp6Dto)
 @UseGuards(PermissionsGuard)
@@ -18,10 +20,10 @@ export class Mtp6Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => Mtp6DtoPaginateOutDto)
   async mtp6Records(
     @Args('args', { nullable: true }) args: PaginationMtp6Dto,
-  ): Promise<PaginateOutDto<Mtp6Dto>> {
+  ): Promise<Mtp6DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationMtp6Dto());
   }
 
@@ -56,13 +58,14 @@ export class Mtp6Resolver {
     return this.service.findMonthlyBySigla(sigla, year, month);
   }
 
-  @Query(() => [ObjectType], { description: 'Cycle services for a sigla' })
+  @Query(() => [Mtp6CycleServiceDto], { description: 'Cycle services for a sigla' })
   async mtp6CycleServices(
     @Args('sigla') sigla: string,
     @Args('year') year: string,
     @Args('semester') semester: '1' | '2',
-  ): Promise<any[]> {
-    return this.service.getCycleServices(sigla, year, semester);
+  ): Promise<Mtp6CycleServiceDto[]> {
+    const cycles = await this.service.getCycleServices(sigla, year, semester);
+    return (cycles ?? []).map((c) => Mtp6CycleServiceDto.fromCycle(c));
   }
 
   @Mutation(() => Mtp6Dto)

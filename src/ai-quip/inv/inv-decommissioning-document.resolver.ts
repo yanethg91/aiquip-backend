@@ -7,6 +7,7 @@ import { PaginationInvDecommissioningDocumentDto } from './dto/pagination-inv-de
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvDecommissioningDocumentService } from './inv-decommissioning-document.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvDecommissioningDocumentDtoPaginateOutDto } from './dto/invdecommissioningdocumentdto-paginate-out.dto';
 
 @Resolver(() => InvDecommissioningDocumentDto)
 @UseGuards(PermissionsGuard)
@@ -20,11 +21,11 @@ export class InvDecommissioningDocumentResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvDecommissioningDocumentDtoPaginateOutDto)
   async invDecommissioningDocumentRecords(
     @Args('args', { nullable: true })
     args: PaginationInvDecommissioningDocumentDto,
-  ): Promise<PaginateOutDto<InvDecommissioningDocumentDto>> {
+  ): Promise<InvDecommissioningDocumentDtoPaginateOutDto> {
     return this.service.findAll(
       args || new PaginationInvDecommissioningDocumentDto(),
     );

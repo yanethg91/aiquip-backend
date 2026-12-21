@@ -8,7 +8,7 @@ import { T4Dto } from './dto/t4.dto';
 import { CreateT4Input } from './dto/create-t4.input';
 import { UpdateT4Input } from './dto/update-t4.input';
 import { PaginationT4Dto } from './dto/pagination-t4.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
+import { T4DtoPaginateOutDto } from './dto/t4dto-paginate-out.dto';
 
 @Injectable()
 export class T4Service {
@@ -23,11 +23,11 @@ export class T4Service {
       ...input,
       tagDate: new Date(input.tagDate),
     } as any);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as T4Tag;
     return this.mapper.map(saved, T4Tag, T4Dto);
   }
 
-  async findAll(args: PaginationT4Dto): Promise<PaginateOutDto<T4Dto>> {
+  async findAll(args: PaginationT4Dto): Promise<T4DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('t4');
 
     if (args.workshop) {
@@ -52,10 +52,10 @@ export class T4Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = this.mapper.mapArray(items, T4Tag, T4Dto);
 
-    return new PaginateOutDto(dtoItems, total, args.page, args.limit);
+    return new T4DtoPaginateOutDto(dtoItems, total, args.page, args.limit);
   }
 
-  async findById(id: number): Promise<T4Dto> {
+  async findById(id: string): Promise<T4Dto> {
     const entity = await this.repository.findOne({ where: { id } });
     if (!entity) throw new NotFoundException(`T-4 con ID ${id} no encontrado`);
     return this.mapper.map(entity, T4Tag, T4Dto);
@@ -82,11 +82,11 @@ export class T4Service {
     if (!entity)
       throw new NotFoundException(`T-4 con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as T4Tag;
     return this.mapper.map(saved, T4Tag, T4Dto);
   }
 
-  async delete(id: number): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const result = await this.repository.softDelete(id);
     return (result.affected ?? 0) > 0;
   }

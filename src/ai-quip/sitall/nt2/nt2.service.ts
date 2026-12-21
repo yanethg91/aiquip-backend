@@ -8,7 +8,7 @@ import { Nt2Dto } from './dto/nt2.dto';
 import { CreateNt2Input } from './dto/create-nt2.input';
 import { UpdateNt2Input } from './dto/update-nt2.input';
 import { PaginationNt2Dto } from './dto/pagination-nt2.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
+import { Nt2DtoPaginateOutDto } from './dto/nt2dto-paginate-out.dto';
 
 @Injectable()
 export class Nt2Service {
@@ -31,11 +31,11 @@ export class Nt2Service {
         interruptions: w.interruptions?.map((i) => ({ ...i })),
       })),
     } as any);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Nt2WorkOrder;
     return this.mapper.map(saved, Nt2WorkOrder, Nt2Dto);
   }
 
-  async findAll(args: PaginationNt2Dto): Promise<PaginateOutDto<Nt2Dto>> {
+  async findAll(args: PaginationNt2Dto): Promise<Nt2DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('nt2');
 
     if (args.sigla) {
@@ -70,10 +70,10 @@ export class Nt2Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = this.mapper.mapArray(items, Nt2WorkOrder, Nt2Dto);
 
-    return new PaginateOutDto(dtoItems, total, args.page, args.limit);
+    return new Nt2DtoPaginateOutDto(dtoItems, total, args.page, args.limit);
   }
 
-  async findById(id: number): Promise<Nt2Dto> {
+  async findById(id: string): Promise<Nt2Dto> {
     const entity = await this.repository.findOne({ where: { id } });
     if (!entity) throw new NotFoundException(`NT-2 con ID ${id} no encontrado`);
     return this.mapper.map(entity, Nt2WorkOrder, Nt2Dto);
@@ -103,7 +103,7 @@ export class Nt2Service {
     return this.mapper.mapArray(entities, Nt2WorkOrder, Nt2Dto);
   }
 
-  async calculateCosts(id: number): Promise<Nt2Dto> {
+  async calculateCosts(id: string): Promise<Nt2Dto> {
     const entity = await this.repository.findOne({ where: { id } });
     if (!entity) throw new NotFoundException(`NT-2 con ID ${id} no encontrado`);
 
@@ -127,7 +127,7 @@ export class Nt2Service {
     entity.materialsCost = materialsCost;
     entity.totalCost = totalCost;
 
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Nt2WorkOrder;
     return this.mapper.map(saved, Nt2WorkOrder, Nt2Dto);
   }
 
@@ -136,11 +136,11 @@ export class Nt2Service {
     if (!entity)
       throw new NotFoundException(`NT-2 con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Nt2WorkOrder;
     return this.mapper.map(saved, Nt2WorkOrder, Nt2Dto);
   }
 
-  async delete(id: number): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const result = await this.repository.softDelete(id);
     return (result.affected ?? 0) > 0;
   }

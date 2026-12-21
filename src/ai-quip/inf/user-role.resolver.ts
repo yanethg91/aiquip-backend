@@ -7,6 +7,7 @@ import { PaginationUserRoleDto } from './dto/pagination-user-role.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { UserRoleService } from './user-role.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { UserRoleDtoPaginateOutDto } from './dto/userroledto-paginate-out.dto';
 
 @Resolver(() => UserRoleDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class UserRoleResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => UserRoleDtoPaginateOutDto)
   async userRoles(
     @Args('args', { nullable: true }) args: PaginationUserRoleDto,
-  ): Promise<PaginateOutDto<UserRoleDto>> {
+  ): Promise<UserRoleDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationUserRoleDto());
   }
 

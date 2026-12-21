@@ -1,4 +1,4 @@
-import { Field, Float, InputType } from '@nestjs/graphql';
+import { Field, Float, ID, InputType } from '@nestjs/graphql';
 import { IsNumber, IsUUID, IsDateString } from 'class-validator';
 
 @InputType()

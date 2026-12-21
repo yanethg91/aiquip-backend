@@ -6,7 +6,7 @@ import { InvComponentDto } from './dto/inv-component.dto';
 import { CreateInvComponentInput } from './dto/create-inv-component.input';
 import { UpdateInvComponentInput } from './dto/update-inv-component.input';
 import { PaginationInvComponentDto } from './dto/pagination-inv-component.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvComponentDtoPaginateOutDto } from './dto/invcomponentdto-paginate-out.dto';
 
 @Injectable()
 export class InvComponentService {
@@ -17,13 +17,13 @@ export class InvComponentService {
 
   async create(input: CreateInvComponentInput): Promise<InvComponentDto> {
     const entity = this.repository.create(input as unknown as InvComponent);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvComponent;
     return InvComponentDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvComponentDto,
-  ): Promise<PaginateOutDto<InvComponentDto>> {
+  ): Promise<InvComponentDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('ic');
     if (args.entityCode)
       qb.andWhere('ic.entityCode = :entityCode', {
@@ -38,7 +38,7 @@ export class InvComponentService {
     qb.orderBy('ic.createdAt', 'DESC').skip(args.skip).take(args.take);
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => InvComponentDto.fromEntity(item));
-    return new PaginateOutDto(
+    return new InvComponentDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -68,7 +68,7 @@ export class InvComponentService {
         `InvComponent con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvComponent;
     return InvComponentDto.fromEntity(saved);
   }
 

@@ -7,6 +7,7 @@ import { PaginationInvDecommissioningTransferRequestDto } from './dto/pagination
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvDecommissioningTransferRequestService } from './inv-decommissioning-transfer-request.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvDecommissioningTransferRequestDtoPaginateOutDto } from './dto/invdecommissioningtransferrequestdto-paginate-out.dto';
 
 @Resolver(() => InvDecommissioningTransferRequestDto)
 @UseGuards(PermissionsGuard)
@@ -22,11 +23,11 @@ export class InvDecommissioningTransferRequestResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvDecommissioningTransferRequestDtoPaginateOutDto)
   async invDecommissioningTransferRequestRecords(
     @Args('args', { nullable: true })
     args: PaginationInvDecommissioningTransferRequestDto,
-  ): Promise<PaginateOutDto<InvDecommissioningTransferRequestDto>> {
+  ): Promise<InvDecommissioningTransferRequestDtoPaginateOutDto> {
     return this.service.findAll(
       args || new PaginationInvDecommissioningTransferRequestDto(),
     );

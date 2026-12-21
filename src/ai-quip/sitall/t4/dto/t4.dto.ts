@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import { T4Tag } from '../entities/t4.entity';
 
 @ObjectType()
 export class T4Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()

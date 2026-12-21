@@ -9,30 +9,33 @@ import { PaginationBalanceC3903Dto } from './dto/pagination-balance-c39-03.dto';
 import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { BalanceC39Service } from './balance-c39.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
+import { BalanceC3901DtoPaginateOutDto } from './dto/balancec3901dto-paginate-out.dto';
+import { BalanceC3902DtoPaginateOutDto } from './dto/balancec3902dto-paginate-out.dto';
+import { BalanceC3903DtoPaginateOutDto } from './dto/balancec3903dto-paginate-out.dto';
 
 @Resolver()
 @UseGuards(PermissionsGuard)
 export class BalanceC39Resolver {
   constructor(private readonly service: BalanceC39Service) {}
 
-  @Query(() => PaginateOutDto)
+  @Query(() => BalanceC3901DtoPaginateOutDto)
   async balanceC3901(
     @Args('args', { nullable: true }) args: PaginationBalanceC3901Dto,
-  ): Promise<PaginateOutDto<BalanceC3901Dto>> {
+  ): Promise<BalanceC3901DtoPaginateOutDto> {
     return this.service.findAllC3901(args || new PaginationBalanceC3901Dto());
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => BalanceC3902DtoPaginateOutDto)
   async balanceC3902(
     @Args('args', { nullable: true }) args: PaginationBalanceC3902Dto,
-  ): Promise<PaginateOutDto<BalanceC3902Dto>> {
+  ): Promise<BalanceC3902DtoPaginateOutDto> {
     return this.service.findAllC3902(args || new PaginationBalanceC3902Dto());
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => BalanceC3903DtoPaginateOutDto)
   async balanceC3903(
     @Args('args', { nullable: true }) args: PaginationBalanceC3903Dto,
-  ): Promise<PaginateOutDto<BalanceC3903Dto>> {
+  ): Promise<BalanceC3903DtoPaginateOutDto> {
     return this.service.findAllC3903(args || new PaginationBalanceC3903Dto());
   }
 }

@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { Form126_204Service } from './form-126-204.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { Form126_204DtoPaginateOutDto } from './dto/form126_204dto-paginate-out.dto';
 
 @Resolver(() => Form126_204Dto)
 @UseGuards(PermissionsGuard)
@@ -28,7 +29,7 @@ export class Form126_204Resolver {
   @PERMISSIONS('form_126_204_list')
   async form126_204Records(
     @Args('args', { nullable: true }) args: PaginationForm126_204Dto,
-  ): Promise<PaginateOutDto<Form126_204Dto>> {
+  ): Promise<Form126_204DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationForm126_204Dto());
   }
 

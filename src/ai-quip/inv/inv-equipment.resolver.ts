@@ -7,6 +7,7 @@ import { PaginationInvEquipmentDto } from './dto/pagination-inv-equipment.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvEquipmentService } from './inv-equipment.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvEquipmentDtoPaginateOutDto } from './dto/invequipmentdto-paginate-out.dto';
 
 @Resolver(() => InvEquipmentDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class InvEquipmentResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvEquipmentDtoPaginateOutDto)
   async invEquipmentRecords(
     @Args('args', { nullable: true }) args: PaginationInvEquipmentDto,
-  ): Promise<PaginateOutDto<InvEquipmentDto>> {
+  ): Promise<InvEquipmentDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationInvEquipmentDto());
   }
 

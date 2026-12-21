@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Args, ID, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { EmailService } from './email.service';
 import { Email } from './entities/email.entity';
 import { CreateEmailInput } from './dto/create-email.input';
@@ -29,7 +29,7 @@ export class EmailResolver {
   @Query(() => Email, { name: 'email' })
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('email_list')
-  findOne(@Args('id', { type: () => Int }) id: number) {
+  findOne(@Args('id', { type: () => Int }) id: string) {
     return this.emailService.findOne(id);
   }
 
@@ -43,7 +43,7 @@ export class EmailResolver {
   @Mutation(() => Email)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('email_delete')
-  removeEmail(@Args('id', { type: () => Int }) id: number) {
+  removeEmail(@Args('id', { type: () => Int }) id: string) {
     return this.emailService.remove(id);
   }
 }

@@ -6,7 +6,7 @@ import { TariffDto } from './dto/tariff.dto';
 import { CreateTariffInput } from './dto/create-tariff.input';
 import { UpdateTariffInput } from './dto/update-tariff.input';
 import { PaginationTariffDto } from './dto/pagination-tariff.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { TariffDtoPaginateOutDto } from './dto/tariffdto-paginate-out.dto';
 
 @Injectable()
 export class TariffService {
@@ -17,11 +17,11 @@ export class TariffService {
 
   async create(input: CreateTariffInput): Promise<TariffDto> {
     const entity = this.repository.create(input as Tariff);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Tariff;
     return TariffDto.fromEntity(saved);
   }
 
-  async findAll(args: PaginationTariffDto): Promise<PaginateOutDto<TariffDto>> {
+  async findAll(args: PaginationTariffDto): Promise<TariffDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('t');
 
     if (args.equipmentCode) {
@@ -45,7 +45,7 @@ export class TariffService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => TariffDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new TariffDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -77,7 +77,7 @@ export class TariffService {
       throw new NotFoundException(`Tarifa con ID ${input.id} no encontrada`);
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Tariff;
     return TariffDto.fromEntity(saved);
   }
 

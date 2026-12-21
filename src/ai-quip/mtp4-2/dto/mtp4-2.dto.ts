@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import {
   Mtp42Record,
   ConsumptionEquivalence,
@@ -8,9 +8,9 @@ import {
 
 @ObjectType()
 export class Mtp42Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()
@@ -36,14 +36,14 @@ export class Mtp42Dto {
   @AutoMap()
   energyType: string;
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Consumption equivalences',
   })
   @AutoMap()
   consumptionEquivalences?: ConsumptionEquivalence[];
 
-  @Field(() => [ObjectType], { nullable: true, description: 'User history' })
+  @Field(() => [Object], { nullable: true, description: 'User history' })
   @AutoMap()
   userHistory?: UserAssignment[];
 

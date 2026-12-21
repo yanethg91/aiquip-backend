@@ -47,7 +47,7 @@ export class Mtp5Aggregate extends CBaseEntity {
   @Column({ type: 'jsonb', name: 'main_motor', nullable: true })
   @Field({ description: 'Motor principal', nullable: true })
   @AutoMap()
-  mainMotor?: MotorRecord;
+  mainMotor?: any;
 
   @Column({ type: 'jsonb', name: 'motor_substitutions', default: [] })
   @Field({ description: 'Sustituciones de motor', nullable: true })

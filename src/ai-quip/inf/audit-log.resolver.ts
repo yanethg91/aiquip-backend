@@ -7,6 +7,7 @@ import { PaginationAuditLogDto } from './dto/pagination-audit-log.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { AuditLogService } from './audit-log.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { AuditLogDtoPaginateOutDto } from './dto/auditlogdto-paginate-out.dto';
 
 @Resolver(() => AuditLogDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class AuditLogResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => AuditLogDtoPaginateOutDto)
   async auditLogs(
     @Args('args', { nullable: true }) args: PaginationAuditLogDto,
-  ): Promise<PaginateOutDto<AuditLogDto>> {
+  ): Promise<AuditLogDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationAuditLogDto());
   }
 

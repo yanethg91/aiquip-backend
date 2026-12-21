@@ -6,7 +6,7 @@ import { AnalysisC38_2Dto } from './dto/analysis-c38-2.dto';
 import { CreateAnalysisC38_2Input } from './dto/create-analysis-c38-2.input';
 import { UpdateAnalysisC38_2Input } from './dto/update-analysis-c38-2.input';
 import { PaginationAnalysisC38_2Dto } from './dto/pagination-analysis-c38-2.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { AnalysisC38_2DtoPaginateOutDto } from './dto/analysisc38_2dto-paginate-out.dto';
 
 @Injectable()
 export class AnalysisC38_2Service {
@@ -17,13 +17,13 @@ export class AnalysisC38_2Service {
 
   async create(input: CreateAnalysisC38_2Input): Promise<AnalysisC38_2Dto> {
     const entity = this.repository.create(input as AnalysisC38_2);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as AnalysisC38_2;
     return AnalysisC38_2Dto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationAnalysisC38_2Dto,
-  ): Promise<PaginateOutDto<AnalysisC38_2Dto>> {
+  ): Promise<AnalysisC38_2DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('ac382');
 
     if (args.year) {
@@ -41,7 +41,7 @@ export class AnalysisC38_2Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => AnalysisC38_2Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new AnalysisC38_2DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -75,7 +75,7 @@ export class AnalysisC38_2Service {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as AnalysisC38_2;
     return AnalysisC38_2Dto.fromEntity(saved);
   }
 

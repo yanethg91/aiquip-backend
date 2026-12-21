@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import {
   Mtp5Aggregate,
   MotorRecord,
@@ -10,9 +10,9 @@ import {
 
 @ObjectType()
 export class Mtp5Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()
@@ -22,21 +22,21 @@ export class Mtp5Dto {
   @AutoMap()
   mainMotor?: MotorRecord;
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Motor substitutions',
   })
   @AutoMap()
   motorSubstitutions: MotorSubstitution[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Major aggregates',
   })
   @AutoMap()
   majorAggregates: AggregateRecord[];
 
-  @Field(() => [ObjectType], { nullable: true, description: 'Accessories' })
+  @Field(() => [Object], { nullable: true, description: 'Accessories' })
   @AutoMap()
   accessories: AccessoryRecord[];
 

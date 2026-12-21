@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import { Nt3OrderRegister } from '../entities/nt3.entity';
 
 @ObjectType()
 export class Nt3Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()
@@ -35,6 +35,10 @@ export class Nt3Dto {
   @Field()
   @AutoMap()
   createdAt: Date;
+
+  @Field()
+  @AutoMap()
+  updatedAt: Date;
 
   static fromEntity(entity: Nt3OrderRegister): Nt3Dto {
     const dto = new Nt3Dto();

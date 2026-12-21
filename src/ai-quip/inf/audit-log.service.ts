@@ -6,7 +6,7 @@ import { AuditLogDto } from './dto/audit-log.dto';
 import { CreateAuditLogInput } from './dto/create-audit-log.input';
 import { UpdateAuditLogInput } from './dto/update-audit-log.input';
 import { PaginationAuditLogDto } from './dto/pagination-audit-log.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { AuditLogDtoPaginateOutDto } from './dto/auditlogdto-paginate-out.dto';
 
 @Injectable()
 export class AuditLogService {
@@ -17,13 +17,13 @@ export class AuditLogService {
 
   async create(input: CreateAuditLogInput): Promise<AuditLogDto> {
     const entity = this.repository.create(input as AuditLog);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as AuditLog;
     return AuditLogDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationAuditLogDto,
-  ): Promise<PaginateOutDto<AuditLogDto>> {
+  ): Promise<AuditLogDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('al');
 
     if (args.entityType) {
@@ -46,7 +46,7 @@ export class AuditLogService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => AuditLogDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new AuditLogDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -76,7 +76,7 @@ export class AuditLogService {
     if (!entity)
       throw new NotFoundException(`AuditLog con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as AuditLog;
     return AuditLogDto.fromEntity(saved);
   }
 

@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import { Mtp9MonthlyReport } from '../entities/mtp9.entity';
 
 @ObjectType()
 export class Mtp9Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()

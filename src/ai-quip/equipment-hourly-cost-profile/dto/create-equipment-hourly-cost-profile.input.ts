@@ -1,4 +1,5 @@
-import { Field, InputType } from '@nestjs/graphql';
+import { PartidaOrigenEnum } from '../../calculation-service/dto/calculation.dto';
+import { Field, ID, InputType } from '@nestjs/graphql';
 import { AutoMap } from '@automapper/classes';
 import {
   IsNotEmpty,
@@ -12,7 +13,6 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import {
-  PartidaOrigen,
   PartidaGrupo,
 } from '../entities/equipment-hourly-cost-profile-partida.entity';
 
@@ -45,13 +45,13 @@ export class CreatePartidaInput {
   @IsString()
   formula?: string;
 
-  @Field(() => PartidaOrigen, {
+  @Field(() => PartidaOrigenEnum, {
     description: 'Origen del valor: AUTO, MANUAL, CALC, MIX',
     nullable: false,
   })
   @AutoMap()
   @IsNotEmpty()
-  origen: PartidaOrigen;
+  origen: PartidaOrigenEnum;
 
   @Field({ description: 'Primer dato de entrada', nullable: true })
   @AutoMap()

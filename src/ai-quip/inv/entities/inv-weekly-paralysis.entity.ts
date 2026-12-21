@@ -5,7 +5,7 @@ import { Column, Entity, Index } from 'typeorm';
 
 @ObjectType()
 @Entity({ name: 'inv_weekly_paralysis' })
-@Index(['entityCode', 'typeCode', 'week', 'year'])
+@Index(['entityCode', 'typeCode', 'weekNumber', 'year'])
 export class InvWeeklyParalysis extends CBaseEntity {
   @Column({ type: 'varchar', length: 20, name: 'entity_code' })
   @Field({ description: 'Código de entidad (REEUP)' })

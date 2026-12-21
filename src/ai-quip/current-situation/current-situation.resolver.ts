@@ -30,7 +30,7 @@ export class CurrentSituationResolver {
   }
 
   //@Query(() => CurrentSituationEntity, { name: 'currentsituation' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
+  //findOne(@Args('id', { type: () => Int }) id: string) {
   //  return this.currentsituationService.findOne(id);
   //}
 

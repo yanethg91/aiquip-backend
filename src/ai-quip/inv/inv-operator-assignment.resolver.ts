@@ -7,6 +7,7 @@ import { PaginationInvOperatorAssignmentDto } from './dto/pagination-inv-operato
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvOperatorAssignmentService } from './inv-operator-assignment.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvOperatorAssignmentDtoPaginateOutDto } from './dto/invoperatorassignmentdto-paginate-out.dto';
 
 @Resolver(() => InvOperatorAssignmentDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class InvOperatorAssignmentResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvOperatorAssignmentDtoPaginateOutDto)
   async invOperatorAssignmentRecords(
     @Args('args', { nullable: true }) args: PaginationInvOperatorAssignmentDto,
-  ): Promise<PaginateOutDto<InvOperatorAssignmentDto>> {
+  ): Promise<InvOperatorAssignmentDtoPaginateOutDto> {
     return this.service.findAll(
       args || new PaginationInvOperatorAssignmentDto(),
     );

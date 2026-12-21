@@ -8,7 +8,7 @@ import { Mtp1Dto } from './dto/mtp1.dto';
 import { CreateMtp1Input } from './dto/create-mtp1.input';
 import { UpdateMtp1Input } from './dto/update-mtp1.input';
 import { PaginationMtp1Dto } from './dto/pagination-mtp1.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { Mtp1DtoPaginateOutDto } from './dto/mtp1dto-paginate-out.dto';
 
 @Injectable()
 export class Mtp1Service {
@@ -34,11 +34,11 @@ export class Mtp1Service {
         originalDueDate: new Date(r.originalDueDate),
       })),
     } as any);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp1AnnualPlan;
     return this.mapper.map(saved, Mtp1AnnualPlan as any, Mtp1Dto as any);
   }
 
-  async findAll(args: PaginationMtp1Dto): Promise<PaginateOutDto<Mtp1Dto>> {
+  async findAll(args: PaginationMtp1Dto): Promise<Mtp1DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('mtp1');
 
     if (args.sigla) {
@@ -61,9 +61,9 @@ export class Mtp1Service {
       items,
       Mtp1AnnualPlan as any,
       Mtp1Dto as any,
-    );
+    ) as Mtp1Dto[];
 
-    return new PaginateOutDto(dtoItems, total, args.skip ?? 0, args.take ?? 10);
+    return new Mtp1DtoPaginateOutDto(dtoItems, total, args.skip ?? 0, args.take ?? 10);
   }
 
   async findById(id: string): Promise<Mtp1Dto> {
@@ -237,7 +237,7 @@ export class Mtp1Service {
     if (!entity)
       throw new NotFoundException(`MTP-1 con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp1AnnualPlan;
     return this.mapper.map(saved, Mtp1AnnualPlan as any, Mtp1Dto as any);
   }
 

@@ -1,4 +1,4 @@
-import { Field, ObjectType } from '@nestjs/graphql';
+import { Field, ObjectType, registerEnumType } from '@nestjs/graphql';
 import { Column, Entity } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
@@ -12,6 +12,8 @@ export enum CoefficientType {
   MAINTENANCE_REPAIR = 'MAINTENANCE_REPAIR',
   UTILITY = 'UTILITY',
 }
+
+registerEnumType(CoefficientType, { name: 'CoefficientType' });
 
 @ObjectType()
 @Entity({ name: 'coefficient' })

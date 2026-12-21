@@ -1,8 +1,6 @@
 import { Args, Float, Query, Resolver } from '@nestjs/graphql';
 import { UomService } from './uom.service';
 import { Uom } from './entities/uom.entity';
-import { InjectMapper } from '@automapper/nestjs';
-import { Mapper } from '@automapper/core';
 import { UomPaginationDtoOut } from './dto/pagination-uom.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { UomDto } from './dto/uom.dto';
@@ -16,7 +14,6 @@ import { UseGuards } from '@nestjs/common';
 export class UomResolver {
   constructor(
     private readonly service: UomService,
-    @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
   @Query(() => UomPaginationDtoOut)

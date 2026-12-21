@@ -7,6 +7,7 @@ import { PaginationIndicatorDashboardDto } from './dto/pagination-indicator-dash
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { IndicatorDashboardService } from './indicator-dashboard.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { IndicatorDashboardDtoPaginateOutDto } from './dto/indicatordashboarddto-paginate-out.dto';
 
 @Resolver(() => IndicatorDashboardDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class IndicatorDashboardResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => IndicatorDashboardDtoPaginateOutDto)
   async indicatorDashboards(
     @Args('args', { nullable: true }) args: PaginationIndicatorDashboardDto,
-  ): Promise<PaginateOutDto<IndicatorDashboardDto>> {
+  ): Promise<IndicatorDashboardDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationIndicatorDashboardDto());
   }
 

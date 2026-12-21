@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Args, ID, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { CurrentSituationTempService } from './current-situation-temp.service';
 import { CurrentSituationTemp } from './entities/current-situation-temp.entity';
 import { CreateCurrentSituationTempInput } from './dto/create-current-situation-temp.input';
@@ -36,7 +36,7 @@ export class CurrentSituationTempResolver {
   @Query(() => CurrentSituationTemp, { name: 'currentSituationTemp' })
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('current_situation_temp_list')
-  findOne(@Args('id', { type: () => Int }) id: number) {
+  findOne(@Args('id', { type: () => Int }) id: string) {
     return this.currentSituationTempService.findOne(id);
   }
 
@@ -56,7 +56,7 @@ export class CurrentSituationTempResolver {
   @Mutation(() => CurrentSituationTemp)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('current_situation_temp_delete')
-  removeCurrentSituationTemp(@Args('id', { type: () => Int }) id: number) {
+  removeCurrentSituationTemp(@Args('id', { type: () => Int }) id: string) {
     return this.currentSituationTempService.remove(id);
   }
 }

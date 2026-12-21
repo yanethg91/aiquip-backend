@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import { Nt1Reception, ComponentCondition } from '../entities/nt1.entity';
 
 @ObjectType()
 export class Nt1Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()
@@ -28,7 +28,7 @@ export class Nt1Dto {
   @AutoMap()
   equipmentCondition: string;
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Component conditions',
   })

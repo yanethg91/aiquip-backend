@@ -6,7 +6,7 @@ import { TireBatteryDto } from './dto/tire-battery.dto';
 import { CreateTireBatteryInput } from './dto/create-tire-battery.input';
 import { UpdateTireBatteryInput } from './dto/update-tire-battery.input';
 import { PaginationTireBatteryDto } from './dto/pagination-tire-battery.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { TireBatteryDtoPaginateOutDto } from './dto/tirebatterydto-paginate-out.dto';
 
 @Injectable()
 export class TireBatteryService {
@@ -17,13 +17,13 @@ export class TireBatteryService {
 
   async create(input: CreateTireBatteryInput): Promise<TireBatteryDto> {
     const entity = this.repository.create(input as TireBattery);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as TireBattery;
     return TireBatteryDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationTireBatteryDto,
-  ): Promise<PaginateOutDto<TireBatteryDto>> {
+  ): Promise<TireBatteryDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('tb');
 
     if (args.equipmentCode) {
@@ -53,7 +53,7 @@ export class TireBatteryService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => TireBatteryDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new TireBatteryDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -87,7 +87,7 @@ export class TireBatteryService {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as TireBattery;
     return TireBatteryDto.fromEntity(saved);
   }
 

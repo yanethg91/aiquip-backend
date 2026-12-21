@@ -6,8 +6,8 @@ import { BalanceModel1Dto } from './dto/balance-model1.dto';
 import { CreateBalanceModel1Input } from './dto/create-balance-model1.input';
 import { UpdateBalanceModel1Input } from './dto/update-balance-model1.input';
 import { PaginationBalanceModel1Dto } from './dto/pagination-balance-model1.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { Equipment } from '../../equipment/entities/equipment.entity';
+import { BalanceModel1DtoPaginateOutDto } from './dto/balancemodel1dto-paginate-out.dto';
 
 @Injectable()
 export class BalanceModel1Service {
@@ -27,13 +27,13 @@ export class BalanceModel1Service {
       ...input,
       activePark,
     } as BalanceModel1);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as BalanceModel1;
     return BalanceModel1Dto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationBalanceModel1Dto,
-  ): Promise<PaginateOutDto<BalanceModel1Dto>> {
+  ): Promise<BalanceModel1DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('bm1');
 
     if (args.entityCode) {
@@ -72,7 +72,7 @@ export class BalanceModel1Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => BalanceModel1Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new BalanceModel1DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -207,11 +207,11 @@ export class BalanceModel1Service {
 
       if (existing) {
         Object.assign(existing, input);
-        const saved = await this.repository.save(existing);
+        const saved = (await this.repository.save(existing)) as unknown as BalanceModel1;
         results.push(BalanceModel1Dto.fromEntity(saved));
       } else {
         const entity = this.repository.create(input as BalanceModel1);
-        const saved = await this.repository.save(entity);
+        const saved = (await this.repository.save(entity)) as unknown as BalanceModel1;
         results.push(BalanceModel1Dto.fromEntity(saved));
       }
     }
@@ -236,7 +236,7 @@ export class BalanceModel1Service {
     }
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as BalanceModel1;
     return BalanceModel1Dto.fromEntity(saved);
   }
 
@@ -247,7 +247,7 @@ export class BalanceModel1Service {
     entity.isFrozen = true;
     entity.certifiedBy = certifiedBy;
     entity.certifiedDate = new Date();
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as BalanceModel1;
     return BalanceModel1Dto.fromEntity(saved);
   }
 

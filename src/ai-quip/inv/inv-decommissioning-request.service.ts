@@ -6,7 +6,7 @@ import { InvDecommissioningRequestDto } from './dto/inv-decommissioning-request.
 import { CreateInvDecommissioningRequestInput } from './dto/create-inv-decommissioning-request.input';
 import { UpdateInvDecommissioningRequestInput } from './dto/update-inv-decommissioning-request.input';
 import { PaginationInvDecommissioningRequestDto } from './dto/pagination-inv-decommissioning-request.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvDecommissioningRequestDtoPaginateOutDto } from './dto/invdecommissioningrequestdto-paginate-out.dto';
 
 @Injectable()
 export class InvDecommissioningRequestService {
@@ -21,13 +21,13 @@ export class InvDecommissioningRequestService {
     const entity = this.repository.create(
       input as unknown as InvDecommissioningRequest,
     );
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDecommissioningRequest;
     return InvDecommissioningRequestDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvDecommissioningRequestDto,
-  ): Promise<PaginateOutDto<InvDecommissioningRequestDto>> {
+  ): Promise<InvDecommissioningRequestDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('idr');
     if (args.entityCode)
       qb.andWhere('idr.entityCode = :entityCode', {
@@ -42,7 +42,7 @@ export class InvDecommissioningRequestService {
     const dtoItems = items.map((item) =>
       InvDecommissioningRequestDto.fromEntity(item),
     );
-    return new PaginateOutDto(
+    return new InvDecommissioningRequestDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -78,7 +78,7 @@ export class InvDecommissioningRequestService {
         `InvDecommissioningRequest con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDecommissioningRequest;
     return InvDecommissioningRequestDto.fromEntity(saved);
   }
 

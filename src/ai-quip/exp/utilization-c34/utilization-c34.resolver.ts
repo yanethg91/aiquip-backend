@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { UtilizationC34Service } from './utilization-c34.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { UtilizationC34DtoPaginateOutDto } from './dto/utilizationc34dto-paginate-out.dto';
 
 @Resolver(() => UtilizationC34Dto)
 @UseGuards(PermissionsGuard)
@@ -28,7 +29,7 @@ export class UtilizationC34Resolver {
   @PERMISSIONS('utilization_c34_list')
   async utilizationC34Records(
     @Args('args', { nullable: true }) args: PaginationUtilizationC34Dto,
-  ): Promise<PaginateOutDto<UtilizationC34Dto>> {
+  ): Promise<UtilizationC34DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationUtilizationC34Dto());
   }
 

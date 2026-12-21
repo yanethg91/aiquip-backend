@@ -4,9 +4,10 @@ import { Mtp10Dto } from './dto/mtp10.dto';
 import { CreateMtp10Input } from './dto/create-mtp10.input';
 import { UpdateMtp10Input } from './dto/update-mtp10.input';
 import { PaginationMtp10Dto } from './dto/pagination-mtp10.dto';
-import { PaginateOutDto } from '../../../config/pagination/dto/paginate-out.dto';
+import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { Mtp10Service } from './mtp10.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Mtp10DtoPaginateOutDto } from './dto/mtp10dto-paginate-out.dto';
 
 @Resolver(() => Mtp10Dto)
 @UseGuards(PermissionsGuard)
@@ -18,10 +19,10 @@ export class Mtp10Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => Mtp10DtoPaginateOutDto)
   async mtp10Warnings(
     @Args('args', { nullable: true }) args: PaginationMtp10Dto,
-  ): Promise<PaginateOutDto<Mtp10Dto>> {
+  ): Promise<Mtp10DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationMtp10Dto());
   }
 

@@ -29,7 +29,7 @@ export class ReportConfig extends CBaseEntity {
   @Column({ type: 'jsonb', name: 'selected_fields', nullable: true })
   @Field({ description: 'Campos seleccionados por el usuario', nullable: true })
   @AutoMap()
-  selectedFields?: string[];
+  selectedFields?: any;
 
   @Column({ type: 'jsonb', name: 'criteria', nullable: true })
   @Field({ description: 'Criterios de filtrado', nullable: true })

@@ -1,12 +1,13 @@
-import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
+import { Args, ID, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
 import { Mtp42Dto } from './dto/mtp4-2.dto';
 import { CreateMtp42Input } from './dto/create-mtp4-2.input';
 import { UpdateMtp42Input } from './dto/update-mtp4-2.input';
 import { PaginationMtp42Dto } from './dto/pagination-mtp4-2.dto';
-import { PaginateOutDto } from '../../../config/pagination/dto/paginate-out.dto';
+import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { Mtp42Service } from './mtp4-2.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Mtp42DtoPaginateOutDto } from './dto/mtp42dto-paginate-out.dto';
 
 @Resolver(() => Mtp42Dto)
 @UseGuards(PermissionsGuard)
@@ -18,10 +19,10 @@ export class Mtp42Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => Mtp42DtoPaginateOutDto)
   async mtp42Records(
     @Args('args', { nullable: true }) args: PaginationMtp42Dto,
-  ): Promise<PaginateOutDto<Mtp42Dto>> {
+  ): Promise<Mtp42DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationMtp42Dto());
   }
 

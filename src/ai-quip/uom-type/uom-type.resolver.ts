@@ -1,8 +1,6 @@
 import { Args, Query, Resolver } from '@nestjs/graphql';
 import { UomTypeService } from './uom-type.service';
 import { UomType } from './entities/uom-type.entity';
-import { InjectMapper } from '@automapper/nestjs';
-import { Mapper } from '@automapper/core';
 import { UomTypePaginationDtoOut } from './dto/pagination-uom-type.dto';
 import { PaginateDTO } from '@ai-package/nest-common';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
@@ -13,7 +11,6 @@ import { UseGuards } from '@nestjs/common';
 export class UomTypeResolver {
   constructor(
     private readonly service: UomTypeService,
-    @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
   @Query(() => UomTypePaginationDtoOut)

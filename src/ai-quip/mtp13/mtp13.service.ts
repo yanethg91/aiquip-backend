@@ -8,7 +8,7 @@ import { Mtp13Dto } from './dto/mtp13.dto';
 import { CreateMtp13Input } from './dto/create-mtp13.input';
 import { UpdateMtp13Input } from './dto/update-mtp13.input';
 import { PaginationMtp13Dto } from './dto/pagination-mtp13.dto';
-import { PaginateOutDto } from '../../../config/pagination/dto/paginate-out.dto';
+import { Mtp13DtoPaginateOutDto } from './dto/mtp13dto-paginate-out.dto';
 
 @Injectable()
 export class Mtp13Service {
@@ -24,11 +24,11 @@ export class Mtp13Service {
       installationDate: new Date(input.installationDate),
       removalDate: input.removalDate ? new Date(input.removalDate) : null,
     } as any);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp13TireBattery;
     return this.mapper.map(saved, Mtp13TireBattery, Mtp13Dto);
   }
 
-  async findAll(args: PaginationMtp13Dto): Promise<PaginateOutDto<Mtp13Dto>> {
+  async findAll(args: PaginationMtp13Dto): Promise<Mtp13DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('mtp13');
 
     if (args.sigla) {
@@ -58,10 +58,10 @@ export class Mtp13Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = this.mapper.mapArray(items, Mtp13TireBattery, Mtp13Dto);
 
-    return new PaginateOutDto(dtoItems, total, args.page, args.limit);
+    return new Mtp13DtoPaginateOutDto(dtoItems, total, args.page, args.limit);
   }
 
-  async findById(id: number): Promise<Mtp13Dto> {
+  async findById(id: string): Promise<Mtp13Dto> {
     const entity = await this.repository.findOne({ where: { id } });
     if (!entity)
       throw new NotFoundException(`MTP-13 con ID ${id} no encontrado`);
@@ -89,11 +89,11 @@ export class Mtp13Service {
     if (!entity)
       throw new NotFoundException(`MTP-13 con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp13TireBattery;
     return this.mapper.map(saved, Mtp13TireBattery, Mtp13Dto);
   }
 
-  async delete(id: number): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const result = await this.repository.softDelete(id);
     return (result.affected ?? 0) > 0;
   }

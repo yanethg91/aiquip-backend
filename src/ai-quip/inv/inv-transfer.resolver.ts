@@ -7,6 +7,7 @@ import { PaginationInvTransferDto } from './dto/pagination-inv-transfer.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvTransferService } from './inv-transfer.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvTransferDtoPaginateOutDto } from './dto/invtransferdto-paginate-out.dto';
 
 @Resolver(() => InvTransferDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class InvTransferResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvTransferDtoPaginateOutDto)
   async invTransferRecords(
     @Args('args', { nullable: true }) args: PaginationInvTransferDto,
-  ): Promise<PaginateOutDto<InvTransferDto>> {
+  ): Promise<InvTransferDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationInvTransferDto());
   }
 

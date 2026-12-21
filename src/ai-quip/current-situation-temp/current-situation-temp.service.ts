@@ -12,18 +12,18 @@ export class CurrentSituationTempService {
     return `This action returns all currentSituationTemp`;
   }
 
-  findOne(id: number) {
+  findOne(id: string) {
     return `This action returns a #${id} currentSituationTemp`;
   }
 
   update(
-    id: number,
+    id: string,
     updateCurrentSituationTempInput: UpdateCurrentSituationTempInput,
   ) {
     return `This action updates a #${id} currentSituationTemp`;
   }
 
-  remove(id: number) {
+  remove(id: string) {
     return `This action removes a #${id} currentSituationTemp`;
   }
 }

@@ -4,9 +4,10 @@ import { Mtp8Dto } from './dto/mtp8.dto';
 import { CreateMtp8Input } from './dto/create-mtp8.input';
 import { UpdateMtp8Input } from './dto/update-mtp8.input';
 import { PaginationMtp8Dto } from './dto/pagination-mtp8.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
+import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { Mtp8Service } from './mtp8.service';
-import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
+import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Mtp8DtoPaginateOutDto } from './dto/mtp8dto-paginate-out.dto';
 
 @Resolver(() => Mtp8Dto)
 @UseGuards(PermissionsGuard)
@@ -18,10 +19,10 @@ export class Mtp8Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => Mtp8DtoPaginateOutDto)
   async mtp8SpareParts(
     @Args('args', { nullable: true }) args: PaginationMtp8Dto,
-  ): Promise<PaginateOutDto<Mtp8Dto>> {
+  ): Promise<Mtp8DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationMtp8Dto());
   }
 

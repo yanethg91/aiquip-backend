@@ -30,7 +30,7 @@ export class TechnicalStateResolver {
   }
 
   //@Query(() => TechnicalState, { name: 'technicalstate' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
+  //findOne(@Args('id', { type: () => Int }) id: string) {
   //  return this.technicalstateService.findOne(id);
   //}
 

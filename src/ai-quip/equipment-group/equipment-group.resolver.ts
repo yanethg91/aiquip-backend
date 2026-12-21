@@ -30,7 +30,7 @@ export class EquipmentGroupResolver {
   }
 
   //@Query(() => EquipmentGroup, { name: 'equipmentgroup' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
+  //findOne(@Args('id', { type: () => Int }) id: string) {
   //  return this.equipmentgroupService.findOne(id);
   //}
 

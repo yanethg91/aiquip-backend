@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { ProductionC33Service } from './production-c33.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { ProductionC33DtoPaginateOutDto } from './dto/productionc33dto-paginate-out.dto';
 
 @Resolver(() => ProductionC33Dto)
 @UseGuards(PermissionsGuard)
@@ -28,7 +29,7 @@ export class ProductionC33Resolver {
   @PERMISSIONS('production_c33_list')
   async productionC33Records(
     @Args('args', { nullable: true }) args: PaginationProductionC33Dto,
-  ): Promise<PaginateOutDto<ProductionC33Dto>> {
+  ): Promise<ProductionC33DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationProductionC33Dto());
   }
 

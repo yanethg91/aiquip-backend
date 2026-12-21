@@ -7,6 +7,7 @@ import { PaginationMtp1Dto } from './dto/pagination-mtp1.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { Mtp1Service } from './mtp1.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { Mtp1DtoPaginateOutDto } from './dto/mtp1dto-paginate-out.dto';
 
 @Resolver(() => Mtp1Dto)
 @UseGuards(PermissionsGuard)
@@ -18,10 +19,10 @@ export class Mtp1Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => Mtp1DtoPaginateOutDto)
   async mtp1Plans(
     @Args('args', { nullable: true }) args: PaginationMtp1Dto,
-  ): Promise<PaginateOutDto<Mtp1Dto>> {
+  ): Promise<Mtp1DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationMtp1Dto());
   }
 

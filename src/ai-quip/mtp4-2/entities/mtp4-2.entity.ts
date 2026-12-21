@@ -70,7 +70,7 @@ export class Mtp42Record extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  consumptionEquivalences?: ConsumptionEquivalence[];
+  consumptionEquivalences?: any;
 
   @Column({ type: 'jsonb', name: 'user_history', nullable: true })
   @Field({
@@ -78,7 +78,7 @@ export class Mtp42Record extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  userHistory?: UserAssignment[];
+  userHistory?: any;
 
   @Column({ type: 'date', name: 'expedition_date' })
   @Field({ description: 'Fecha de expedición del expediente' })

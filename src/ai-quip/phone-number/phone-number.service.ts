@@ -80,11 +80,11 @@ export class PhoneNumberService {
     return phoneNumber;
   }
 
-  update(id: number, updatePhoneNumberInput: UpdatePhoneNumberInput) {
+  update(id: string, updatePhoneNumberInput: UpdatePhoneNumberInput) {
     return `This action updates a #${id} phoneNumber`;
   }
 
-  remove(id: number) {
+  remove(id: string) {
     return `This action removes a #${id} phoneNumber`;
   }
 }

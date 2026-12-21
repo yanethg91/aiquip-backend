@@ -1,5 +1,5 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import {
   Nt2WorkOrder,
   LaborRecord,
@@ -9,9 +9,9 @@ import {
 
 @ObjectType()
 export class Nt2Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()
@@ -41,21 +41,21 @@ export class Nt2Dto {
   @AutoMap()
   technicalConclusions?: string;
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Labores por trabajador',
   })
   @AutoMap()
   labors?: LaborRecord[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Materiales y piezas',
   })
   @AutoMap()
   materials?: MaterialRecord[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Tiempos de taller',
   })

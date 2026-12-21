@@ -6,7 +6,7 @@ import { IndicatorDashboardDto } from './dto/indicator-dashboard.dto';
 import { CreateIndicatorDashboardInput } from './dto/create-indicator-dashboard.input';
 import { UpdateIndicatorDashboardInput } from './dto/update-indicator-dashboard.input';
 import { PaginationIndicatorDashboardDto } from './dto/pagination-indicator-dashboard.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { IndicatorDashboardDtoPaginateOutDto } from './dto/indicatordashboarddto-paginate-out.dto';
 
 @Injectable()
 export class IndicatorDashboardService {
@@ -19,13 +19,13 @@ export class IndicatorDashboardService {
     input: CreateIndicatorDashboardInput,
   ): Promise<IndicatorDashboardDto> {
     const entity = this.repository.create(input as IndicatorDashboard);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as IndicatorDashboard;
     return IndicatorDashboardDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationIndicatorDashboardDto,
-  ): Promise<PaginateOutDto<IndicatorDashboardDto>> {
+  ): Promise<IndicatorDashboardDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('idash');
 
     if (args.indicatorCode) {
@@ -52,7 +52,7 @@ export class IndicatorDashboardService {
       IndicatorDashboardDto.fromEntity(item),
     );
 
-    return new PaginateOutDto(
+    return new IndicatorDashboardDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -89,7 +89,7 @@ export class IndicatorDashboardService {
         `IndicatorDashboard con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as IndicatorDashboard;
     return IndicatorDashboardDto.fromEntity(saved);
   }
 

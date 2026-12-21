@@ -6,7 +6,7 @@ import { ReportConfigDto } from './dto/report-config.dto';
 import { CreateReportConfigInput } from './dto/create-report-config.input';
 import { UpdateReportConfigInput } from './dto/update-report-config.input';
 import { PaginationReportConfigDto } from './dto/pagination-report-config.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { ReportConfigDtoPaginateOutDto } from './dto/reportconfigdto-paginate-out.dto';
 
 @Injectable()
 export class ReportConfigService {
@@ -17,13 +17,13 @@ export class ReportConfigService {
 
   async create(input: CreateReportConfigInput): Promise<ReportConfigDto> {
     const entity = this.repository.create(input as ReportConfig);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as ReportConfig;
     return ReportConfigDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationReportConfigDto,
-  ): Promise<PaginateOutDto<ReportConfigDto>> {
+  ): Promise<ReportConfigDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('rc');
 
     if (args.entityCode) {
@@ -50,7 +50,7 @@ export class ReportConfigService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => ReportConfigDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new ReportConfigDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -83,7 +83,7 @@ export class ReportConfigService {
         `ReportConfig con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as ReportConfig;
     return ReportConfigDto.fromEntity(saved);
   }
 

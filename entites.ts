@@ -70,8 +70,108 @@ import { CapitalCostRule } from './src/ai-quip/capital-cost-rule/entities/capita
 import { ProfitRule } from './src/ai-quip/profit-rule/entities/profit-rule.entity';
 import { EquipmentHourlyCostProfile } from './src/ai-quip/equipment-hourly-cost-profile/entities/equipment-hourly-cost-profile.entity';
 import { EquipmentHourlyCostProfilePartida } from './src/ai-quip/equipment-hourly-cost-profile/entities/equipment-hourly-cost-profile-partida.entity';
+import { AnalysisC35 } from './src/ai-quip/exp/analysis-c35/entities/analysis-c35.entity';
+import { AnalysisC37 } from './src/ai-quip/exp/analysis-c37/entities/analysis-c37.entity';
+import { AnalysisC38_1 } from './src/ai-quip/exp/analysis-c38-1/entities/analysis-c38-1.entity';
+import { AnalysisC38_2 } from './src/ai-quip/exp/analysis-c38-2/entities/analysis-c38-2.entity';
+import { AuditLog } from './src/ai-quip/inf/entities/audit-log.entity';
+import { BalanceC3901 } from './src/ai-quip/balance/c39/entities/balance-c39-01.entity';
+import { BalanceC3902 } from './src/ai-quip/balance/c39/entities/balance-c39-02.entity';
+import { BalanceC3903 } from './src/ai-quip/balance/c39/entities/balance-c39-03.entity';
+import { BalanceModel1 } from './src/ai-quip/balance/model1/entities/balance-model1.entity';
+import { BalanceModel2 } from './src/ai-quip/balance/model2/entities/balance-model2.entity';
+import { BalanceValidation } from './src/ai-quip/balance/validation/entities/balance-validation.entity';
+import { DigitalExpediente } from './src/ai-quip/inf/entities/digital-expediente.entity';
+import { Form126_204 } from './src/ai-quip/exp/form-126-204/entities/form-126-204.entity';
+import { Form126_241 } from './src/ai-quip/exp/form-126-241/entities/form-126-241.entity';
+import { Form126_254 } from './src/ai-quip/exp/form-126-254/entities/form-126-254.entity';
+import { HistoricalSeries } from './src/ai-quip/inf/entities/historical-series.entity';
+import { IndicatorDashboard } from './src/ai-quip/inf/entities/indicator-dashboard.entity';
+import { InvComponent } from './src/ai-quip/inv/entities/inv-component.entity';
+import { InvDecommissioningDocument } from './src/ai-quip/inv/entities/inv-decommissioning-document.entity';
+import { InvDecommissioningRequest } from './src/ai-quip/inv/entities/inv-decommissioning-request.entity';
+import { InvDecommissioningTransferRequest } from './src/ai-quip/inv/entities/inv-decommissioning-transfer-request.entity';
+import { InvDepreciation } from './src/ai-quip/inv/entities/inv-depreciation.entity';
+import { InvEquipment } from './src/ai-quip/inv/entities/inv-equipment.entity';
+import { InvOperatorAssignment } from './src/ai-quip/inv/entities/inv-operator-assignment.entity';
+import { InvTechnicalSheet } from './src/ai-quip/inv/entities/inv-technical-sheet.entity';
+import { InvTransfer } from './src/ai-quip/inv/entities/inv-transfer.entity';
+import { InvWeeklyParalysis } from './src/ai-quip/inv/entities/inv-weekly-paralysis.entity';
+import { Mtp10Warning } from './src/ai-quip/mtp10/entities/mtp10.entity';
+import { Mtp11FuelLogbook } from './src/ai-quip/mtp11/entities/mtp11.entity';
+import { Mtp12Norm } from './src/ai-quip/mtp12/entities/mtp12.entity';
+import { Mtp13TireBattery } from './src/ai-quip/mtp13/entities/mtp13.entity';
+import { Mtp1AnnualPlan } from './src/ai-quip/mtp1/entities/mtp1.entity';
+import { Mtp42Record } from './src/ai-quip/mtp4-2/entities/mtp4-2.entity';
+import { Mtp5Aggregate } from './src/ai-quip/mtp5/entities/mtp5.entity';
+import { Mtp6DailyControl } from './src/ai-quip/mtp6/entities/mtp6.entity';
+import { Mtp8SparePart } from './src/ai-quip/mtp8/entities/mtp8.entity';
+import { Mtp9MonthlyReport } from './src/ai-quip/mtp9/entities/mtp9.entity';
+import { Notification } from './src/ai-quip/inf/entities/notification.entity';
+import { Nt1Reception } from './src/ai-quip/sitall/nt1/entities/nt1.entity';
+import { Nt2WorkOrder } from './src/ai-quip/sitall/nt2/entities/nt2.entity';
+import { Nt3OrderRegister } from './src/ai-quip/sitall/nt3/entities/nt3.entity';
+import { Nt4ProductionOrder } from './src/ai-quip/sitall/nt4/entities/nt4.entity';
+import { ProductionC33 } from './src/ai-quip/exp/production-c33/entities/production-c33.entity';
+import { ReportConfig } from './src/ai-quip/inf/entities/report-config.entity';
+import { T4Tag } from './src/ai-quip/sitall/t4/entities/t4.entity';
+import { Tariff } from './src/ai-quip/exp/tariff/entities/tariff.entity';
+import { TireBattery } from './src/ai-quip/exp/tire-battery/entities/tire-battery.entity';
+import { UserRole } from './src/ai-quip/inf/entities/user-role.entity';
+import { UtilizationC34 } from './src/ai-quip/exp/utilization-c34/entities/utilization-c34.entity';
+import { WorkOrderC32A } from './src/ai-quip/exp/work-order-c32a/entities/work-order-c32a.entity';
 
 export const ENTITIES = [
+  AnalysisC35,
+  AnalysisC37,
+  AnalysisC38_1,
+  AnalysisC38_2,
+  AuditLog,
+  BalanceC3901,
+  BalanceC3902,
+  BalanceC3903,
+  BalanceModel1,
+  BalanceModel2,
+  BalanceValidation,
+  DigitalExpediente,
+  Form126_204,
+  Form126_241,
+  Form126_254,
+  HistoricalSeries,
+  IndicatorDashboard,
+  InvComponent,
+  InvDecommissioningDocument,
+  InvDecommissioningRequest,
+  InvDecommissioningTransferRequest,
+  InvDepreciation,
+  InvEquipment,
+  InvOperatorAssignment,
+  InvTechnicalSheet,
+  InvTransfer,
+  InvWeeklyParalysis,
+  Mtp10Warning,
+  Mtp11FuelLogbook,
+  Mtp12Norm,
+  Mtp13TireBattery,
+  Mtp1AnnualPlan,
+  Mtp42Record,
+  Mtp5Aggregate,
+  Mtp6DailyControl,
+  Mtp8SparePart,
+  Mtp9MonthlyReport,
+  Notification,
+  Nt1Reception,
+  Nt2WorkOrder,
+  Nt3OrderRegister,
+  Nt4ProductionOrder,
+  ProductionC33,
+  ReportConfig,
+  T4Tag,
+  Tariff,
+  TireBattery,
+  UserRole,
+  UtilizationC34,
+  WorkOrderC32A,
   CurrentSituation,
   CurrentSituationTemp,
   EngineType,

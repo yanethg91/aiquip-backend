@@ -12,15 +12,15 @@ export class EmailService {
     return `This action returns all email`;
   }
 
-  findOne(id: number) {
+  findOne(id: string) {
     return `This action returns a #${id} email`;
   }
 
-  update(id: number, updateEmailInput: UpdateEmailInput) {
+  update(id: string, updateEmailInput: UpdateEmailInput) {
     return `This action updates a #${id} email`;
   }
 
-  remove(id: number) {
+  remove(id: string) {
     return `This action removes a #${id} email`;
   }
 }

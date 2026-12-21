@@ -1,6 +1,4 @@
 import { PaginateDTO } from '@ai-package/nest-common';
-import { Mapper } from '@automapper/core';
-import { InjectMapper } from '@automapper/nestjs';
 import { Args, Query, Resolver } from '@nestjs/graphql';
 import { CountryService } from './country.service';
 import { CountryPaginationDtoOut } from './dto/pagination-country.dto';
@@ -13,7 +11,6 @@ import { UseGuards } from '@nestjs/common';
 export class CountryResolver {
   constructor(
     private readonly service: CountryService,
-    @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
   @Query(() => CountryPaginationDtoOut)
@@ -55,7 +52,7 @@ export class CountryResolver {
   //   countryInput: CreateCountryInput,
   // ): Promise<CountryDto> {
   //   return await this.service.createCountry(
-  //     this.mapper.map(countryInput, CreateCountryInput, Country),
+  //     Country.fromEntity(countryInput),
   //   );
   // }
 
@@ -65,7 +62,7 @@ export class CountryResolver {
   //   countryInput: UpdateCountryInput,
   // ): Promise<CountryDto> {
   //   return await this.service.updateCountry(
-  //     this.mapper.map(countryInput, UpdateCountryInput, Country),
+  //     Country.fromEntity(countryInput),
   //   );
   // }
 

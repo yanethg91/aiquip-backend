@@ -45,7 +45,7 @@ export class PersonPositionResolver {
   }
 
   //@Query(() => PersonPosition, { name: 'personposition' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
+  //findOne(@Args('id', { type: () => Int }) id: string) {
   //  return this.personpositionService.findOne(id);
   //}
 

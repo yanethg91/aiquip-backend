@@ -29,7 +29,7 @@ export class DigitalExpediente extends CBaseEntity {
   @AutoMap()
   documentData: any;
 
-  @Column({ type: 'varchar', length: 20, name: 'version' })
+  @Column({ type: 'varchar', length: 20, name: 'document_version' })
   @Field({ description: 'Versión del documento' })
   @AutoMap()
   documentVersion: string;

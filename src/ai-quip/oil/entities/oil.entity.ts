@@ -1,4 +1,4 @@
-import { Field, ObjectType } from '@nestjs/graphql';
+import { Field, ObjectType, registerEnumType } from '@nestjs/graphql';
 import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
 import { CBaseEntity } from '@ai-package/nest-common';
 import { AutoMap } from '@automapper/classes';
@@ -9,6 +9,8 @@ export enum OilApplicationType {
   HYDRAULIC = 'HYDRAULIC',
   TRANSMISSION = 'TRANSMISSION',
 }
+
+registerEnumType(OilApplicationType, { name: 'OilApplicationType' });
 
 @ObjectType()
 @Entity({ name: 'oil' })

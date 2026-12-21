@@ -6,7 +6,7 @@ import { InvEquipmentDto } from './dto/inv-equipment.dto';
 import { CreateInvEquipmentInput } from './dto/create-inv-equipment.input';
 import { UpdateInvEquipmentInput } from './dto/update-inv-equipment.input';
 import { PaginationInvEquipmentDto } from './dto/pagination-inv-equipment.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvEquipmentDtoPaginateOutDto } from './dto/invequipmentdto-paginate-out.dto';
 
 @Injectable()
 export class InvEquipmentService {
@@ -17,13 +17,13 @@ export class InvEquipmentService {
 
   async create(input: CreateInvEquipmentInput): Promise<InvEquipmentDto> {
     const entity = this.repository.create(input as unknown as InvEquipment);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvEquipment;
     return InvEquipmentDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvEquipmentDto,
-  ): Promise<PaginateOutDto<InvEquipmentDto>> {
+  ): Promise<InvEquipmentDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('ie');
 
     if (args.entityCode)
@@ -42,7 +42,7 @@ export class InvEquipmentService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => InvEquipmentDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new InvEquipmentDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -72,7 +72,7 @@ export class InvEquipmentService {
         `InvEquipment con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvEquipment;
     return InvEquipmentDto.fromEntity(saved);
   }
 

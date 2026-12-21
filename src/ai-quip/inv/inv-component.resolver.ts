@@ -7,6 +7,7 @@ import { PaginationInvComponentDto } from './dto/pagination-inv-component.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvComponentService } from './inv-component.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvComponentDtoPaginateOutDto } from './dto/invcomponentdto-paginate-out.dto';
 
 @Resolver(() => InvComponentDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class InvComponentResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvComponentDtoPaginateOutDto)
   async invComponentRecords(
     @Args('args', { nullable: true }) args: PaginationInvComponentDto,
-  ): Promise<PaginateOutDto<InvComponentDto>> {
+  ): Promise<InvComponentDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationInvComponentDto());
   }
 

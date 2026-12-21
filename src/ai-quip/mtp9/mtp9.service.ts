@@ -8,10 +8,10 @@ import { Mtp9Dto } from './dto/mtp9.dto';
 import { CreateMtp9Input } from './dto/create-mtp9.input';
 import { UpdateMtp9Input } from './dto/update-mtp9.input';
 import { PaginationMtp9Dto } from './dto/pagination-mtp9.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
 import { Mtp1AnnualPlan } from '../mtp1/entities/mtp1.entity';
 import { Mtp6DailyControl } from '../mtp6/entities/mtp6.entity';
 import { Mtp10Warning } from '../mtp10/entities/mtp10.entity';
+import { Mtp9DtoPaginateOutDto } from './dto/mtp9dto-paginate-out.dto';
 
 @Injectable()
 export class Mtp9Service {
@@ -39,11 +39,11 @@ export class Mtp9Service {
           ? ((input.executed || 0) / (input.realNeed || 1)) * 100
           : 0,
     } as any);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp9MonthlyReport;
     return this.mapper.map(saved, Mtp9MonthlyReport, Mtp9Dto);
   }
 
-  async findAll(args: PaginationMtp9Dto): Promise<PaginateOutDto<Mtp9Dto>> {
+  async findAll(args: PaginationMtp9Dto): Promise<Mtp9DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('mtp9');
 
     if (args.brandModel) {
@@ -72,10 +72,10 @@ export class Mtp9Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = this.mapper.mapArray(items, Mtp9MonthlyReport, Mtp9Dto);
 
-    return new PaginateOutDto(dtoItems, total, args.page, args.limit);
+    return new Mtp9DtoPaginateOutDto(dtoItems, total, args.page, args.limit);
   }
 
-  async findById(id: number): Promise<Mtp9Dto> {
+  async findById(id: string): Promise<Mtp9Dto> {
     const entity = await this.repository.findOne({ where: { id } });
     if (!entity)
       throw new NotFoundException(`MTP-9 con ID ${id} no encontrado`);
@@ -89,7 +89,7 @@ export class Mtp9Service {
     month: string,
   ): Promise<Mtp9Dto | null> {
     const entity = await this.repository.findOne({
-      where: { brandModel, serviceType, year, month },
+      where: { brandModel, serviceType: serviceType as any, year, month },
     });
     if (!entity) return null;
     return this.mapper.map(entity, Mtp9MonthlyReport, Mtp9Dto);
@@ -183,7 +183,7 @@ export class Mtp9Service {
       let entity = await this.repository.findOne({
         where: {
           brandModel: planData.brandModel,
-          serviceType: planData.serviceType,
+          serviceType: planData.serviceType as any,
           year,
           month,
         },
@@ -192,7 +192,7 @@ export class Mtp9Service {
       if (!entity) {
         entity = this.repository.create({
           brandModel: planData.brandModel,
-          serviceType: planData.serviceType,
+          serviceType: planData.serviceType as any,
           year,
           month,
           monthlyPlan: planCount,
@@ -209,7 +209,7 @@ export class Mtp9Service {
         entity.needResponse = Math.round(needResponse * 100) / 100;
       }
 
-      const saved = await this.repository.save(entity);
+      const saved = (await this.repository.save(entity)) as unknown as Mtp9MonthlyReport;
       results.push(this.mapper.map(saved, Mtp9MonthlyReport, Mtp9Dto));
     }
 
@@ -251,11 +251,11 @@ export class Mtp9Service {
     if (!entity)
       throw new NotFoundException(`MTP-9 con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp9MonthlyReport;
     return this.mapper.map(saved, Mtp9MonthlyReport, Mtp9Dto);
   }
 
-  async delete(id: number): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const result = await this.repository.softDelete(id);
     return (result.affected ?? 0) > 0;
   }

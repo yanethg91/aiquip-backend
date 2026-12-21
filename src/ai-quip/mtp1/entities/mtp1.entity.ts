@@ -34,7 +34,7 @@ export interface PendingRG {
 
 @ObjectType()
 @Entity({ name: 'mtp1_annual_plan' })
-@Index(['sigla', 'year'], { unique: true })
+@Index(['sigla', 'planYear'], { unique: true })
 @Index(['status'])
 export class Mtp1AnnualPlan extends CBaseEntity {
   @Column({ type: 'varchar', length: 20, name: 'sigla' })
@@ -53,22 +53,22 @@ export class Mtp1AnnualPlan extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  previousTwoYears?: YearConsumption[];
+  previousTwoYears?: any;
 
   @Column({ type: 'jsonb', name: 'first_semester_current', nullable: true })
   @Field({ description: 'Primer semestre del año en curso', nullable: true })
   @AutoMap()
-  firstSemesterCurrent?: MonthlyConsumption[];
+  firstSemesterCurrent?: any;
 
   @Column({ type: 'jsonb', name: 'estimated_current_year', nullable: true })
   @Field({ description: 'Estimados del año en curso por mes', nullable: true })
   @AutoMap()
-  estimatedCurrentYear?: MonthlyPlan[];
+  estimatedCurrentYear?: any;
 
   @Column({ type: 'jsonb', name: 'estimated_plan_year', nullable: true })
   @Field({ description: 'Estimados del año plan por mes', nullable: true })
   @AutoMap()
-  estimatedPlanYear?: MonthlyPlan[];
+  estimatedPlanYear?: any;
 
   @Column({ type: 'jsonb', name: 'planned_services', nullable: true })
   @Field({
@@ -76,7 +76,7 @@ export class Mtp1AnnualPlan extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  plannedServices?: PlannedService[];
+  plannedServices?: any;
 
   @Column({ type: 'jsonb', name: 'pending_rgs', default: [] })
   @Field({

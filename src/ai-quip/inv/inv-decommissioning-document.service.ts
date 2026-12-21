@@ -6,7 +6,7 @@ import { InvDecommissioningDocumentDto } from './dto/inv-decommissioning-documen
 import { CreateInvDecommissioningDocumentInput } from './dto/create-inv-decommissioning-document.input';
 import { UpdateInvDecommissioningDocumentInput } from './dto/update-inv-decommissioning-document.input';
 import { PaginationInvDecommissioningDocumentDto } from './dto/pagination-inv-decommissioning-document.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvDecommissioningDocumentDtoPaginateOutDto } from './dto/invdecommissioningdocumentdto-paginate-out.dto';
 
 @Injectable()
 export class InvDecommissioningDocumentService {
@@ -21,13 +21,13 @@ export class InvDecommissioningDocumentService {
     const entity = this.repository.create(
       input as unknown as InvDecommissioningDocument,
     );
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDecommissioningDocument;
     return InvDecommissioningDocumentDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvDecommissioningDocumentDto,
-  ): Promise<PaginateOutDto<InvDecommissioningDocumentDto>> {
+  ): Promise<InvDecommissioningDocumentDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('idd');
     if (args.entityCode)
       qb.andWhere('idd.entityCode = :entityCode', {
@@ -44,7 +44,7 @@ export class InvDecommissioningDocumentService {
     const dtoItems = items.map((item) =>
       InvDecommissioningDocumentDto.fromEntity(item),
     );
-    return new PaginateOutDto(
+    return new InvDecommissioningDocumentDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -80,7 +80,7 @@ export class InvDecommissioningDocumentService {
         `InvDecommissioningDocument con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDecommissioningDocument;
     return InvDecommissioningDocumentDto.fromEntity(saved);
   }
 

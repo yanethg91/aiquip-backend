@@ -6,7 +6,7 @@ import { NotificationDto } from './dto/notification.dto';
 import { CreateNotificationInput } from './dto/create-notification.input';
 import { UpdateNotificationInput } from './dto/update-notification.input';
 import { PaginationNotificationDto } from './dto/pagination-notification.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { NotificationDtoPaginateOutDto } from './dto/notificationdto-paginate-out.dto';
 
 @Injectable()
 export class NotificationService {
@@ -17,13 +17,13 @@ export class NotificationService {
 
   async create(input: CreateNotificationInput): Promise<NotificationDto> {
     const entity = this.repository.create(input as Notification);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Notification;
     return NotificationDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationNotificationDto,
-  ): Promise<PaginateOutDto<NotificationDto>> {
+  ): Promise<NotificationDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('n');
 
     if (args.entityCode) {
@@ -48,7 +48,7 @@ export class NotificationService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => NotificationDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new NotificationDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -81,7 +81,7 @@ export class NotificationService {
         `Notification con ID ${input.id} no encontrada`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Notification;
     return NotificationDto.fromEntity(saved);
   }
 

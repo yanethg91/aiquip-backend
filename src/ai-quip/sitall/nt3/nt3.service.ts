@@ -8,7 +8,7 @@ import { Nt3Dto } from './dto/nt3.dto';
 import { CreateNt3Input } from './dto/create-nt3.input';
 import { UpdateNt3Input } from './dto/update-nt3.input';
 import { PaginationNt3Dto } from './dto/pagination-nt3.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
+import { Nt3DtoPaginateOutDto } from './dto/nt3dto-paginate-out.dto';
 
 @Injectable()
 export class Nt3Service {
@@ -23,11 +23,11 @@ export class Nt3Service {
       ...input,
       registrationDate: new Date(input.registrationDate),
     } as any);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Nt3OrderRegister;
     return this.mapper.map(saved, Nt3OrderRegister, Nt3Dto);
   }
 
-  async findAll(args: PaginationNt3Dto): Promise<PaginateOutDto<Nt3Dto>> {
+  async findAll(args: PaginationNt3Dto): Promise<Nt3DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('nt3');
 
     if (args.workshop) {
@@ -52,10 +52,10 @@ export class Nt3Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = this.mapper.mapArray(items, Nt3OrderRegister, Nt3Dto);
 
-    return new PaginateOutDto(dtoItems, total, args.page, args.limit);
+    return new Nt3DtoPaginateOutDto(dtoItems, total, args.page, args.limit);
   }
 
-  async findById(id: number): Promise<Nt3Dto> {
+  async findById(id: string): Promise<Nt3Dto> {
     const entity = await this.repository.findOne({ where: { id } });
     if (!entity) throw new NotFoundException(`NT-3 con ID ${id} no encontrado`);
     return this.mapper.map(entity, Nt3OrderRegister, Nt3Dto);
@@ -82,11 +82,11 @@ export class Nt3Service {
     if (!entity)
       throw new NotFoundException(`NT-3 con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Nt3OrderRegister;
     return this.mapper.map(saved, Nt3OrderRegister, Nt3Dto);
   }
 
-  async delete(id: number): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const result = await this.repository.softDelete(id);
     return (result.affected ?? 0) > 0;
   }

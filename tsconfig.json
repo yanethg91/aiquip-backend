@@ -22,5 +22,10 @@
     "lib": [
       "ES2021.String"
     ]
-  }
+  },
+  "plugins": [
+    {
+      "name": "@nestjs/graphql/plugin"
+    }
+  ]
 }

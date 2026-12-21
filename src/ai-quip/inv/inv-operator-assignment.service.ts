@@ -6,7 +6,7 @@ import { InvOperatorAssignmentDto } from './dto/inv-operator-assignment.dto';
 import { CreateInvOperatorAssignmentInput } from './dto/create-inv-operator-assignment.input';
 import { UpdateInvOperatorAssignmentInput } from './dto/update-inv-operator-assignment.input';
 import { PaginationInvOperatorAssignmentDto } from './dto/pagination-inv-operator-assignment.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvOperatorAssignmentDtoPaginateOutDto } from './dto/invoperatorassignmentdto-paginate-out.dto';
 
 @Injectable()
 export class InvOperatorAssignmentService {
@@ -21,13 +21,13 @@ export class InvOperatorAssignmentService {
     const entity = this.repository.create(
       input as unknown as InvOperatorAssignment,
     );
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvOperatorAssignment;
     return InvOperatorAssignmentDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvOperatorAssignmentDto,
-  ): Promise<PaginateOutDto<InvOperatorAssignmentDto>> {
+  ): Promise<InvOperatorAssignmentDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('ioa');
     if (args.entityCode)
       qb.andWhere('ioa.entityCode = :entityCode', {
@@ -40,7 +40,7 @@ export class InvOperatorAssignmentService {
     const dtoItems = items.map((item) =>
       InvOperatorAssignmentDto.fromEntity(item),
     );
-    return new PaginateOutDto(
+    return new InvOperatorAssignmentDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -74,7 +74,7 @@ export class InvOperatorAssignmentService {
         `InvOperatorAssignment con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvOperatorAssignment;
     return InvOperatorAssignmentDto.fromEntity(saved);
   }
 

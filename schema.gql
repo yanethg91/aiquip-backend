@@ -4,7 +4,7 @@
 
 type CurrentSituationTemp {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -14,6 +14,8 @@ type CurrentSituationTemp {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -28,7 +30,7 @@ type CurrentSituationTemp {
 
 type CurrentSituation {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -38,6 +40,8 @@ type CurrentSituation {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -53,12 +57,12 @@ type CurrentSituation {
   equipment: [Equipment!]!
 
   """Situaciones actuales temporales"""
-  currentSituationTemp: [CurrentSituationTemp!]!
+  currentSituationTemp: [CurrentSituationTemp!]
 }
 
 type Depreciation {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -68,6 +72,8 @@ type Depreciation {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -97,7 +103,7 @@ type Depreciation {
 
 type EquipmentBattery {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -107,6 +113,8 @@ type EquipmentBattery {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -127,7 +135,7 @@ type EquipmentBattery {
 
 type EngineType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -137,6 +145,8 @@ type EngineType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -154,7 +164,7 @@ type EngineType {
 
 type UomSystem {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -164,6 +174,8 @@ type UomSystem {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -182,7 +194,7 @@ type UomSystem {
 
 type UomType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -192,6 +204,8 @@ type UomType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -231,7 +245,7 @@ type UomType {
 
 type Model126254 {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -241,6 +255,8 @@ type Model126254 {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -258,7 +274,7 @@ type Model126254 {
 
 type EquipmentStandardSelectedEquipments {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -268,6 +284,8 @@ type EquipmentStandardSelectedEquipments {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -310,7 +328,7 @@ type EquipmentStandardSelectedEquipments {
 
 type EquipmentStandard {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -320,6 +338,8 @@ type EquipmentStandard {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -342,7 +362,7 @@ type EquipmentStandard {
 
 type Uom {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -352,6 +372,8 @@ type Uom {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -416,7 +438,7 @@ type Uom {
 
 type EquipmentEngine {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -426,6 +448,8 @@ type EquipmentEngine {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -452,7 +476,7 @@ type EquipmentEngine {
 
 type EquipmentWheel {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -462,6 +486,8 @@ type EquipmentWheel {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -482,7 +508,7 @@ type EquipmentWheel {
 
 type TechnicalState {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -492,6 +518,8 @@ type TechnicalState {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -509,7 +537,7 @@ type TechnicalState {
 
 type LegalPersonRegistry {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -519,6 +547,8 @@ type LegalPersonRegistry {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -536,7 +566,7 @@ type LegalPersonRegistry {
 
 type LegalPersonType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -546,6 +576,8 @@ type LegalPersonType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -562,11 +594,12 @@ type LegalPersonType {
 
   """Resgistro público de personas jurídicas."""
   legalPeople: [LegalPerson!]
+  migrationId: Float!
 }
 
 type Structure {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -576,6 +609,8 @@ type Structure {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -595,8 +630,18 @@ type Structure {
     """Campo por el cual ordenar"""
     sortField: Sorting
 
+    """Página (1-based, para los módulos MTP/SITALL)"""
+    page: Int
+
+    """Registros por página (para los módulos MTP/SITALL)"""
+    limit: Int
+
+    """Campos para ordenar"""
+    sortFields: [Sorting!]
+
     """Ignora el límite máximo de 100 elementos."""
     reports: Boolean
+    withDelete: Boolean
   ): [Structure!]!
   parent: Structure
 
@@ -609,6 +654,10 @@ type Structure {
   attendedBy: Structure
   legalPerson: LegalPerson!
   migrationId: Int!
+  parentId: String
+  organizationId: String
+  attendedById: String
+  legalPersonId: String!
 }
 
 input SearchFilter {
@@ -644,7 +693,7 @@ input Sorting {
 
 type PhoneNumber {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -654,6 +703,8 @@ type PhoneNumber {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -665,13 +716,14 @@ type PhoneNumber {
   """
   Identifica la intención del número de teléfono. [cliente, oficial, etc]
   """
-  scope: String!
-  legalPerson: LegalPerson!
+  scope: String
+  legalPerson: LegalPerson
+  enabled: Boolean!
 }
 
 type Email {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -681,6 +733,8 @@ type Email {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -690,13 +744,14 @@ type Email {
   email: String!
 
   """Identifica la intención del correo. [cliente, oficial, etc]"""
-  scope: String!
+  scope: String
   legalPerson: LegalPerson!
+  enabled: Boolean!
 }
 
 type Municipality {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -706,6 +761,8 @@ type Municipality {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -724,18 +781,14 @@ type Municipality {
   province: Province
 
   """Personas jurídicas."""
-  legalPeople: [LegalPerson!]!
-
-  """Fecha de creación en el sistema."""
-  createdAt: Date!
-
-  """Fecha de la última actualización en el sistema."""
-  updatedAt: Date!
+  legalPeople: [LegalPerson!]
+  provinceId: String!
+  migrationId: Float!
 }
 
 type PersonPosition {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -745,6 +798,8 @@ type PersonPosition {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -766,7 +821,7 @@ type PersonPosition {
 
 type RequestsForTechnicalDowngrades {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -776,6 +831,8 @@ type RequestsForTechnicalDowngrades {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -875,7 +932,7 @@ type RequestsForTechnicalDowngrades {
 
 type WorkflowStatus {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -885,6 +942,8 @@ type WorkflowStatus {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -901,7 +960,7 @@ type WorkflowStatus {
 
 type WorkflowStatusTransition {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -911,6 +970,8 @@ type WorkflowStatusTransition {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -931,7 +992,7 @@ type WorkflowStatusTransition {
 
 type TechLowType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -941,6 +1002,8 @@ type TechLowType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -954,7 +1017,7 @@ type TechLowType {
 
 type RequestsForTransfersDowngrades {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -964,6 +1027,8 @@ type RequestsForTransfersDowngrades {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1021,7 +1086,7 @@ type RequestsForTransfersDowngrades {
 
 type RegistryC32 {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1031,6 +1096,8 @@ type RegistryC32 {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1056,7 +1123,7 @@ type RegistryC32 {
 
 type LegalPerson {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1066,6 +1133,8 @@ type LegalPerson {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1099,16 +1168,16 @@ type LegalPerson {
   structure: Structure
 
   """Teléfonos."""
-  phoneNumbers: [PhoneNumber!]!
+  phoneNumbers: [PhoneNumber!]
 
   """Correos."""
-  emails: [Email!]!
+  emails: [Email!]
   migrationId: Int!
 
   """Municipio de residencia."""
   municipality: Municipality
-  equipmentCount: Int!
-  parentName: String!
+  equipmentCount: Int
+  parentName: String
 
   """Relación de envío."""
   transferRequestsIssued: RequestsForTransfersDowngrades!
@@ -1125,7 +1194,7 @@ type LegalPerson {
 
 type Equipment {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1135,6 +1204,8 @@ type Equipment {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1246,7 +1317,7 @@ type Equipment {
 
 type Province {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1256,6 +1327,8 @@ type Province {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1277,7 +1350,7 @@ type Province {
 
 type Country {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1287,6 +1360,8 @@ type Country {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1306,7 +1381,7 @@ type Country {
 
 type EquipmentGroup {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1316,6 +1391,8 @@ type EquipmentGroup {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1336,7 +1413,7 @@ type EquipmentGroup {
 
 type EquipmentType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1346,6 +1423,8 @@ type EquipmentType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1367,12 +1446,12 @@ type EquipmentType {
   equipmentGroup: EquipmentGroup!
 
   """Clasificador de Equipos"""
-  classifier: [EquipmentClassifier!]!
+  classifier: [EquipmentClassifier!]
 }
 
 type MachineryType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1382,6 +1461,8 @@ type MachineryType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1396,7 +1477,7 @@ type MachineryType {
 
 type EquipmentClassifier {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1406,6 +1487,8 @@ type EquipmentClassifier {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1448,7 +1531,7 @@ type EquipmentClassifier {
 
 type Model {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1458,6 +1541,8 @@ type Model {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1478,7 +1563,7 @@ type Model {
 
 type Brand {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1488,6 +1573,8 @@ type Brand {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1598,7 +1685,7 @@ type DepreciationPaginationDtoOut {
 
 type LegalPersonEquipmentCountModel {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -1608,6 +1695,8 @@ type LegalPersonEquipmentCountModel {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -1641,10 +1730,10 @@ type LegalPersonEquipmentCountModel {
   structure: Structure
 
   """Teléfonos."""
-  phoneNumbers: [PhoneNumber!]!
+  phoneNumbers: [PhoneNumber!]
 
   """Correos."""
-  emails: [Email!]!
+  emails: [Email!]
   migrationId: Int!
 
   """Municipio de residencia."""
@@ -1716,7 +1805,7 @@ type EngineTypeDto {
   id: String!
 
   """Nombre completo del motor."""
-  name: String!
+  name: String
 
   """Iniciales del motor."""
   initials: String!
@@ -1829,7 +1918,7 @@ type EquipmentDto {
   original: Boolean!
 
   """VIN"""
-  vin: String!
+  vin: String
 
   """Matricula"""
   tuition: String
@@ -1877,10 +1966,10 @@ type EquipmentDto {
   uomWG: Uom
 
   """Observaciones"""
-  observation: String!
+  observation: String
 
   """Capacidad del tanque"""
-  tankCapacity: String!
+  tankCapacity: String
 
   """Clasificacion del Equipo"""
   classifier: EquipmentClassifier!
@@ -1904,7 +1993,7 @@ type EquipmentDto {
   legalPerson: LegalPerson
 
   """Depreciación"""
-  depreciation: [Depreciation!]!
+  depreciation: [Depreciation!]
 
   """
   El equipo se bloquea automáticamente cuando el valor residual de su depreciación llega a 0. Para desbloquearlo hay que reinsertar nuevamente el valor contable en su depreciación.
@@ -1996,14 +2085,14 @@ type LegalPersonDto {
   attendedByChildren: [LegalPersonDto!]
 
   """Legal Person"""
-  legalParent: LegalPersonDto!
+  legalParent: LegalPersonDto
 
   """Legal Person Children"""
   legalChildren: [LegalPersonDto!]!
 
   """Municipio de residencia."""
   municipality: Municipality
-  equipmentCount: Int!
+  equipmentCount: Int
 }
 
 type LegalPersonPaginationDtoOut {
@@ -2054,21 +2143,21 @@ type StructureDto {
 
   """Estructuras inmediatas inferiores."""
   parent: Structure
-  parentId: String!
+  parentId: String
 
   """Organización superior a la cual pertenece."""
   organizationChildren: [Structure!]
 
   """Estructuras subordinadas a un organismo."""
   organization: Structure
-  organizationId: String!
+  organizationId: String
 
   """Organización superior que la atiende."""
   attendedByChildren: [Structure!]
 
   """Estructuras atendidas."""
   attendedBy: Structure
-  attendedById: String!
+  attendedById: String
 
   """Persona jurídica correspondiente a esta estructura organizativa."""
   legalPerson: LegalPerson!
@@ -2286,7 +2375,7 @@ type PersonPositionDto {
   name: String!
 
   """Cargo que ocupa la persona."""
-  position: String!
+  position: String
   legalPerson: LegalPersonPersonPositionDto
 
   """Relación de confección."""
@@ -2410,7 +2499,7 @@ type UomPaginationDtoOut {
 
 type FuelType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2420,6 +2509,8 @@ type FuelType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2431,7 +2522,7 @@ type FuelType {
 
 type Coefficient {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2441,6 +2532,8 @@ type Coefficient {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2471,7 +2564,7 @@ enum CoefficientType {
 
 type GreaseType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2481,6 +2574,8 @@ type GreaseType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2495,7 +2590,7 @@ type GreaseType {
 
 type Grease {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2505,6 +2600,8 @@ type Grease {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2528,7 +2625,7 @@ type Grease {
 
 type Fuel {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2538,6 +2635,8 @@ type Fuel {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2558,7 +2657,7 @@ type Fuel {
 
 type OilType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2568,6 +2667,8 @@ type OilType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2582,7 +2683,7 @@ type OilType {
 
 type Oil {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2592,6 +2693,8 @@ type Oil {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2627,7 +2730,7 @@ enum OilApplicationType {
 
 type OilConsumptionRange {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2637,6 +2740,8 @@ type OilConsumptionRange {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2657,7 +2762,7 @@ type OilConsumptionRange {
 
 type OilConsumptionTable {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2667,6 +2772,8 @@ type OilConsumptionTable {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2690,7 +2797,7 @@ enum ConsumptionTableType {
 
 type InsumoPrice {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2700,6 +2807,8 @@ type InsumoPrice {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2720,7 +2829,7 @@ type InsumoPrice {
 
 type Insumo {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2730,6 +2839,8 @@ type Insumo {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2759,7 +2870,7 @@ enum InsumoClassification {
 
 type PriceParameter {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2769,6 +2880,8 @@ type PriceParameter {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2795,7 +2908,7 @@ type PriceParameter {
 
 type RepairCoeff {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2805,6 +2918,8 @@ type RepairCoeff {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2830,7 +2945,7 @@ enum RepairCategory {
 
 type TaxType {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2840,6 +2955,8 @@ type TaxType {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2860,7 +2977,7 @@ type TaxType {
 
 type InsuranceRate {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2870,6 +2987,8 @@ type InsuranceRate {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2890,7 +3009,7 @@ type InsuranceRate {
 
 type SalaryGroup {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2900,6 +3019,8 @@ type SalaryGroup {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2920,7 +3041,7 @@ type SalaryGroup {
 
 type SalaryScale {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2930,6 +3051,8 @@ type SalaryScale {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -2971,7 +3094,7 @@ enum SalaryScaleGrade {
 
 type LaborCostRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -2981,6 +3104,8 @@ type LaborCostRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3007,7 +3132,7 @@ type LaborCostRule {
 
 type SocialChargeRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3017,6 +3142,8 @@ type SocialChargeRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3040,7 +3167,7 @@ type SocialChargeRule {
 
 type TaxRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3050,6 +3177,8 @@ type TaxRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3073,7 +3202,7 @@ type TaxRule {
 
 type RepairRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3083,6 +3212,8 @@ type RepairRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3106,7 +3237,7 @@ type RepairRule {
 
 type FuelCostRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3116,6 +3247,8 @@ type FuelCostRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3145,7 +3278,7 @@ type FuelCostRule {
 
 type OilCostRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3155,6 +3288,8 @@ type OilCostRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3184,7 +3319,7 @@ type OilCostRule {
 
 type GreaseCostRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3194,6 +3329,8 @@ type GreaseCostRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3223,7 +3360,7 @@ type GreaseCostRule {
 
 type DepreciationRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3233,6 +3370,8 @@ type DepreciationRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3262,7 +3401,7 @@ type DepreciationRule {
 
 type CapitalCostRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3272,6 +3411,8 @@ type CapitalCostRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3298,7 +3439,7 @@ type CapitalCostRule {
 
 type ProfitRule {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3308,6 +3449,8 @@ type ProfitRule {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3329,9 +3472,84 @@ type ProfitRule {
   isActive: Boolean!
 }
 
-type EquipmentHourlyCostProfile {
+type HourlyRateCalculationDetail {
+  concept: String!
+  value: Float!
+  formula: String!
+}
+
+type NomencladorRange {
+  minPower: Float!
+  maxPower: Float!
+  consumptionPerHour: Float!
+  pricePerUnit: Float
+  uom: String
+}
+
+type NomencladorRef {
+  id: ID!
+  nombre: String!
+  tipo: String!
+  consumoHora: Float!
+  precioUnitario: Float!
+  unidadMedida: String!
+  equipmentType: String
+  ranges: [NomencladorRange!]
+}
+
+type PartidaCalculationResult {
+  grupo: Int!
+  numero: Int!
+  nombre: String!
+  formula: String!
+  origen: PartidaOrigen!
+  valorDato1: Float
+  valorDato2: Float
+  importeHora: Float!
+  editable: Boolean!
+  nomencladorRef: NomencladorRef
+}
+
+"""Origen del valor de la partida: AUTO, MANUAL, CALC, MIX"""
+enum PartidaOrigen {
+  AUTO
+  MANUAL
+  CALC
+  MIX
+}
+
+type SubtotalesType {
+  posesion: Float!
+  operacion: Float!
+  mantenimiento: Float!
+  especial: Float!
+  manoDeObra: Float!
+  costoDirecto: Float!
+  gastosIndirectos: Float!
+  utilidad: Float!
+  costoParada: Float!
+}
+
+type HourlyRateCalculationResult {
+  laborCostPerHour: Float!
+  socialChargeCostPerHour: Float!
+  taxCostPerHour: Float!
+  repairCostPerHour: Float!
+  fuelCostPerHour: Float!
+  oilCostPerHour: Float!
+  greaseCostPerHour: Float!
+  depreciationCostPerHour: Float!
+  capitalCostPerHour: Float!
+  profitPerHour: Float!
+  totalHourlyRate: Float!
+  calculationDetails: [HourlyRateCalculationDetail!]!
+  partidas: [PartidaCalculationResult!]!
+  subtotales: SubtotalesType!
+}
+
+type EquipmentHourlyCostProfilePartida {
   """id column"""
-  id: String!
+  id: ID!
 
   """Entity Creation"""
   created_at: Date!
@@ -3341,6 +3559,85 @@ type EquipmentHourlyCostProfile {
 
   """Entity Delete"""
   deleted_at: Date!
+
+  """version"""
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """ID del perfil padre"""
+  profileId: ID!
+
+  """Perfil de tarifa horaria"""
+  profile: EquipmentHourlyCostProfile
+
+  """Grupo I-VI (1-6)"""
+  grupo: PartidaGrupo!
+
+  """Número de partida 1-21"""
+  numero: Float!
+
+  """Nombre descriptivo de la partida"""
+  nombre: String!
+
+  """Fórmula PRECONS II aplicada"""
+  formula: String
+
+  """Origen del valor: AUTO, MANUAL, CALC, MIX"""
+  origen: PartidaOrigen!
+
+  """Primer dato de entrada (ej: consumo/h, precio, %)"""
+  valorDato1: Float
+
+  """Segundo dato de entrada (ej: factor carga, % sobre otra partida)"""
+  valorDato2: Float
+
+  """Valor intermedio calculado antes de importe final"""
+  valorCalculado: Float
+
+  """Importe final en $/h de esta partida"""
+  importeHora: Float!
+
+  """Referencia a nomenclador de consumo (fuel, oil, grease)"""
+  referenciaNomencladorId: ID
+
+  """ID de la regla de costo aplicada (LaborCostRule, FuelCostRule, etc.)"""
+  reglaAplicadaId: ID
+
+  """Orden de visualización dentro del grupo"""
+  orden: Float!
+
+  """Indica si la partida es visible en UI"""
+  visible: Boolean!
+
+  """Indica si el usuario puede editar esta partida"""
+  editable: Boolean!
+}
+
+enum PartidaGrupo {
+  POSESION
+  OPERACION
+  MANTENIMIENTO
+  ESPECIAL
+  MANO_DE_OBRA
+  CALCULOS
+}
+
+type EquipmentHourlyCostProfile {
+  """id column"""
+  id: ID!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+
+  """version"""
   version: Float!
 
   """Entity Mutable"""
@@ -3426,6 +3723,56 @@ type EquipmentHourlyCostProfile {
 
   """Regla de utilidad"""
   profitRule: ProfitRule
+
+  """Partidas de cálculo PRECONS II (21 partidas)"""
+  partidas: [EquipmentHourlyCostProfilePartida!]
+}
+
+type BalanceValidation {
+  """id column"""
+  id: ID!
+
+  """Entity Creation"""
+  created_at: Date!
+
+  """Entity Update"""
+  updated_at: Date!
+
+  """Entity Delete"""
+  deleted_at: Date!
+
+  """version"""
+  version: Float!
+
+  """Entity Mutable"""
+  is_mutable: Boolean!
+
+  """Código de entidad"""
+  entityCode: String!
+
+  """Año"""
+  year: String!
+
+  """Tipo de validación: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12"""
+  validationType: Json!
+
+  """Validación pasada"""
+  passed: Boolean!
+
+  """Valor Modelo 1"""
+  model1Value: Int
+
+  """Valor Modelo 2"""
+  model2Value: Int
+
+  """Diferencia"""
+  difference: Int
+
+  """Mensaje de error"""
+  errorMessage: String
+
+  """Detalles de la validación"""
+  details: Json
 }
 
 type FuelTypeDto {
@@ -4257,6 +4604,56 @@ type ProfitRulePaginationDtoOut {
   items: [ProfitRuleDto!]!
 }
 
+type EquipmentHourlyCostProfilePartidaDto {
+  """ID único de la partida"""
+  id: ID!
+
+  """ID del perfil padre"""
+  profileId: ID!
+
+  """Grupo I-VI (1-6)"""
+  grupo: PartidaGrupo!
+
+  """Número de partida 1-21"""
+  numero: Float!
+
+  """Nombre descriptivo de la partida"""
+  nombre: String!
+
+  """Fórmula PRECONS II aplicada"""
+  formula: String
+
+  """Origen del valor: AUTO, MANUAL, CALC, MIX"""
+  origen: PartidaOrigen!
+
+  """Primer dato de entrada (ej: consumo/h, precio, %)"""
+  valorDato1: Float
+
+  """Segundo dato de entrada (ej: factor carga, % sobre otra partida)"""
+  valorDato2: Float
+
+  """Valor intermedio calculado antes de importe final"""
+  valorCalculado: Float
+
+  """Importe final en $/h de esta partida"""
+  importeHora: Float!
+
+  """Referencia a nomenclador de consumo (fuel, oil, grease)"""
+  referenciaNomencladorId: ID
+
+  """ID de la regla de costo aplicada (LaborCostRule, FuelCostRule, etc.)"""
+  reglaAplicadaId: ID
+
+  """Orden de visualización dentro del grupo"""
+  orden: Float!
+
+  """Indica si la partida es visible en UI"""
+  visible: Boolean!
+
+  """Indica si el usuario puede editar esta partida"""
+  editable: Boolean!
+}
+
 type EquipmentHourlyCostProfileDto {
   """EquipmentHourlyCostProfile id database column. Type: string"""
   id: String!
@@ -4311,6 +4708,9 @@ type EquipmentHourlyCostProfileDto {
 
   """Indica si el perfil está activo"""
   isActive: Boolean!
+
+  """Partidas de cálculo PRECONS II (21 partidas)"""
+  partidas: [EquipmentHourlyCostProfilePartidaDto!]
 }
 
 type EquipmentHourlyCostProfilePaginationDtoOut {
@@ -4321,29 +4721,583 @@ type EquipmentHourlyCostProfilePaginationDtoOut {
   items: [EquipmentHourlyCostProfileDto!]!
 }
 
-type HourlyRateCalculationDetail {
-  concept: String!
-  value: Float!
-  formula: String!
+type Mtp12Dto {
+  id: ID!
+  brandModel: String!
+  serviceCode: String!
+  serviceName: String!
+  intervalValue: Int!
+  intervalUnit: Json!
+  validFrom: Date!
+  validTo: Date
+  equipmentType: String!
+  isActive: Boolean!
+  createdAt: Date!
+  updatedAt: Date!
 }
 
-type HourlyRateCalculationResult {
-  laborCostPerHour: Float!
-  socialChargeCostPerHour: Float!
-  taxCostPerHour: Float!
-  repairCostPerHour: Float!
-  fuelCostPerHour: Float!
-  oilCostPerHour: Float!
-  greaseCostPerHour: Float!
-  depreciationCostPerHour: Float!
-  capitalCostPerHour: Float!
-  profitPerHour: Float!
-  totalHourlyRate: Float!
-  calculationDetails: [HourlyRateCalculationDetail!]!
+type PaginateOutMtp12 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp12Dto!]
+}
+
+type Mtp42Dto {
+  id: ID!
+  sigla: String!
+  category: String!
+  complexity: Int
+  weight: Int
+  wheelsTires: String
+  energyType: String!
+
+  """Consumption equivalences"""
+  consumptionEquivalences: [Json!]
+
+  """User history"""
+  userHistory: [Json!]
+  expeditionDate: Date!
+  isActive: Boolean!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp42 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp42Dto!]
+}
+
+type Mtp5Dto {
+  id: ID!
+  sigla: String!
+  mainMotor: Json
+
+  """Motor substitutions"""
+  motorSubstitutions: [Json!]
+
+  """Major aggregates"""
+  majorAggregates: [Json!]
+
+  """Accessories"""
+  accessories: [Json!]
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp5 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp5Dto!]
+}
+
+type Mtp6Dto {
+  id: ID!
+  sigla: String!
+  date: Date!
+  year: String!
+  semester: String!
+  dailyConsumption: Int!
+  consumptionSource: String!
+  accumulatedSinceLastMTL: Int!
+  monthlyTotal: Int!
+
+  """Cycle services"""
+  cycleServices: [Json!]
+  executedServiceCode: String
+  executionDate: Date
+  accumulatedReset: Boolean!
+  accumulatedForRG: Int!
+  rgSemester: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp6 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp6Dto!]
+}
+
+type Mtp6CycleService {
+  order: Float!
+  serviceCode: String!
+  serviceName: String!
+  targetAccumulated: Float!
+  intervalFromPrevious: Float!
+  isLubrication: Boolean!
+  isMaintenance: Boolean!
+  isRG: Boolean!
+  coincidentServices: [String!]
+}
+
+type Mtp10Dto {
+  id: ID!
+  sigla: String!
+  workshop: String!
+  plannedDate: Date!
+  arrivalDate: Date
+  arrivalTime: String
+  departureDate: Date
+  departureTime: String
+  workOrderNumber: String!
+  serviceToExecute: String!
+  kmCycle: Int
+  coincidentLubrications: [String!]
+  previousRGCount: Int
+  accumulatedSinceLastRG: Int
+  lastRGDate: Date
+  lastMotorDate: Date
+  sentToEnterprise30Days: Boolean!
+  sentToEnterpriseDate: Date
+  status: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp10 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp10Dto!]
+}
+
+type Mtp11Dto {
+  id: ID!
+  sigla: String!
+  date: Date!
+  fuelSupplied: Int!
+  fuelType: String!
+  supplier: String
+  observations: String
+  createdAt: Date!
+}
+
+type PaginateOutMtp11 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp11Dto!]
+}
+
+type Mtp13Dto {
+  id: ID!
+  sigla: String!
+  serialNumber: String!
+  type: String!
+  installationDate: Date!
+  installationReason: String!
+  removalDate: Date
+  removalReason: String
+  durationKm: Int
+  durationLiters: Int
+  status: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp13 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp13Dto!]
+}
+
+type Mtp1Dto {
+  id: String!
+  sigla: String!
+  planYear: String!
+
+  """Consumos de los dos años anteriores"""
+  previousTwoYears: [Json!]
+
+  """Primer semestre año en curso"""
+  firstSemesterCurrent: [Json!]
+
+  """Estimados año en curso por mes"""
+  estimatedCurrentYear: [Json!]
+
+  """Estimados año plan por mes"""
+  estimatedPlanYear: [Json!]
+
+  """Servicios planificados por tipo y mes"""
+  plannedServices: [Json!]
+
+  """RG vencidas pendientes"""
+  pendingRGs: [Json!]
+  status: String!
+  approvedBy: String
+  approvedDate: Date
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp1 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp1Dto!]
+}
+
+type Mtp8Dto {
+  id: ID!
+  sigla: String!
+  partCode: String!
+  description: String!
+  drawingNumber: String
+  quantity: Int!
+  requiredDate: Date!
+  supplyResponsible: String!
+  checkedInWarehouse: Boolean!
+  warehouseCheckDate: Date
+  purchaseManagement: String
+  partsSecured: Boolean!
+  securedDate: Date
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp8 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp8Dto!]
+}
+
+type Mtp9Dto {
+  id: ID!
+  brandModel: String!
+  serviceType: String!
+  year: String!
+  month: String!
+  monthlyPlan: Int!
+  realNeed: Int!
+  executed: Int!
+  planCompliance: Int!
+  needResponse: Int!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutMtp9 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Mtp9Dto!]
+}
+
+type Nt1Dto {
+  id: ID!
+  workOrderNumber: String!
+  sigla: String!
+  receptionDate: Date!
+  receptionTime: String!
+  equipmentCondition: String!
+
+  """Component conditions"""
+  componentsCondition: [Json!]
+  status: String!
+  deliveryDate: Date
+  deliveryTime: String
+  deliveryCondition: String
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutNt1 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Nt1Dto!]
+}
+
+type Nt2Dto {
+  id: ID!
+  workOrderNumber: String!
+  sigla: String!
+  workshop: String!
+  startDate: Date!
+  endDate: Date
+  requestedWork: String!
+  technicalConclusions: String
+
+  """Labores por trabajador"""
+  labors: [Json!]
+
+  """Materiales y piezas"""
+  materials: [Json!]
+
+  """Tiempos de taller"""
+  workshopTimes: [Json!]
+  laborCost: Int!
+  materialsCost: Int!
+  workshopOverheadCost: Int!
+  totalCost: Int!
+  status: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutNt2 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Nt2Dto!]
+}
+
+type Nt3Dto {
+  id: ID!
+  workshop: String!
+  workOrderNumber: String!
+  sigla: String!
+  registrationDate: Date!
+  status: String!
+  relatedNt2Id: Int
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutNt3 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Nt3Dto!]
+}
+
+type Nt4Dto {
+  id: ID!
+  workshop: String!
+  period: String!
+
+  """Scheduled work"""
+  scheduledWork: [Json!]
+  issueDate: Date!
+  status: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutNt4 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [Nt4Dto!]
+}
+
+type T4Dto {
+  id: ID!
+  workshop: String!
+  sigla: String!
+  componentNumber: String!
+  costCenter: String!
+  tagDate: Date!
+  responsible: String!
+  status: String!
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutT4 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [T4Dto!]
+}
+
+type BalanceModel1Dto {
+  id: String!
+  entityCode: String!
+  provinceCode: String!
+  year: String!
+  periodType: String!
+  equipmentCode: String!
+  equipmentType: String!
+  brandModel: String!
+  country: String!
+  technicalParams: Json
+  unitPrice: Int!
+  consumptionIndex: Int!
+  totalInventory: Int!
+  paralyzedInventory: Int!
+  activePark: Int!
+  baseYearQuantity: Int!
+  baseYearValue: Int!
+  surplus: Int!
+  writeOffs: Int!
+  replacement: Int!
+  expansion: Int!
+  planYearTotalNeed: Int!
+  planYearToRepair: Int!
+  age0_4: Int!
+  age5_9: Int!
+  age10_14: Int!
+  age15plus: Int!
+  planInventoryValue: Int!
+  isFrozen: Boolean!
+  certifiedBy: String
+  certifiedDate: Date
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutBalanceModel1 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [BalanceModel1Dto!]
+}
+
+type BalanceModel2Dto {
+  id: String!
+  entityCode: String!
+  year: String!
+  columnType: String!
+  f1: Int
+  f2: Int
+  f3: Int
+  f4: Int
+  f5: Int
+  f6: Int
+  f7: Int
+  f8: Int
+  f9: Int
+  f10: Int
+  f11: Int
+  f12: Int
+  f13: Int
+  f14: Int
+  f15: Int
+  f16: Int
+  f17: Int
+  f18: Int
+  f19: Int
+  f20: Int
+  f21: Int
+  f22: Int
+  f23: Int
+  f24: Int
+  f25: Int
+  f26: Int
+  f27: Int
+  f28: Int
+  f29: Int
+  f30: Int
+  f31: Int
+  f32: Int
+  f33: Int
+  diffPlanBase: Int
+  ratioPlanBase: Int
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutBalanceModel2 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [BalanceModel2Dto!]
+}
+
+type BalanceC3901Dto {
+  id: String!
+  entityCode: String!
+  year: String!
+  brandModel: String!
+  realCapacity: Int!
+  capacityValue: Int!
+  activePark: Int
+  inventoryValue: Int
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type BalanceC3902Dto {
+  id: String!
+  entityCode: String!
+  year: String!
+  shiftCoefficient: Int!
+  rgIndex: Int!
+  mtpIndex: Int!
+  breakdownIndex: Int!
+  availableHours: Int!
+  techAvailability: Int!
+  productiveUtilization: Int!
+  productivity: Int
+  mbPerMmp: Int
+  mbPer1000t: Int
+  eehp: Int
+  vpm: Int
+  eemb: Int
+  mechanizedWorkValue: Int
+  mechanizationGrade: Int
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type BalanceC3903Dto {
+  id: String!
+  entityCode: String!
+  year: String!
+  brandModel: String!
+  parkCapacity: Int!
+  planDemand: Int!
+  solution: String!
+  justification: String!
+  quantity: Int
+  createdAt: Date!
+  updatedAt: Date!
+}
+
+type PaginateOutBalanceC3901 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [BalanceC3901Dto!]
+}
+
+type PaginateOutBalanceC3902 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [BalanceC3902Dto!]
+}
+
+type PaginateOutBalanceC3903 {
+  count: Int!
+  page: Int
+  limit: Int
+  totalPages: Int
+  items: [BalanceC3903Dto!]
 }
 
 """Date custom scalar type"""
 scalar Date
+
+"""Json custom scalar type"""
+scalar Json
 
 type Query {
   getMachineryType(paginationDto: PaginateDTO!): MachineryTypePaginationDtoOut!
@@ -4502,16 +5456,101 @@ type Query {
   findOneProfitRule(id: String!): ProfitRule!
   getEquipmentHourlyCostProfile(paginateDto: PaginateDTO!): EquipmentHourlyCostProfilePaginationDtoOut!
   findOneEquipmentHourlyCostProfile(id: String!): EquipmentHourlyCostProfile!
+
+  """Nomenclador de consumo de combustible por tipo de equipo"""
+  fuelConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorRef!]!
+
+  """Nomenclador de consumo de aceite por tipo de equipo"""
+  oilConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorRef!]!
+
+  """Nomenclador de consumo de grasa por tipo de equipo"""
+  greaseConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorRef!]!
+  mtp12Norms(args: PaginationMtp12Dto): PaginateOutMtp12!
+  mtp12Norm(id: ID!): Mtp12Dto
+  mtp12NormByBrandModelAndService(brandModel: String!, serviceCode: String!, date: Date): Mtp12Dto
+  mtp12ActiveNorms(brandModel: String!, date: Date): [Mtp12Dto!]!
+  mtp42Records(args: PaginationMtp42Dto): PaginateOutMtp42!
+  mtp42Record(id: ID!): Mtp42Dto
+  mtp42BySigla(sigla: String!): Mtp42Dto
+  mtp42TheoreticalConsumption(sigla: String!, date: Date): Int!
+  mtp5Aggregates(args: PaginationMtp5Dto): PaginateOutMtp5!
+  mtp5Aggregate(id: ID!): Mtp5Dto
+  mtp5BySigla(sigla: String!): Mtp5Dto
+  mtp6Records(args: PaginationMtp6Dto): PaginateOutMtp6!
+  mtp6Record(id: ID!): Mtp6Dto
+  mtp6BySiglaAndDate(sigla: String!, date: Date!): Mtp6Dto
+  mtp6LatestBySigla(sigla: String!): Mtp6Dto
+  mtp6MonthlyBySigla(sigla: String!, year: String!, month: Int!): [Mtp6Dto!]!
+
+  """Cycle services for a sigla"""
+  mtp6CycleServices(sigla: String!, year: String!, semester: String!): [Mtp6CycleService!]!
+  mtp10Warnings(args: PaginationMtp10Dto): PaginateOutMtp10!
+  mtp10Warning(id: ID!): Mtp10Dto
+  mtp10BySigla(sigla: String!): [Mtp10Dto!]!
+  mtp10PendingWarnings: [Mtp10Dto!]!
+  mtp11Logbook(args: PaginationMtp11Dto): PaginateOutMtp11!
+  mtp11Record(id: ID!): Mtp11Dto
+  mtp11BySiglaAndDate(sigla: String!, date: Date!): Mtp11Dto
+  mtp11MonthlyBySigla(sigla: String!, year: String!, month: Int!): [Mtp11Dto!]!
+  mtp11MonthlyTotal(sigla: String!, year: String!, month: Int!): Int!
+  mtp13Records(args: PaginationMtp13Dto): PaginateOutMtp13!
+  mtp13Record(id: ID!): Mtp13Dto
+  mtp13BySigla(sigla: String!): [Mtp13Dto!]!
+  mtp13InstalledBySigla(sigla: String!): [Mtp13Dto!]!
+  mtp1Plans(args: PaginationMtp1Dto): PaginateOutMtp1!
+  mtp1Plan(id: ID!): Mtp1Dto
+  mtp1BySiglaAndYear(sigla: String!, planYear: String!): Mtp1Dto
+  mtp1BySigla(sigla: String!): [Mtp1Dto!]!
+  mtp8SpareParts(args: PaginationMtp8Dto): PaginateOutMtp8!
+  mtp8SparePart(id: ID!): Mtp8Dto
+  mtp8BySigla(sigla: String!): [Mtp8Dto!]!
+  mtp8PendingBySupplyResponsible(supplyResponsible: String!): [Mtp8Dto!]!
+  mtp9Reports(args: PaginationMtp9Dto): PaginateOutMtp9!
+  mtp9Report(id: ID!): Mtp9Dto
+  mtp9ByBrandModelAndService(brandModel: String!, serviceType: String!, year: String!, month: String!): Mtp9Dto
+  nt1Receptions(args: PaginationNt1Dto): PaginateOutNt1!
+  nt1Reception(id: ID!): Nt1Dto
+  nt1ByWorkOrderNumber(workOrderNumber: String!): Nt1Dto
+  nt1BySigla(sigla: String!): [Nt1Dto!]!
+  nt2WorkOrders(args: PaginationNt2Dto): PaginateOutNt2!
+  nt2WorkOrder(id: ID!): Nt2Dto
+  nt2ByWorkOrderNumber(workOrderNumber: String!): Nt2Dto
+  nt2BySigla(sigla: String!): [Nt2Dto!]!
+  nt2ByWorkshop(workshop: String!): [Nt2Dto!]!
+  nt3Registers(args: PaginationNt3Dto): PaginateOutNt3!
+  nt3Register(id: ID!): Nt3Dto
+  nt3ByWorkOrderNumber(workOrderNumber: String!): Nt3Dto
+  nt3ByWorkshop(workshop: String!): [Nt3Dto!]!
+  nt4ProductionOrders(args: PaginationNt4Dto): PaginateOutNt4!
+  nt4ProductionOrder(id: ID!): Nt4Dto
+  nt4ByWorkshopAndPeriod(workshop: String!, period: String!): Nt4Dto
+  nt4ByWorkshop(workshop: String!): [Nt4Dto!]!
+  t4Tags(args: PaginationT4Dto): PaginateOutT4!
+  t4Tag(id: ID!): T4Dto
+  t4BySigla(sigla: String!): [T4Dto!]!
+  t4ByWorkshop(workshop: String!): [T4Dto!]!
+  balanceModel1Records(args: PaginationBalanceModel1Dto): PaginateOutBalanceModel1!
+  balanceModel1Record(id: ID!): BalanceModel1Dto
+  balanceModel1ByEntityAndYear(entityCode: String!, year: String!, periodType: String!): [BalanceModel1Dto!]!
+  balanceModel2Records(args: PaginationBalanceModel2Dto): PaginateOutBalanceModel2!
+  balanceModel2Record(id: ID!): BalanceModel2Dto
+  balanceModel2ByEntityYearColumnType(entityCode: String!, year: String!, columnType: String!): BalanceModel2Dto
+  balanceModel2ByEntityAndYear(entityCode: String!, year: String!): [BalanceModel2Dto!]!
+  balanceC3901(args: PaginationBalanceC3901Dto): PaginateOutBalanceC3901!
+  balanceC3902(args: PaginationBalanceC3902Dto): PaginateOutBalanceC3902!
+  balanceC3903(args: PaginationBalanceC3903Dto): PaginateOutBalanceC3903!
+  validateBalanceCrossChecks(entityCode: String!, year: String!): String!
+  balanceValidations(entityCode: String!, year: String!): [BalanceValidation!]!
 }
 
 input PaginateDTO {
   """Cantidad de páginas a saltar (0 por defecto)."""
-  skip: Int = 0
+  skip: Int! = 0
 
   """
   Cantidad de elementos a obtener de la página seleccionada (10 por defecto).
   """
-  take: Int = 10
+  take: Int! = 10
 
   """Campos válidos para filtrar por AND"""
   searchFields: [SearchFilter!]
@@ -4533,7 +5572,7 @@ input PaginateDTO {
   """Campos para ordenar"""
   sortFields: [Sorting!]
 
-  """Campos para Filtar"""
+  """Campos para Filtrar"""
   filterOperation: FilterOperation
 }
 
@@ -4547,12 +5586,11 @@ input ParentFilter {
   talbe: Table!
 }
 
-input Table {
-  from: String!
-  alias: String!
-  parentField: String!
-  joinTableField: String!
-  mainTableField: String!
+enum Table {
+  LEGAL_PERSON
+  EQUIPMENT
+  STRUCTURE
+  EXP
 }
 
 input FilterOperation {
@@ -4629,6 +5667,327 @@ input StructureFindDto {
 
   """Código hash único autogenerado por aicros para cada estructura."""
   id: String
+}
+
+input PaginationMtp12Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  brandModel: String
+  serviceCode: String
+  equipmentType: String
+  isActive: Boolean
+}
+
+input PaginationMtp42Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  category: Json
+  isActive: Boolean
+}
+
+input PaginationMtp5Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+}
+
+input PaginationMtp6Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  year: String
+  semester: Json
+  dateFrom: String
+  dateTo: String
+}
+
+input PaginationMtp10Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  workshop: String
+  status: Json
+  plannedDateFrom: String
+  plannedDateTo: String
+}
+
+input PaginationMtp11Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  fuelType: Json
+  dateFrom: String
+  dateTo: String
+}
+
+input PaginationMtp13Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  type: Json
+  status: Json
+  installationDateFrom: String
+  installationDateTo: String
+}
+
+input PaginationMtp1Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  planYear: String
+  status: Json
+}
+
+input PaginationMtp8Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  partCode: String
+  supplyResponsible: String
+  checkedInWarehouse: Boolean
+  partsSecured: Boolean
+  requiredDateFrom: String
+  requiredDateTo: String
+}
+
+input PaginationMtp9Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  brandModel: String
+  serviceType: Json
+  year: String
+  month: String
+}
+
+input PaginationNt1Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  workOrderNumber: String
+  status: Json
+  receptionDateFrom: String
+  receptionDateTo: String
+}
+
+input PaginationNt2Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  sigla: String
+  workshop: String
+  workOrderNumber: String
+  status: Json
+  startDateFrom: String
+  startDateTo: String
+}
+
+input PaginationNt3Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  workshop: String
+  sigla: String
+  workOrderNumber: String
+  status: Json
+}
+
+input PaginationNt4Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  workshop: String
+  period: String
+  status: Json
+}
+
+input PaginationT4Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  workshop: String
+  sigla: String
+  componentNumber: String
+  status: Json
+}
+
+input PaginationBalanceModel1Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  provinceCode: String
+  year: String
+  periodType: Json
+  brandModel: String
+  isFrozen: Boolean
+}
+
+input PaginationBalanceModel2Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  year: String
+  columnType: Json
+}
+
+input PaginationBalanceC3901Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  year: String
+  brandModel: String
+}
+
+input PaginationBalanceC3902Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  year: String
+}
+
+input PaginationBalanceC3903Dto {
+  skip: Int = 0
+  take: Int = 10
+  searchFields: [SearchFilter!]
+  sortField: Sorting
+  page: Int = 1
+  limit: Int = 10
+  sortFields: [Sorting!]
+  reports: Boolean
+  withDelete: Boolean
+  entityCode: String
+  year: String
+  brandModel: String
+  solution: Json
 }
 
 type Mutation {
@@ -4818,6 +6177,64 @@ type Mutation {
   updateEquipmentHourlyCostProfile(updateEquipmentHourlyCostProfile: UpdateEquipmentHourlyCostProfileInput!): EquipmentHourlyCostProfileDto!
   removeEquipmentHourlyCostProfile(ids: [String!]!): Boolean!
   calculateHourlyRate(input: HourlyRateCalculationInput!): HourlyRateCalculationResult!
+  createMtp12(input: CreateMtp12Input!): Mtp12Dto!
+  updateMtp12(input: UpdateMtp12Input!): Mtp12Dto!
+  deleteMtp12(id: ID!): Boolean!
+  createMtp42(input: CreateMtp42Input!): Mtp42Dto!
+  updateMtp42(input: UpdateMtp42Input!): Mtp42Dto!
+  deleteMtp42(id: ID!): Boolean!
+  createMtp5(input: CreateMtp5Input!): Mtp5Dto!
+  updateMtp5(input: UpdateMtp5Input!): Mtp5Dto!
+  deleteMtp5(id: ID!): Boolean!
+  createMtp6(input: CreateMtp6Input!): Mtp6Dto!
+  updateMtp6(input: UpdateMtp6Input!): Mtp6Dto!
+  deleteMtp6(id: ID!): Boolean!
+  createMtp10(input: CreateMtp10Input!): Mtp10Dto!
+  updateMtp10(input: UpdateMtp10Input!): Mtp10Dto!
+  deleteMtp10(id: ID!): Boolean!
+  createMtp11(input: CreateMtp11Input!): Mtp11Dto!
+  updateMtp11(input: UpdateMtp11Input!): Mtp11Dto!
+  deleteMtp11(id: ID!): Boolean!
+  createMtp13(input: CreateMtp13Input!): Mtp13Dto!
+  updateMtp13(input: UpdateMtp13Input!): Mtp13Dto!
+  deleteMtp13(id: ID!): Boolean!
+  createMtp1(input: CreateMtp1Input!): Mtp1Dto!
+  updateMtp1(input: UpdateMtp1Input!): Mtp1Dto!
+  deleteMtp1(id: ID!): Boolean!
+  createMtp8(input: CreateMtp8Input!): Mtp8Dto!
+  updateMtp8(input: UpdateMtp8Input!): Mtp8Dto!
+  deleteMtp8(id: ID!): Boolean!
+  createMtp9(input: CreateMtp9Input!): Mtp9Dto!
+  consolidateMtp9MonthlyReport(year: String!, month: String!): [Mtp9Dto!]!
+  updateMtp9(input: UpdateMtp9Input!): Mtp9Dto!
+  deleteMtp9(id: ID!): Boolean!
+  createNt1(input: CreateNt1Input!): Nt1Dto!
+  updateNt1(input: UpdateNt1Input!): Nt1Dto!
+  deleteNt1(id: ID!): Boolean!
+  createNt2(input: CreateNt2Input!): Nt2Dto!
+  calculateNt2Costs(id: ID!): Nt2Dto!
+  updateNt2(input: UpdateNt2Input!): Nt2Dto!
+  deleteNt2(id: ID!): Boolean!
+  createNt3(input: CreateNt3Input!): Nt3Dto!
+  updateNt3(input: UpdateNt3Input!): Nt3Dto!
+  deleteNt3(id: ID!): Boolean!
+  createNt4(input: CreateNt4Input!): Nt4Dto!
+  updateNt4(input: UpdateNt4Input!): Nt4Dto!
+  deleteNt4(id: ID!): Boolean!
+  createT4(input: CreateT4Input!): T4Dto!
+  updateT4(input: UpdateT4Input!): T4Dto!
+  deleteT4(id: ID!): Boolean!
+  createBalanceModel1(input: CreateBalanceModel1Input!): BalanceModel1Dto!
+  generateBaseModel1(entityCode: String!, year: String!): [BalanceModel1Dto!]!
+  calculateActivePark(entityCode: String!, year: String!, periodType: String!): BalanceModel1Dto!
+  calculateInventoryValue(entityCode: String!, year: String!, periodType: String!): BalanceModel1Dto!
+  freezeBalanceModel1(id: ID!, certifiedBy: String!): BalanceModel1Dto!
+  updateBalanceModel1(input: UpdateBalanceModel1Input!): BalanceModel1Dto!
+  deleteBalanceModel1(id: ID!): Boolean!
+  createBalanceModel2(input: CreateBalanceModel2Input!): BalanceModel2Dto!
+  calculateDiffAndRatio(entityCode: String!, year: String!): BalanceModel2Dto!
+  updateBalanceModel2(input: UpdateBalanceModel2Input!): BalanceModel2Dto!
+  deleteBalanceModel2(id: ID!): Boolean!
 }
 
 input CreateMachineryTypeInput {
@@ -5288,22 +6705,22 @@ input CreateEquipmentClassifierInput {
 
 input UpdateEquipmentClassifierInput {
   """Codigo del Clasificador"""
-  code: String!
+  code: String
 
   """Tiene Numero de Serie"""
-  serial: Boolean!
+  serial: Boolean
 
   """Tiene Matricula"""
-  tuition: Boolean!
+  tuition: Boolean
 
   """ Tiene C-32"""
-  c32: Boolean!
+  c32: Boolean
 
   """Tiene hoja de ruta"""
-  rutePaper: Boolean!
+  rutePaper: Boolean
 
   """Hoja de Ruta Simmple"""
-  simpleRutePaper: Boolean!
+  simpleRutePaper: Boolean
 
   """País"""
   country: String!
@@ -5398,7 +6815,7 @@ input CreatePhoneNumberInput {
   phoneNumber: String!
 
   """Identifica la intención del número telefónico. [cliente, oficial, etc]"""
-  scope: String!
+  scope: String
   legalPersonId: String!
 }
 
@@ -5756,10 +7173,10 @@ input UpdateFuelTypeInput {
 
 input CreateMunicipalityInput {
   """Iniciales del municipio."""
-  initials: String!
+  initials: String
 
   """Código identificativo de la provincia"""
-  code: String!
+  code: String
 
   """Nombre completo de la provincia."""
   name: String!
@@ -6918,6 +8335,83 @@ input CreateEquipmentHourlyCostProfileInput {
 
   """Indica si el perfil está activo"""
   isActive: Boolean! = true
+
+  """Regla de costo de mano de obra"""
+  laborCostRuleId: String
+
+  """Regla de cargas sociales"""
+  socialChargeRuleId: String
+
+  """Regla de impuestos"""
+  taxRuleId: String
+
+  """Regla de reparaciones"""
+  repairRuleId: String
+
+  """Regla de costo de combustible"""
+  fuelCostRuleId: String
+
+  """Regla de costo de aceite"""
+  oilCostRuleId: String
+
+  """Regla de costo de grasa"""
+  greaseCostRuleId: String
+
+  """Regla de depreciación"""
+  depreciationRuleId: String
+
+  """Regla de costo de capital"""
+  capitalCostRuleId: String
+
+  """Regla de utilidad"""
+  profitRuleId: String
+
+  """Partidas de cálculo PRECONS II (21 partidas)"""
+  partidas: [CreatePartidaInput!]
+}
+
+input CreatePartidaInput {
+  """Grupo I-VI (1-6)"""
+  grupo: PartidaGrupo!
+
+  """Número de partida 1-21"""
+  numero: Float!
+
+  """Nombre descriptivo de la partida"""
+  nombre: String!
+
+  """Fórmula PRECONS II aplicada"""
+  formula: String
+
+  """Origen del valor: AUTO, MANUAL, CALC, MIX"""
+  origen: PartidaOrigen!
+
+  """Primer dato de entrada"""
+  valorDato1: Float
+
+  """Segundo dato de entrada"""
+  valorDato2: Float
+
+  """Valor intermedio calculado"""
+  valorCalculado: Float
+
+  """Importe final en $/h"""
+  importeHora: Float!
+
+  """Referencia a nomenclador de consumo"""
+  referenciaNomencladorId: String
+
+  """ID de la regla de costo aplicada"""
+  reglaAplicadaId: String
+
+  """Orden de visualización"""
+  orden: Float! = 0
+
+  """Visible en UI"""
+  visible: Boolean! = true
+
+  """Editable por usuario"""
+  editable: Boolean! = false
 }
 
 input UpdateEquipmentHourlyCostProfileInput {
@@ -6939,11 +8433,50 @@ input UpdateEquipmentHourlyCostProfileInput {
   """Indica si el perfil está activo"""
   isActive: Boolean = true
 
+  """Regla de costo de mano de obra"""
+  laborCostRuleId: String
+
+  """Regla de cargas sociales"""
+  socialChargeRuleId: String
+
+  """Regla de impuestos"""
+  taxRuleId: String
+
+  """Regla de reparaciones"""
+  repairRuleId: String
+
+  """Regla de costo de combustible"""
+  fuelCostRuleId: String
+
+  """Regla de costo de aceite"""
+  oilCostRuleId: String
+
+  """Regla de costo de grasa"""
+  greaseCostRuleId: String
+
+  """Regla de depreciación"""
+  depreciationRuleId: String
+
+  """Regla de costo de capital"""
+  capitalCostRuleId: String
+
+  """Regla de utilidad"""
+  profitRuleId: String
+
+  """Partidas de cálculo PRECONS II (21 partidas)"""
+  partidas: [CreatePartidaInput!]
+
   """ID del perfil"""
   id: String!
 }
 
 input HourlyRateCalculationInput {
+  """ID del equipo para buscar nomencladores"""
+  equipmentId: ID!
+
+  """Período (ej: 2026-S1)"""
+  period: String
+
   """Costo de mano de obra por hora"""
   laborCostPerHour: Float
 
@@ -7009,4 +8542,693 @@ input HourlyRateCalculationInput {
 
   """Valor del equipo para cálculo de capital"""
   equipmentValue: Float
+
+  """Factor de disponibilidad (0-1)"""
+  availabilityFactor: Float
+
+  """Factor de utilización (0-1)"""
+  utilizationFactor: Float
+
+  """Sobrescrituras manuales por partida"""
+  manualOverrides: [ManualOverrideInput!]
+}
+
+input ManualOverrideInput {
+  """Número de partida 1-21"""
+  partidaNumero: Int!
+
+  """Valor dato 1 (opcional)"""
+  valorDato1: Float
+
+  """Valor dato 2 (opcional)"""
+  valorDato2: Float
+}
+
+input CreateMtp12Input {
+  brandModel: String!
+  serviceCode: String!
+  serviceName: String!
+  intervalValue: Int!
+  intervalUnit: Json!
+  validFrom: String!
+  validTo: String
+  equipmentType: String!
+  isActive: Boolean
+}
+
+input UpdateMtp12Input {
+  brandModel: String
+  serviceCode: String
+  serviceName: String
+  intervalValue: Int
+  intervalUnit: Json
+  validFrom: String
+  validTo: String
+  equipmentType: String
+  isActive: Boolean
+  id: ID!
+}
+
+input CreateMtp42Input {
+  sigla: String!
+  category: Json!
+  complexity: Int
+  weight: Int
+  wheelsTires: String
+  energyType: Json!
+  consumptionEquivalences: [ConsumptionEquivalenceInput!]
+  userHistory: [UserAssignmentInput!]
+  expeditionDate: String!
+  isActive: Boolean
+}
+
+input ConsumptionEquivalenceInput {
+  number: Int!
+  date: String!
+  theoreticalConsumption: Int!
+  unit: Json!
+}
+
+input UserAssignmentInput {
+  personId: Int!
+  role: Json!
+  startDate: String!
+  endDate: String
+  laborRecord: String
+}
+
+input UpdateMtp42Input {
+  sigla: String
+  category: Json
+  complexity: Int
+  weight: Int
+  wheelsTires: String
+  energyType: Json
+  consumptionEquivalences: [ConsumptionEquivalenceInput!]
+  userHistory: [UserAssignmentInput!]
+  expeditionDate: String
+  isActive: Boolean
+  id: ID!
+}
+
+input CreateMtp5Input {
+  sigla: String!
+  mainMotor: MotorRecordInput
+  motorSubstitutions: [MotorSubstitutionInput!]
+  majorAggregates: [AggregateRecordInput!]
+  accessories: [AccessoryRecordInput!]
+}
+
+input MotorRecordInput {
+  brand: String!
+  model: String!
+  series: String!
+  rpm: Int!
+  power: Int!
+  installationDate: String!
+}
+
+input MotorSubstitutionInput {
+  previousMotor: MotorRecordInput!
+  newMotor: MotorRecordInput!
+  substitutionDate: String!
+  reason: String!
+}
+
+input AggregateRecordInput {
+  name: String!
+  brand: String!
+  model: String!
+  series: String!
+  installationDate: String!
+  status: Json!
+}
+
+input AccessoryRecordInput {
+  name: String!
+  code: String!
+  installationDate: String!
+  status: Json!
+}
+
+input UpdateMtp5Input {
+  sigla: String
+  mainMotor: MotorRecordInput
+  motorSubstitutions: [MotorSubstitutionInput!]
+  majorAggregates: [AggregateRecordInput!]
+  accessories: [AccessoryRecordInput!]
+  id: ID!
+}
+
+input CreateMtp6Input {
+  sigla: String!
+  date: String!
+  year: String!
+  semester: Json!
+  dailyConsumption: Int
+  consumptionSource: Json!
+  accumulatedSinceLastMTL: Int
+  monthlyTotal: Int
+  cycleServices: [CycleServiceInput!]
+  executedServiceCode: String
+  executionDate: String
+  accumulatedReset: Boolean
+  accumulatedForRG: Int
+  rgSemester: String!
+}
+
+input CycleServiceInput {
+  order: Int!
+  serviceCode: String!
+  serviceName: String!
+  targetAccumulated: Int!
+  intervalFromPrevious: Int!
+  isLubrication: Boolean!
+  isMaintenance: Boolean!
+  isRG: Boolean!
+  coincidentServices: [String!]
+}
+
+input UpdateMtp6Input {
+  sigla: String
+  date: String
+  year: String
+  semester: Json
+  dailyConsumption: Int
+  consumptionSource: Json
+  accumulatedSinceLastMTL: Int
+  monthlyTotal: Int
+  cycleServices: [CycleServiceInput!]
+  executedServiceCode: String
+  executionDate: String
+  accumulatedReset: Boolean
+  accumulatedForRG: Int
+  rgSemester: String
+  id: ID!
+}
+
+input CreateMtp10Input {
+  sigla: String!
+  workshop: String!
+  plannedDate: String!
+  arrivalDate: String
+  arrivalTime: String
+  departureDate: String
+  departureTime: String
+  workOrderNumber: String!
+  serviceToExecute: Json!
+  kmCycle: Int
+  coincidentLubrications: [String!]
+  previousRGCount: Int
+  accumulatedSinceLastRG: Int
+  lastRGDate: String
+  lastMotorDate: String
+  sentToEnterprise30Days: Boolean
+  sentToEnterpriseDate: String
+  status: Json
+}
+
+input UpdateMtp10Input {
+  sigla: String
+  workshop: String
+  plannedDate: String
+  arrivalDate: String
+  arrivalTime: String
+  departureDate: String
+  departureTime: String
+  workOrderNumber: String
+  serviceToExecute: Json
+  kmCycle: Int
+  coincidentLubrications: [String!]
+  previousRGCount: Int
+  accumulatedSinceLastRG: Int
+  lastRGDate: String
+  lastMotorDate: String
+  sentToEnterprise30Days: Boolean
+  sentToEnterpriseDate: String
+  status: Json
+  id: ID!
+}
+
+input CreateMtp11Input {
+  sigla: String!
+  date: String!
+  fuelSupplied: Int!
+  fuelType: Json!
+  supplier: String
+  observations: String
+}
+
+input UpdateMtp11Input {
+  sigla: String
+  date: String
+  fuelSupplied: Int
+  fuelType: Json
+  supplier: String
+  observations: String
+  id: ID!
+}
+
+input CreateMtp13Input {
+  sigla: String!
+  serialNumber: String!
+  type: Json!
+  installationDate: String!
+  installationReason: String!
+  removalDate: String
+  removalReason: String
+  durationKm: Int
+  durationLiters: Int
+  status: Json
+}
+
+input UpdateMtp13Input {
+  sigla: String
+  serialNumber: String
+  type: Json
+  installationDate: String
+  installationReason: String
+  removalDate: String
+  removalReason: String
+  durationKm: Int
+  durationLiters: Int
+  status: Json
+  id: ID!
+}
+
+input CreateMtp1Input {
+  sigla: String!
+  planYear: String!
+  previousTwoYears: [YearConsumptionInput!]
+  firstSemesterCurrent: [MonthlyConsumptionInput!]
+  estimatedCurrentYear: [MonthlyPlanInput!]
+  estimatedPlanYear: [MonthlyPlanInput!]
+  plannedServices: [PlannedServiceInput!]
+  pendingRGs: [PendingRGInput!]
+  status: Json
+}
+
+input YearConsumptionInput {
+  year: String!
+  monthly: [MonthlyConsumptionInput!]!
+}
+
+input MonthlyConsumptionInput {
+  month: Int!
+  consumption: Int!
+}
+
+input MonthlyPlanInput {
+  month: Int!
+  estimatedConsumption: Int!
+  utilizationIndex: Int!
+  consumptionIndex: Int!
+}
+
+input PlannedServiceInput {
+  serviceCode: String!
+  month: Int!
+  count: Int!
+}
+
+input PendingRGInput {
+  originalDueDate: String!
+  plannedMonth: Int!
+  reason: String!
+}
+
+input UpdateMtp1Input {
+  sigla: String
+  planYear: String
+  previousTwoYears: [YearConsumptionInput!]
+  firstSemesterCurrent: [MonthlyConsumptionInput!]
+  estimatedCurrentYear: [MonthlyPlanInput!]
+  estimatedPlanYear: [MonthlyPlanInput!]
+  plannedServices: [PlannedServiceInput!]
+  pendingRGs: [PendingRGInput!]
+  status: Json
+  id: ID!
+}
+
+input CreateMtp8Input {
+  sigla: String!
+  partCode: String!
+  description: String!
+  drawingNumber: String
+  quantity: Int!
+  requiredDate: String!
+  supplyResponsible: String!
+  checkedInWarehouse: Boolean
+  warehouseCheckDate: String
+  purchaseManagement: String
+  partsSecured: Boolean
+  securedDate: String
+}
+
+input UpdateMtp8Input {
+  sigla: String
+  partCode: String
+  description: String
+  drawingNumber: String
+  quantity: Int
+  requiredDate: String
+  supplyResponsible: String
+  checkedInWarehouse: Boolean
+  warehouseCheckDate: String
+  purchaseManagement: String
+  partsSecured: Boolean
+  securedDate: String
+  id: ID!
+}
+
+input CreateMtp9Input {
+  brandModel: String!
+  serviceType: Json!
+  year: String!
+  month: String!
+  monthlyPlan: Int
+  realNeed: Int
+  executed: Int
+  planCompliance: Int
+  needResponse: Int
+}
+
+input UpdateMtp9Input {
+  brandModel: String
+  serviceType: Json
+  year: String
+  month: String
+  monthlyPlan: Int
+  realNeed: Int
+  executed: Int
+  planCompliance: Int
+  needResponse: Int
+  id: ID!
+}
+
+input CreateNt1Input {
+  workOrderNumber: String!
+  sigla: String!
+  receptionDate: String!
+  receptionTime: String!
+  equipmentCondition: String!
+  componentsCondition: [ComponentConditionInput!]
+  status: Json
+}
+
+input ComponentConditionInput {
+  componentType: Json!
+  identifier: String!
+  condition: String!
+  observations: String
+}
+
+input UpdateNt1Input {
+  workOrderNumber: String
+  sigla: String
+  receptionDate: String
+  receptionTime: String
+  equipmentCondition: String
+  componentsCondition: [ComponentConditionInput!]
+  status: Json
+  id: ID!
+}
+
+input CreateNt2Input {
+  workOrderNumber: String!
+  sigla: String!
+  workshop: String!
+  startDate: String!
+  endDate: String
+  requestedWork: String!
+  technicalConclusions: String
+  labors: [LaborRecordInput!]
+  materials: [MaterialRecordInput!]
+  workshopTimes: [WorkshopTimeRecordInput!]
+  laborCost: Int
+  materialsCost: Int
+  workshopOverheadCost: Int
+  totalCost: Int
+  status: Json
+}
+
+input LaborRecordInput {
+  workerId: Int!
+  workerName: String!
+  task: String!
+  normHours: Int!
+  actualHours: Int!
+  hourlyRate: Int!
+  cost: Int!
+}
+
+input MaterialRecordInput {
+  code: String!
+  description: String!
+  quantity: Int!
+  officialPrice: Int!
+  total: Int!
+}
+
+input WorkshopTimeRecordInput {
+  date: String!
+  startTime: String!
+  endTime: String!
+  activity: String!
+  hours: Int!
+  interruptions: [InterruptionRecordInput!]
+}
+
+input InterruptionRecordInput {
+  startTime: String!
+  endTime: String!
+  cause: String!
+  hoursLost: Int!
+}
+
+input UpdateNt2Input {
+  workOrderNumber: String
+  sigla: String
+  workshop: String
+  startDate: String
+  endDate: String
+  requestedWork: String
+  technicalConclusions: String
+  labors: [LaborRecordInput!]
+  materials: [MaterialRecordInput!]
+  workshopTimes: [WorkshopTimeRecordInput!]
+  laborCost: Int
+  materialsCost: Int
+  workshopOverheadCost: Int
+  totalCost: Int
+  status: Json
+  id: ID!
+}
+
+input CreateNt3Input {
+  workshop: String!
+  workOrderNumber: String!
+  sigla: String!
+  registrationDate: String!
+  status: Json
+  relatedNt2Id: Int
+}
+
+input UpdateNt3Input {
+  workshop: String
+  workOrderNumber: String
+  sigla: String
+  registrationDate: String
+  status: Json
+  relatedNt2Id: Int
+  id: ID!
+}
+
+input CreateNt4Input {
+  workshop: String!
+  period: String!
+  scheduledWork: [ScheduledWorkInput!]
+  issueDate: String!
+  status: Json
+}
+
+input ScheduledWorkInput {
+  sigla: String!
+  workOrderNumber: String!
+  plannedStartDate: String!
+  plannedEndDate: String!
+  assignedWorkers: [Int!]
+  priority: Int
+}
+
+input UpdateNt4Input {
+  workshop: String
+  period: String
+  scheduledWork: [ScheduledWorkInput!]
+  issueDate: String
+  status: Json
+  id: ID!
+}
+
+input CreateT4Input {
+  workshop: String!
+  sigla: String!
+  componentNumber: String!
+  costCenter: String!
+  tagDate: String!
+  responsible: String!
+  status: Json
+}
+
+input UpdateT4Input {
+  workshop: String
+  sigla: String
+  componentNumber: String
+  costCenter: String
+  tagDate: String
+  responsible: String
+  status: Json
+  id: ID!
+}
+
+input CreateBalanceModel1Input {
+  entityCode: String!
+  provinceCode: String!
+  year: String!
+  periodType: Json!
+  equipmentCode: String!
+  equipmentType: String!
+  brandModel: String!
+  country: String!
+  technicalParams: String
+  unitPrice: Int!
+  consumptionIndex: Int!
+  totalInventory: Int
+  paralyzedInventory: Int
+  activePark: Int
+  baseYearQuantity: Int
+  baseYearValue: Int
+  surplus: Int
+  writeOffs: Int
+  replacement: Int
+  expansion: Int
+  planYearTotalNeed: Int
+  planYearToRepair: Int
+  age0_4: Int
+  age5_9: Int
+  age10_14: Int
+  age15plus: Int
+  planInventoryValue: Int
+  isFrozen: Boolean
+}
+
+input UpdateBalanceModel1Input {
+  entityCode: String
+  provinceCode: String
+  year: String
+  periodType: Json
+  equipmentCode: String
+  equipmentType: String
+  brandModel: String
+  country: String
+  technicalParams: String
+  unitPrice: Int
+  consumptionIndex: Int
+  totalInventory: Int
+  paralyzedInventory: Int
+  activePark: Int
+  baseYearQuantity: Int
+  baseYearValue: Int
+  surplus: Int
+  writeOffs: Int
+  replacement: Int
+  expansion: Int
+  planYearTotalNeed: Int
+  planYearToRepair: Int
+  age0_4: Int
+  age5_9: Int
+  age10_14: Int
+  age15plus: Int
+  planInventoryValue: Int
+  isFrozen: Boolean
+  id: String!
+}
+
+input CreateBalanceModel2Input {
+  entityCode: String!
+  year: String!
+  columnType: Json!
+  f1: Int
+  f2: Int
+  f3: Int
+  f4: Int
+  f5: Int
+  f6: Int
+  f7: Int
+  f8: Int
+  f9: Int
+  f10: Int
+  f11: Int
+  f12: Int
+  f13: Int
+  f14: Int
+  f15: Int
+  f16: Int
+  f17: Int
+  f18: Int
+  f19: Int
+  f20: Int
+  f21: Int
+  f22: Int
+  f23: Int
+  f24: Int
+  f25: Int
+  f26: Int
+  f27: Int
+  f28: Int
+  f29: Int
+  f30: Int
+  f31: Int
+  f32: Int
+  f33: Int
+}
+
+input UpdateBalanceModel2Input {
+  entityCode: String
+  year: String
+  columnType: Json
+  f1: Int
+  f2: Int
+  f3: Int
+  f4: Int
+  f5: Int
+  f6: Int
+  f7: Int
+  f8: Int
+  f9: Int
+  f10: Int
+  f11: Int
+  f12: Int
+  f13: Int
+  f14: Int
+  f15: Int
+  f16: Int
+  f17: Int
+  f18: Int
+  f19: Int
+  f20: Int
+  f21: Int
+  f22: Int
+  f23: Int
+  f24: Int
+  f25: Int
+  f26: Int
+  f27: Int
+  f28: Int
+  f29: Int
+  f30: Int
+  f31: Int
+  f32: Int
+  f33: Int
+  id: String!
 }

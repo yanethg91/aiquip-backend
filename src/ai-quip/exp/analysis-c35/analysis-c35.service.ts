@@ -6,7 +6,7 @@ import { AnalysisC35Dto } from './dto/analysis-c35.dto';
 import { CreateAnalysisC35Input } from './dto/create-analysis-c35.input';
 import { UpdateAnalysisC35Input } from './dto/update-analysis-c35.input';
 import { PaginationAnalysisC35Dto } from './dto/pagination-analysis-c35.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { AnalysisC35DtoPaginateOutDto } from './dto/analysisc35dto-paginate-out.dto';
 
 @Injectable()
 export class AnalysisC35Service {
@@ -17,13 +17,13 @@ export class AnalysisC35Service {
 
   async create(input: CreateAnalysisC35Input): Promise<AnalysisC35Dto> {
     const entity = this.repository.create(input as AnalysisC35);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as AnalysisC35;
     return AnalysisC35Dto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationAnalysisC35Dto,
-  ): Promise<PaginateOutDto<AnalysisC35Dto>> {
+  ): Promise<AnalysisC35DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('ac35');
 
     if (args.year) {
@@ -47,7 +47,7 @@ export class AnalysisC35Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => AnalysisC35Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new AnalysisC35DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -81,7 +81,7 @@ export class AnalysisC35Service {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as AnalysisC35;
     return AnalysisC35Dto.fromEntity(saved);
   }
 

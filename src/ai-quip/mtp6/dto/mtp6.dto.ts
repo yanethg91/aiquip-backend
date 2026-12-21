@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import { Mtp6DailyControl, CycleService } from '../entities/mtp6.entity';
 
 @ObjectType()
 export class Mtp6Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()
@@ -40,7 +40,7 @@ export class Mtp6Dto {
   @AutoMap()
   monthlyTotal: number;
 
-  @Field(() => [ObjectType], { nullable: true, description: 'Cycle services' })
+  @Field(() => [Object], { nullable: true, description: 'Cycle services' })
   @AutoMap()
   cycleServices?: CycleService[];
 

@@ -6,7 +6,7 @@ import { UserRoleDto } from './dto/user-role.dto';
 import { CreateUserRoleInput } from './dto/create-user-role.input';
 import { UpdateUserRoleInput } from './dto/update-user-role.input';
 import { PaginationUserRoleDto } from './dto/pagination-user-role.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { UserRoleDtoPaginateOutDto } from './dto/userroledto-paginate-out.dto';
 
 @Injectable()
 export class UserRoleService {
@@ -17,13 +17,13 @@ export class UserRoleService {
 
   async create(input: CreateUserRoleInput): Promise<UserRoleDto> {
     const entity = this.repository.create(input as UserRole);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as UserRole;
     return UserRoleDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationUserRoleDto,
-  ): Promise<PaginateOutDto<UserRoleDto>> {
+  ): Promise<UserRoleDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('ur');
 
     if (args.roleName) {
@@ -38,7 +38,7 @@ export class UserRoleService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => UserRoleDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new UserRoleDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -68,7 +68,7 @@ export class UserRoleService {
     if (!entity)
       throw new NotFoundException(`UserRole con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as UserRole;
     return UserRoleDto.fromEntity(saved);
   }
 

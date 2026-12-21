@@ -1,6 +1,7 @@
 import { Field, InputType, Int } from '@nestjs/graphql';
 import {
   IsDateString,
+  IsNumber,
   IsOptional,
   IsString,
   MaxLength,

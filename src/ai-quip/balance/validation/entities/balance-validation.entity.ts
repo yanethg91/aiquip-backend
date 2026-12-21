@@ -98,5 +98,5 @@ export class BalanceValidation extends CBaseEntity {
   @Column({ type: 'jsonb', name: 'details', nullable: true })
   @Field({ description: 'Detalles de la validación', nullable: true })
   @AutoMap()
-  details?: ValidationDetail[];
+  details?: any;
 }

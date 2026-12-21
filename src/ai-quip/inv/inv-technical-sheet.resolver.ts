@@ -7,6 +7,7 @@ import { PaginationInvTechnicalSheetDto } from './dto/pagination-inv-technical-s
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { InvTechnicalSheetService } from './inv-technical-sheet.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { InvTechnicalSheetDtoPaginateOutDto } from './dto/invtechnicalsheetdto-paginate-out.dto';
 
 @Resolver(() => InvTechnicalSheetDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class InvTechnicalSheetResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => InvTechnicalSheetDtoPaginateOutDto)
   async invTechnicalSheetRecords(
     @Args('args', { nullable: true }) args: PaginationInvTechnicalSheetDto,
-  ): Promise<PaginateOutDto<InvTechnicalSheetDto>> {
+  ): Promise<InvTechnicalSheetDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationInvTechnicalSheetDto());
   }
 

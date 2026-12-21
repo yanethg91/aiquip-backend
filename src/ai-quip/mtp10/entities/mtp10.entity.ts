@@ -73,7 +73,7 @@ export class Mtp10Warning extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  coincidentLubrications?: string[];
+  coincidentLubrications?: any;
 
   @Column({ type: 'int', name: 'previous_rg_count', nullable: true })
   @Field(() => Int, { description: 'Cantidad de RG previas', nullable: true })

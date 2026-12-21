@@ -6,7 +6,7 @@ import { BalanceModel2Dto } from './dto/balance-model2.dto';
 import { CreateBalanceModel2Input } from './dto/create-balance-model2.input';
 import { UpdateBalanceModel2Input } from './dto/update-balance-model2.input';
 import { PaginationBalanceModel2Dto } from './dto/pagination-balance-model2.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { BalanceModel2DtoPaginateOutDto } from './dto/balancemodel2dto-paginate-out.dto';
 
 @Injectable()
 export class BalanceModel2Service {
@@ -17,13 +17,13 @@ export class BalanceModel2Service {
 
   async create(input: CreateBalanceModel2Input): Promise<BalanceModel2Dto> {
     const entity = this.repository.create(input as BalanceModel2);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as BalanceModel2;
     return BalanceModel2Dto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationBalanceModel2Dto,
-  ): Promise<PaginateOutDto<BalanceModel2Dto>> {
+  ): Promise<BalanceModel2DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('bm2');
 
     if (args.entityCode) {
@@ -49,7 +49,7 @@ export class BalanceModel2Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => BalanceModel2Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new BalanceModel2DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -109,7 +109,7 @@ export class BalanceModel2Service {
         `Balance Model 2 con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as BalanceModel2;
     return BalanceModel2Dto.fromEntity(saved);
   }
 

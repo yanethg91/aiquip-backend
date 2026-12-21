@@ -7,6 +7,7 @@ import { PaginationDigitalExpedienteDto } from './dto/pagination-digital-expedie
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { DigitalExpedienteService } from './digital-expediente.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { DigitalExpedienteDtoPaginateOutDto } from './dto/digitalexpedientedto-paginate-out.dto';
 
 @Resolver(() => DigitalExpedienteDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class DigitalExpedienteResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => DigitalExpedienteDtoPaginateOutDto)
   async digitalExpedientes(
     @Args('args', { nullable: true }) args: PaginationDigitalExpedienteDto,
-  ): Promise<PaginateOutDto<DigitalExpedienteDto>> {
+  ): Promise<DigitalExpedienteDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationDigitalExpedienteDto());
   }
 

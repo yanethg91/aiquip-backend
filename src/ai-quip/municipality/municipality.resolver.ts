@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Args, ID, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { MunicipalityService } from './municipality.service';
 import { Municipality } from './entities/municipality.entity';
 import { CreateMunicipalityInput } from './dto/create-municipality.input';
@@ -32,7 +32,7 @@ export class MunicipalityResolver {
   @Query(() => Municipality, { name: 'municipality' })
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('municipality_one')
-  findOne(@Args('id', { type: () => Int }) id: number) {
+  findOne(@Args('id', { type: () => Int }) id: string) {
     return this.municipalityService.findOne(id);
   }
 
@@ -52,7 +52,7 @@ export class MunicipalityResolver {
   @Mutation(() => Municipality)
   @UseGuards(PermissionsGuard)
   @PERMISSIONS('municipality_delete')
-  removeMunicipality(@Args('id', { type: () => Int }) id: number) {
+  removeMunicipality(@Args('id', { type: () => Int }) id: string) {
     return this.municipalityService.remove(id);
   }
 }

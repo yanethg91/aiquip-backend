@@ -90,7 +90,7 @@ export class Mtp6DailyControl extends CBaseEntity {
     nullable: true,
   })
   @AutoMap()
-  cycleServices?: CycleService[];
+  cycleServices?: any;
 
   @Column({
     type: 'varchar',

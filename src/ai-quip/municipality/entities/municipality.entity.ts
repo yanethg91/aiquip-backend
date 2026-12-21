@@ -52,20 +52,7 @@ export class Municipality extends CBaseEntity {
   @Index()
   migrationId: number;
 
-  @CreateDateColumn({ name: 'created_at' })
-  @IsDate()
-  @Field({ description: 'Fecha de creación en el sistema.' })
-  createdAt: Date;
 
-  @UpdateDateColumn({ name: 'updated_at' })
-  @IsDate()
-  @Field({ description: 'Fecha de la última actualización en el sistema.' })
-  updatedAt: Date;
 
-  @DeleteDateColumn({ name: 'detete_at' })
-  @IsDate()
-  deletedAt: Date;
 
-  @VersionColumn({ default: 1 })
-  version: number;
 }

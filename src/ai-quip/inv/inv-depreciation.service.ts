@@ -6,7 +6,7 @@ import { InvDepreciationDto } from './dto/inv-depreciation.dto';
 import { CreateInvDepreciationInput } from './dto/create-inv-depreciation.input';
 import { UpdateInvDepreciationInput } from './dto/update-inv-depreciation.input';
 import { PaginationInvDepreciationDto } from './dto/pagination-inv-depreciation.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvDepreciationDtoPaginateOutDto } from './dto/invdepreciationdto-paginate-out.dto';
 
 @Injectable()
 export class InvDepreciationService {
@@ -17,13 +17,13 @@ export class InvDepreciationService {
 
   async create(input: CreateInvDepreciationInput): Promise<InvDepreciationDto> {
     const entity = this.repository.create(input as unknown as InvDepreciation);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDepreciation;
     return InvDepreciationDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvDepreciationDto,
-  ): Promise<PaginateOutDto<InvDepreciationDto>> {
+  ): Promise<InvDepreciationDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('idp');
 
     if (args.entityCode)
@@ -42,7 +42,7 @@ export class InvDepreciationService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => InvDepreciationDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new InvDepreciationDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -75,7 +75,7 @@ export class InvDepreciationService {
         `InvDepreciation con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDepreciation;
     return InvDepreciationDto.fromEntity(saved);
   }
 

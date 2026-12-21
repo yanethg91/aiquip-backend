@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { FuelConsumptionService } from './fuel-consumption.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { FuelConsumptionDtoPaginateOutDto } from './dto/fuelconsumptiondto-paginate-out.dto';
 
 @Resolver(() => FuelConsumptionDto)
 @UseGuards(PermissionsGuard)
@@ -28,7 +29,7 @@ export class FuelConsumptionResolver {
   @PERMISSIONS('fuel_consumption_list')
   async fuelConsumptionRecords(
     @Args('args', { nullable: true }) args: PaginationFuelConsumptionDto,
-  ): Promise<PaginateOutDto<FuelConsumptionDto>> {
+  ): Promise<FuelConsumptionDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationFuelConsumptionDto());
   }
 

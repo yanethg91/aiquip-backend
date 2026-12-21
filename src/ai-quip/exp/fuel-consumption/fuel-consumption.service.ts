@@ -6,7 +6,7 @@ import { FuelConsumptionDto } from './dto/fuel-consumption.dto';
 import { CreateFuelConsumptionInput } from './dto/create-fuel-consumption.input';
 import { UpdateFuelConsumptionInput } from './dto/update-fuel-consumption.input';
 import { PaginationFuelConsumptionDto } from './dto/pagination-fuel-consumption.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { FuelConsumptionDtoPaginateOutDto } from './dto/fuelconsumptiondto-paginate-out.dto';
 
 @Injectable()
 export class FuelConsumptionService {
@@ -17,13 +17,13 @@ export class FuelConsumptionService {
 
   async create(input: CreateFuelConsumptionInput): Promise<FuelConsumptionDto> {
     const entity = this.repository.create(input as FuelConsumption);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as FuelConsumption;
     return FuelConsumptionDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationFuelConsumptionDto,
-  ): Promise<PaginateOutDto<FuelConsumptionDto>> {
+  ): Promise<FuelConsumptionDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('fc');
 
     if (args.equipmentCode) {
@@ -47,7 +47,7 @@ export class FuelConsumptionService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => FuelConsumptionDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new FuelConsumptionDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -83,7 +83,7 @@ export class FuelConsumptionService {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as FuelConsumption;
     return FuelConsumptionDto.fromEntity(saved);
   }
 

@@ -6,7 +6,7 @@ import { WorkOrderC32ADto } from './dto/work-order-c32a.dto';
 import { CreateWorkOrderC32AInput } from './dto/create-work-order-c32a.input';
 import { UpdateWorkOrderC32AInput } from './dto/update-work-order-c32a.input';
 import { PaginationWorkOrderC32ADto } from './dto/pagination-work-order-c32a.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { WorkOrderC32ADtoPaginateOutDto } from './dto/workorderc32adto-paginate-out.dto';
 
 @Injectable()
 export class WorkOrderC32AService {
@@ -17,13 +17,13 @@ export class WorkOrderC32AService {
 
   async create(input: CreateWorkOrderC32AInput): Promise<WorkOrderC32ADto> {
     const entity = this.repository.create(input as WorkOrderC32A);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as WorkOrderC32A;
     return WorkOrderC32ADto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationWorkOrderC32ADto,
-  ): Promise<PaginateOutDto<WorkOrderC32ADto>> {
+  ): Promise<WorkOrderC32ADtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('woc32a');
 
     if (args.date) {
@@ -58,7 +58,7 @@ export class WorkOrderC32AService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => WorkOrderC32ADto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new WorkOrderC32ADtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -92,7 +92,7 @@ export class WorkOrderC32AService {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as WorkOrderC32A;
     return WorkOrderC32ADto.fromEntity(saved);
   }
 

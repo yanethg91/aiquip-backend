@@ -6,7 +6,7 @@ import { InvWeeklyParalysisDto } from './dto/inv-weekly-paralysis.dto';
 import { CreateInvWeeklyParalysisInput } from './dto/create-inv-weekly-paralysis.input';
 import { UpdateInvWeeklyParalysisInput } from './dto/update-inv-weekly-paralysis.input';
 import { PaginationInvWeeklyParalysisDto } from './dto/pagination-inv-weekly-paralysis.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvWeeklyParalysisDtoPaginateOutDto } from './dto/invweeklyparalysisdto-paginate-out.dto';
 
 @Injectable()
 export class InvWeeklyParalysisService {
@@ -21,13 +21,13 @@ export class InvWeeklyParalysisService {
     const entity = this.repository.create(
       input as unknown as InvWeeklyParalysis,
     );
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvWeeklyParalysis;
     return InvWeeklyParalysisDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvWeeklyParalysisDto,
-  ): Promise<PaginateOutDto<InvWeeklyParalysisDto>> {
+  ): Promise<InvWeeklyParalysisDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('iwp');
     if (args.entityCode)
       qb.andWhere('iwp.entityCode = :entityCode', {
@@ -44,7 +44,7 @@ export class InvWeeklyParalysisService {
     const dtoItems = items.map((item) =>
       InvWeeklyParalysisDto.fromEntity(item),
     );
-    return new PaginateOutDto(
+    return new InvWeeklyParalysisDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -81,7 +81,7 @@ export class InvWeeklyParalysisService {
         `InvWeeklyParalysis con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvWeeklyParalysis;
     return InvWeeklyParalysisDto.fromEntity(saved);
   }
 

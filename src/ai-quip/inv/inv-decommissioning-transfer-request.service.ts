@@ -6,7 +6,7 @@ import { InvDecommissioningTransferRequestDto } from './dto/inv-decommissioning-
 import { CreateInvDecommissioningTransferRequestInput } from './dto/create-inv-decommissioning-transfer-request.input';
 import { UpdateInvDecommissioningTransferRequestInput } from './dto/update-inv-decommissioning-transfer-request.input';
 import { PaginationInvDecommissioningTransferRequestDto } from './dto/pagination-inv-decommissioning-transfer-request.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { InvDecommissioningTransferRequestDtoPaginateOutDto } from './dto/invdecommissioningtransferrequestdto-paginate-out.dto';
 
 @Injectable()
 export class InvDecommissioningTransferRequestService {
@@ -21,13 +21,13 @@ export class InvDecommissioningTransferRequestService {
     const entity = this.repository.create(
       input as unknown as InvDecommissioningTransferRequest,
     );
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDecommissioningTransferRequest;
     return InvDecommissioningTransferRequestDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationInvDecommissioningTransferRequestDto,
-  ): Promise<PaginateOutDto<InvDecommissioningTransferRequestDto>> {
+  ): Promise<InvDecommissioningTransferRequestDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('idtr');
     if (args.entityCode)
       qb.andWhere('idtr.entityCode = :entityCode', {
@@ -42,7 +42,7 @@ export class InvDecommissioningTransferRequestService {
     const dtoItems = items.map((item) =>
       InvDecommissioningTransferRequestDto.fromEntity(item),
     );
-    return new PaginateOutDto(
+    return new InvDecommissioningTransferRequestDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -80,7 +80,7 @@ export class InvDecommissioningTransferRequestService {
         `InvDecommissioningTransferRequest con ID ${input.id} no encontrado`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as InvDecommissioningTransferRequest;
     return InvDecommissioningTransferRequestDto.fromEntity(saved);
   }
 

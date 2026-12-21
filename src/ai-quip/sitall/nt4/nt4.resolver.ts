@@ -4,9 +4,10 @@ import { Nt4Dto } from './dto/nt4.dto';
 import { CreateNt4Input } from './dto/create-nt4.input';
 import { UpdateNt4Input } from './dto/update-nt4.input';
 import { PaginationNt4Dto } from './dto/pagination-nt4.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
+import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { Nt4Service } from './nt4.service';
 import { GqlAuthGuard } from '../../../config/guards/gql-auth.guard';
+import { Nt4DtoPaginateOutDto } from './dto/nt4dto-paginate-out.dto';
 
 @Resolver(() => Nt4Dto)
 @UseGuards(GqlAuthGuard)
@@ -18,16 +19,16 @@ export class Nt4Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => Nt4DtoPaginateOutDto)
   async nt4ProductionOrders(
     @Args('args', { nullable: true }) args: PaginationNt4Dto,
-  ): Promise<PaginateOutDto<Nt4Dto>> {
+  ): Promise<Nt4DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationNt4Dto());
   }
 
   @Query(() => Nt4Dto, { nullable: true })
   async nt4ProductionOrder(
-    @Args('id', { type: () => ID }) id: number,
+    @Args('id', { type: () => ID }) id: string,
   ): Promise<Nt4Dto | null> {
     return this.service.findById(id);
   }
@@ -52,7 +53,7 @@ export class Nt4Resolver {
 
   @Mutation(() => Boolean)
   async deleteNt4(
-    @Args('id', { type: () => ID }) id: number,
+    @Args('id', { type: () => ID }) id: string,
   ): Promise<boolean> {
     return this.service.delete(id);
   }

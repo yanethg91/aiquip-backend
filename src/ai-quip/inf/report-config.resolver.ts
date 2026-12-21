@@ -7,6 +7,7 @@ import { PaginationReportConfigDto } from './dto/pagination-report-config.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { ReportConfigService } from './report-config.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { ReportConfigDtoPaginateOutDto } from './dto/reportconfigdto-paginate-out.dto';
 
 @Resolver(() => ReportConfigDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class ReportConfigResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => ReportConfigDtoPaginateOutDto)
   async reportConfigs(
     @Args('args', { nullable: true }) args: PaginationReportConfigDto,
-  ): Promise<PaginateOutDto<ReportConfigDto>> {
+  ): Promise<ReportConfigDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationReportConfigDto());
   }
 

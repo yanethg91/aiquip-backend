@@ -8,8 +8,6 @@ import {
 } from './entities/balance-validation.entity';
 import { BalanceModel1 } from '../model1/entities/balance-model1.entity';
 import { BalanceModel2 } from '../model2/entities/balance-model2.entity';
-import { Mapper } from '@automapper/core';
-import { InjectMapper } from '@automapper/nestjs';
 
 @Injectable()
 export class BalanceValidationService {
@@ -20,7 +18,6 @@ export class BalanceValidationService {
     private readonly model1Repo: Repository<BalanceModel1>,
     @InjectRepository(BalanceModel2)
     private readonly model2Repo: Repository<BalanceModel2>,
-    @InjectMapper() private readonly mapper: Mapper,
   ) {}
 
   async validateCrossChecks(

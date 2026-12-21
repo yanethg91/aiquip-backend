@@ -4,9 +4,10 @@ import { T4Dto } from './dto/t4.dto';
 import { CreateT4Input } from './dto/create-t4.input';
 import { UpdateT4Input } from './dto/update-t4.input';
 import { PaginationT4Dto } from './dto/pagination-t4.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
+import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { T4Service } from './t4.service';
 import { GqlAuthGuard } from '../../../config/guards/gql-auth.guard';
+import { T4DtoPaginateOutDto } from './dto/t4dto-paginate-out.dto';
 
 @Resolver(() => T4Dto)
 @UseGuards(GqlAuthGuard)
@@ -18,16 +19,16 @@ export class T4Resolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => T4DtoPaginateOutDto)
   async t4Tags(
     @Args('args', { nullable: true }) args: PaginationT4Dto,
-  ): Promise<PaginateOutDto<T4Dto>> {
+  ): Promise<T4DtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationT4Dto());
   }
 
   @Query(() => T4Dto, { nullable: true })
   async t4Tag(
-    @Args('id', { type: () => ID }) id: number,
+    @Args('id', { type: () => ID }) id: string,
   ): Promise<T4Dto | null> {
     return this.service.findById(id);
   }
@@ -48,7 +49,7 @@ export class T4Resolver {
   }
 
   @Mutation(() => Boolean)
-  async deleteT4(@Args('id', { type: () => ID }) id: number): Promise<boolean> {
+  async deleteT4(@Args('id', { type: () => ID }) id: string): Promise<boolean> {
     return this.service.delete(id);
   }
 }

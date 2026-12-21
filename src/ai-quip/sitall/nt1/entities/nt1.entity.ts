@@ -54,7 +54,7 @@ export class Nt1Reception extends CBaseEntity {
   @Column({ type: 'jsonb', name: 'components_condition', nullable: true })
   @Field({ description: 'Estado de componentes', nullable: true })
   @AutoMap()
-  componentsCondition?: ComponentCondition[];
+  componentsCondition?: any;
 
   @Column({ type: 'varchar', length: 20, default: 'RECEIVED', name: 'status' })
   @Field({

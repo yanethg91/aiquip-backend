@@ -12,15 +12,15 @@ export class MunicipalityService {
     return `This action returns all municipality`;
   }
 
-  findOne(id: number) {
+  findOne(id: string) {
     return `This action returns a #${id} municipality`;
   }
 
-  update(id: number, updateMunicipalityInput: UpdateMunicipalityInput) {
+  update(id: string, updateMunicipalityInput: UpdateMunicipalityInput) {
     return `This action updates a #${id} municipality`;
   }
 
-  remove(id: number) {
+  remove(id: string) {
     return `This action removes a #${id} municipality`;
   }
 }

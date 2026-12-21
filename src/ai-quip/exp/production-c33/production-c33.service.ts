@@ -6,7 +6,7 @@ import { ProductionC33Dto } from './dto/production-c33.dto';
 import { CreateProductionC33Input } from './dto/create-production-c33.input';
 import { UpdateProductionC33Input } from './dto/update-production-c33.input';
 import { PaginationProductionC33Dto } from './dto/pagination-production-c33.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { ProductionC33DtoPaginateOutDto } from './dto/productionc33dto-paginate-out.dto';
 
 @Injectable()
 export class ProductionC33Service {
@@ -17,13 +17,13 @@ export class ProductionC33Service {
 
   async create(input: CreateProductionC33Input): Promise<ProductionC33Dto> {
     const entity = this.repository.create(input as ProductionC33);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as ProductionC33;
     return ProductionC33Dto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationProductionC33Dto,
-  ): Promise<PaginateOutDto<ProductionC33Dto>> {
+  ): Promise<ProductionC33DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('pc33');
 
     if (args.year) {
@@ -57,7 +57,7 @@ export class ProductionC33Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => ProductionC33Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new ProductionC33DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -91,7 +91,7 @@ export class ProductionC33Service {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as ProductionC33;
     return ProductionC33Dto.fromEntity(saved);
   }
 

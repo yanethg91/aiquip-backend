@@ -1,12 +1,12 @@
 import { AutoMap } from '@automapper/classes';
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
 import { Nt4ProductionOrder, ScheduledWork } from '../entities/nt4.entity';
 
 @ObjectType()
 export class Nt4Dto {
-  @Field(() => Int)
+  @Field(() => ID)
   @AutoMap()
-  id: number;
+  id: string;
 
   @Field()
   @AutoMap()
@@ -16,7 +16,7 @@ export class Nt4Dto {
   @AutoMap()
   period: string;
 
-  @Field(() => [ObjectType], { nullable: true, description: 'Scheduled work' })
+  @Field(() => [Object], { nullable: true, description: 'Scheduled work' })
   @AutoMap()
   scheduledWork?: ScheduledWork[];
 

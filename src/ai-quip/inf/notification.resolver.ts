@@ -7,6 +7,7 @@ import { PaginationNotificationDto } from './dto/pagination-notification.dto';
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { NotificationService } from './notification.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { NotificationDtoPaginateOutDto } from './dto/notificationdto-paginate-out.dto';
 
 @Resolver(() => NotificationDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class NotificationResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => NotificationDtoPaginateOutDto)
   async notifications(
     @Args('args', { nullable: true }) args: PaginationNotificationDto,
-  ): Promise<PaginateOutDto<NotificationDto>> {
+  ): Promise<NotificationDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationNotificationDto());
   }
 

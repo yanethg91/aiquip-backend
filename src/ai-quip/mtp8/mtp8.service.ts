@@ -8,7 +8,7 @@ import { Mtp8Dto } from './dto/mtp8.dto';
 import { CreateMtp8Input } from './dto/create-mtp8.input';
 import { UpdateMtp8Input } from './dto/update-mtp8.input';
 import { PaginationMtp8Dto } from './dto/pagination-mtp8.dto';
-import { PaginateOutDto } from '../../../../config/pagination/dto/paginate-out.dto';
+import { Mtp8DtoPaginateOutDto } from './dto/mtp8dto-paginate-out.dto';
 
 @Injectable()
 export class Mtp8Service {
@@ -27,11 +27,11 @@ export class Mtp8Service {
         : null,
       securedDate: input.securedDate ? new Date(input.securedDate) : null,
     } as any);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp8SparePart;
     return this.mapper.map(saved, Mtp8SparePart, Mtp8Dto);
   }
 
-  async findAll(args: PaginationMtp8Dto): Promise<PaginateOutDto<Mtp8Dto>> {
+  async findAll(args: PaginationMtp8Dto): Promise<Mtp8DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('mtp8');
 
     if (args.sigla) {
@@ -73,10 +73,10 @@ export class Mtp8Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = this.mapper.mapArray(items, Mtp8SparePart, Mtp8Dto);
 
-    return new PaginateOutDto(dtoItems, total, args.page, args.limit);
+    return new Mtp8DtoPaginateOutDto(dtoItems, total, args.page, args.limit);
   }
 
-  async findById(id: number): Promise<Mtp8Dto> {
+  async findById(id: string): Promise<Mtp8Dto> {
     const entity = await this.repository.findOne({ where: { id } });
     if (!entity)
       throw new NotFoundException(`MTP-8 con ID ${id} no encontrado`);
@@ -106,11 +106,11 @@ export class Mtp8Service {
     if (!entity)
       throw new NotFoundException(`MTP-8 con ID ${input.id} no encontrado`);
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as Mtp8SparePart;
     return this.mapper.map(saved, Mtp8SparePart, Mtp8Dto);
   }
 
-  async delete(id: number): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const result = await this.repository.softDelete(id);
     return (result.affected ?? 0) > 0;
   }

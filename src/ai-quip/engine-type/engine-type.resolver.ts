@@ -30,7 +30,7 @@ export class EngineTypeResolver {
   }
 
   //@Query(() => EngineType, { name: 'enginetype' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
+  //findOne(@Args('id', { type: () => Int }) id: string) {
   //  return this.enginetypeService.findOne(id);
   //}
 

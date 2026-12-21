@@ -8,6 +8,7 @@ import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
 import { TireBatteryService } from './tire-battery.service';
 import { PermissionsGuard } from '../../../config/security/guards/permissions.guard';
 import { PERMISSIONS } from '../../../config/security/decorators/permissions.decorator';
+import { TireBatteryDtoPaginateOutDto } from './dto/tirebatterydto-paginate-out.dto';
 
 @Resolver(() => TireBatteryDto)
 @UseGuards(PermissionsGuard)
@@ -28,7 +29,7 @@ export class TireBatteryResolver {
   @PERMISSIONS('tire_battery_list')
   async tireBatteryRecords(
     @Args('args', { nullable: true }) args: PaginationTireBatteryDto,
-  ): Promise<PaginateOutDto<TireBatteryDto>> {
+  ): Promise<TireBatteryDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationTireBatteryDto());
   }
 

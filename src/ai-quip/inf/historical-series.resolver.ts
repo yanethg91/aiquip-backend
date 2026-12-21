@@ -7,6 +7,7 @@ import { PaginationHistoricalSeriesDto } from './dto/pagination-historical-serie
 import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
 import { HistoricalSeriesService } from './historical-series.service';
 import { PermissionsGuard } from '../../config/security/guards/permissions.guard';
+import { HistoricalSeriesDtoPaginateOutDto } from './dto/historicalseriesdto-paginate-out.dto';
 
 @Resolver(() => HistoricalSeriesDto)
 @UseGuards(PermissionsGuard)
@@ -20,10 +21,10 @@ export class HistoricalSeriesResolver {
     return this.service.create(input);
   }
 
-  @Query(() => PaginateOutDto)
+  @Query(() => HistoricalSeriesDtoPaginateOutDto)
   async historicalSeries(
     @Args('args', { nullable: true }) args: PaginationHistoricalSeriesDto,
-  ): Promise<PaginateOutDto<HistoricalSeriesDto>> {
+  ): Promise<HistoricalSeriesDtoPaginateOutDto> {
     return this.service.findAll(args || new PaginationHistoricalSeriesDto());
   }
 

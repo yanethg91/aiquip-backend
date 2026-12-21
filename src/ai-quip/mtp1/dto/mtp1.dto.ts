@@ -23,42 +23,42 @@ export class Mtp1Dto {
   @AutoMap()
   planYear: string;
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Consumos de los dos años anteriores',
   })
   @AutoMap()
   previousTwoYears?: YearConsumption[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Primer semestre año en curso',
   })
   @AutoMap()
   firstSemesterCurrent?: MonthlyConsumption[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Estimados año en curso por mes',
   })
   @AutoMap()
   estimatedCurrentYear?: MonthlyPlan[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Estimados año plan por mes',
   })
   @AutoMap()
   estimatedPlanYear?: MonthlyPlan[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'Servicios planificados por tipo y mes',
   })
   @AutoMap()
   plannedServices?: PlannedService[];
 
-  @Field(() => [ObjectType], {
+  @Field(() => [Object], {
     nullable: true,
     description: 'RG vencidas pendientes',
   })

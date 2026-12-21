@@ -30,7 +30,7 @@ export class ModelResolver {
   }
 
   //@Query(() => Model, { name: 'modeld' })
-  //findOne(@Args('id', { type: () => Int }) id: number) {
+  //findOne(@Args('id', { type: () => Int }) id: string) {
   //  return this.ModelService.findOne(id);
   //}
 

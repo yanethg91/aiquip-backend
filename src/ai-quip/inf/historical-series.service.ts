@@ -6,7 +6,7 @@ import { HistoricalSeriesDto } from './dto/historical-series.dto';
 import { CreateHistoricalSeriesInput } from './dto/create-historical-series.input';
 import { UpdateHistoricalSeriesInput } from './dto/update-historical-series.input';
 import { PaginationHistoricalSeriesDto } from './dto/pagination-historical-series.dto';
-import { PaginateOutDto } from '../config/pagination/dto/paginate-out.dto';
+import { HistoricalSeriesDtoPaginateOutDto } from './dto/historicalseriesdto-paginate-out.dto';
 
 @Injectable()
 export class HistoricalSeriesService {
@@ -19,13 +19,13 @@ export class HistoricalSeriesService {
     input: CreateHistoricalSeriesInput,
   ): Promise<HistoricalSeriesDto> {
     const entity = this.repository.create(input as HistoricalSeries);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as HistoricalSeries;
     return HistoricalSeriesDto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationHistoricalSeriesDto,
-  ): Promise<PaginateOutDto<HistoricalSeriesDto>> {
+  ): Promise<HistoricalSeriesDtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('hs');
 
     if (args.entityCode) {
@@ -52,7 +52,7 @@ export class HistoricalSeriesService {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => HistoricalSeriesDto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new HistoricalSeriesDtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -89,7 +89,7 @@ export class HistoricalSeriesService {
         `HistoricalSeries con ID ${input.id} no encontrada`,
       );
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as HistoricalSeries;
     return HistoricalSeriesDto.fromEntity(saved);
   }
 

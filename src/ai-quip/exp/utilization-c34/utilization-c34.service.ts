@@ -6,7 +6,7 @@ import { UtilizationC34Dto } from './dto/utilization-c34.dto';
 import { CreateUtilizationC34Input } from './dto/create-utilization-c34.input';
 import { UpdateUtilizationC34Input } from './dto/update-utilization-c34.input';
 import { PaginationUtilizationC34Dto } from './dto/pagination-utilization-c34.dto';
-import { PaginateOutDto } from '../../config/pagination/dto/paginate-out.dto';
+import { UtilizationC34DtoPaginateOutDto } from './dto/utilizationc34dto-paginate-out.dto';
 
 @Injectable()
 export class UtilizationC34Service {
@@ -17,13 +17,13 @@ export class UtilizationC34Service {
 
   async create(input: CreateUtilizationC34Input): Promise<UtilizationC34Dto> {
     const entity = this.repository.create(input as UtilizationC34);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as UtilizationC34;
     return UtilizationC34Dto.fromEntity(saved);
   }
 
   async findAll(
     args: PaginationUtilizationC34Dto,
-  ): Promise<PaginateOutDto<UtilizationC34Dto>> {
+  ): Promise<UtilizationC34DtoPaginateOutDto> {
     const qb = this.repository.createQueryBuilder('uc34');
 
     if (args.year) {
@@ -57,7 +57,7 @@ export class UtilizationC34Service {
     const [items, total] = await qb.getManyAndCount();
     const dtoItems = items.map((item) => UtilizationC34Dto.fromEntity(item));
 
-    return new PaginateOutDto(
+    return new UtilizationC34DtoPaginateOutDto(
       dtoItems,
       total,
       Math.floor(args.skip / args.take) + 1,
@@ -91,7 +91,7 @@ export class UtilizationC34Service {
       );
 
     Object.assign(entity, input);
-    const saved = await this.repository.save(entity);
+    const saved = (await this.repository.save(entity)) as unknown as UtilizationC34;
     return UtilizationC34Dto.fromEntity(saved);
   }
 

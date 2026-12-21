@@ -1,10 +1,7 @@
-import { Field, Int, ObjectType } from '@nestjs/graphql';
-
-@ObjectType()
+/** Salida genérica de paginación (contrato TypeScript residual).
+ *  Las salidas GraphQL reales son los concretos XxxDtoPaginateOutDto. */
 export class PaginateOutDto<T> {
-  @Field(() => Int)
   count: number;
-
   items: T[];
 
   constructor(items: T[], count: number, page = 1, limit = 10) {

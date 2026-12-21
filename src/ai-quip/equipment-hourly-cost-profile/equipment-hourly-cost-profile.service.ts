@@ -15,8 +15,7 @@ import {
 } from './dto/create-equipment-hourly-cost-profile.input';
 import { UpdateEquipmentHourlyCostProfileInput } from './dto/update-equipment-hourly-cost-profile.input';
 import { reasign } from '../../config/util/algorithm/reasign';
-import { HourlyRateCalculationResult } from '../calculation-service/dto/calculation.dto';
-import { PartidaOrigen } from './entities/equipment-hourly-cost-profile-partida.entity';
+import { HourlyRateCalculationResult, PartidaOrigenEnum } from '../calculation-service/dto/calculation.dto';
 
 @Injectable()
 export class EquipmentHourlyCostProfileService extends CrudServiceBase<EquipmentHourlyCostProfile> {
@@ -221,7 +220,7 @@ export class EquipmentHourlyCostProfileService extends CrudServiceBase<Equipment
         numero: number;
         nombre: string;
         formula: string;
-        origenDefault: PartidaOrigen;
+        origenDefault: PartidaOrigenEnum;
       }
     > = {
       'Mano de obra': {
@@ -229,77 +228,77 @@ export class EquipmentHourlyCostProfileService extends CrudServiceBase<Equipment
         numero: 1,
         nombre: 'Mano de Obra',
         formula: 'SalarioMensual / (DíasMes × HorasDía)',
-        origenDefault: PartidaOrigen.MIX,
+        origenDefault: PartidaOrigenEnum.MIX,
       },
       'Cargas sociales': {
         grupo: 1,
         numero: 2,
         nombre: 'Cargas Sociales',
         formula: 'ManoObra × %CargasSociales',
-        origenDefault: PartidaOrigen.CALC,
+        origenDefault: PartidaOrigenEnum.CALC,
       },
       Impuestos: {
         grupo: 1,
         numero: 3,
         nombre: 'Impuestos',
         formula: 'ValorAnual / HorasAño',
-        origenDefault: PartidaOrigen.AUTO,
+        origenDefault: PartidaOrigenEnum.AUTO,
       },
       Reparaciones: {
         grupo: 2,
         numero: 4,
         nombre: 'Reparaciones',
         formula: 'CoeficienteReparación × ValorEquipo',
-        origenDefault: PartidaOrigen.AUTO,
+        origenDefault: PartidaOrigenEnum.AUTO,
       },
       Combustible: {
         grupo: 2,
         numero: 5,
         nombre: 'Combustible',
         formula: 'ConsumoHora × PrecioUnitario',
-        origenDefault: PartidaOrigen.AUTO,
+        origenDefault: PartidaOrigenEnum.AUTO,
       },
       Aceite: {
         grupo: 2,
         numero: 6,
         nombre: 'Aceite',
         formula: 'ConsumoHora × PrecioUnitario',
-        origenDefault: PartidaOrigen.AUTO,
+        origenDefault: PartidaOrigenEnum.AUTO,
       },
       Grasa: {
         grupo: 2,
         numero: 7,
         nombre: 'Grasa',
         formula: 'ConsumoHora × PrecioUnitario',
-        origenDefault: PartidaOrigen.AUTO,
+        origenDefault: PartidaOrigenEnum.AUTO,
       },
       Depreciación: {
         grupo: 3,
         numero: 8,
         nombre: 'Depreciación',
         formula: '(ValorEquipo × (1-%Residual)) / (VidaÚtil × HorasAño)',
-        origenDefault: PartidaOrigen.AUTO,
+        origenDefault: PartidaOrigenEnum.AUTO,
       },
       'Costo de capital': {
         grupo: 3,
         numero: 9,
         nombre: 'Costo de Capital',
         formula: 'ValorEquipo × TasaInterés × %Financiado / HorasAño',
-        origenDefault: PartidaOrigen.AUTO,
+        origenDefault: PartidaOrigenEnum.AUTO,
       },
       Utilidad: {
         grupo: 3,
         numero: 10,
         nombre: 'Utilidad',
         formula: 'SubtotalDirecto × %Utilidad',
-        origenDefault: PartidaOrigen.CALC,
+        origenDefault: PartidaOrigenEnum.CALC,
       },
       'TOTAL TARIFA HORARIA': {
         grupo: 3,
         numero: 11,
         nombre: 'Tarifa Horaria Total',
         formula: 'Suma de todos los componentes',
-        origenDefault: PartidaOrigen.CALC,
+        origenDefault: PartidaOrigenEnum.CALC,
       },
     };
 
