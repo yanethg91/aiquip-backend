@@ -4,6 +4,11 @@ Backend del sistema **aiQuip** de gestión de equipos (inventario, explotación,
 
 **Stack:** NestJS 10 · GraphQL (Apollo) · TypeORM · PostgreSQL (o SQLite en desarrollo) · JWT.
 
+## Documentación
+
+- **[Manual de Usuario del sistema aiQuip](docs/Manual_Usuario_aiQuip.pdf)** — guía completa de uso por módulos (inventario, explotación, mantenimiento y reparaciones, balance y reportes), con el flujo de vida del equipo, pasos por pantalla y solución de problemas frecuentes. Versión editable en Word: [docs/Manual_Usuario_aiQuip.docx](docs/Manual_Usuario_aiQuip.docx).
+
+
 ## Arquitectura
 
 ```
