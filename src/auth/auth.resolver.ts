@@ -1,8 +1,7 @@
-import { Args, Field, ID, InputType, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
-import { UseGuards } from '@nestjs/common';
+import { Args, Context, Field, ID, InputType, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
+import { UnauthorizedException } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { User, LoginResult } from './entities/user.entity';
-import { OptionalJwtAuthGuard } from './guards/optional-jwt.guard';
 import { PaginateDTO } from '../common/dto/paginate.dto';
 
 @ObjectType('UserPage')
@@ -45,7 +44,6 @@ export class RegisterInput {
 }
 
 @Resolver(() => User)
-@UseGuards(OptionalJwtAuthGuard)
 export class AuthResolver {
   constructor(private readonly authService: AuthService) {}
 
@@ -60,8 +58,33 @@ export class AuthResolver {
   }
 
   @Query(() => User, { name: 'me', nullable: true })
-  async me() {
-    return null;
+  async me(@Context() context: any) {
+    const authUser = context?.req?.user;
+    if (!authUser?.userId) return null;
+    return this.authService.me(authUser.userId);
+  }
+
+  /** Valida el token de sesion; con `permissions` comprueba el nivel del rol (RF-INF-16). */
+  @Query(() => Boolean, { name: 'verifyToken', nullable: true })
+  async verifyToken(
+    @Context() context: any,
+    @Args('permissions', { nullable: true, type: () => [String] }) permissions?: string[],
+  ): Promise<boolean> {
+    const authUser = context?.req?.user;
+    if (!authUser?.userId) return false;
+    const full = await this.authService.me(authUser.userId);
+    if (!full || !full.isActive) return false;
+    if (!permissions?.length) return true;
+    if (full.role === 'ADMIN') return true;
+    // Los roles no administradores tienen visibilidad de lectura (RNF-01):
+    // solo se conceden permisos de consulta.
+    return permissions.every((p) => p.endsWith('_list') || p.endsWith('_get'));
+  }
+
+  /** Rol del usuario autenticado (RF-INF-16, RNF-09). */
+  @Query(() => String, { name: 'getUserRole', nullable: true })
+  getUserRole(@Context() context: any): string | null {
+    return context?.req?.user?.role ?? null;
   }
 
   @Query(() => UserPage, { name: 'users' })

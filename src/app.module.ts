@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
@@ -6,6 +7,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
 
 import { databaseConfig } from './config/database.config';
+import { GqlJwtAuthGuard } from './auth/guards/global-jwt.guard';
 import { AuthModule } from './auth/auth.module';
 import { UomModule } from './modules/uom/uom.module';
 import { EquipmentModule } from './modules/equipment/equipment.module';
@@ -114,6 +116,7 @@ import { BalanceC39Module } from './modules/records/balance-c39/balance-c39.modu
 import { BalanceValidationModule } from './modules/records/balance-validation/balance-validation.module';
 
 @Module({
+  providers: [{ provide: APP_GUARD, useClass: GqlJwtAuthGuard }],
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({ useFactory: databaseConfig }),

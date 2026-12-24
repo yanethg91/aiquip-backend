@@ -2859,6 +2859,7 @@ type Query {
   getTechnicalState(paginationDto: PaginateDTO): TechnicalStatePage!
   getTransferDowngradeType(paginationDto: PaginateDTO): TransferDowngradeTypePage!
   getUom(paginationDto: PaginateDTO): UomPage!
+  getUserRole: String
   greaseConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
   historicalSeries(paginationDto: PaginateDTO): HistoricalSeriesPage!
   indicatorDashboards(paginationDto: PaginateDTO): IndicatorDashboardPage!
@@ -2900,6 +2901,7 @@ type Query {
   userRoles(paginationDto: PaginateDTO): UserRolePage!
   users(paginationDto: PaginateDTO): UserPage!
   utilizationC34Records(paginationDto: PaginateDTO): UtilizationC34Page!
+  verifyToken(permissions: [String!]): Boolean
   workOrderC32ARecords(paginationDto: PaginateDTO): WorkOrderC32APage!
 }
 
