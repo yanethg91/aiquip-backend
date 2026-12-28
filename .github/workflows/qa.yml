@@ -10,6 +10,32 @@ jobs:
   qa:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    # PostgreSQL 16 como servicio: la suite QA corre sobre la misma BD
+    # objetivo del sistema (DB_TYPE=postgres).
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: aiquip
+          POSTGRES_PASSWORD: aiquip
+          POSTGRES_DB: aiquip
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aiquip"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_TYPE: postgres
+      DB_HOST: localhost
+      DB_PORT: '5432'
+      DB_USERNAME: aiquip
+      DB_PASSWORD: aiquip
+      DB_NAME: aiquip
+
     steps:
       - uses: actions/checkout@v4
 
