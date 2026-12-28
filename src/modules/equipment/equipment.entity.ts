@@ -152,7 +152,7 @@ export class Equipment {
   @Field(() => Boolean, { nullable: true })
   sDecommissioned: boolean;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   downgradeDate: Date;
 

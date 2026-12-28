@@ -21,7 +21,7 @@ export class CapitalCostRule {
   @Field(() => Number, { nullable: true })
   annualInterestRate: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 

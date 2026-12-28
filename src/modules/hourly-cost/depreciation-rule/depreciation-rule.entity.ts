@@ -21,7 +21,7 @@ export class DepreciationRule {
   @Field(() => Number, { nullable: true })
   annualRate: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 

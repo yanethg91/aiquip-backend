@@ -17,11 +17,11 @@ export class InvOperatorAssignment {
   @Field(() => String, { nullable: true })
   operatorName: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   fromDate: Date;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   toDate: Date;
 
