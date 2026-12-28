@@ -24,12 +24,12 @@ export class WorkOrderC32AResolver {
 
   @Mutation(() => WorkOrderC32A, { name: 'createWorkOrderC32A' })
   async createWorkOrderC32A(@Args('input') input: CreateWorkOrderC32AInput) {
-    return this.service.create(input);
+    return this.service.createWithValidation(input);
   }
 
   @Mutation(() => WorkOrderC32A, { name: 'updateWorkOrderC32A' })
   async updateWorkOrderC32A(@Args('input') input: UpdateWorkOrderC32AInput) {
-    return this.service.update(input);
+    return this.service.updateWithValidation(input);
   }
 
   @Mutation(() => Boolean, { name: 'deleteWorkOrderC32A' })

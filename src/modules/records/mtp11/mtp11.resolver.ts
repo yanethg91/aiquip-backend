@@ -13,6 +13,37 @@ export class Mtp11Page {
   items: Mtp11[];
 }
 
+/** RF-MNT-14: registro diario de combustible de la libreta. */
+@ObjectType('CombustibleRegistro')
+export class CombustibleRegistro {
+  @Field(() => String)
+  fecha: string;
+
+  @Field(() => Number)
+  litros: number;
+
+  @Field(() => String, { nullable: true })
+  tipoCombustible: string;
+}
+
+/** RF-MNT-14: libreta de combustible agregada por equipo. */
+@ObjectType('CombustibleLibreta')
+export class CombustibleLibreta {
+  @Field(() => String)
+  sigla: string;
+
+  /** Días con registro de combustible. */
+  @Field(() => Int)
+  dias: number;
+
+  /** Litros totales del período consultado. */
+  @Field(() => Number)
+  litrosTotal: number;
+
+  @Field(() => [CombustibleRegistro], { nullable: 'items' })
+  registros: CombustibleRegistro[];
+}
+
 @Resolver(() => Mtp11)
 export class Mtp11Resolver {
   constructor(private readonly service: Mtp11Service) {}
@@ -22,14 +53,24 @@ export class Mtp11Resolver {
     return this.service.findPaginated(paginationDto);
   }
 
+  /** RF-MNT-14: libreta de combustible por equipo (registros diarios tipados). */
+  @Query(() => CombustibleLibreta, { name: 'combustibleLibreta' })
+  async combustibleLibreta(
+    @Args('sigla', { type: () => String }) sigla: string,
+    @Args('year', { type: () => String, nullable: true }) year?: string,
+    @Args('month', { type: () => String, nullable: true }) month?: string,
+  ) {
+    return this.service.combustibleLibreta(sigla, year, month);
+  }
+
   @Mutation(() => Mtp11, { name: 'createMtp11' })
   async createMtp11(@Args('input') input: CreateMtp11Input) {
-    return this.service.create(input);
+    return this.service.createWithValidation(input);
   }
 
   @Mutation(() => Mtp11, { name: 'updateMtp11' })
   async updateMtp11(@Args('input') input: UpdateMtp11Input) {
-    return this.service.update(input);
+    return this.service.updateWithValidation(input);
   }
 
   @Mutation(() => Boolean, { name: 'deleteMtp11' })
