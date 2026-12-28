@@ -21,7 +21,7 @@ export class TaxRule {
   @Field(() => Number, { nullable: true })
   annualAmount: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 
