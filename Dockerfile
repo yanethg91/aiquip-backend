@@ -7,7 +7,7 @@ RUN npm run build
 
 FROM node:20-alpine
 WORKDIR /app
-ENV NODE_ENV=production DB_TYPE=sqlite DB_DATABASE=/data/aiquip.sqlite PORT=8888
+ENV NODE_ENV=production DB_TYPE=postgres DB_HOST=localhost DB_PORT=5432 DB_USERNAME=aiquip DB_PASSWORD=aiquip DB_NAME=aiquip PORT=8888
 COPY package.json ./
 RUN npm install --legacy-peer-deps --omit=dev
 COPY --from=build /app/dist ./dist

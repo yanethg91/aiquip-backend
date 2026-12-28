@@ -21,7 +21,7 @@ export class InsuranceRate {
   @Field(() => Number, { nullable: true })
   rate: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 

@@ -41,7 +41,7 @@ export class SalaryScale {
   @Field(() => Boolean, { nullable: true })
   includesCharges: boolean;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 
