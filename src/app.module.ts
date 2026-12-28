@@ -94,6 +94,7 @@ import { InvDecommissioningDocumentModule } from './modules/records/inv-decommis
 import { InvDecommissioningRequestModule } from './modules/records/inv-decommissioning-request/inv-decommissioning-request.module';
 import { InvDecommissioningTransferRequestModule } from './modules/records/inv-decommissioning-transfer-request/inv-decommissioning-transfer-request.module';
 import { InvEquipmentModule } from './modules/records/inv-equipment/inv-equipment.module';
+import { SieCWorkshopsModule } from './modules/reports/sie-c-workshops/sie-c-workshops.module';
 import { InvWeeklyParalysisModule } from './modules/records/inv-weekly-paralysis/inv-weekly-paralysis.module';
 import { Mtp1Module } from './modules/records/mtp1/mtp1.module';
 import { Mtp42Module } from './modules/records/mtp42/mtp42.module';
@@ -215,6 +216,7 @@ import { BalanceValidationModule } from './modules/records/balance-validation/ba
     InvDecommissioningRequestModule,
     InvDecommissioningTransferRequestModule,
     InvEquipmentModule,
+    SieCWorkshopsModule,
     InvWeeklyParalysisModule,
     Mtp1Module,
     Mtp42Module,
