@@ -24,7 +24,7 @@ export class StoredFile {
   @Field(() => Number, { nullable: true })
   size: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   createdAt: Date;
 }

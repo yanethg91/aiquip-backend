@@ -25,11 +25,11 @@ export class InvDecommissioningTransferRequest {
   @Field(() => String, { nullable: true })
   status: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   requestDate: Date;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   approvalDate: Date;
 
