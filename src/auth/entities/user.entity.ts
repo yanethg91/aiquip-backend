@@ -56,7 +56,7 @@ export class User {
   @Field(() => Boolean, { nullable: true })
   isActive: boolean;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   createdAt: Date;
 }

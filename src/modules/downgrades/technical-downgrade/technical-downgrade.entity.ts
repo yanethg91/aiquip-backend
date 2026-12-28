@@ -29,11 +29,11 @@ export class TechnicalDowngradeRequest {
   @Field(() => ID)
   id: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   requestDate: Date;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   approvalDate: Date;
 
@@ -83,11 +83,11 @@ export class TechnicalDowngradeRequest {
   @Field(() => Number, { nullable: true })
   repairsNumber: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   updatedDate: Date;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   stoppageDate: Date;
 
@@ -115,7 +115,7 @@ export class TechnicalDowngradeRequest {
   @Field(() => String, { nullable: true })
   commissionPresident: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   commissionPresidentDate: Date;
 
@@ -123,7 +123,7 @@ export class TechnicalDowngradeRequest {
   @Field(() => String, { nullable: true })
   generalDirector: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   generalDirectorDate: Date;
 
@@ -131,7 +131,7 @@ export class TechnicalDowngradeRequest {
   @Field(() => String, { nullable: true })
   economicDirector: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   economicDirectorDate: Date;
 
@@ -139,7 +139,7 @@ export class TechnicalDowngradeRequest {
   @Field(() => String, { nullable: true })
   equipmentDirector: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   equipmentDirectorDate: Date;
 
@@ -147,7 +147,7 @@ export class TechnicalDowngradeRequest {
   @Field(() => String, { nullable: true })
   reparationEntityDirector: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   reparationEntityDirectorDate: Date;
 
