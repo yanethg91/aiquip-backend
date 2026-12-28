@@ -21,7 +21,7 @@ export class ProfitRule {
   @Field(() => Number, { nullable: true })
   profitMarginPercentage: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 

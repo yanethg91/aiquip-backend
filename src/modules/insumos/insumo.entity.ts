@@ -31,11 +31,11 @@ export class InsumoPrice {
   @Field(() => Number, { nullable: true })
   price: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   startDate: Date;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   endDate: Date;
 
