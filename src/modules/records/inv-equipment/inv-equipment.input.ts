@@ -17,6 +17,8 @@ export class CreateInvEquipmentInput {
   motorSerial?: string;
   @Field(() => String, { nullable: true })
   chassisNumber?: string;
+  @Field(() => String, { nullable: true })
+  gpsNumber?: string;
   @Field(() => GraphQLJSON, { nullable: true })
   data?: any;
 }
@@ -39,6 +41,8 @@ export class UpdateInvEquipmentInput {
   motorSerial?: string;
   @Field(() => String, { nullable: true })
   chassisNumber?: string;
+  @Field(() => String, { nullable: true })
+  gpsNumber?: string;
   @Field(() => GraphQLJSON, { nullable: true })
   data?: any;
 }

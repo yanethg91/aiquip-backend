@@ -37,6 +37,11 @@ export class InvEquipment {
   @Field(() => String, { nullable: true })
   chassisNumber: string;
 
+  /** RF-INV-07: número del dispositivo GPS instalado en el equipo (nullable). */
+  @Column('text', { nullable: true })
+  @Field(() => String, { nullable: true })
+  gpsNumber: string;
+
   @Column('json', { nullable: true })
   @Field(() => GraphQLJSON, { nullable: true })
   data: any;
