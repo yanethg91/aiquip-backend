@@ -124,7 +124,7 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
    * RF-BAL-12: consolidación del balance anual — un registro resumen por
    * cada UEB del año + total de la entidad, para el tablero de indicadores.
    */
-  async consolidatedByYear(year: string): Promise<{ uebs: MechanizationSummary[]; total: MechanizationSummary }> {
+  async consolidatedByYear(year: string): Promise<{ year: string; uebs: MechanizationSummary[]; total: MechanizationSummary }> {
     const y = String(parseInt(year, 10));
     const reports = await this.repo.find({ where: { year: y } });
     const byUeb = new Map<string, BalanceMechanization[]>();
