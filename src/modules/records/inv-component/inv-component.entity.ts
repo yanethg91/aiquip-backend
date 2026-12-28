@@ -21,7 +21,7 @@ export class InvComponent {
   @Field(() => String, { nullable: true })
   componentType: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   deliveryDate: Date;
 

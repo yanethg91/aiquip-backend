@@ -25,7 +25,7 @@ export class PriceParameter {
   @Field(() => String, { nullable: true })
   unit: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 
