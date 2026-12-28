@@ -2,7 +2,7 @@
 
 Backend del sistema **aiQuip** de gestión de equipos (inventario, explotación, mantenimiento y reparaciones, balance) conforme al **Procedimiento SICONS** y a la *Especificación de Requisitos Funcionales v3* (ISO/IEC/IEEE 29148).
 
-**Stack:** NestJS 10 · GraphQL (Apollo) · TypeORM · PostgreSQL (o SQLite en desarrollo) · JWT.
+**Stack:** NestJS 10 · GraphQL (Apollo) · TypeORM · **PostgreSQL 16** (SQLite opcional solo para desarrollo rápido) · JWT.
 
 ## Documentación
 
@@ -15,7 +15,7 @@ Backend del sistema **aiQuip** de gestión de equipos (inventario, explotación,
 src/
 ├── main.ts                     # Bootstrap en el puerto 8888, /graphql
 ├── app.module.ts               # Ensambla los ~106 módulos GraphQL
-├── config/database.config.ts   # PG (DB_TYPE=postgres) o SQLite (por defecto)
+├── config/database.config.ts   # PostgreSQL 16 (por defecto) o SQLite con DB_TYPE=sqlite
 ├── common/
 │   ├── dto/paginate.dto.ts     # PaginateDTO { skip, take, searchFields, sortField, select… }
 │   └── types/paginated-crud.service.ts  # Motor de paginación/filtrado { count, items }
@@ -66,7 +66,7 @@ con filtros `searchFields`/`orSearchFields` (operadores `CONTAINS`, `=`, `>`, `i
 # 1. Instalar dependencias
 npm install --legacy-peer-deps
 
-# 2. Configurar (opcional en desarrollo; SQLite por defecto)
+# 2. Configurar (PostgreSQL 16 por defecto; DB_TYPE=sqlite solo para desarrollo rápido)
 cp .env.example .env
 
 # 3. Construir y sembrar datos maestros (países, entidades SICON, equipos demo,
@@ -78,12 +78,23 @@ npm run seed
 npm start          # http://localhost:8888/graphql (Playground incluido)
 ```
 
-### PostgreSQL (producción)
+### PostgreSQL (base de datos del sistema)
+
+PostgreSQL 16 es la base de datos objetivo. Variables: `DB_TYPE=postgres` (por defecto),
+`DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`.
 
 ```bash
-DB_TYPE=postgres DB_HOST=localhost DB_PORT=5432 DB_USERNAME=aiquip DB_PASSWORD=aiquip DB_NAME=aiquip npm start
-# o con Docker Compose (levanta PostgreSQL + backend):
+# con Docker Compose (levanta PostgreSQL 16 + backend ya configurados):
 docker compose up
+
+# o apuntando a un PostgreSQL existente:
+DB_HOST=localhost DB_PORT=5432 DB_USERNAME=aiquip DB_PASSWORD=aiquip DB_NAME=aiquip npm start
+```
+
+### SQLite (solo desarrollo rápido, opcional)
+
+```bash
+DB_TYPE=sqlite npm run seed && DB_TYPE=sqlite npm start
 ```
 
 ### Usuario inicial

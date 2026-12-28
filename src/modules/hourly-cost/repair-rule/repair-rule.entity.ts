@@ -21,7 +21,7 @@ export class RepairRule {
   @Field(() => Number, { nullable: true })
   coefficient: number;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   effectiveDate: Date;
 
