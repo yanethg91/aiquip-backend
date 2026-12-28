@@ -25,7 +25,7 @@ export class Mtp1 {
   @Field(() => String, { nullable: true })
   planYear: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   approvedDate: Date;
 

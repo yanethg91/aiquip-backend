@@ -21,7 +21,7 @@ export class InvDecommissioningDocument {
   @Field(() => String, { nullable: true })
   documentType: string;
 
-  @Column('datetime', { nullable: true })
+  @Column({ type: Date, nullable: true })
   @Field(() => Date, { nullable: true })
   documentDate: Date;
 

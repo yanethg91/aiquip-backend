@@ -28,7 +28,10 @@ export class OilConsumptionRange {
   @Field(() => Number, { nullable: true })
   powerSuperior: number;
 
-  @Column('integer', { nullable: true })
+  // consumo de aceite en l/h: dominio decimal (p. ej. 0.4, 0.7, 0.3).
+  // En PostgreSQL una columna integer rechaza decimales; se usa numeric(18,4)
+  // igual que el resto de índices de consumo.
+  @Column('decimal', { precision: 18, scale: 4, nullable: true })
   @Field(() => Number, { nullable: true })
   consumptionValue: number;
 }

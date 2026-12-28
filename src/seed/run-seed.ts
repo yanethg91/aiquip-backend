@@ -7,9 +7,22 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 
-const dbType = (process.env.DB_TYPE ?? 'sqlite').toLowerCase();
+/**
+ * La semilla se ejecuta contra la misma base que la aplicación:
+ *  - DB_TYPE=postgres (por defecto; PostgreSQL 16)
+ *  - DB_TYPE=sqlite (desarrollo rápido sin dependencias)
+ */
+const dbType = (process.env.DB_TYPE ?? 'postgres').toLowerCase();
 const sqlitePath = process.env.DB_DATABASE ?? './data/aiquip.sqlite';
-require('fs').mkdirSync(require('path').dirname(sqlitePath), { recursive: true });
+
+if (dbType === 'postgres') {
+  // El driver pg entrega numeric/decimal (OID 1700) y bigint (OID 20) como texto.
+  const pg = require('pg');
+  pg.types.setTypeParser(1700, (val: string) => (val === null ? null : parseFloat(val)));
+  pg.types.setTypeParser(20, (val: string) => (val === null ? null : parseInt(val, 10)));
+} else {
+  require('fs').mkdirSync(require('path').dirname(sqlitePath), { recursive: true });
+}
 
 const ds = new DataSource(
   dbType === 'postgres'
