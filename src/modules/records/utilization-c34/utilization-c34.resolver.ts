@@ -1,5 +1,6 @@
 import { Args, Field, ID, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { UtilizationC34 } from './utilization-c34.entity';
+import { FheEquipoRow } from './fhe.types';
 import { UtilizationC34Service } from './utilization-c34.service';
 import { CreateUtilizationC34Input, UpdateUtilizationC34Input } from './utilization-c34.input';
 import { PaginateDTO } from '../../../common/dto/paginate.dto';
@@ -22,14 +23,23 @@ export class UtilizationC34Resolver {
     return this.service.findPaginated(paginationDto);
   }
 
+  /** RF-EXP-04/05: FHE del mes y acumulado del año por equipo (calculado). */
+  @Query(() => [FheEquipoRow], { name: 'fheEquipos' })
+  async fheEquipos(
+    @Args('year', { type: () => String }) year: string,
+    @Args('month', { type: () => String, nullable: true }) month?: string,
+  ) {
+    return this.service.fheEquipos(year, month);
+  }
+
   @Mutation(() => UtilizationC34, { name: 'createUtilizationC34' })
   async createUtilizationC34(@Args('input') input: CreateUtilizationC34Input) {
-    return this.service.create(input);
+    return this.service.createWithValidation(input);
   }
 
   @Mutation(() => UtilizationC34, { name: 'updateUtilizationC34' })
   async updateUtilizationC34(@Args('input') input: UpdateUtilizationC34Input) {
-    return this.service.update(input);
+    return this.service.updateWithValidation(input);
   }
 
   @Mutation(() => Boolean, { name: 'deleteUtilizationC34' })

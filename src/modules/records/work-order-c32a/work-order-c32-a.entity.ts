@@ -1,6 +1,30 @@
 import { Field, ID, ObjectType, registerEnumType } from '@nestjs/graphql';
 import { GraphQLJSON } from 'graphql-scalars';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { CausalTiempos, ClaveInterrupcion } from '../../../common/enums/tiempos.enums';
+
+/** RF-EXP-04/05: tiempo no efectivo por causal en la orden C-32A. */
+@ObjectType('CausalTiempoDTO')
+export class CausalTiempoDTO {
+  @Field(() => CausalTiempos)
+  causal: CausalTiempos;
+
+  @Field(() => Number)
+  horas: number;
+}
+
+/** RF-EXP-08: interrupción del día con clave tipada. */
+@ObjectType('InterrupcionDTO')
+export class InterrupcionDTO {
+  @Field(() => ClaveInterrupcion)
+  clave: ClaveInterrupcion;
+
+  @Field(() => Number)
+  horas: number;
+
+  @Field(() => String, { nullable: true })
+  descripcion: string;
+}
 
 @ObjectType('WorkOrderC32A')
 @Entity({ name: 'work_order_c32a' })
@@ -29,4 +53,25 @@ export class WorkOrderC32A {
   @Field(() => GraphQLJSON, { nullable: true })
   data: any;
 
+  /** Campos tipados leídos del payload JSON (compatibilidad hacia atrás). */
+  @Field(() => [CausalTiempoDTO], { nullable: 'items' })
+  get causalesTiempos(): CausalTiempoDTO[] {
+    const lista = this.data?.causalesTiempos ?? [];
+    if (!Array.isArray(lista)) return [];
+    return lista.map((c: any) => ({
+      causal: String(c?.causal ?? '').toUpperCase() as CausalTiempos,
+      horas: Number(c?.horas ?? 0),
+    }));
+  }
+
+  @Field(() => [InterrupcionDTO], { nullable: 'items' })
+  get interrupciones(): InterrupcionDTO[] {
+    const lista = this.data?.interrupciones ?? [];
+    if (!Array.isArray(lista)) return [];
+    return lista.map((c: any) => ({
+      clave: String(c?.clave ?? '').toUpperCase().replace('.', '_') as ClaveInterrupcion,
+      horas: Number(c?.horas ?? 0),
+      descripcion: c?.descripcion ?? null,
+    }));
+  }
 }
