@@ -10,6 +10,10 @@ export class MechanizationLineInput {
 
   @Field(() => Float, { defaultValue: 0 })
   utManual: number;
+
+  /** RF-BAL-12: valor mecanizado de la actividad en pesos (opcional). */
+  @Field(() => Float, { nullable: true })
+  valorMecanizado: number;
 }
 
 @InputType()
