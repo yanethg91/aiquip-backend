@@ -7,6 +7,7 @@ Backend del sistema **aiQuip** de gestión de equipos (inventario, explotación,
 ## Documentación
 
 - **[Manual de Usuario del sistema aiQuip](docs/Manual_Usuario_aiQuip.pdf)** — guía completa de uso por módulos (inventario, explotación, mantenimiento y reparaciones, balance y reportes), con el flujo de vida del equipo, pasos por pantalla y solución de problemas frecuentes. Versión editable en Word: [docs/Manual_Usuario_aiQuip.docx](docs/Manual_Usuario_aiQuip.docx).
+- **[Pautas de Arquitectura del sistema aiQuip](docs/Pautas_Arquitectura_aiQuip.pdf)** — pautas a nivel de programación para nuevos sistemas con la misma tecnología y estructura: niveles de carpetas por módulo (module/resolver/service/dto/entity), estructura general de implementación y convenciones del stack NestJS 10 + GraphQL + TypeORM. Versión editable en Word: [docs/Pautas_Arquitectura_aiQuip.docx](docs/Pautas_Arquitectura_aiQuip.docx).
 
 
 ## Arquitectura
