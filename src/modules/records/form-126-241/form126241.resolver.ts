@@ -1,6 +1,6 @@
 import { Args, Field, ID, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { Form126241 } from './form126241.entity';
-import { Form126241Service } from './form126241.service';
+import { Form126241Service, Form126241TrimestralDTO } from './form126241.service';
 import { CreateForm126241Input, UpdateForm126241Input } from './form126241.input';
 import { PaginateDTO } from '../../../common/dto/paginate.dto';
 
@@ -20,6 +20,15 @@ export class Form126241Resolver {
   @Query(() => Form126241Page, { name: 'form126_241Records' })
   async form126_241Records(@Args('paginationDto', { nullable: true }) paginationDto?: PaginateDTO) {
     return this.service.findPaginated(paginationDto);
+  }
+
+  /** RF-EXP-23: acumulado trimestral del 126-241-01 (producción física). */
+  @Query(() => Form126241TrimestralDTO, { name: 'form126241Trimestral' })
+  async form126241Trimestral(
+    @Args('year', { type: () => String }) year: string,
+    @Args('trimestre', { type: () => Int }) trimestre: number,
+  ) {
+    return this.service.trimestralAcumulada(year, trimestre);
   }
 
   @Mutation(() => Form126241, { name: 'createForm126_241' })

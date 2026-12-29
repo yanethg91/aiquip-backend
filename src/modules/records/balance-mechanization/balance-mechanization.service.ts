@@ -182,6 +182,7 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
         totalUTMecanizada: Math.round(mec * 100) / 100,
         totalUTManual: Math.round(man * 100) / 100,
         totalUT: Math.round(total * 100) / 100,
+        valorMecanizadoTotal: Math.round(acts.reduce((s, a) => s + (a.valorMecanizado ?? 0), 0) * 100) / 100,
         gradoMecanizacion: grado,
         gradoMecanizacionPct: grado == null ? null : Math.round(grado * 10000) / 100,
       });

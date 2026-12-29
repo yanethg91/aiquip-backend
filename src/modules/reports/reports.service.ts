@@ -45,6 +45,51 @@ export class ReportsService {
     return true;
   }
 
+  // ---------- RF-INF-13: consolidación jerárquica UEB→empresa→OSDE→organismo ----------
+  /**
+   * Consolidación jerárquica de inventario: para cada nodo del alcance
+   * (legalPersonIds + descendientes) consolida el número de equipos y el
+   * valor de adquisición con roll-up por el árbol UEB→empresa→OSDE→organismo.
+   * El total global se cuenta una sola vez sobre el alcance completo.
+   */
+  async consolidadoJerarquico(legalPersonIds: string[], includeChildrens = true) {
+    const scopeIds = includeChildrens
+      ? await this.legalPersonService.collectSelfAndDescendants(legalPersonIds)
+      : legalPersonIds;
+    const personas: any[] = (await this.legalPersonService['repo'].find()) as any[];
+    const nombreDe = new Map<string, string>(personas.map((p: any) => [String(p.id), String(p.name ?? '')] as [string, string]));
+    const equipos = await this.equipmentService['repo']
+      .createQueryBuilder('equipment')
+      .where('equipment.legalPersonId IN (:...ids)', { ids: scopeIds })
+      .getMany();
+    const nodos: {
+      legalPersonId: string;
+      nombre: string | null;
+      equipos: number;
+      valorAdquisicion: number;
+      esAlcanceDirecto: boolean;
+    }[] = [];
+    for (const id of scopeIds) {
+      const sub = await this.legalPersonService.collectSelfAndDescendants([id]);
+      const enSub = equipos.filter((e) => sub.includes((e as any).legalPersonId));
+      const adq = enSub.reduce((s, e) => s + (Number((e as any).adqValue) || 0), 0);
+      nodos.push({
+        legalPersonId: id,
+        nombre: nombreDe.get(id) ?? null,
+        equipos: enSub.length,
+        valorAdquisicion: Math.round(adq * 100) / 100,
+        esAlcanceDirecto: legalPersonIds.includes(id),
+      });
+    }
+    const totalAdq = equipos.reduce((s, e) => s + (Number((e as any).adqValue) || 0), 0);
+    return {
+      nodos: nodos.sort((a, b) => b.equipos - a.equipos),
+      totalNodos: nodos.length,
+      totalEquipos: equipos.length,
+      totalValorAdquisicion: Math.round(totalAdq * 100) / 100,
+    };
+  }
+
   // ---------- Equipos por entidades (con descendientes) ----------
   async findAllEquipmentsByLegalPerson(dto: PaginateDTO, legalPersonIds: string[], includeChilds: boolean) {
     const scopeIds = includeChilds

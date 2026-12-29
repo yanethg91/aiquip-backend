@@ -7,6 +7,36 @@ import { Nt1 } from '../../records/nt1/nt1.entity';
 import { Nt3 } from '../../records/nt3/nt3.entity';
 import { T4 } from '../../records/t4/t4.entity';
 import { SieCReport, SieCCuadro, SieCWorkshop, WorkshopCategory } from './sie-c-workshops.entity';
+import { Field, Int, ObjectType } from '@nestjs/graphql';
+
+/** RF-EXP-10 + RF-REP-10: permanencia de un equipo en taller. */
+@ObjectType('PermanenciaTaller')
+export class PermanenciaTallerDTO {
+  @Field(() => String)
+  equipo: string;
+
+  /** Fecha de entrada (NT-1, ISO yyyy-mm-dd). */
+  @Field(() => String)
+  fechaEntrada: string;
+
+  /** Fecha de salida (T-4) si ya salió. */
+  @Field(() => String, { nullable: true })
+  fechaSalida: string;
+
+  /** Días de permanencia entrada -> salida (null si sigue en taller). */
+  @Field(() => Int, { nullable: true })
+  dias: number;
+
+  @Field(() => String, { nullable: true })
+  taller: string;
+
+  @Field(() => String, { nullable: true })
+  categoria: string;
+
+  /** SALIDO | EN TALLER. */
+  @Field(() => String)
+  estado: string;
+}
 
 /**
  * RF-REP-12: estadística de talleres por categoría B/BC/C para el informe
@@ -144,6 +174,50 @@ export class SieCWorkshopsService extends PaginatedCrudService<SieCWorkshop> {
       totalEntradas: cuadros.reduce((s, c) => s + c.entradas, 0),
       totalSalidas: cuadros.reduce((s, c) => s + c.salidas, 0),
     };
+  }
+
+  /**
+   * RF-EXP-10 + RF-REP-10: permanencia en taller por equipo — entrada por
+   * NT-1 (recepción) y salida por T-4 (etiqueta), en días. Los equipos sin
+   * salida se marcan como EN TALLER. Filtra por año de la entrada y, si se
+   * pasa, por sigla del equipo.
+   */
+  async permanenciaTaller(year: string, sigla?: string): Promise<PermanenciaTallerDTO[]> {
+    const y = String(parseInt(year, 10));
+    const [nt1s, t4s] = await Promise.all([this.nt1Repo.find(), this.t4Repo.find()]);
+    const clasificaciones = await this.repo.find();
+    const lookup = new Map<string, WorkshopCategory>(
+      clasificaciones.map((c) => [SieCWorkshopsService.norm(c.taller), c.categoria]),
+    );
+    const entradas = nt1s
+      .map((r) => SieCWorkshopsService.payload(r.data, 'recepcion', 'entrada'))
+      .filter((p) => p && String(p.fecha ?? '').startsWith(y))
+      .filter((p) => (sigla ? String(p.equipo ?? '').toLowerCase() === String(sigla).toLowerCase() : true));
+    const marcas = t4s
+      .map((r) => SieCWorkshopsService.payload(r.data, 'etiqueta', 'taller'))
+      .filter((p) => p && String(p.fechaSalida ?? p.fecha ?? '').startsWith(y));
+    const out: PermanenciaTallerDTO[] = [];
+    for (const ent of entradas) {
+      const equipo = String(ent.equipo ?? '');
+      if (!equipo) continue;
+      const fechaEntrada = String(ent.fecha).slice(0, 10);
+      const salida = marcas
+        .filter((m) => String(m.equipo ?? '') === equipo)
+        .map((m) => String(m.fechaSalida ?? m.fecha ?? '').slice(0, 10))
+        .filter((f) => f >= fechaEntrada)
+        .sort()[0];
+      const cat = SieCWorkshopsService.categoriaOf(ent, lookup);
+      out.push({
+        equipo,
+        fechaEntrada,
+        fechaSalida: salida ?? null,
+        dias: salida ? Math.round((new Date(salida).getTime() - new Date(fechaEntrada).getTime()) / 86400000) : null,
+        taller: ent.taller ? String(ent.taller) : null,
+        categoria: cat,
+        estado: salida ? 'SALIDO' : 'EN TALLER',
+      });
+    }
+    return out.sort((a, b) => a.fechaEntrada.localeCompare(b.fechaEntrada) || a.equipo.localeCompare(b.equipo));
   }
 
   /** Filas planas para el generador de reportes (Excel/PDF). */

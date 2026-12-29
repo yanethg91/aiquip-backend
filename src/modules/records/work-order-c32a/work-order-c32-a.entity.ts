@@ -53,6 +53,13 @@ export class WorkOrderC32A {
   @Field(() => GraphQLJSON, { nullable: true })
   data: any;
 
+  /** RF-EXP-13: obra vinculada a la orden (leída del payload data.obra). */
+  @Field(() => String, { nullable: true })
+  get obra(): string | null {
+    const o = this.data?.obra ?? null;
+    return o != null && String(o).trim() !== '' ? String(o).trim() : null;
+  }
+
   /** Campos tipados leídos del payload JSON (compatibilidad hacia atrás). */
   @Field(() => [CausalTiempoDTO], { nullable: 'items' })
   get causalesTiempos(): CausalTiempoDTO[] {

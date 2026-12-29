@@ -2,7 +2,7 @@ import { Args, Field, ID, Int, Mutation, ObjectType, Query, Resolver } from '@ne
 import { Mtp9 } from './mtp9.entity';
 import { Mtp9Service } from './mtp9.service';
 import { RgAcumuladoService } from './rg-acumulado.service';
-import { RgAcumuladoSemestreDTO } from './rg-acumulado.types';
+import { RgAcumuladoSemestreDTO, RgVencidaDTO } from './rg-acumulado.types';
 import { CreateMtp9Input, UpdateMtp9Input } from './mtp9.input';
 import { PaginateDTO } from '../../../common/dto/paginate.dto';
 
@@ -33,6 +33,15 @@ export class Mtp9Resolver {
     @Args('semestre', { type: () => Int }) semestre: number,
   ) {
     return this.rgService.acumuladoSemestre(sigla, year, semestre);
+  }
+
+  /** RF-MNT-18: RG vencidas y próximas RG estimadas al nuevo plan. */
+  @Query(() => [RgVencidaDTO], { name: 'rgVencidas', nullable: 'items' })
+  async rgVencidas(
+    @Args('year', { type: () => String }) year: string,
+    @Args('semestre', { type: () => Int }) semestre: number,
+  ) {
+    return this.rgService.rgVencidas(year, semestre);
   }
 
   @Query(() => Mtp9Page, { name: 'mtp9Reports' })

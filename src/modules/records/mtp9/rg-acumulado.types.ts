@@ -80,3 +80,41 @@ export class Mtp10AvisoRgDTO {
   @Field(() => String, { nullable: true })
   mensajeValidacion: string;
 }
+
+/** RF-MNT-18: RG vencida / estimada al nuevo plan para una sigla. */
+@ObjectType('RgVencida')
+export class RgVencidaDTO {
+  @Field(() => String)
+  sigla: string;
+
+  @Field(() => Int)
+  semestre: number;
+
+  @Field(() => String)
+  year: string;
+
+  /** RG que cuentan en el semestre (tras reinicio por MTL). */
+  @Field(() => Int)
+  rgAcumulado: number;
+
+  /** Objetivo del plan MTP-6 (null si el plan no lo declara). */
+  @Field(() => Int, { nullable: true })
+  objetivo: number;
+
+  /** true si acumulado >= objetivo (RG vencida al plan). */
+  @Field(() => Boolean)
+  vencida: boolean;
+
+  @Field(() => String, { nullable: true })
+  fechaUltimaRG: string;
+
+  /** Próxima RG estimada: última RG + índice de periodicidad (meses). */
+  @Field(() => String, { nullable: true })
+  fechaEstimadaProximaRG: string;
+
+  @Field(() => Int)
+  indiceMeses: number;
+
+  @Field(() => String)
+  mensaje: string;
+}
