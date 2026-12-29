@@ -112,6 +112,19 @@ type BalanceC39Page {
   items: [BalanceC39]!
 }
 
+type BalanceMechanization {
+  activities: [MechanizationLine]!
+  entityCode: String
+  id: ID!
+  notes: String
+  year: String!
+}
+
+type BalanceMechanizationPage {
+  count: Int!
+  items: [BalanceMechanization]!
+}
+
 type BalanceModel1 {
   data: JSON
   id: ID!
@@ -166,6 +179,28 @@ type CapitalCostRulePage {
   items: [CapitalCostRule]!
 }
 
+type CausalTiempoDTO {
+  causal: CausalTiempos!
+  horas: Float!
+}
+
+enum CausalTiempos {
+  MTO
+  ORG
+  OTROS
+  RG
+  TRAS
+}
+
+enum ClaveInterrupcion {
+  ESP_T
+  FO
+  FT
+  LL
+  OC
+  ROT
+}
+
 type Coefficient {
   description: String
   id: ID!
@@ -177,6 +212,19 @@ type Coefficient {
 type CoefficientPage {
   count: Int!
   items: [Coefficient]!
+}
+
+type CombustibleLibreta {
+  dias: Int!
+  litrosTotal: Float!
+  registros: [CombustibleRegistro]!
+  sigla: String!
+}
+
+type CombustibleRegistro {
+  fecha: String!
+  litros: Float!
+  tipoCombustible: String
 }
 
 enum ConsumptionTableType {
@@ -242,6 +290,13 @@ input CreateAuditLogInput {
 
 input CreateBalanceC39Input {
   data: JSON
+}
+
+input CreateBalanceMechanizationInput {
+  activities: [MechanizationLineInput!]!
+  entityCode: String
+  notes: String
+  year: String!
 }
 
 input CreateBalanceModel1Input {
@@ -631,11 +686,20 @@ input CreateInvEquipmentInput {
   chassisNumber: String
   data: JSON
   entityCode: String
+  gpsNumber: String
   inventoryNumber: String
   motorSerial: String
   serialNumber: String
   sigla: String
   uaNumber: String
+}
+
+input CreateInvGpsLinkInput {
+  dateFrom: String!
+  dateTo: String
+  equipmentId: String!
+  gpsNumber: String!
+  notes: String
 }
 
 input CreateInvOperatorAssignmentInput {
@@ -678,6 +742,16 @@ input CreateInvWeeklyParalysisInput {
   typeCode: String
   weekNumber: Float
   year: String
+}
+
+input CreateKmRecordInput {
+  capacityTons: Float
+  date: String!
+  equipmentId: String!
+  kmDia: Float! = 0
+  notes: String
+  tripCount: Float
+  workOrderId: String
 }
 
 input CreateLaborCostRuleInput {
@@ -935,6 +1009,13 @@ input CreateSalaryScaleInput {
   hourlyRate: Float
   includesCharges: Boolean
   name: String
+}
+
+input CreateSieCWorkshopInput {
+  categoria: WorkshopCategory! = C
+  entityCode: String
+  notes: String
+  taller: String!
 }
 
 input CreateSocialChargeRuleInput {
@@ -1399,6 +1480,28 @@ type EquipmentWheel {
   rin: String
 }
 
+type FheEquipoRow {
+  equipo: String!
+  fhbAcumulado: Float!
+  fhbMes: Float!
+  fheAcumulado: Float
+  fheMes: Float
+  ftrAcumulado: Float!
+  ftrMes: Float!
+  month: String!
+  year: String!
+}
+
+type FhePlanCausalRow {
+  causal: CausalTiempos!
+  valor: Float!
+}
+
+type FhePlanCausales {
+  causales: [FhePlanCausalRow]!
+  year: String!
+}
+
 input FilterOperation {
   leftFilter: SearchFilter
   leftOperation: FilterOperation
@@ -1471,6 +1574,18 @@ type Form126204 {
 type Form126204Page {
   count: Int!
   items: [Form126204]!
+}
+
+type Form126204TrimestralMes {
+  month: String!
+  valor: Float!
+}
+
+type Form126204TrimestralRow {
+  acumuladoTrimestre: Float!
+  clave: String!
+  descripcion: String
+  porMes: [Form126204TrimestralMes]!
 }
 
 type Form126241 {
@@ -1740,6 +1855,12 @@ type InsuranceRatePage {
   items: [InsuranceRate]!
 }
 
+type InterrupcionDTO {
+  clave: ClaveInterrupcion!
+  descripcion: String
+  horas: Float!
+}
+
 type InvComponent {
   componentSerial: String
   componentState: String
@@ -1830,6 +1951,7 @@ type InvEquipment {
   chassisNumber: String
   data: JSON
   entityCode: String
+  gpsNumber: String
   id: ID!
   inventoryNumber: String
   motorSerial: String
@@ -1841,6 +1963,20 @@ type InvEquipment {
 type InvEquipmentPage {
   count: Int!
   items: [InvEquipment]!
+}
+
+type InvGpsLink {
+  dateFrom: String!
+  dateTo: String
+  equipmentId: String!
+  gpsNumber: String!
+  id: ID!
+  notes: String
+}
+
+type InvGpsLinkPage {
+  count: Int!
+  items: [InvGpsLink]!
 }
 
 type InvOperatorAssignment {
@@ -1913,6 +2049,41 @@ type InvWeeklyParalysisPage {
 The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
 """
 scalar JSON @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
+
+type KmAcumuladoMes {
+  diasRegistrados: Int!
+  equipmentId: String!
+  kmAcumuladoMes: Float!
+  month: String!
+  year: String!
+}
+
+type KmRecord {
+  capacityTons: Float
+  date: String!
+  equipmentId: String!
+  id: ID!
+  kmDia: Float!
+  month: String!
+  notes: String
+  tripCount: Float
+  workOrderId: String
+  year: String!
+}
+
+type KmRecordPage {
+  count: Int!
+  items: [KmRecord]!
+}
+
+type KmTransportC33 {
+  equipmentId: String!
+  month: String!
+  produccionT: Float
+  totalKm: Float
+  totalViajes: Float
+  year: String!
+}
 
 type LaborCostRule {
   code: String
@@ -1993,6 +2164,38 @@ input ManualOverrideInput {
   partidaNumero: Float!
   valorDato1: Float
   valorDato2: Float
+}
+
+type MechanizationConsolidated {
+  total: MechanizationSummary!
+  uebs: [MechanizationSummary]!
+  year: String!
+}
+
+type MechanizationLine {
+  actividad: String!
+  gradoMecanizacion: Float
+  utManual: Float!
+  utMecanizada: Float!
+  utTotal: Float!
+}
+
+input MechanizationLineInput {
+  actividad: String!
+  utManual: Float! = 0
+  utMecanizada: Float! = 0
+}
+
+type MechanizationSummary {
+  balanceId: String
+  entityCode: String
+  gradoMecanizacion: Float
+  gradoMecanizacionPct: Float
+  totalActividades: Int!
+  totalUT: Float!
+  totalUTManual: Float!
+  totalUTMecanizada: Float!
+  year: String!
 }
 
 type MinioFileOutput {
@@ -2090,6 +2293,17 @@ type Mtp10 {
   id: ID!
 }
 
+type Mtp10AvisoRg {
+  diasAntelacion: Int
+  fechaUltimaRG: String
+  mensajeValidacion: String
+  mtp10Id: String!
+  rgAcumuladoSemestre: Int!
+  rgPrevias: [RgIncidencia]!
+  sigla: String
+  validacion30Dias: Boolean
+}
+
 type Mtp10Page {
   count: Int!
   items: [Mtp10]!
@@ -2151,12 +2365,14 @@ type Mutation {
   approveRequestForTechnicalDowngrades(requestForTechnicalDowngrades: ApproveTechnicalDowngradesInput!): Boolean!
   approveTransfersRequestForTransfersDowngrades(requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!): Boolean!
   calculateHourlyRate(input: HourlyRateCalculationInput!): HourlyRateCalculationResult!
+  closeInvGpsLink(dateTo: String!, id: ID!): InvGpsLink!
   createAnalysisC35(input: CreateAnalysisC35Input!): AnalysisC35!
   createAnalysisC37(input: CreateAnalysisC37Input!): AnalysisC37!
   createAnalysisC38_1(input: CreateAnalysisC38OneInput!): AnalysisC38One!
   createAnalysisC38_2(input: CreateAnalysisC38TwoInput!): AnalysisC38Two!
   createAuditLog(createAuditLog: CreateAuditLogInput!): AuditLog!
   createBalanceC39(input: CreateBalanceC39Input!): BalanceC39!
+  createBalanceMechanization(input: CreateBalanceMechanizationInput!): BalanceMechanization!
   createBalanceModel1(input: CreateBalanceModel1Input!): BalanceModel1!
   createBalanceModel2(input: CreateBalanceModel2Input!): BalanceModel2!
   createBalanceValidation(input: CreateBalanceValidationInput!): BalanceValidation!
@@ -2199,10 +2415,12 @@ type Mutation {
   createInvDecommissioningTransferRequest(input: CreateInvDecommissioningTransferRequestInput!): InvDecommissioningTransferRequest!
   createInvDepreciation(input: CreateInvDepreciationInput!): InvDepreciation!
   createInvEquipment(input: CreateInvEquipmentInput!): InvEquipment!
+  createInvGpsLink(input: CreateInvGpsLinkInput!): InvGpsLink!
   createInvOperatorAssignment(input: CreateInvOperatorAssignmentInput!): InvOperatorAssignment!
   createInvTechnicalSheet(input: CreateInvTechnicalSheetInput!): InvTechnicalSheet!
   createInvTransfer(input: CreateInvTransferInput!): InvTransfer!
   createInvWeeklyParalysis(input: CreateInvWeeklyParalysisInput!): InvWeeklyParalysis!
+  createKmRecord(input: CreateKmRecordInput!): KmRecord!
   createLaborCostRule(createLaborCostRule: CreateLaborCostRuleInput!): LaborCostRule!
   createLegalPerson(input: CreateLegalPersonInput!): LegalPerson!
   createLegalPersonRegistry(createLegalPersonRegistry: CreateLegalPersonRegistryInput!): LegalPersonRegistry!
@@ -2242,6 +2460,7 @@ type Mutation {
   createRequestForTransferDowngrade(createRequestForTransferDowngradeInput: CreateTransferDowngradeInput!): TransferDowngradeRequest!
   createSalaryGroup(createSalaryGroup: CreateSalaryGroupInput!): SalaryGroup!
   createSalaryScale(createSalaryScale: CreateSalaryScaleInput!): SalaryScale!
+  createSieCWorkshop(input: CreateSieCWorkshopInput!): SieCWorkshop!
   createSocialChargeRule(createSocialChargeRule: CreateSocialChargeRuleInput!): SocialChargeRule!
   createStructure(createStructure: CreateStructureInput!): Structure!
   createT4(input: CreateT4Input!): T4!
@@ -2263,6 +2482,7 @@ type Mutation {
   deleteAnalysisC38_2(id: [ID!]!): Boolean!
   deleteAuditLog(id: [ID!]): Boolean!
   deleteBalanceC39(id: [ID!]!): Boolean!
+  deleteBalanceMechanization(id: [ID!]!): Boolean!
   deleteBalanceModel1(id: [ID!]!): Boolean!
   deleteBalanceModel2(id: [ID!]!): Boolean!
   deleteBalanceValidation(id: [ID!]!): Boolean!
@@ -2280,10 +2500,12 @@ type Mutation {
   deleteInvDecommissioningTransferRequest(id: [ID!]!): Boolean!
   deleteInvDepreciation(id: [ID!]!): Boolean!
   deleteInvEquipment(id: [ID!]!): Boolean!
+  deleteInvGpsLink(id: [ID!]!): Boolean!
   deleteInvOperatorAssignment(id: [ID!]!): Boolean!
   deleteInvTechnicalSheet(id: [ID!]!): Boolean!
   deleteInvTransfer(id: [ID!]!): Boolean!
   deleteInvWeeklyParalysis(id: [ID!]!): Boolean!
+  deleteKmRecord(id: [ID!]!): Boolean!
   deleteLegalPerson(ids: [ID!]): Boolean!
   deleteLegalPersonRegistry(id: [ID!]): Boolean!
   deleteMtp1(id: [ID!]!): Boolean!
@@ -2306,6 +2528,7 @@ type Mutation {
   deleteProductionC33(id: [ID!]!): Boolean!
   deleteProvince(id: [ID!]): Boolean!
   deleteReportConfig(id: [ID!]): Boolean!
+  deleteSieCWorkshop(id: [ID!]!): Boolean!
   deleteStructure(ids: [ID!]): Boolean!
   deleteT4(id: [ID!]!): Boolean!
   deleteTariff(id: [ID!]!): Boolean!
@@ -2317,6 +2540,7 @@ type Mutation {
   deleteWorkflowStatusTransitions(ids: [ID!]): Boolean!
   denyRequestForTechnicalDowngrades(requestForTechnicalDowngrades: DenyTechnicalDowngradesInput!): Boolean!
   denyRequestForTransferDowngrades(requestForTransfersDowngrades: DenyRequestForTransfersDowngradesInput!): Boolean!
+  exportSieCReport(entityName: String, semestre: Int!, year: String!): SieCReportExport!
   generateReport(input: ReportInput!): ReportOutput!
   login(input: LoginInput!): LoginResult
   registerUser(input: RegisterInput!): User!
@@ -2375,6 +2599,7 @@ type Mutation {
   updateAnalysisC38_2(input: UpdateAnalysisC38TwoInput!): AnalysisC38Two!
   updateAuditLog(updateAuditLog: UpdateAuditLogInput!): AuditLog!
   updateBalanceC39(input: UpdateBalanceC39Input!): BalanceC39!
+  updateBalanceMechanization(input: UpdateBalanceMechanizationInput!): BalanceMechanization!
   updateBalanceModel1(input: UpdateBalanceModel1Input!): BalanceModel1!
   updateBalanceModel2(input: UpdateBalanceModel2Input!): BalanceModel2!
   updateBalanceValidation(input: UpdateBalanceValidationInput!): BalanceValidation!
@@ -2417,10 +2642,12 @@ type Mutation {
   updateInvDecommissioningTransferRequest(input: UpdateInvDecommissioningTransferRequestInput!): InvDecommissioningTransferRequest!
   updateInvDepreciation(input: UpdateInvDepreciationInput!): InvDepreciation!
   updateInvEquipment(input: UpdateInvEquipmentInput!): InvEquipment!
+  updateInvGpsLink(input: UpdateInvGpsLinkInput!): InvGpsLink!
   updateInvOperatorAssignment(input: UpdateInvOperatorAssignmentInput!): InvOperatorAssignment!
   updateInvTechnicalSheet(input: UpdateInvTechnicalSheetInput!): InvTechnicalSheet!
   updateInvTransfer(input: UpdateInvTransferInput!): InvTransfer!
   updateInvWeeklyParalysis(input: UpdateInvWeeklyParalysisInput!): InvWeeklyParalysis!
+  updateKmRecord(input: UpdateKmRecordInput!): KmRecord!
   updateLaborCostRule(updateLaborCostRule: UpdateLaborCostRuleInput!): LaborCostRule!
   updateLegalPerson(input: UpdateLegalPersonInput!): LegalPerson!
   updateLegalPersonRegistry(updateLegalPersonRegistry: UpdateLegalPersonRegistryInput!): LegalPersonRegistry!
@@ -2460,6 +2687,7 @@ type Mutation {
   updateRequestTechnicalDowngrade(downgradeRequestId: String!, equipmentID: String!): Equipment
   updateSalaryGroup(updateSalaryGroup: UpdateSalaryGroupInput!): SalaryGroup!
   updateSalaryScale(updateSalaryScale: UpdateSalaryScaleInput!): SalaryScale!
+  updateSieCWorkshop(input: UpdateSieCWorkshopInput!): SieCWorkshop!
   updateSocialChargeRule(updateSocialChargeRule: UpdateSocialChargeRuleInput!): SocialChargeRule!
   updateStructure(updateStructure: UpdateStructureInput!): Structure!
   updateT4(input: UpdateT4Input!): T4!
@@ -2749,12 +2977,16 @@ type Query {
   analysisC38_2Records(paginationDto: PaginateDTO): AnalysisC38TwoPage!
   auditLogs(paginationDto: PaginateDTO): AuditLogPage!
   balanceC3901(paginationDto: PaginateDTO): BalanceC39Page!
+  balanceMechanizationRecords(paginationDto: PaginateDTO): BalanceMechanizationPage!
   balanceModel1Records(paginationDto: PaginateDTO): BalanceModel1Page!
   balanceModel2Records(paginationDto: PaginateDTO): BalanceModel2Page!
   balanceValidations(paginationDto: PaginateDTO): BalanceValidationPage!
   checkDirectChildNacionById(id: String!): Boolean!
+  combustibleLibreta(month: String, sigla: String!, year: String): CombustibleLibreta!
   digitalExpedientes(paginationDto: PaginateDTO): DigitalExpedientePage!
   existsEquipmentStandardByCode(code: String!, excludedId: String): Boolean!
+  fheEquipos(month: String, year: String!): [FheEquipoRow!]!
+  fhePlanCausales(year: String!): FhePlanCausales!
   findAllByBrandId(brandId: String, paginationDto: PaginateDTO): ModelPage!
   findAllEquipmentStandardPagination(paginationDto: PaginateDTO): EquipmentStandardPage!
   findAllEquipmentsByLegalPerson(includeChilds: Boolean, legalPersonIds: [String!], paginationDto: PaginateDTO): EquipmentList!
@@ -2788,6 +3020,7 @@ type Query {
   form126_204Records(paginationDto: PaginateDTO): Form126204Page!
   form126_241Records(paginationDto: PaginateDTO): Form126241Page!
   form126_254Records(paginationDto: PaginateDTO): Form126254Page!
+  form126204Trimestral(trimestre: Int!, year: String!): [Form126204TrimestralRow!]!
   fuelConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
   fuelConsumptionRecords(paginationDto: PaginateDTO): FuelConsumptionPage!
   getBrand(paginationDto: PaginateDTO): BrandPage!
@@ -2869,17 +3102,28 @@ type Query {
   invDecommissioningTransferRequestRecords(paginationDto: PaginateDTO): InvDecommissioningTransferRequestPage!
   invDepreciationRecords(paginationDto: PaginateDTO): InvDepreciationPage!
   invEquipmentRecords(paginationDto: PaginateDTO): InvEquipmentPage!
+  invGpsActiveLink(equipmentId: String!): InvGpsLink
+  invGpsLinkRecords(paginationDto: PaginateDTO): InvGpsLinkPage!
+  invGpsLinksByEquipment(equipmentId: String!): [InvGpsLink!]!
   invOperatorAssignmentRecords(paginationDto: PaginateDTO): InvOperatorAssignmentPage!
   invTechnicalSheetRecords(paginationDto: PaginateDTO): InvTechnicalSheetPage!
   invTransferRecords(paginationDto: PaginateDTO): InvTransferPage!
   invWeeklyParalysisRecords(paginationDto: PaginateDTO): InvWeeklyParalysisPage!
+  kmAcumuladoMes(equipmentId: String!, month: String!, year: String!): KmAcumuladoMes!
+  kmRecordRecords(paginationDto: PaginateDTO): KmRecordPage!
+  kmRecordsByEquipment(equipmentId: String!, month: String, year: String): [KmRecord!]!
+  kmTransportC33(month: String!, year: String!): [KmTransportC33!]!
   legalPersonsWithEquipmentCount(ids: [String!]!, includeChilds: Boolean): [LegalPersonWithEquipmentCount]
   me: User
+  mechanizationConsolidated(year: String!): MechanizationConsolidated!
+  mechanizationSummary(entityCode: String, year: String!): MechanizationSummary!
+  mechanizationSummaryById(id: ID!): MechanizationSummary!
   mtp1Plans(paginationDto: PaginateDTO): Mtp1Page!
   mtp5Aggregates(paginationDto: PaginateDTO): Mtp5Page!
   mtp6Records(paginationDto: PaginateDTO): Mtp6Page!
   mtp8SpareParts(paginationDto: PaginateDTO): Mtp8Page!
   mtp9Reports(paginationDto: PaginateDTO): Mtp9Page!
+  mtp10RgContext(mtp10Id: ID!): Mtp10AvisoRg!
   mtp10Warnings(paginationDto: PaginateDTO): Mtp10Page!
   mtp11Logbook(paginationDto: PaginateDTO): Mtp11Page!
   mtp12Norms(paginationDto: PaginateDTO): Mtp12Page!
@@ -2895,6 +3139,9 @@ type Query {
   organizationIdByLegalPerson(legalPersonId: String!): String
   productionC33Records(paginationDto: PaginateDTO): ProductionC33Page!
   reportConfigs(paginationDto: PaginateDTO): ReportConfigPage!
+  rgAcumuladoSemestre(semestre: Int!, sigla: String!, year: String!): RgAcumuladoSemestre!
+  sieCReport(semestre: Int!, year: String!): SieCReport!
+  sieCWorkshopRecords(paginationDto: PaginateDTO): SieCWorkshopPage!
   t4Tags(paginationDto: PaginateDTO): T4Page!
   tariffRecords(paginationDto: PaginateDTO): TariffPage!
   tireBatteryRecords(paginationDto: PaginateDTO): TireBatteryPage!
@@ -2991,6 +3238,25 @@ type RequestForDowngradeStatePage {
   items: [RequestForDowngradeState]!
 }
 
+type RgAcumuladoSemestre {
+  fechaUltimaMTL: String
+  fechaUltimaRG: String
+  incidencias: [RgIncidencia]!
+  objetivoSemestral: Int
+  reinicioAplicado: Boolean!
+  rgAcumuladoSemestre: Int!
+  semestre: Int!
+  sigla: String!
+  year: String!
+}
+
+type RgIncidencia {
+  descripcion: String
+  fecha: String!
+  id: String
+  sigla: String!
+}
+
 type SalaryGroup {
   code: String
   description: String
@@ -3034,6 +3300,41 @@ input Select {
 
   """Ruta alias.campo"""
   key: String!
+}
+
+type SieCCuadro {
+  categoria: WorkshopCategory!
+  entradas: Int!
+  equipos: Int!
+  salidas: Int!
+  talleres: [String]!
+  tiempoPromedioEnTallerDias: Int
+}
+
+type SieCReport {
+  cuadros: [SieCCuadro]!
+  semestre: Int!
+  totalEntradas: Int!
+  totalSalidas: Int!
+  year: String!
+}
+
+type SieCReportExport {
+  pdf: String
+  xls: String
+}
+
+type SieCWorkshop {
+  categoria: WorkshopCategory!
+  entityCode: String
+  id: ID!
+  notes: String
+  taller: String!
+}
+
+type SieCWorkshopPage {
+  count: Int!
+  items: [SieCWorkshop]!
 }
 
 type SocialChargeRule {
@@ -3334,6 +3635,14 @@ input UpdateAuditLogInput {
 input UpdateBalanceC39Input {
   data: JSON
   id: ID!
+}
+
+input UpdateBalanceMechanizationInput {
+  activities: [MechanizationLineInput!]
+  entityCode: String
+  id: ID!
+  notes: String
+  year: String
 }
 
 input UpdateBalanceModel1Input {
@@ -3731,12 +4040,22 @@ input UpdateInvEquipmentInput {
   chassisNumber: String
   data: JSON
   entityCode: String
+  gpsNumber: String
   id: ID!
   inventoryNumber: String
   motorSerial: String
   serialNumber: String
   sigla: String
   uaNumber: String
+}
+
+input UpdateInvGpsLinkInput {
+  dateFrom: String
+  dateTo: String
+  equipmentId: String
+  gpsNumber: String
+  id: ID!
+  notes: String
 }
 
 input UpdateInvOperatorAssignmentInput {
@@ -3783,6 +4102,17 @@ input UpdateInvWeeklyParalysisInput {
   typeCode: String
   weekNumber: Float
   year: String
+}
+
+input UpdateKmRecordInput {
+  capacityTons: Float
+  date: String
+  equipmentId: String
+  id: ID!
+  kmDia: Float
+  notes: String
+  tripCount: Float
+  workOrderId: String
 }
 
 input UpdateLaborCostRuleInput {
@@ -4080,6 +4410,14 @@ input UpdateSalaryScaleInput {
   name: String
 }
 
+input UpdateSieCWorkshopInput {
+  categoria: WorkshopCategory
+  entityCode: String
+  id: ID!
+  notes: String
+  taller: String
+}
+
 input UpdateSocialChargeRuleInput {
   code: String
   effectiveDate: DateTime
@@ -4239,9 +4577,11 @@ type UtilizationC34Page {
 
 type WorkOrderC32A {
   brigade: String
+  causalesTiempos: [CausalTiempoDTO]!
   data: JSON
   entityCode: String
   id: ID!
+  interrupciones: [InterrupcionDTO]!
   month: String
   year: String
 }
@@ -4278,4 +4618,10 @@ type WorkflowStatusTransition {
 type WorkflowStatusTransitionPage {
   count: Int!
   items: [WorkflowStatusTransition]!
+}
+
+enum WorkshopCategory {
+  B
+  BC
+  C
 }
