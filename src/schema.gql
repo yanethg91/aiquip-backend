@@ -112,6 +112,40 @@ type BalanceC39Page {
   items: [BalanceC39]!
 }
 
+type BalanceCausalPlan {
+  causal: String!
+  horas: Float
+  porcentaje: Float
+}
+
+type BalanceCrossValidation {
+  codigo: String!
+  descripcion: String!
+  detalle: String
+  modelo1: Float
+  modelo2: Float
+  ok: Boolean!
+}
+
+type BalanceEdadRango {
+  cantidad: Float!
+  rango: String!
+}
+
+type BalanceFreezeResult {
+  entidad: String
+  frozen: Boolean!
+  year: String!
+}
+
+type BalanceFreezeState {
+  entidad: String
+  frozen: Boolean!
+  frozenAt: String
+  motivo: String
+  year: String!
+}
+
 type BalanceMechanization {
   activities: [MechanizationLine]!
   entityCode: String
@@ -135,14 +169,81 @@ type BalanceModel1Page {
   items: [BalanceModel1]!
 }
 
+type BalanceModel1Row {
+  aRepararPlan: Float
+  activo: Float
+  ampliacion: Float
+  bajas: Float
+  inventarioTotal: Float
+  marcaModelo: String
+  mbBase: Float
+  necesarioPlan: Float
+  paralizado: Float
+  reposicion: Float
+  sobrantes: Float
+  valorInventarioBase: Float
+  valorInventarioPlan: Float
+}
+
+type BalanceModel1Totals {
+  avisos: [String]!
+  edadesEquipo: [BalanceEdadRango]!
+  edadesMotor: [BalanceEdadRango]!
+  entidad: String
+  filas: [BalanceModel1Row]!
+  total: BalanceModel1Row!
+  year: String!
+}
+
 type BalanceModel2 {
   data: JSON
   id: ID!
 }
 
+type BalanceModel2Fila {
+  base: Float
+  diferencia: Float
+  formula: String
+  indicador: String!
+  numero: Int!
+  plan: Float
+  relacionPct: Float
+  um: String
+}
+
 type BalanceModel2Page {
   count: Int!
   items: [BalanceModel2]!
+}
+
+type BalanceModel2Projection {
+  avisos: [String]!
+  causales: [BalanceCausalPlan]!
+  disponibilidadTecnicaPct: Float
+  entidad: String
+  filas: [BalanceModel2Fila]!
+  gradoMecanizacionPct: Float
+  maquinasBasicasCalculadas: Float
+  totalMaquinasBasicas: Float
+  valorMecanizado: Float
+  year: String!
+}
+
+input BalancePlanInput {
+  incrementoCT: Float
+  incrementoEEHP: Float
+  incrementoEEMB: Float
+  incrementoUP: Float
+  maquinasBasicasPlan: Float
+  pctFO: Float
+  pctLL: Float
+  pctMTP: Float
+  pctOC: Float
+  pctRG: Float
+  pctROT: Float
+  trabajadoresPromedioPlan: Float
+  valorMecanizadoPlan: Float
+  valorProduccionPlan: Float
 }
 
 type BalanceValidation {
@@ -153,6 +254,13 @@ type BalanceValidation {
 type BalanceValidationPage {
   count: Int!
   items: [BalanceValidation]!
+}
+
+type BalanceValidationsResult {
+  allOk: Boolean!
+  entidad: String
+  validaciones: [BalanceCrossValidation]!
+  year: String!
 }
 
 type Brand {
@@ -2178,6 +2286,7 @@ type MechanizationLine {
   utManual: Float!
   utMecanizada: Float!
   utTotal: Float!
+  valorMecanizado: Float
 }
 
 input MechanizationLineInput {
@@ -2195,6 +2304,7 @@ type MechanizationSummary {
   totalUT: Float!
   totalUTManual: Float!
   totalUTMecanizada: Float!
+  valorMecanizadoTotal: Float
   year: String!
 }
 
@@ -2541,6 +2651,7 @@ type Mutation {
   denyRequestForTechnicalDowngrades(requestForTechnicalDowngrades: DenyTechnicalDowngradesInput!): Boolean!
   denyRequestForTransferDowngrades(requestForTransfersDowngrades: DenyRequestForTransfersDowngradesInput!): Boolean!
   exportSieCReport(entityName: String, semestre: Int!, year: String!): SieCReportExport!
+  freezeBalance(entidad: String, motivo: String, year: String!): BalanceFreezeResult!
   generateReport(input: ReportInput!): ReportOutput!
   login(input: LoginInput!): LoginResult
   registerUser(input: RegisterInput!): User!
@@ -2593,6 +2704,8 @@ type Mutation {
   removeTaxType(ids: [ID!]): Boolean!
   removeTechnicalState(ids: [ID!]): Boolean!
   removeWorkflowStatus(ids: [ID!]): Boolean!
+  saveBalanceValidations(entidad: String, tolerancia: Float = 0.01, year: String!): BalanceValidationsResult!
+  unfreezeBalance(entidad: String, year: String!): BalanceFreezeResult!
   updateAnalysisC35(input: UpdateAnalysisC35Input!): AnalysisC35!
   updateAnalysisC37(input: UpdateAnalysisC37Input!): AnalysisC37!
   updateAnalysisC38_1(input: UpdateAnalysisC38OneInput!): AnalysisC38One!
@@ -2977,8 +3090,12 @@ type Query {
   analysisC38_2Records(paginationDto: PaginateDTO): AnalysisC38TwoPage!
   auditLogs(paginationDto: PaginateDTO): AuditLogPage!
   balanceC3901(paginationDto: PaginateDTO): BalanceC39Page!
+  balanceCrossValidations(entidad: String, tolerancia: Float = 0.01, year: String!): BalanceValidationsResult!
+  balanceFreezeState(entidad: String, year: String!): BalanceFreezeState!
   balanceMechanizationRecords(paginationDto: PaginateDTO): BalanceMechanizationPage!
   balanceModel1Records(paginationDto: PaginateDTO): BalanceModel1Page!
+  balanceModel1Totals(entidad: String, year: String!): BalanceModel1Totals!
+  balanceModel2Projection(entidad: String, plan: BalancePlanInput, year: String!): BalanceModel2Projection!
   balanceModel2Records(paginationDto: PaginateDTO): BalanceModel2Page!
   balanceValidations(paginationDto: PaginateDTO): BalanceValidationPage!
   checkDirectChildNacionById(id: String!): Boolean!

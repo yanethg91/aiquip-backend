@@ -30,6 +30,10 @@ export class MechanizationLine {
   /** Grado de mecanización de la actividad = UT mec / UT total (0..1). */
   @Field(() => Float, { nullable: true })
   gradoMecanizacion: number;
+
+  /** Valor de la actividad ejecutada mecanizadamente (pesos, certificaciones de obras, RF-BAL-12). */
+  @Field(() => Float, { nullable: true })
+  valorMecanizado?: number;
 }
 
 @ObjectType('BalanceMechanization')
@@ -91,4 +95,8 @@ export class MechanizationSummary {
   /** Grado en porcentaje (0..100). */
   @Field(() => Float, { nullable: true })
   gradoMecanizacionPct: number;
+
+  /** Valor de los trabajos mecanizados del informe/año en pesos (fila 32 del Modelo 2, RF-BAL-12). */
+  @Field(() => Float, { nullable: true })
+  valorMecanizadoTotal?: number;
 }

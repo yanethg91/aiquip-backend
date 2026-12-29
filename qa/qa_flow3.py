@@ -72,6 +72,96 @@ def phase5_balance(R, anon):
         return f"{count} depreciación(es) consolidada(s) por jerarquía"
     R.run("QA-05-07", "CU-06: depreciación consolidada por entidades (getDepreciationByLegalPersonIds)", t_dep_by_lp)
 
+    def t_balance_calcs_model1():
+        parque = [
+            {"marcaModelo": "QA-YTO-C", "inventarioTotal": 10, "paralizado": 2, "valorInventarioBase": 500000,
+             "mbBase": 8, "necesarioPlan": 9, "aRepararPlan": 3, "valorInventarioPlan": 480000,
+             "sobrantes": 1, "bajas": 2, "reposicion": 1, "ampliacion": 0,
+             "edadesMotor": {"0-3": 4, "4-7": 4, "8+": 2}, "edadesEquipo": {"0-3": 5, "4-7": 3, "8+": 2}},
+            {"marcaModelo": "QA-KAM-55", "inventarioTotal": 6, "paralizado": 1, "valorInventarioBase": 300000,
+             "mbBase": 5, "necesarioPlan": 5, "aRepararPlan": 2, "valorInventarioPlan": 290000,
+             "sobrantes": 0, "bajas": 1, "reposicion": 1, "ampliacion": 0},
+        ]
+        d = C.gql('mutation($data:JSON){ createBalanceModel1(input:{data:$data}){ id } }',
+                  {"data": {"year": "2026", "entidad": "QAE", "parque": parque}})
+        R.ctx["bm1_calc_id"] = d["createBalanceModel1"]["id"]
+        t = C.gql('query{ balanceModel1Totals(year:"2026", entidad:"QAE"){ total{ inventarioTotal paralizado activo mbBase valorInventarioBase necesarioPlan aRepararPlan valorInventarioPlan } edadesMotor{ rango cantidad } } }')
+        tot = t["balanceModel1Totals"]["total"]
+        R.expect(tot["inventarioTotal"] == 16, f"C8 total={tot['inventarioTotal']} (esperado 16)")
+        R.expect(tot["paralizado"] == 3, f"C9 total={tot['paralizado']}")
+        R.expect(abs(tot["activo"] - 13) < 1e-9, f"RF-BAL-02: C10 activo = C8-C9 = {tot['activo']}")
+        R.expect(tot["mbBase"] == 13, f"C11 MB base={tot['mbBase']}")
+        R.expect(tot["valorInventarioBase"] == 800000, f"C12={tot['valorInventarioBase']}")
+        R.expect(tot["necesarioPlan"] == 14, f"C17={tot['necesarioPlan']}")
+        R.expect(tot["aRepararPlan"] == 5, f"C18={tot['aRepararPlan']}")
+        R.expect(tot["valorInventarioPlan"] == 770000, f"C23={tot['valorInventarioPlan']}")
+        motores = {e["rango"]: e["cantidad"] for e in t["balanceModel1Totals"]["edadesMotor"]}
+        R.expect(motores.get("0-3") == 4, f"RF-BAL-10 edades motor={motores}")
+        return f"totals C8-C23 ok: activo={tot['activo']}, C17={tot['necesarioPlan']}"
+    R.run("QA-05-08", "RF-BAL-02/03/08/09/10: totales recalculados del Modelo 1 (C8-C23 y edades)", t_balance_calcs_model1)
+
+    def t_balance_calcs_projection():
+        # Modelo 2 con base y plan (fila 1 VP plan 1.2M, EEMB base 100000 con +10%, EEHP base 250 con +8%,
+        # UP base 0.8 con +5%, causales %MTP 12, %RG 8, %ROT 5)
+        d = C.gql('mutation($data:JSON){ createBalanceModel2(input:{data:$data}){ id } }',
+                  {"data": {"year": "2026", "entidad": "QAE",
+                            "base": {"valorProduccion": 1000000, "valorInventario": 700000, "maquinasBasicas": 12,
+                                     "eemb": 100000, "eehp": 250, "up": 0.8},
+                            "plan": {}}})
+        R.ctx["bm2_calc_id"] = d["createBalanceModel2"]["id"]
+        q = ('query{ balanceModel2Projection(year:"2026", entidad:"QAE", plan:{valorProduccionPlan:1200000, '
+             'incrementoEEHP:8, incrementoEEMB:10, incrementoUP:5, pctMTP:12, pctRG:8, pctROT:5, '
+             'valorMecanizadoPlan:480000}){ filas{ numero plan base diferencia relacionPct formula } '
+             'disponibilidadTecnicaPct totalMaquinasBasicas maquinasBasicasCalculadas gradoMecanizacionPct valorMecanizado } }')
+        pr = C.gql(q)["balanceModel2Projection"]
+        R.expect(abs(pr["disponibilidadTecnicaPct"] - 75) < 1e-6, f"RF-BAL-07: disponibilidad={pr['disponibilidadTecnicaPct']} (100-12-8-5=75)")
+        R.expect(abs(pr["gradoMecanizacionPct"] - 40) < 1e-6, f"RF-BAL-12: GM={pr['gradoMecanizacionPct']} (480000/1200000*100=40)")
+        eemb = 100000 * 1.10
+        mb_calc = 1200000 / eemb
+        R.expect(abs(pr["maquinasBasicasCalculadas"] - mb_calc) < 0.01, f"RF-BAL-04: MB calc={pr['maquinasBasicasCalculadas']} (VP/EEMB={round(mb_calc,4)})")
+        fila1 = [f for f in pr["filas"] if f["numero"] == 1][0]
+        R.expect(fila1["plan"] == 1200000 and fila1["diferencia"] == 200000 and fila1["relacionPct"] == 120, f"RF-BAL-11: fila1 plan/dif/rel={fila1['plan']}/{fila1['diferencia']}/{fila1['relacionPct']}")
+        f24 = [f for f in pr["filas"] if f["numero"] == 24][0]
+        R.expect(f24["formula"].startswith("F24"), f"fórmula fila24={f24['formula']}")
+        return f"proyección ok: disp={pr['disponibilidadTecnicaPct']}%, GM={pr['gradoMecanizacionPct']}%"
+    R.run("QA-05-09", "RF-BAL-04/05/07/11/12: proyección del Modelo 2 (MB=EEMB/VP, disponibilidad 100-(MTP+RG+ROT))", t_balance_calcs_projection)
+
+    def t_balance_calcs_validations():
+        # V1: C11 (13) = fila9 base (12) -> descuadre; V2: C12 800000 = 700000 -> descuadre;
+        # V3: C17 (14) vs plan.maquinasBasicas ausente -> false; completamos plan para cuadrar
+        d = C.gql('mutation($input:UpdateBalanceModel2Input!){ updateBalanceModel2(input:$input){ id } }',
+                  {"input": {"id": R.ctx["bm2_calc_id"], "data": {"year": "2026", "entidad": "QAE", "base": {"valorProduccion": 1000000, "valorInventario": 700000, "maquinasBasicas": 12, "eemb": 100000, "eehp": 250, "up": 0.8}, "plan": {"maquinasBasicas": 14, "valorInventario": 770000}}}})
+        v = C.gql('query{ balanceCrossValidations(year:"2026", entidad:"QAE"){ allOk validaciones{ codigo ok modelo1 modelo2 detalle } } }')["balanceCrossValidations"]
+        byc = {x["codigo"]: x for x in v["validaciones"]}
+        R.expect(len(v["validaciones"]) == 4, f"V1-V4 presentes={len(v['validaciones'])}")
+        R.expect(byc["V3"]["ok"] is True and byc["V3"]["modelo1"] == 14, f"V3 MB plan={byc['V3']['modelo1']}={byc['V3']['modelo2']}")
+        R.expect(byc["V4"]["ok"] is True and byc["V4"]["modelo2"] == 770000, f"V4 inventario plan={byc['V4']['modelo2']}")
+        R.expect(byc["V1"]["ok"] is False, f"RF-BAL-14: V1 detecta descuadre (C11=13 vs fila9=12)")
+        saved = C.gql('mutation{ saveBalanceValidations(year:"2026", entidad:"QAE"){ allOk validaciones{ codigo ok } } }')["saveBalanceValidations"]
+        R.expect(saved["allOk"] is False, "saveBalanceValidations persiste y reporta allOk=false con descuadre")
+        return f"V1-V4 ok: V1 descuadre detectado, V3/V4 cuadran; allOk={saved['allOk']}"
+    R.run("QA-05-10", "RF-BAL-14: validaciones cruzadas V1-V4 y persistencia del resultado", t_balance_calcs_validations)
+
+    def t_balance_freeze():
+        fr = C.gql('mutation{ freezeBalance(year:"2026", entidad:"QAE", motivo:"QA certificación"){ frozen year } }')["freezeBalance"]
+        R.expect(fr["frozen"] is True, "freezeBalance=true")
+        blocked, err1 = C.try_gql('mutation($data:JSON){ createBalanceModel1(input:{data:$data}){ id } }',
+                                  {"data": {"year": "2026", "entidad": "QAE", "inventarioTotal": 1}})
+        R.expect(blocked is None and "congelado" in str(err1), f"create con balance congelado rechazado: {str(err1)[:80]}")
+        blocked2, err2 = C.try_gql('mutation($input:UpdateBalanceModel2Input!){ updateBalanceModel2(input:$input){ id } }',
+                                   {"input": {"id": R.ctx["bm2_calc_id"], "data": {}}})
+        R.expect(blocked2 is None and "congelado" in str(err2), "update con balance congelado rechazado")
+        st = C.gql('query{ balanceFreezeState(year:"2026", entidad:"QAE"){ frozen frozenAt motivo } }')["balanceFreezeState"]
+        R.expect(st["frozen"] is True and st["frozenAt"], f"freezeState={st['frozen']} frozenAt={st['frozenAt'][:10]}")
+        un = C.gql('mutation{ unfreezeBalance(year:"2026", entidad:"QAE"){ frozen } }')["unfreezeBalance"]
+        R.expect(un["frozen"] is False, "unfreezeBalance=false")
+        ok_create = C.gql('mutation($data:JSON){ createBalanceModel1(input:{data:$data}){ id } }',
+                          {"data": {"year": "2026", "entidad": "QAE-POST", "inventarioTotal": 1}})
+        R.expect("id" in ok_create.get("createBalanceModel1", {}), "create tras descongelar permitido")
+        C.gql('mutation($id:[ID!]!){ deleteBalanceModel1(id:$id) }', {"id": [ok_create["createBalanceModel1"]["id"]]})
+        return "freeze bloquea create/update, unfreeze habilita (RF-BAL-14)"
+    R.run("QA-05-11", "RF-BAL-14: congelado/descongelado del balance certificado", t_balance_freeze)
+
 
 def phase6_bajas(R, anon):
     C = R.ctx["admin"]
