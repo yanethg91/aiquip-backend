@@ -8,6 +8,7 @@ import { EquipmentEngine } from './equipment-engine.entity';
 import { EquipmentBattery } from './equipment-battery.entity';
 import { EquipmentWheel } from './equipment-wheel.entity';
 import { DepreciationService } from '../depreciation/depreciation.service';
+import { AuditLog } from '../infra/audit-log/audit-log.entity';
 
 @Injectable()
 export class EquipmentService extends PaginatedCrudService<Equipment> {
@@ -16,6 +17,7 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     @InjectRepository(EquipmentEngine) private readonly engineRepo: Repository<EquipmentEngine>,
     @InjectRepository(EquipmentBattery) private readonly batteryRepo: Repository<EquipmentBattery>,
     @InjectRepository(EquipmentWheel) private readonly wheelRepo: Repository<EquipmentWheel>,
+    @InjectRepository(AuditLog) private readonly auditRepo: Repository<AuditLog>,
     @Inject(forwardRef(() => DepreciationService)) private readonly depreciationService: DepreciationService,
   ) {
     super(repo, 'equipment');
@@ -187,13 +189,44 @@ export class EquipmentService extends PaginatedCrudService<Equipment> {
     return true;
   }
 
-  /** RF-INV-19: cambiar situación actual y estado técnico con histórico en auditoría. */
-  async changeState(equipmentId: string, currentSituationId?: string, technicalStateId?: string): Promise<Equipment> {
+  /** RF-INV-19: cambiar situación actual y estado técnico B/R/M con histórico. */
+  async changeState(equipmentId: string, currentSituationId?: string, technicalStateId?: string, userId?: string): Promise<Equipment> {
+    const before = await this.findOneById(equipmentId);
+    if (!before) throw new NotFoundException('Equipo no encontrado');
     const update: any = {};
     if (currentSituationId) update.currentSituationId = currentSituationId;
     if (technicalStateId) update.technicalStateId = technicalStateId;
     await this.repo.update(equipmentId, update);
+    // Histórico del cambio (RF-INV-19): queda en audit_logs con antes/después.
+    try {
+      await this.auditRepo.save(
+        this.auditRepo.create({
+          entityCode: ((before as any).legalPersonId ?? (before as any).legalPerson?.id ?? null) as any,
+          action: 'CAMBIO_SITUACION_ESTADO_TECNICO',
+          tableName: 'equipments',
+          recordId: equipmentId,
+          oldValues: {
+            currentSituationId: (before as any).currentSituationId ?? null,
+            technicalStateId: (before as any).technicalStateId ?? null,
+          },
+          newValues: { currentSituationId: currentSituationId ?? null, technicalStateId: technicalStateId ?? null },
+          userId: userId ?? 'sistema',
+        } as any),
+      );
+    } catch {
+      // el histórico no bloquea el cambio de situación
+    }
     return this.findOneById(equipmentId);
+  }
+
+  /** RF-INV-19: histórico de cambios de situación/estado técnico del equipo. */
+  async historicoCambios(equipmentId: string): Promise<AuditLog[]> {
+    return this.auditRepo
+      .createQueryBuilder('auditLog')
+      .where("auditLog.tableName = 'equipments'")
+      .andWhere('auditLog.recordId = :id', { id: equipmentId })
+      .orderBy('auditLog.createdAt', 'DESC')
+      .getMany();
   }
 
   private yearsFromStartUp(equipment: Equipment): number {

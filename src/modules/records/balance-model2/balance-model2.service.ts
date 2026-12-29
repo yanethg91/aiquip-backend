@@ -5,6 +5,8 @@ import { PaginatedCrudService } from '../../../common/types/paginated-crud.servi
 import { PaginateDTO } from '../../../common/dto/paginate.dto';
 import { BalanceModel2 } from './balance-model2.entity';
 import { CausalTiempos, assertCausalesValidas } from '../../../common/enums/tiempos.enums';
+import { In } from 'typeorm';
+import { BalanceFreezeService } from '../balance-calculations/balance-freeze.service';
 
 /**
  * RF-BAL-06: desagregación del FHE plan por causales de tiempos no efectivos.
@@ -15,7 +17,10 @@ import { CausalTiempos, assertCausalesValidas } from '../../../common/enums/tiem
  */
 @Injectable()
 export class BalanceModel2Service extends PaginatedCrudService<BalanceModel2> {
-  constructor(@InjectRepository(BalanceModel2) repo: Repository<BalanceModel2>) {
+  constructor(
+    @InjectRepository(BalanceModel2) repo: Repository<BalanceModel2>,
+    private readonly freeze: BalanceFreezeService,
+  ) {
     super(repo, 'balanceModel2');
   }
 
@@ -36,21 +41,40 @@ export class BalanceModel2Service extends PaginatedCrudService<BalanceModel2> {
 
   async createWithValidation(input: any): Promise<BalanceModel2> {
     BalanceModel2Service.validarFhePlan(input?.data);
+    // RF-BAL-14: el balance certificado no admite modificaciones.
+    await this.freeze.assertNotFrozen(input?.data?.year, input?.data?.entidad);
     return this.create(input);
   }
 
   async updateWithValidation(input: any): Promise<BalanceModel2> {
     BalanceModel2Service.validarFhePlan(input?.data);
+    await this.assertNotFrozenById(input?.id, input?.data);
     return this.update(input);
+  }
+
+  /** RF-BAL-14: rechaza el borrado de registros de un año congelado. */
+  async remove(ids: any[]): Promise<boolean> {
+    const rows = await (this.repo as Repository<BalanceModel2>).find({ where: { id: In(ids) } });
+    for (const r of rows) await this.freeze.assertNotFrozen(r.data?.year, r.data?.entidad);
+    return super.remove(ids);
+  }
+
+  private async assertNotFrozenById(id: any, data: any): Promise<void> {
+    if (id) {
+      const rec = await (this.repo as Repository<BalanceModel2>).findOneBy({ id });
+      if (rec) await this.freeze.assertNotFrozen(rec.data?.year, rec.data?.entidad);
+    }
+    await this.freeze.assertNotFrozen(data?.year, data?.entidad);
   }
 
   /** RF-BAL-06: FHE plan desagregado por causales para un año (agregado). */
   async fhePlanCausales(year: string): Promise<{ year: string; causales: { causal: CausalTiempos; valor: number }[] }> {
     const y = String(parseInt(year, 10));
-    const records = await this.repo
-      .createQueryBuilder('balanceModel2')
-      .where("balanceModel2.data->>'year' = :year", { year: y })
-      .getMany();
+    // Filtrado en memoria (portable PG/SQLite): data->>'year' con alias sin
+    // citar no resuelve en PostgreSQL ("missing FROM-clause entry").
+    const records = (await this.repo.find()).filter(
+      (r) => String(r.data?.year ?? '') === y,
+    );
     const acc = new Map<CausalTiempos, number>();
     for (const rec of records) {
       const plan = rec.data?.fhePlan;

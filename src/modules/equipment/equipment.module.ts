@@ -7,10 +7,11 @@ import { EquipmentWheel } from './equipment-wheel.entity';
 import { EquipmentService } from './equipment.service';
 import { EquipmentResolver } from './equipment.resolver';
 import { DepreciationModule } from '../depreciation/depreciation.module';
+import { AuditLog } from '../infra/audit-log/audit-log.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Equipment, EquipmentEngine, EquipmentBattery, EquipmentWheel]),
+    TypeOrmModule.forFeature([Equipment, EquipmentEngine, EquipmentBattery, EquipmentWheel, AuditLog]),
     forwardRef(() => DepreciationModule),
   ],
   providers: [EquipmentService, EquipmentResolver],

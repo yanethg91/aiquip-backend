@@ -1,6 +1,7 @@
 import { Args, Field, ID, InputType, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { Equipment } from './equipment.entity';
 import { EquipmentService } from './equipment.service';
+import { AuditLog } from '../infra/audit-log/audit-log.entity';
 import { PaginateDTO } from '../../common/dto/paginate.dto';
 
 @ObjectType('EquipmentPage')
@@ -219,4 +220,21 @@ export class EquipmentResolver {
   ) {
     return this.service['repo'].save({ id: equipmentID, downgradeType: downgradeRequestId });
   }
+  /** RF-INV-19: histórico de cambios de situación/estado técnico del equipo. */
+  @Query(() => [AuditLog], { name: 'historicoCambiosEquipo', nullable: 'items' })
+  async historicoCambiosEquipo(@Args('equipmentId', { type: () => String }) equipmentId: string) {
+    return this.service.historicoCambios(equipmentId);
+  }
+
+  /** RF-INV-19: cambiar situación actual y estado técnico B/R/M (con histórico). */
+  @Mutation(() => Equipment, { name: 'changeEquipmentState' })
+  async changeEquipmentState(
+    @Args('equipmentId', { type: () => String }) equipmentId: string,
+    @Args('currentSituationId', { type: () => String, nullable: true }) currentSituationId?: string,
+    @Args('technicalStateId', { type: () => String, nullable: true }) technicalStateId?: string,
+    @Args('userId', { type: () => String, nullable: true }) userId?: string,
+  ) {
+    return this.service.changeState(equipmentId, currentSituationId, technicalStateId, userId);
+  }
+
 }

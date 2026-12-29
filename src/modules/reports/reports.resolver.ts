@@ -1,4 +1,4 @@
-import { Field, InputType, ObjectType, Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { Field, Float, InputType, Int, ObjectType, Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { Inject } from '@nestjs/common';
 import { ReportsService } from './reports.service';
 import { ReportGeneratorService } from './report-generator.service';
@@ -42,7 +42,44 @@ export class TransferRequestList {
   items?: TechnicalDowngradeRequest[];
 }
 
-@InputType('ReportInput')
+/** RF-INF-13: nodo de la consolidación jerárquica. */
+@ObjectType('NodoConsolidado')
+export class NodoConsolidadoDTO {
+  @Field(() => String)
+  legalPersonId: string;
+
+  @Field(() => String, { nullable: true })
+  nombre: string;
+
+  @Field(() => Int)
+  equipos: number;
+
+  @Field(() => Float)
+  valorAdquisicion: number;
+
+  /** true si el nodo fue pedido explícitamente (no solo descendiente). */
+  @Field(() => Boolean)
+  esAlcanceDirecto: boolean;
+}
+
+/** RF-INF-13: consolidación jerárquica UEB→empresa→OSDE→organismo. */
+@ObjectType('ConsolidadoJerarquico')
+export class ConsolidadoJerarquicoDTO {
+  @Field(() => [NodoConsolidadoDTO], { nullable: 'items' })
+  nodos: NodoConsolidadoDTO[];
+
+  @Field(() => Int)
+  totalNodos: number;
+
+  /** Equipos del alcance completo (contados una sola vez). */
+  @Field(() => Int)
+  totalEquipos: number;
+
+  @Field(() => Float)
+  totalValorAdquisicion: number;
+}
+
+@InputType('ReportInput')@InputType('ReportInput')
 export class ReportInput {
   @Field(() => String)
   fileName: string;
@@ -148,7 +185,17 @@ export class ReportsResolver {
     return await this.reportsService.getEquipmentsReport415(legalPersonIds ?? []);
   }
 
+  /** RF-INF-13: consolidación jerárquica de inventario por el árbol de entidades. */
+  @Query(() => ConsolidadoJerarquicoDTO, { name: 'consolidadoJerarquico' })
+  async consolidadoJerarquico(
+    @Args('legalPersonIds', { type: () => [String] }) legalPersonIds: string[],
+    @Args('includeChildrens', { nullable: true }) includeChildrens?: boolean,
+  ) {
+    return this.reportsService.consolidadoJerarquico(legalPersonIds, includeChildrens !== false);
+  }
+
   /**
+   * Exportación global a PDF/XLS (RF-INF-09/10).  /**
    * Exportación global a PDF/XLS (RF-INF-09/10).
    * Recibe { fileName, data } con data como JSON stringificado en la forma
    * { title, headers: [..], rows: [[..], ..] } y devuelve base64.

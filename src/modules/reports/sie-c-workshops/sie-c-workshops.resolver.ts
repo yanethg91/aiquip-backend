@@ -1,6 +1,7 @@
 import { Args, Field, ID, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { SieCReport, SieCWorkshop, WorkshopCategory } from './sie-c-workshops.entity';
 import { SieCWorkshopsService } from './sie-c-workshops.service';
+import { PermanenciaTallerDTO } from './sie-c-workshops.service';
 import { CreateSieCWorkshopInput, UpdateSieCWorkshopInput } from './sie-c-workshops.input';
 import { ReportGeneratorService } from '../report-generator.service';
 import { PaginateDTO } from '../../../common/dto/paginate.dto';
@@ -34,6 +35,15 @@ export class SieCWorkshopsResolver {
   @Query(() => SieCWorkshopPage, { name: 'sieCWorkshopRecords' })
   async sieCWorkshopRecords(@Args('paginationDto', { nullable: true }) paginationDto?: PaginateDTO) {
     return this.service.findPaginated(paginationDto);
+  }
+
+  /** RF-EXP-10 + RF-REP-10: permanencia en taller por equipo (entrada NT-1 -> salida T-4). */
+  @Query(() => [PermanenciaTallerDTO], { name: 'permanenciaTaller', nullable: 'items' })
+  async permanenciaTaller(
+    @Args('year', { type: () => String }) year: string,
+    @Args('sigla', { type: () => String, nullable: true }) sigla?: string,
+  ) {
+    return this.service.permanenciaTaller(year, sigla);
   }
 
   /** RF-REP-12: cuadros SIE-C del semestre por categoría B/BC/C. */

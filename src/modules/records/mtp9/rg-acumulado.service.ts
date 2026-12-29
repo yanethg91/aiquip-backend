@@ -5,6 +5,7 @@ import { Mtp9 } from './mtp9.entity';
 import { Mtp6 } from '../mtp6/mtp6.entity';
 import { Mtp12 } from '../mtp12/mtp12.entity';
 import { Mtp13 } from '../mtp13/mtp13.entity';
+import { RgVencidaDTO } from './rg-acumulado.types';
 
 /** Incidencia RG identificada en el informe MTP-9. */
 export interface RgIncidencia {
@@ -157,6 +158,63 @@ export class RgAcumuladoService {
       if (raw != null && !isNaN(Number(raw))) return Number(raw);
     }
     return null;
+  }
+
+  /** Suma meses a una fecha ISO yyyy-mm-dd (para estimar la próxima RG). */
+  static addMeses(iso: string, meses: number): string {
+    const d = new Date(`${iso}T00:00:00Z`);
+    d.setUTCMonth(d.getUTCMonth() + meses);
+    return d.toISOString().slice(0, 10);
+  }
+
+  /**
+   * RF-MNT-18: RG vencidas y estimados al nuevo plan. Para cada sigla con
+   * incidencias MTP-9 o plan MTP-6 se compara el acumulado del semestre con
+   * el objetivo del plan (vencida si acumulado >= objetivo) y se estima la
+   * próxima RG aplicando el índice de periodicidad (data.indiceMesesRG del
+   * plan MTP-6, 6 meses por defecto) sobre la fecha de la última RG.
+   */
+  async rgVencidas(year: string, semestre: number): Promise<RgVencidaDTO[]> {
+    if (semestre !== 1 && semestre !== 2) throw new Error('semestre debe ser 1 o 2');
+    const [reports, planes] = await Promise.all([this.mtp9Repo.find(), this.mtp6Repo.find()]);
+    const y = String(parseInt(year, 10));
+    const siglas = new Set<string>();
+    for (const r of reports) {
+      const s = this.siglaOf(r.data);
+      if (s) siglas.add(s);
+    }
+    for (const p of planes) {
+      const s = p.data?.sigla ?? p.data?.equipo;
+      if (s) siglas.add(String(s));
+    }
+    const out: RgVencidaDTO[] = [];
+    for (const sigla of [...siglas].sort()) {
+      const acum = await this.acumuladoSemestre(sigla, y, semestre);
+      const plan = planes.find((p) => {
+        const s = p.data?.sigla ?? p.data?.equipo;
+        return s && String(s) === sigla;
+      });
+      const indiceMeses = Number(plan?.data?.indiceMesesRG ?? plan?.data?.indicePeriodicidadRG ?? 6) || 6;
+      const fechaEstimada = acum.fechaUltimaRG ? RgAcumuladoService.addMeses(acum.fechaUltimaRG, indiceMeses) : null;
+      const objetivo = acum.objetivoSemestral;
+      const vencida = objetivo != null && acum.rgAcumuladoSemestre >= objetivo;
+      out.push({
+        sigla,
+        semestre,
+        year: y,
+        rgAcumulado: acum.rgAcumuladoSemestre,
+        objetivo,
+        vencida,
+        fechaUltimaRG: acum.fechaUltimaRG,
+        fechaEstimadaProximaRG: fechaEstimada,
+        indiceMeses,
+        mensaje: vencida
+          ? `RG vencida S${semestre}: acumulado ${acum.rgAcumuladoSemestre} >= objetivo ${objetivo}`
+          : `En meta S${semestre}: ${acum.rgAcumuladoSemestre}/${objetivo ?? 'n/d'}` +
+            (fechaEstimada ? ` · próxima estimada ${fechaEstimada}` : ''),
+      });
+    }
+    return out.sort((a, b) => Number(b.vencida) - Number(a.vencida) || a.sigla.localeCompare(b.sigla));
   }
 
   /**

@@ -2,6 +2,16 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type AlertaExplotacion {
+  detalle: String
+  equipoId: String
+  fecha: String
+  mensaje: String!
+  severidad: String!
+  sigla: String
+  tipo: String!
+}
+
 enum AllowedOperation {
   CONTAINS
   ENDS_WITH
@@ -112,6 +122,40 @@ type BalanceC39Page {
   items: [BalanceC39]!
 }
 
+type BalanceCausalPlan {
+  causal: String!
+  horas: Float
+  porcentaje: Float
+}
+
+type BalanceCrossValidation {
+  codigo: String!
+  descripcion: String!
+  detalle: String
+  modelo1: Float
+  modelo2: Float
+  ok: Boolean!
+}
+
+type BalanceEdadRango {
+  cantidad: Float!
+  rango: String!
+}
+
+type BalanceFreezeResult {
+  entidad: String
+  frozen: Boolean!
+  year: String!
+}
+
+type BalanceFreezeState {
+  entidad: String
+  frozen: Boolean!
+  frozenAt: String
+  motivo: String
+  year: String!
+}
+
 type BalanceMechanization {
   activities: [MechanizationLine]!
   entityCode: String
@@ -135,14 +179,81 @@ type BalanceModel1Page {
   items: [BalanceModel1]!
 }
 
+type BalanceModel1Row {
+  aRepararPlan: Float
+  activo: Float
+  ampliacion: Float
+  bajas: Float
+  inventarioTotal: Float
+  marcaModelo: String
+  mbBase: Float
+  necesarioPlan: Float
+  paralizado: Float
+  reposicion: Float
+  sobrantes: Float
+  valorInventarioBase: Float
+  valorInventarioPlan: Float
+}
+
+type BalanceModel1Totals {
+  avisos: [String]!
+  edadesEquipo: [BalanceEdadRango]!
+  edadesMotor: [BalanceEdadRango]!
+  entidad: String
+  filas: [BalanceModel1Row]!
+  total: BalanceModel1Row!
+  year: String!
+}
+
 type BalanceModel2 {
   data: JSON
   id: ID!
 }
 
+type BalanceModel2Fila {
+  base: Float
+  diferencia: Float
+  formula: String
+  indicador: String!
+  numero: Int!
+  plan: Float
+  relacionPct: Float
+  um: String
+}
+
 type BalanceModel2Page {
   count: Int!
   items: [BalanceModel2]!
+}
+
+type BalanceModel2Projection {
+  avisos: [String]!
+  causales: [BalanceCausalPlan]!
+  disponibilidadTecnicaPct: Float
+  entidad: String
+  filas: [BalanceModel2Fila]!
+  gradoMecanizacionPct: Float
+  maquinasBasicasCalculadas: Float
+  totalMaquinasBasicas: Float
+  valorMecanizado: Float
+  year: String!
+}
+
+input BalancePlanInput {
+  incrementoCT: Float
+  incrementoEEHP: Float
+  incrementoEEMB: Float
+  incrementoUP: Float
+  maquinasBasicasPlan: Float
+  pctFO: Float
+  pctLL: Float
+  pctMTP: Float
+  pctOC: Float
+  pctRG: Float
+  pctROT: Float
+  trabajadoresPromedioPlan: Float
+  valorMecanizadoPlan: Float
+  valorProduccionPlan: Float
 }
 
 type BalanceValidation {
@@ -153,6 +264,13 @@ type BalanceValidation {
 type BalanceValidationPage {
   count: Int!
   items: [BalanceValidation]!
+}
+
+type BalanceValidationsResult {
+  allOk: Boolean!
+  entidad: String
+  validaciones: [BalanceCrossValidation]!
+  year: String!
 }
 
 type Brand {
@@ -227,9 +345,68 @@ type CombustibleRegistro {
   tipoCombustible: String
 }
 
+type ConsolidacionExplotacion {
+  items: [ConsolidacionExplotacionItem]!
+  month: String
+  nivel: String!
+  totalKm: Float
+  totalOrdenes: Int!
+  totalProduccion: Float
+  year: String!
+}
+
+type ConsolidacionExplotacionItem {
+  clave: String!
+  equipos: Int
+  horasNoEfectivas: Float
+  km: Float
+  ordenes: Int
+  produccion: Float
+}
+
+type ConsolidadoJerarquico {
+  nodos: [NodoConsolidado]!
+  totalEquipos: Int!
+  totalNodos: Int!
+  totalValorAdquisicion: Float!
+}
+
+type ConsumoMarcaModelo {
+  dias: Int!
+  equipos: Int!
+  litrosTotal: Float!
+  marca: String!
+  modelo: String!
+}
+
+type ConsumoMarcaModeloResumen {
+  equipos: [ConsumoMensualEquipo]!
+  marcasModelos: [ConsumoMarcaModelo]!
+  month: String
+  year: String!
+}
+
+type ConsumoMensualEquipo {
+  dias: Int!
+  litrosTotal: Float!
+  marca: String
+  modelo: String
+  porMes: [Float]!
+  sigla: String!
+}
+
 enum ConsumptionTableType {
   HIDRAULICO
   TRANSMISION
+}
+
+type ConversionLitros {
+  consumoPorHora: Float
+  consumoPorKm: Float
+  horas: Float
+  km: Float
+  litrosTeoricos: Float!
+  reglaAplicada: String
 }
 
 type Country {
@@ -590,6 +767,14 @@ input CreateHistoricalSeriesInput {
   entityCode: String
   indicator: String
   value: Float
+  year: String
+}
+
+input CreateHojaRutaInput {
+  brigade: String
+  data: JSON
+  entityCode: String
+  month: String
   year: String
 }
 
@@ -1177,6 +1362,23 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 """
 scalar DateTime
 
+type DemandaPieza {
+  atendida: Float!
+  demandaTotal: Float!
+  pendiente: Float!
+  pieza: String!
+  registros: Int!
+}
+
+type DemandaPiezasResumen {
+  atendidaTotal: Float!
+  demandaTotal: Float!
+  items: [DemandaPieza]!
+  month: String
+  piezasDistintas: Int!
+  year: String!
+}
+
 input DenyRequestForTransfersDowngradesInput {
   ids: [String!]!
   securityUserData: JSON
@@ -1601,12 +1803,44 @@ type Form126241Page {
   items: [Form126241]!
 }
 
+type Form126241Trimestral {
+  filas: [Form126241TrimestralFila]!
+  informes: Int!
+  trimestre: Int!
+  year: String!
+}
+
+type Form126241TrimestralFila {
+  codigo: String
+  concepto: String
+  mes1: Float
+  mes2: Float
+  mes3: Float
+  total: Float!
+  um: String
+}
+
 type Form126254 {
   brigade: String
   data: JSON
   id: ID!
   month: String
   year: String
+}
+
+type Form126254Acumulada {
+  filas: [Form126254AcumuladaFila]!
+  indicadores: Int!
+  informes: Int!
+  year: String!
+}
+
+type Form126254AcumuladaFila {
+  indicador: String
+  numero: String
+  registros: Int!
+  um: String
+  valorAcumulado: Float!
 }
 
 type Form126254Page {
@@ -1737,6 +1971,82 @@ type HistoricalSeries {
 type HistoricalSeriesPage {
   count: Int!
   items: [HistoricalSeries]!
+}
+
+type HojaRuta {
+  brigade: String
+  data: JSON
+  entityCode: String
+  filas: [HojaRutaFila]!
+  id: ID!
+  month: String
+  vehiculo: HojaRutaVehiculo
+  year: String
+}
+
+type HojaRutaCuadroI {
+  filas: Int!
+  produccionPorCapacidad: Float!
+  produccionTotal: Float!
+  viajesTotal: Float!
+}
+
+type HojaRutaCuadroII {
+  horasProduccion: Float!
+  tiempoEstacionado: Float!
+  tiempoLimpieza: Float!
+  tiempoMovimiento: Float!
+  tiempoTotal: Float!
+}
+
+type HojaRutaCuadroIII {
+  distTiroPromedio: Float
+  kmPorHoraProductiva: Float
+  kmRecorridos: Float!
+}
+
+type HojaRutaCuadroIV {
+  kmPorViaje: Float
+  tonPorViaje: Float
+  toneladasKm: Float!
+  usoJornada: Float
+}
+
+type HojaRutaFila {
+  descripcion: String
+  distTiro: Float
+  hrasProd: Float
+  kmRecorridos: Float
+  produccion: Float
+  tiempoEstacionado: Float
+  tiempoLimpieza: Float
+  tiempoMovimiento: Float
+  viajes: Float
+}
+
+type HojaRutaPage {
+  count: Int!
+  items: [HojaRuta]!
+}
+
+type HojaRutaResumen {
+  cuadroI: HojaRutaCuadroI!
+  cuadroII: HojaRutaCuadroII!
+  cuadroIII: HojaRutaCuadroIII!
+  cuadroIV: HojaRutaCuadroIV!
+  entityCode: String
+  filas: Int!
+  hojas: Int!
+  month: String
+  year: String!
+}
+
+type HojaRutaVehiculo {
+  capacidad: Float
+  chapa: String
+  marca: String
+  numero: String
+  tipo: String
 }
 
 type HourlyRateCalculationDetail {
@@ -2178,6 +2488,7 @@ type MechanizationLine {
   utManual: Float!
   utMecanizada: Float!
   utTotal: Float!
+  valorMecanizado: Float
 }
 
 input MechanizationLineInput {
@@ -2195,6 +2506,7 @@ type MechanizationSummary {
   totalUT: Float!
   totalUTManual: Float!
   totalUTMecanizada: Float!
+  valorMecanizadoTotal: Float
   year: String!
 }
 
@@ -2271,6 +2583,19 @@ type Mtp6Page {
 type Mtp8 {
   data: JSON
   id: ID!
+}
+
+type Mtp8Atencion {
+  atendidas: Float!
+  cerradas: Int!
+  cumplimientoPct: Float
+  enGestionCompra: Int!
+  month: String
+  pendientes: Float!
+  piezas: Int!
+  registros: Int!
+  solicitadas: Float!
+  year: String!
 }
 
 type Mtp8Page {
@@ -2365,6 +2690,7 @@ type Mutation {
   approveRequestForTechnicalDowngrades(requestForTechnicalDowngrades: ApproveTechnicalDowngradesInput!): Boolean!
   approveTransfersRequestForTransfersDowngrades(requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!): Boolean!
   calculateHourlyRate(input: HourlyRateCalculationInput!): HourlyRateCalculationResult!
+  changeEquipmentState(currentSituationId: String, equipmentId: String!, technicalStateId: String, userId: String): Equipment!
   closeInvGpsLink(dateTo: String!, id: ID!): InvGpsLink!
   createAnalysisC35(input: CreateAnalysisC35Input!): AnalysisC35!
   createAnalysisC37(input: CreateAnalysisC37Input!): AnalysisC37!
@@ -2406,6 +2732,7 @@ type Mutation {
   createGreaseCostRule(createGreaseCostRule: CreateGreaseCostRuleInput!): GreaseCostRule!
   createGreaseType(createGreaseType: CreateGreaseTypeInput!): GreaseType!
   createHistoricalSeries(input: CreateHistoricalSeriesInput!): HistoricalSeries!
+  createHojaRuta(input: CreateHojaRutaInput!): HojaRuta!
   createIndicatorDashboard(input: CreateIndicatorDashboardInput!): IndicatorDashboard!
   createInsumosFromNomenclators(input: CreateInsumosBatchInput!): [Insumo]
   createInsuranceRate(createInsuranceRate: CreateInsuranceRateInput!): InsuranceRate!
@@ -2493,6 +2820,7 @@ type Mutation {
   deleteForm126_254(id: [ID!]!): Boolean!
   deleteFuelConsumption(id: [ID!]): Boolean!
   deleteHistoricalSeries(id: [ID!]!): Boolean!
+  deleteHojaRuta(id: [ID!]!): Boolean!
   deleteIndicatorDashboard(id: [ID!]!): Boolean!
   deleteInvComponent(id: [ID!]!): Boolean!
   deleteInvDecommissioningDocument(id: [ID!]!): Boolean!
@@ -2541,6 +2869,7 @@ type Mutation {
   denyRequestForTechnicalDowngrades(requestForTechnicalDowngrades: DenyTechnicalDowngradesInput!): Boolean!
   denyRequestForTransferDowngrades(requestForTransfersDowngrades: DenyRequestForTransfersDowngradesInput!): Boolean!
   exportSieCReport(entityName: String, semestre: Int!, year: String!): SieCReportExport!
+  freezeBalance(entidad: String, motivo: String, year: String!): BalanceFreezeResult!
   generateReport(input: ReportInput!): ReportOutput!
   login(input: LoginInput!): LoginResult
   registerUser(input: RegisterInput!): User!
@@ -2593,6 +2922,8 @@ type Mutation {
   removeTaxType(ids: [ID!]): Boolean!
   removeTechnicalState(ids: [ID!]): Boolean!
   removeWorkflowStatus(ids: [ID!]): Boolean!
+  saveBalanceValidations(entidad: String, tolerancia: Float = 0.01, year: String!): BalanceValidationsResult!
+  unfreezeBalance(entidad: String, year: String!): BalanceFreezeResult!
   updateAnalysisC35(input: UpdateAnalysisC35Input!): AnalysisC35!
   updateAnalysisC37(input: UpdateAnalysisC37Input!): AnalysisC37!
   updateAnalysisC38_1(input: UpdateAnalysisC38OneInput!): AnalysisC38One!
@@ -2633,6 +2964,7 @@ type Mutation {
   updateGreaseCostRule(updateGreaseCostRule: UpdateGreaseCostRuleInput!): GreaseCostRule!
   updateGreaseType(updateGreaseType: UpdateGreaseTypeInput!): GreaseType!
   updateHistoricalSeries(input: UpdateHistoricalSeriesInput!): HistoricalSeries!
+  updateHojaRuta(input: UpdateHojaRutaInput!): HojaRuta!
   updateIndicatorDashboard(input: UpdateIndicatorDashboardInput!): IndicatorDashboard!
   updateInsumo(updateInsumo: UpdateInsumoInput!): Insumo
   updateInsuranceRate(updateInsuranceRate: UpdateInsuranceRateInput!): InsuranceRate!
@@ -2704,6 +3036,14 @@ type Mutation {
   updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: UpdateWorkflowStatusTransitionInput!): WorkflowStatusTransition
   uploadFile(bucket: String, uploadFile: Upload!): StorageFileOutput
   uploadMultipleFile(bucket: String, uploadFile: [Upload!]!): StorageFileOutput
+}
+
+type NodoConsolidado {
+  equipos: Int!
+  esAlcanceDirecto: Boolean!
+  legalPersonId: String!
+  nombre: String
+  valorAdquisicion: Float!
 }
 
 type NomencladorConsumo {
@@ -2896,6 +3236,16 @@ enum PartidaOrigen {
   MIX
 }
 
+type PermanenciaTaller {
+  categoria: String
+  dias: Int
+  equipo: String!
+  estado: String!
+  fechaEntrada: String!
+  fechaSalida: String
+  taller: String
+}
+
 type PersonPosition {
   email: String
   id: ID!
@@ -2930,6 +3280,34 @@ type PriceParameter {
 type PriceParameterPage {
   count: Int!
   items: [PriceParameter]!
+}
+
+type ProduccionC33Acumulada {
+  combustible: Float!
+  equipo: String
+  horas: Float!
+  operacion: String!
+  produccion: Float!
+  registros: Int!
+}
+
+type ProduccionC33AcumuladaResumen {
+  brigade: String
+  combustibleTotal: Float!
+  equipos: [ProduccionC33Acumulada]!
+  horasTotal: Float!
+  informes: Int!
+  month: String
+  produccionTotal: Float!
+  year: String!
+}
+
+type ProduccionPorObra {
+  horasNoEfectivas: Float!
+  jornadaEfectiva: Float!
+  obra: String!
+  ordenes: Int!
+  produccion: Float
 }
 
 type ProductionC33 {
@@ -2971,18 +3349,28 @@ type ProvincePage {
 }
 
 type Query {
+  alertasExplotacion(semestre: Float, year: String!): [AlertaExplotacion]!
   analysisC35Records(paginationDto: PaginateDTO): AnalysisC35Page!
   analysisC37Records(paginationDto: PaginateDTO): AnalysisC37Page!
   analysisC38_1Records(paginationDto: PaginateDTO): AnalysisC38OnePage!
   analysisC38_2Records(paginationDto: PaginateDTO): AnalysisC38TwoPage!
   auditLogs(paginationDto: PaginateDTO): AuditLogPage!
   balanceC3901(paginationDto: PaginateDTO): BalanceC39Page!
+  balanceCrossValidations(entidad: String, tolerancia: Float = 0.01, year: String!): BalanceValidationsResult!
+  balanceFreezeState(entidad: String, year: String!): BalanceFreezeState!
   balanceMechanizationRecords(paginationDto: PaginateDTO): BalanceMechanizationPage!
   balanceModel1Records(paginationDto: PaginateDTO): BalanceModel1Page!
+  balanceModel1Totals(entidad: String, year: String!): BalanceModel1Totals!
+  balanceModel2Projection(entidad: String, plan: BalancePlanInput, year: String!): BalanceModel2Projection!
   balanceModel2Records(paginationDto: PaginateDTO): BalanceModel2Page!
   balanceValidations(paginationDto: PaginateDTO): BalanceValidationPage!
   checkDirectChildNacionById(id: String!): Boolean!
   combustibleLibreta(month: String, sigla: String!, year: String): CombustibleLibreta!
+  consolidacionExplotacion(month: String, nivel: String!, year: String!): ConsolidacionExplotacion!
+  consolidadoJerarquico(includeChildrens: Boolean, legalPersonIds: [String!]!): ConsolidadoJerarquico!
+  consumoPorMarcaModelo(month: String, year: String): ConsumoMarcaModeloResumen!
+  conversionLitros(consumoPorHora: Float, consumoPorKm: Float, horas: Float, km: Float): ConversionLitros!
+  demandaPiezas(month: String, year: String!): DemandaPiezasResumen!
   digitalExpedientes(paginationDto: PaginateDTO): DigitalExpedientePage!
   existsEquipmentStandardByCode(code: String!, excludedId: String): Boolean!
   fheEquipos(month: String, year: String!): [FheEquipoRow!]!
@@ -3021,6 +3409,8 @@ type Query {
   form126_241Records(paginationDto: PaginateDTO): Form126241Page!
   form126_254Records(paginationDto: PaginateDTO): Form126254Page!
   form126204Trimestral(trimestre: Int!, year: String!): [Form126204TrimestralRow!]!
+  form126241Trimestral(trimestre: Int!, year: String!): Form126241Trimestral!
+  form126254AcumuladaAnual(year: String!): Form126254Acumulada!
   fuelConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
   fuelConsumptionRecords(paginationDto: PaginateDTO): FuelConsumptionPage!
   getBrand(paginationDto: PaginateDTO): BrandPage!
@@ -3095,6 +3485,9 @@ type Query {
   getUserRole: String
   greaseConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
   historicalSeries(paginationDto: PaginateDTO): HistoricalSeriesPage!
+  historicoCambiosEquipo(equipmentId: String!): [AuditLog]!
+  hojaRutaRecords(paginationDto: PaginateDTO): HojaRutaPage!
+  hojaRutaResumen(entityCode: String, month: String, year: String!): HojaRutaResumen!
   indicatorDashboards(paginationDto: PaginateDTO): IndicatorDashboardPage!
   invComponentRecords(paginationDto: PaginateDTO): InvComponentPage!
   invDecommissioningDocumentRecords(paginationDto: PaginateDTO): InvDecommissioningDocumentPage!
@@ -3121,6 +3514,7 @@ type Query {
   mtp1Plans(paginationDto: PaginateDTO): Mtp1Page!
   mtp5Aggregates(paginationDto: PaginateDTO): Mtp5Page!
   mtp6Records(paginationDto: PaginateDTO): Mtp6Page!
+  mtp8Atencion(month: String, year: String!): Mtp8Atencion!
   mtp8SpareParts(paginationDto: PaginateDTO): Mtp8Page!
   mtp9Reports(paginationDto: PaginateDTO): Mtp9Page!
   mtp10RgContext(mtp10Id: ID!): Mtp10AvisoRg!
@@ -3137,12 +3531,18 @@ type Query {
   nt4ProductionOrders(paginationDto: PaginateDTO): Nt4Page!
   oilConsumptionByEquipmentType(equipmentType: String!, period: String): [NomencladorConsumo]
   organizationIdByLegalPerson(legalPersonId: String!): String
+  permanenciaTaller(sigla: String, year: String!): [PermanenciaTaller]!
+  produccionC32APorObra(month: String, year: String!): [ProduccionPorObra]!
+  produccionC33Acumulada(brigade: String, month: String, year: String!): ProduccionC33AcumuladaResumen!
   productionC33Records(paginationDto: PaginateDTO): ProductionC33Page!
   reportConfigs(paginationDto: PaginateDTO): ReportConfigPage!
   rgAcumuladoSemestre(semestre: Int!, sigla: String!, year: String!): RgAcumuladoSemestre!
+  rgVencidas(semestre: Int!, year: String!): [RgVencida]!
   sieCReport(semestre: Int!, year: String!): SieCReport!
   sieCWorkshopRecords(paginationDto: PaginateDTO): SieCWorkshopPage!
   t4Tags(paginationDto: PaginateDTO): T4Page!
+  tariffCalcularFormulas(variables: TariffVariablesInput, year: String): TariffCalculoResumen!
+  tariffNomencladorConceptos(year: String): [TariffConcepto]!
   tariffRecords(paginationDto: PaginateDTO): TariffPage!
   tireBatteryRecords(paginationDto: PaginateDTO): TireBatteryPage!
   userRoles(paginationDto: PaginateDTO): UserRolePage!
@@ -3150,6 +3550,7 @@ type Query {
   utilizationC34Records(paginationDto: PaginateDTO): UtilizationC34Page!
   verifyToken(permissions: [String!]): Boolean
   workOrderC32ARecords(paginationDto: PaginateDTO): WorkOrderC32APage!
+  workOrderTiemposCostos(month: String, year: String!): WorkOrderTiemposCostosResumen!
 }
 
 input RegisterInput {
@@ -3255,6 +3656,19 @@ type RgIncidencia {
   fecha: String!
   id: String
   sigla: String!
+}
+
+type RgVencida {
+  fechaEstimadaProximaRG: String
+  fechaUltimaRG: String
+  indiceMeses: Int!
+  mensaje: String!
+  objetivo: Int
+  rgAcumulado: Int!
+  semestre: Int!
+  sigla: String!
+  vencida: Boolean!
+  year: String!
 }
 
 type SalaryGroup {
@@ -3418,9 +3832,39 @@ type Tariff {
   year: String
 }
 
+type TariffCalculo {
+  aviso: String
+  concepto: String
+  formula: String
+  resultado: Float
+}
+
+type TariffCalculoResumen {
+  conFormula: Int!
+  conceptos: Int!
+  items: [TariffCalculo]!
+  total: Float
+  year: String
+}
+
+type TariffConcepto {
+  concepto: String
+  formula: String
+  id: String
+  monto: Float
+  um: String
+  year: String
+}
+
 type TariffPage {
   count: Int!
   items: [Tariff]!
+}
+
+input TariffVariablesInput {
+  cantidad: Float
+  extras: String
+  precioUnitario: Float
 }
 
 type TaxRule {
@@ -3948,6 +4392,15 @@ input UpdateHistoricalSeriesInput {
   id: ID!
   indicator: String
   value: Float
+  year: String
+}
+
+input UpdateHojaRutaInput {
+  brigade: String
+  data: JSON
+  entityCode: String
+  id: String!
+  month: String
   year: String
 }
 
@@ -4583,12 +5036,46 @@ type WorkOrderC32A {
   id: ID!
   interrupciones: [InterrupcionDTO]!
   month: String
+  obra: String
   year: String
 }
 
 type WorkOrderC32APage {
   count: Int!
   items: [WorkOrderC32A]!
+}
+
+type WorkOrderTiemposCostos {
+  brigade: String
+  costoManoObra: Float
+  costoMateriales: Float
+  costoTotal: Float
+  costosIndirectos: Float
+  cumpleJornadaMinima: Boolean!
+  entityCode: String
+  horasCausales: Float!
+  horasInterrupciones: Float!
+  horasNoEfectivas: Float!
+  id: String
+  jornadaEfectiva: Float!
+  month: String
+  obra: String
+  year: String
+}
+
+type WorkOrderTiemposCostosResumen {
+  costoManoObraTotal: Float
+  costoMaterialesTotal: Float
+  costoTotal: Float
+  costosIndirectosTotal: Float
+  detalle: [WorkOrderTiemposCostos]!
+  horasNoEfectivasTotal: Float!
+  jornadaEfectivaTotal: Float!
+  jornadasCumplidas: Int!
+  jornadasIncumplidas: Int!
+  month: String
+  ordenes: Int!
+  year: String!
 }
 
 type WorkflowStatus {

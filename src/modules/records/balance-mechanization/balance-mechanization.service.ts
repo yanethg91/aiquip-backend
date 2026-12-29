@@ -3,11 +3,13 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PaginatedCrudService } from '../../../common/types/paginated-crud.service';
 import { PaginateDTO } from '../../../common/dto/paginate.dto';
+import { In } from 'typeorm';
 import {
   BalanceMechanization,
   MechanizationLine,
   MechanizationSummary,
 } from './balance-mechanization.entity';
+import { BalanceFreezeService } from '../balance-calculations/balance-freeze.service';
 
 /**
  * RF-BAL-12: informe de trabajos mecanizados y grado de mecanización.
@@ -20,7 +22,10 @@ import {
  */
 @Injectable()
 export class BalanceMechanizationService extends PaginatedCrudService<BalanceMechanization> {
-  constructor(@InjectRepository(BalanceMechanization) repo: Repository<BalanceMechanization>) {
+  constructor(
+    @InjectRepository(BalanceMechanization) repo: Repository<BalanceMechanization>,
+    private readonly freeze: BalanceFreezeService,
+  ) {
     super(repo, 'balanceMechanization');
   }
 
@@ -38,12 +43,22 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
         throw new Error(`Actividad "${a?.actividad ?? '?'}": las UT deben ser números >= 0`);
       }
       const total = mec + man;
+      // RF-BAL-12: valor de la actividad ejecutada mecanizadamente (pesos),
+      // coordinado con las certificaciones de obras; opcional y >= 0.
+      const valor =
+        a?.valorMecanizado == null || (a as any)?.valorMecanizado === ''
+          ? null
+          : Number((a as any).valorMecanizado);
+      if (valor != null && (isNaN(valor) || valor < 0)) {
+        throw new Error(`Actividad "${a?.actividad ?? '?'}": valorMecanizado debe ser un número >= 0`);
+      }
       return {
         actividad: String(a?.actividad ?? 'sin nombre'),
         utMecanizada: mec,
         utManual: man,
         utTotal: total,
         gradoMecanizacion: total > 0 ? Math.round((mec / total) * 10000) / 10000 : null,
+        valorMecanizado: valor,
       };
     });
   }
@@ -62,6 +77,7 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
       totalUTMecanizada: Math.round(mec * 100) / 100,
       totalUTManual: Math.round(man * 100) / 100,
       totalUT: Math.round(total * 100) / 100,
+      valorMecanizadoTotal: Math.round(acts.reduce((s, a) => s + (a.valorMecanizado ?? 0), 0) * 100) / 100,
       gradoMecanizacion: grado,
       gradoMecanizacionPct: grado == null ? null : Math.round(grado * 10000) / 100,
     };
@@ -73,6 +89,8 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
       throw new Error('el informe requiere al menos una actividad');
     }
     const activities = BalanceMechanizationService.normalizeActivities(input.activities);
+    // RF-BAL-14: el balance certificado no admite modificaciones.
+    await this.freeze.assertNotFrozen(input.year, input.entityCode);
     return this.create({ ...input, activities });
   }
 
@@ -81,7 +99,23 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
     if (input.activities) {
       patch.activities = BalanceMechanizationService.normalizeActivities(input.activities);
     }
+    await this.assertNotFrozenById(input?.id, patch);
     return this.update(patch);
+  }
+
+  /** RF-BAL-14: rechaza create/update/remove de un año congelado. */
+  async remove(ids: any[]): Promise<boolean> {
+    const rows = await (this.repo as Repository<BalanceMechanization>).find({ where: { id: In(ids) } });
+    for (const r of rows) await this.freeze.assertNotFrozen(r.year, r.entityCode);
+    return super.remove(ids);
+  }
+
+  private async assertNotFrozenById(id: any, data: any): Promise<void> {
+    if (id) {
+      const rec = await (this.repo as Repository<BalanceMechanization>).findOneBy({ id });
+      if (rec) await this.freeze.assertNotFrozen(rec.year, rec.entityCode);
+    }
+    if (data?.year) await this.freeze.assertNotFrozen(data.year, data.entityCode);
   }
 
   /** Totales del informe por id (recalculados). */
@@ -115,6 +149,7 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
       totalUTMecanizada: Math.round(mec * 100) / 100,
       totalUTManual: Math.round(man * 100) / 100,
       totalUT: Math.round(total * 100) / 100,
+      valorMecanizadoTotal: Math.round(acts.reduce((s, a) => s + (a.valorMecanizado ?? 0), 0) * 100) / 100,
       gradoMecanizacion: grado,
       gradoMecanizacionPct: grado == null ? null : Math.round(grado * 10000) / 100,
     };
@@ -147,6 +182,7 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
         totalUTMecanizada: Math.round(mec * 100) / 100,
         totalUTManual: Math.round(man * 100) / 100,
         totalUT: Math.round(total * 100) / 100,
+        valorMecanizadoTotal: Math.round(acts.reduce((s, a) => s + (a.valorMecanizado ?? 0), 0) * 100) / 100,
         gradoMecanizacion: grado,
         gradoMecanizacionPct: grado == null ? null : Math.round(grado * 10000) / 100,
       });
@@ -164,6 +200,7 @@ export class BalanceMechanizationService extends PaginatedCrudService<BalanceMec
       totalUTMecanizada: Math.round(mec * 100) / 100,
       totalUTManual: Math.round(man * 100) / 100,
       totalUT: Math.round(total * 100) / 100,
+      valorMecanizadoTotal: Math.round(acts.reduce((s, a) => s + (a.valorMecanizado ?? 0), 0) * 100) / 100,
       gradoMecanizacion: grado,
       gradoMecanizacionPct: grado == null ? null : Math.round(grado * 10000) / 100,
     };
