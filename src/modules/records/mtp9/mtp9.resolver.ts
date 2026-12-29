@@ -1,6 +1,8 @@
 import { Args, Field, ID, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { Mtp9 } from './mtp9.entity';
 import { Mtp9Service } from './mtp9.service';
+import { RgAcumuladoService } from './rg-acumulado.service';
+import { RgAcumuladoSemestreDTO } from './rg-acumulado.types';
 import { CreateMtp9Input, UpdateMtp9Input } from './mtp9.input';
 import { PaginateDTO } from '../../../common/dto/paginate.dto';
 
@@ -15,7 +17,23 @@ export class Mtp9Page {
 
 @Resolver(() => Mtp9)
 export class Mtp9Resolver {
-  constructor(private readonly service: Mtp9Service) {}
+  constructor(
+    private readonly service: Mtp9Service,
+    private readonly rgService: RgAcumuladoService,
+  ) {}
+
+  /**
+   * RF-MNT-13: acumulado de reparaciones generales por semestre con
+   * reinicio por MTL sellado (RF-MNT-10) y objetivo MTP-6 (RF-MNT-06).
+   */
+  @Query(() => RgAcumuladoSemestreDTO, { name: 'rgAcumuladoSemestre' })
+  async rgAcumuladoSemestre(
+    @Args('sigla', { type: () => String }) sigla: string,
+    @Args('year', { type: () => String }) year: string,
+    @Args('semestre', { type: () => Int }) semestre: number,
+  ) {
+    return this.rgService.acumuladoSemestre(sigla, year, semestre);
+  }
 
   @Query(() => Mtp9Page, { name: 'mtp9Reports' })
   async mtp9Reports(@Args('paginationDto', { nullable: true }) paginationDto?: PaginateDTO) {
