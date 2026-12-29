@@ -13,6 +13,7 @@ que cubren los casos de uso del ciclo de vida SICONS (CU-01 a CU-08).
 | `qa_flow3.py` | Fases 5-9: balance, bajas, reportes/infraestructura, negativos y limpieza. |
 | `run_all.py` | Orquestador: ejecuta las 106 pruebas API y emite los reportes JSON/Markdown. |
 | `e2e_ui.py` | 7 pruebas de UI con navegador real (Playwright) contra el frontend. |
+| `e2e_ui_6screens.py` | 8 pruebas de UI de las 6 pantallas de las iteraciones (GPS, km, SIE-C, mecanización, MTP-10 RG, C-32A causales + diálogo FHE). |
 | `consolidar_informe.py` | Consolida los reportes de la última ejecución. |
 | `spa_server.py` | Servidor estático auxiliar para servir el build del frontend en CI. |
 
@@ -39,6 +40,8 @@ Variables de entorno opcionales:
 ```bash
 pip install playwright && playwright install chromium
 cd qa && python3 e2e_ui.py
+# 6 pantallas de las iteraciones (requiere frontend servido)
+cd qa && python3 e2e_ui_6screens.py
 ```
 
 ## Integración continua
